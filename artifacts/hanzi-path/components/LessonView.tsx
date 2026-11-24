@@ -1,0 +1,179 @@
+import { useEffect, useRef, useState, type ComponentType, type RefAttributes } from 'react';
+import { Alert, Linking, Share, StyleSheet, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Asset } from 'expo-asset';
+import { File, Paths } from 'expo-file-system';
+import * as Haptics from 'expo-haptics';
+import * as Speech from 'expo-speech';
+import { WebView, type WebViewMessageEvent } from 'react-native-webview';
+import type { AndroidWebViewProps, IOSWebViewProps } from 'react-native-webview/lib/WebViewTypes';
+import { LoadError, Loading } from './Experience';
+import { StudyProgress, type Progress } from './StudyProgress';
+import { label, palette, type LessonViewProps } from './hanzi-ui';
+
+const bundle = require('../public/hanzi-path.html') as number;
+// The library's exported all-platform intersection collapses to never on RN 0.88.
+// This is the real component with the iOS props and the one Android-only prop used below.
+const LocalWebView = WebView as unknown as ComponentType<IOSWebViewProps & Pick<AndroidWebViewProps, 'setSupportMultipleWindows' | 'allowFileAccess'> & RefAttributes<WebView>>;
+const storageKey = 'hanzi-path:offline-state:v1';
+const maxStateSize = 1_500_000;
+const externalLinks = new Set([
+  'https://wa.me/966547245934',
+  'mailto:it@kinbss.org',
+  'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+]);
+const speakLanguages = new Set(['zh-CN', 'ar', 'ar-SA', 'en', 'en-US']);
+type BundleState = { uri: string; saved: string };
+
+export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProps) {
+  const web = useRef<WebView>(null);
+  const writeQueue = useRef(Promise.resolve());
+  const saveWarning = useRef(false);
+  const [loaded, setLoaded] = useState<BundleState>();
+  const [progress, setProgress] = useState<Progress>();
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        await writeQueue.current;
+        const [asset, raw] = await Promise.all([Asset.fromModule(bundle).downloadAsync(), AsyncStorage.getItem(storageKey)]);
+        if (!asset.localUri?.startsWith('file://')) throw new Error('No bundled lesson file');
+        const saved: unknown = raw ? JSON.parse(raw) : null;
+        if (saved !== null && (typeof saved !== 'object' || Array.isArray(saved))) throw new Error('Invalid saved state');
+        if (live) setLoaded({ uri: asset.localUri, saved: JSON.stringify(saved) });
+      } catch {
+        if (live) setFailed(true);
+      }
+    })();
+    return () => { live = false; void Speech.stop(); };
+  }, [attempt]);
+
+  function reply(id: unknown, value: object) {
+    if (typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)) return;
+    web.current?.injectJavaScript(`window.__fromNative(${JSON.stringify({ id, ...value })}); true;`);
+  }
+
+  function retry() {
+    setReady(false);
+    setFailed(false);
+    setLoaded(undefined);
+    setAttempt(value => value + 1);
+  }
+
+  function receive(event: WebViewMessageEvent) {
+    // Accept only the locally bundled document; reject arbitrary page messages and URLs.
+    if (!loaded || (event.nativeEvent.url !== loaded.uri && event.nativeEvent.url !== decodeURI(loaded.uri)) || event.nativeEvent.data.length > maxStateSize * 2) return;
+    let message: Record<string, unknown>;
+    try {
+      message = JSON.parse(event.nativeEvent.data);
+      if (!message || typeof message !== 'object' || Array.isArray(message)) return;
+    } catch { return; }
+    const { type, id, text } = message;
+    switch (type) {
+      case 'save': {
+        const state = message.state;
+        if (state === null || typeof state !== 'object' || Array.isArray(state)) return;
+        const serialized = JSON.stringify(state);
+        if (serialized.length > maxStateSize) return;
+        const stateLang = (state as Record<string, unknown>).lang;
+        if (stateLang === 'ar' || stateLang === 'en') onLanguage(stateLang);
+        writeQueue.current = writeQueue.current.then(() => AsyncStorage.setItem(storageKey, serialized)).catch(() => {
+          if (saveWarning.current) return;
+          saveWarning.current = true;
+          Alert.alert(label(lang, 'Progress could not be saved', 'تعذّر حفظ التقدم'), label(lang, 'Check the free space on your device.', 'تحقق من مساحة التخزين المتاحة على جهازك.'));
+        });
+        return;
+      }
+      case 'progress': {
+        const n = (key: string) => typeof message[key] === 'number' && Number.isFinite(message[key]) ? Math.max(0, Math.trunc(Number(message[key]))) : 0;
+        setProgress({
+          lang: message.lang === 'ar' ? 'ar' : 'en', theme: message.theme === 'light' ? 'light' : 'dark',
+          goal: n('goal'), todayXP: n('todayXP'), xp: n('xp'), streak: n('streak'), learned: n('learned'),
+        });
+        return;
+      }
+      case 'theme': if (message.theme === 'light' || message.theme === 'dark') onTheme(message.theme); return;
+      case 'haptic':
+        void (message.kind === 'error' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error) : Haptics.selectionAsync()).catch(() => {});
+        return;
+      case 'openUrl': {
+        if (typeof message.url === 'string' && externalLinks.has(message.url)) {
+          void Linking.openURL(message.url).catch(() => Alert.alert(label(lang, 'Can’t open the link', 'تعذّر فتح الرابط'), label(lang, 'Contact it@kinbss.org for support.', 'راسل it@kinbss.org للحصول على الدعم.')));
+        }
+        return;
+      }
+      case 'voiceInfo': reply(id, { ok: true, clips: 0 }); return;
+      case 'speakStop': void Speech.stop(); return;
+      case 'speak': {
+        if (typeof text !== 'string' || text.length > 12_000) { reply(id, { ok: false }); return; }
+        const language = typeof message.lang === 'string' && speakLanguages.has(message.lang) ? message.lang : 'zh-CN';
+        const rate = typeof message.rate === 'number' ? Math.max(0.35, Math.min(1.4, message.rate)) : 0.8;
+        Speech.speak(text, {
+          language, rate, onDone: () => reply(id, { ok: true }), onStopped: () => reply(id, { ok: false }),
+          onError: () => reply(id, { ok: false }),
+        });
+        return;
+      }
+      case 'share': {
+        if (typeof text !== 'string' || text.length > 2_000) { reply(id, { ok: false }); return; }
+        void shareCertificate(text, message.image).then(() => reply(id, { ok: true }), () => {
+          reply(id, { ok: false });
+          Alert.alert(label(lang, 'Could not share the certificate', 'تعذّرت مشاركة الشهادة'));
+        });
+        return;
+      }
+      default: reply(id, { ok: false, unsupported: true }); // No account, ads, payment or microphone bridge.
+    }
+  }
+
+  return <View style={styles.container}>
+    {loaded && !failed && <LocalWebView
+      key={attempt}
+      ref={web}
+      style={styles.container}
+      containerStyle={styles.container}
+      source={{ uri: loaded.uri }}
+      originWhitelist={['*']}
+      onShouldStartLoadWithRequest={request => request.url === loaded.uri || request.url === decodeURI(loaded.uri)}
+      allowingReadAccessToURL={loaded.uri}
+      allowFileAccess
+      allowFileAccessFromFileURLs={false}
+      allowUniversalAccessFromFileURLs={false}
+      javaScriptCanOpenWindowsAutomatically={false}
+      setSupportMultipleWindows={false}
+      dataDetectorTypes="none"
+      contentInsetAdjustmentBehavior="never"
+      onMessage={receive}
+      onError={() => setFailed(true)}
+      onContentProcessDidTerminate={() => setFailed(true)}
+      onLoad={() => {
+        const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
+        web.current?.injectJavaScript(`window.__restoreHanziState(${data}); true;`);
+        setReady(true);
+      }}
+    />}
+    {!ready && !failed && <Loading lang={lang} />}
+    {failed && <LoadError lang={lang} retry={retry} />}
+    {progress && <StudyProgress value={progress} close={() => setProgress(undefined)} />}
+  </View>;
+}
+
+async function shareCertificate(text: string, image: unknown) {
+  const prefix = 'data:image/png;base64,';
+  if (typeof image !== 'string' || !image.startsWith(prefix) || !/^[A-Za-z0-9+/=]+$/.test(image.slice(prefix.length))) {
+    return Share.share({ message: text });
+  }
+  const file = new File(Paths.cache, 'hanzi-path-certificate.png');
+  try {
+    file.write(image.slice(prefix.length), { encoding: 'base64' });
+    return await Share.share({ message: text, url: file.uri });
+  } finally {
+    if (file.exists) file.delete();
+  }
+}
+
+const styles = StyleSheet.create({ container: { flex: 1, backgroundColor: palette.dark.background } });

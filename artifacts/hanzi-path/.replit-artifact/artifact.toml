@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "Hanzi Path"
+description = "English and Arabic Mandarin practice through vocabulary lessons, Chinese character activities and short games."
+version = "1.0.0"
+id = "artifacts/hanzi-path"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 25492
+
+[services.development]
+run = "pnpm --filter @workspace/hanzi-path run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hanzi-path", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/hanzi-path", "run", "serve" ]
+
+[services.env]
+PORT = "25492"
+BASE_PATH = "/"
