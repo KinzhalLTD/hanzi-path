@@ -1,0 +1,1 @@
+- [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.

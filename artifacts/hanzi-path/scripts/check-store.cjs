@@ -36,6 +36,7 @@ assert.equal(png.readUInt32BE(20), 1024);
 assert.equal(png[25], 2, 'iOS icon must be opaque RGB');
 const generated = fs.readFileSync(prepare(), 'utf8');
 assert(generated.includes("default-src 'none'") && !generated.includes('fonts.googleapis.com'));
+assert(generated.indexOf('Content-Security-Policy') < generated.indexOf('</head>'));
 assert(generated.includes('window.__restoreHanziState'));
 assert(!fs.readFileSync(upload, 'utf8').includes('window.__restoreHanziState'), 'Uploaded source must stay intact');
 for (const [n, match] of [...generated.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].entries()) {

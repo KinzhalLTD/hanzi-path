@@ -1,6 +1,6 @@
 import { createElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Loading } from './Experience';
+import { Loading } from './LessonStatus';
 import { palette, type LessonViewProps } from './hanzi-ui';
 
 export default function LessonView({ lang }: LessonViewProps) {

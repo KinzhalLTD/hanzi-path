@@ -15,7 +15,8 @@ function prepare() {
   };
   html = html.replace(/^<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com"[^\n]+\n<script>[^\n]+<\/script>\n/m, '');
   if (html.includes('fonts.googleapis.com')) throw new Error('Remove network-loaded fonts from the offline bundle.');
-  replace('<title>Hanzi Path</title>', `<title>Hanzi Path</title><meta http-equiv="Content-Security-Policy" content="${csp}">
+  replace('<head><meta charset=utf8>', `<head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="${csp}"><title>Hanzi Path</title>`);
+  replace('\n<title>Hanzi Path</title>', `
 <style>
 .banner,#tutb,#teamb,#notifset,[data-act="pro"],[data-act="bell"],#acct,
 .screen:has(#pv):has(#rz) :is(#rs,#pp,.card:has(> .row #cp)),.card:has(> #fn),
@@ -25,6 +26,8 @@ function prepare() {
   // Access to offline material is independent of any paid entitlement.
   for (const [from, to] of [
     ["const KEY='hanzipath.v2';", "const KEY='hanzipath.offline.v1';"],
+    ["Say a word to the mic and I\\'ll score you 🎤", "Tap a word to hear its pronunciation 🔊"],
+    ["انطق كلمة أمام الميكروفون وسأعطيك درجة 🎤", "اضغط على كلمة للاستماع إلى نطقها 🔊"],
     ["let S=Object.assign({},DEFAULT);", "const hpFreshState=()=>JSON.parse(hpDefaults); const hpDefaults=JSON.stringify(DEFAULT); let S=hpFreshState();"],
     ['const unitFree=(l,i)=>S.pro||l===1||i<FREE_SAMPLE_UNITS;', 'const unitFree=()=>true;'],
     ['const tkFree=(d,i)=>S.pro||i===0;', 'const tkFree=()=>true;'],
@@ -38,7 +41,7 @@ function prepare() {
     ["${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", ''],
     ["${S.pro?t('unlimited'):`<span class=\"num\">${left}/${FREE_PLAYS}</span> ${t('playsLeft')}`}", "${t('unlimited')}"],
     ["if(!S.pro&&(S.plays[k]||0)>=FREE_PLAYS){", "if(false){"],
-    ["${S.pro?'':`<button class=\"paper row\" id=\"pro\"", "${false?`<button class=\"paper row\" id=\"pro\""],
+    ["${S.pro?'':`<button class=\"paper row\" id=\"pro\"", "${true?'':`<button class=\"paper row\" id=\"pro\""],
     ["<h3>${t('coinPacks')}</h3><div class=\"shopgrid\">", "<div class=\"shopgrid\" hidden aria-hidden=\"true\">"],
     ["${S.pro?'':`<div class=\"sub\" style=\"text-align:center\">${t('tkFree')}</div>`}", ''],
     ["${S.pro?'':`<div class=\"sub\" style=\"text-align:center\">${t('grFree')}</div>`}", ''],

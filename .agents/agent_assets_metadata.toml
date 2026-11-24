@@ -1,0 +1,58 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "XYe8ekSlZE1uz82QpddHz"
+uri = "file://generated-artifacts/Hanzi-Path-App-Store-Pack.zip"
+type = "unspecified"
+title = "Hanzi Path App Store preparation pack"
+description = "All listing copy, legal pages, the app icon, header, and six English and Arabic iPhone screenshot drafts."
+logical_id = "60960bc2-e48f-4d5f-a304-5ed2bd4b1f1b"
+content_hash = "sha256:578b511adcbea46c7a388d77b95d14a03830b301d5e0a0747e6479489940566a"
+size = 10478802
+mtime_ms = 1795542231466
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/60960bc2-e48f-4d5f-a304-5ed2bd4b1f1b/60222f08-e644-4eda-8d1c-7be6633fac03"
+storage_version_token = "1795542247445566"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Pp_6MHz-NEYTHjtqenGow"
+uri = "file://generated-artifacts/hanzi-path-store/Hanzi-Path-Header.png"
+type = "image"
+title = "Hanzi Path — marketing header"
+description = "Bilingual 1600 × 900 artwork for marketing, not a store screenshot."
+logical_id = "bf6a98dc-7661-4879-bf09-693d58dc2ade"
+content_hash = "sha256:698f54d9b6ca9d5543fcd64e43c4f36db6a8da7950e6c5f480c49393f02793d5"
+size = 1027459
+mtime_ms = 1795542122239
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/bf6a98dc-7661-4879-bf09-693d58dc2ade/b097eaa1-a05a-489a-9bb6-a0d22b732684"
+storage_version_token = "1795542248751655"
+content_type = "image/png"
+
+[[outputs]]
+id = "E3OD-X9qXJn2wDYtp6LpF"
+uri = "file://generated-artifacts/hanzi-path-store/preview-sheet.jpg"
+type = "image"
+title = "Hanzi Path — search results screenshot previews"
+description = "English and Arabic captures of learning, games, and character tracing. Original-size files are in the preparation pack."
+logical_id = "1e4756fa-3884-42a6-83ab-eba76ae8ef55"
+content_hash = "sha256:0625847d939c538f6bf6f33663cfa1d3d91b22359bbf473b1406ac5dcce08750"
+size = 221680
+mtime_ms = 1795542230986
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/1e4756fa-3884-42a6-83ab-eba76ae8ef55/1a8f6433-b507-40ad-a7f9-967d70afa5f1"
+storage_version_token = "1795542250012013"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "RRNeM0oMOTA5nyswR0dht"
+uri = "file://generated-artifacts/hanzi-path-store/Hanzi-Path-Store-Listing.html"
+type = "html"
+title = "Hanzi Path — English and Arabic store listing"
+description = "App Store name, subtitle, keywords, promotional text, description, publisher, and URLs."
+logical_id = "b2f84b98-7688-42c3-9036-f941cdf87832"
+content_hash = "sha256:27640cb6a897c759199b2933a3d92c93665b74632699be16a3ccb58ca0cb3ba7"
+size = 5293
+mtime_ms = 1795542169182
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/b2f84b98-7688-42c3-9036-f941cdf87832/01eb234d-ed27-427c-8f17-56c6660764e4"
+storage_version_token = "1795542251240495"
+content_type = "text/html"

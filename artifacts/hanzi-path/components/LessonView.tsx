@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { AndroidWebViewProps, IOSWebViewProps } from 'react-native-webview/lib/WebViewTypes';
-import { LoadError, Loading } from './Experience';
+import { LoadError, Loading } from './LessonStatus';
 import { StudyProgress, type Progress } from './StudyProgress';
 import { label, palette, type LessonViewProps } from './hanzi-ui';
 
