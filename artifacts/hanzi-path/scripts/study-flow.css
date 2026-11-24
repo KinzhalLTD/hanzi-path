@@ -1,0 +1,81 @@
+/* Learning steps and results share the dark ink and jade treatment used on Home. */
+:root { font-size: calc(100% * var(--hp-font-scale, 1)); }
+.hp-study-step, .hp-riddle-round { gap: clamp(10px, 2.8vw, 18px); }
+.hp-step-head { gap: .65rem; align-items: center; }
+.hp-step-meter, .hp-riddle-progress { display: grid; gap: .38rem; flex: 1; min-width: 0; }
+.hp-step-count, .hp-riddle-progress > span { display: flex; justify-content: space-between; gap: .45rem; color: var(--hp-muted); font-size: .86rem; line-height: 1.35; }
+:is(.hp-step-meter,.hp-riddle-progress,.hp-goal-result) progress {
+  width: 100%; min-width: 0; height: 7px; border: 0; border-radius: 999px;
+  appearance: none; -webkit-appearance: none; background: var(--hp-track); color: var(--hp-jade-fill);
+}
+:is(.hp-step-meter,.hp-riddle-progress,.hp-goal-result) progress::-webkit-progress-bar { background: var(--hp-track); border-radius: 999px; }
+:is(.hp-step-meter,.hp-riddle-progress,.hp-goal-result) progress::-webkit-progress-value { background: var(--hp-jade-fill); border-radius: 999px; }
+:is(.hp-step-meter,.hp-riddle-progress,.hp-goal-result) progress::-moz-progress-bar { background: var(--hp-jade-fill); border-radius: 999px; }
+.hp-study-step .tzg { min-width: 0; width: min(46vw, 180px); height: auto; aspect-ratio: 1; }
+.hp-study-step .tzg .han { font-size: clamp(36px, 22vw, 112px); }
+.hp-study-step :is(.tzg.w2,.tzg.w3,.tzg.w4) { width: min(100%, 340px); aspect-ratio: auto; min-height: 105px; }
+.hp-study-step :is(.tzg.w2,.tzg.w3,.tzg.w4) .han { font-size: clamp(29px, 15vw, 69px); }
+.hp-study-step :is(.prompt,.excard,.opts,.pairs), .hp-outcome > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.hp-study-step .prompt .meaning { font-size: 1.18rem !important; line-height: 1.45; }
+.hp-study-step .prompt .sub, .hp-study-step .excard, .hp-study-step .opts .opt, .hp-study-step .pairs .opt { font-size: .97rem !important; line-height: 1.48; }
+.hp-study-step .opt, .hp-riddle-round .opt { min-height: 48px; min-width: 0; }
+.hp-study-step #qx, .hp-riddle-round :is(#gx,#gh) { min-width: 44px; min-height: 44px; }
+.hp-step-dock, .hp-outcome-dock { display: grid; width: 100%; gap: 7px; min-width: 0; }
+#app .hp-study-step > .hp-step-dock {
+  position: sticky; z-index: 4; bottom: 0; padding-block: 6px max(6px, env(safe-area-inset-bottom,0px));
+  background: var(--bg); border-radius: 14px 14px 0 0; box-shadow: 0 -9px 15px -9px var(--bg);
+}
+:is(.hp-step-dock,.hp-outcome-dock,.hp-audio-alternative) > button, .hp-onboarding .lang button, .hp-saving button {
+  min-height: 46px; height: auto; font-size: .95rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
+}
+.hp-study-step :is(.opt,.tk,.btile,.excard,#pin) { scroll-margin-block-end: 8rem; }
+.hp-study-step .hp-audio-alternative { width: 100%; display: grid; gap: 8px; justify-items: center; }
+.hp-written-prompt { background: var(--hp-tile); border: 1px solid var(--line); border-radius: 12px; padding: 10px; width: 100%; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.45; }
+.hp-written-prompt :is(b,bdi) { display: block; color: var(--hp-accent); font-size: 1.1em; margin-block-start: 4px; }
+.hp-voice-note { margin: 0; color: var(--hp-muted); font-size: .82rem; line-height: 1.38; }
+.hp-voice-note:empty { height: 0; }
+.hp-riddle-round .lanternbox { min-height: 190px; }
+.hp-riddle-round .lanternbox .q .han { font-size: clamp(1.3rem, 7vw, 2.25rem); overflow-wrap: anywhere; }
+.hp-riddle-round #hb { min-height: 44px; }
+.hp-riddle-verdict { font-size: 1.1rem; }
+.hp-pair-status { margin: 0; color: var(--hp-muted); font-size: .86rem; }
+.hp-pair-status:empty { height: 0; }
+.feedback:has(#hp-feedback-title) { max-height: min(80vh, 560px); overflow-y: auto; }
+.feedback:has(#hp-feedback-title) #nx { min-height: 46px; font-size: .95rem; }
+.feedback button:focus-visible, #app :is(button,input,a):focus-visible { outline: 3px solid var(--hp-jade); outline-offset: 2px; }
+.hp-outcome { padding-top: 6px; gap: 10px; }
+.hp-outcome h1 { font-size: clamp(1.55rem, 6vw, 2.3rem); line-height: 1.2; }
+.hp-outcome .bao-dance svg { width: 70px; height: 70px; }
+.hp-outcome .bigseal { width: 66px; height: 66px; font-size: 2rem; }
+.hp-rewards { margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; width: 100%; }
+.hp-rewards > div {
+  display: grid; align-content: start; gap: 3px; background: var(--hp-tile);
+  border: 1px solid var(--line); border-radius: 11px; padding: 7px 4px;
+}
+.hp-rewards dt { color: var(--hp-muted); font-size: .72rem; line-height: 1.25; }
+.hp-rewards dd { margin: 0; color: var(--hp-accent); font-size: 1.13rem; font-weight: 800; }
+.hp-reward-detail { margin: 0; font-size: .82rem; line-height: 1.4; color: var(--hp-muted); }
+.hp-goal-result {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 6px;
+  width: 100%; border: 1px solid var(--line); background: var(--hp-tile);
+  border-radius: 12px; padding: 9px 11px; text-align: start; color: var(--text); font-size: .83rem;
+}
+.hp-goal-result :is(progress,small) { grid-column: 1 / -1; }
+.hp-goal-result small { color: var(--hp-muted); line-height: 1.34; }
+.hp-outcome-dock { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.hp-outcome-dock button:only-child { grid-column: 1/-1; }
+.hp-record { padding: 5px 12px; border-radius: 10px; background: var(--hp-jade-bg); color: var(--hp-jade); font-size: .85rem; font-weight: 750; }
+.hp-record small { display: block; font-weight: 550; }
+.hp-stars { display: flex; gap: .2em; font: 700 1.45rem/1 system-ui; color: var(--hp-muted); }
+.hp-stars .is-earned { color: var(--hp-accent); }
+.hp-stars .is-earned:nth-child(2) { animation: hp-star-reveal .28s ease-out both; }
+.hp-stars .is-earned:nth-child(3) { animation: hp-star-reveal .32s .10s ease-out both; }
+@keyframes hp-star-reveal { from { transform: scale(.78); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+.hp-saving { padding: 32px 10px; color: var(--hp-muted); text-align: center; line-height: 1.5; }
+@media (max-width: 360px) {
+  .hp-study-step, .hp-riddle-round { padding-inline: max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px)); }
+  .hp-outcome-dock { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-outcome *, .hp-step-dock * { animation: none !important; scroll-behavior: auto !important; }
+}

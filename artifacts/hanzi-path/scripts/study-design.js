@@ -109,10 +109,21 @@ SCREENS.onboard = app => {
   hero.insertAdjacentHTML('afterbegin',photo('home',0,'','bg'));
   $('.lamp',hero)?.remove();
   $('h1',hero).innerHTML = 'Hanzi Path <small lang="ar" dir="rtl">مسار هانزي</small>';
+  $('.seal',hero)?.setAttribute('aria-hidden','true');
+  const chooserTitle = $('h2',first);
+  chooserTitle.innerHTML = '<span lang="en" dir="ltr">Choose your language</span> · <bdi lang="ar" dir="rtl">اختر لغتك</bdi>';
+  chooserTitle.nextElementSibling.innerHTML = '<span lang="en" dir="ltr">Meanings and menus</span> · <bdi lang="ar" dir="rtl">المعاني والقوائم</bdi>';
   $$('.lang [data-l]',first).forEach(button => {
     button.setAttribute('lang',button.dataset.l);
     button.setAttribute('dir',button.dataset.l === 'ar' ? 'rtl' : 'ltr');
-    button.addEventListener('click', () => $('#onew',first)?.focus());
+    $('i',button)?.setAttribute('aria-hidden','true');
+    button.addEventListener('click', () => {
+      const start = $('#onew',first);
+      if (start) {
+        $('.grow',start).firstChild.textContent = hpText('Start first lesson','ابدأ الدرس الأول');
+        start.focus();
+      }
+    });
   });
 };
 

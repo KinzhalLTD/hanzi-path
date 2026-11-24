@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type RefAttributes } from 'react';
-import { Alert, Linking, Platform, Share, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Asset } from 'expo-asset';
 import { File, Paths } from 'expo-file-system';
@@ -30,6 +30,9 @@ type BundleState = { uri: string; saved: string };
 
 export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProps) {
   const web = useRef<WebView>(null);
+  const speechRequest = useRef(0);
+  const { fontScale } = useWindowDimensions();
+  const textScale = Math.min(2, Math.max(1, fontScale || 1));
   const writeQueue = useRef(Promise.resolve());
   const saveWarning = useRef(false);
   const [loaded, setLoaded] = useState<BundleState>();
@@ -53,8 +56,12 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         if (live) setFailed(true);
       }
     })();
-    return () => { live = false; void Speech.stop(); };
+    return () => { live = false; speechRequest.current++; void Speech.stop(); };
   }, [attempt]);
+
+  useEffect(() => {
+    if (ready) web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); true;`);
+  }, [textScale, ready]);
 
   function reply(id: unknown, value: object) {
     if (typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)) return;
@@ -80,13 +87,19 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
     switch (type) {
       case 'save': {
         const state = message.state;
-        if (state === null || typeof state !== 'object' || Array.isArray(state)) return;
+        if (state === null || typeof state !== 'object' || Array.isArray(state)) { reply(id, { ok: false }); return; }
         const serialized = JSON.stringify(state);
-        if (serialized.length > maxStateSize) return;
+        if (serialized.length > maxStateSize) { reply(id, { ok: false }); return; }
         const stateLang = (state as Record<string, unknown>).lang;
         if (stateLang === 'ar' || stateLang === 'en') onLanguage(stateLang);
-        writeQueue.current = writeQueue.current.then(() => AsyncStorage.setItem(storageKey, serialized)).catch(() => {
-          if (saveWarning.current) return;
+        const write = writeQueue.current.then(() => AsyncStorage.setItem(storageKey, serialized));
+        writeQueue.current = write.then(() => {
+          saveWarning.current = false;
+          reply(id, { ok: true });
+        }, () => {
+          // A completed attempt has its own retry screen. Only ordinary saves need the alert.
+          reply(id, { ok: false });
+          if (typeof id === 'string' || saveWarning.current) return;
           saveWarning.current = true;
           Alert.alert(label(lang, 'Progress could not be saved', 'تعذّر حفظ التقدم'), label(lang, 'Check the free space on your device.', 'تحقق من مساحة التخزين المتاحة على جهازك.'));
         });
@@ -127,15 +140,13 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         return;
       }
       case 'voiceInfo': reply(id, { ok: true, clips: 0 }); return;
-      case 'speakStop': void Speech.stop(); return;
+      case 'speakStop': speechRequest.current++; void Speech.stop(); return;
       case 'speak': {
         if (typeof text !== 'string' || text.length > 12_000) { reply(id, { ok: false }); return; }
         const language = typeof message.lang === 'string' && speakLanguages.has(message.lang) ? message.lang : 'zh-CN';
         const rate = typeof message.rate === 'number' ? Math.max(0.35, Math.min(1.4, message.rate)) : 0.8;
-        Speech.speak(text, {
-          language, rate, onDone: () => reply(id, { ok: true }), onStopped: () => reply(id, { ok: false }),
-          onError: () => reply(id, { ok: false }),
-        });
+        const request = ++speechRequest.current;
+        void playSpeech(text, language, rate, () => request === speechRequest.current, result => reply(id, result));
         return;
       }
       case 'share': {
@@ -172,7 +183,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       onContentProcessDidTerminate={() => setFailed(true)}
       onLoad={() => {
         const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
-        web.current?.injectJavaScript(`window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
+        web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
         setReady(true);
       }}
     />}
@@ -181,6 +192,23 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
     {progress && <StudyProgress value={progress} close={() => setProgress(undefined)} />}
     {account && <AccountSheet {...account} close={() => setAccount(undefined)} />}
   </View>;
+}
+
+async function playSpeech(text: string, language: string, rate: number, isCurrent: () => boolean, done: (result: object) => void) {
+  try {
+    const voice = language === 'zh-CN'
+      ? (await Speech.getAvailableVoicesAsync()).find(item => /^(?:zh[-_]?(?:CN|Hans|TW)|cmn(?:-|$))/i.test(item.language))
+      : undefined;
+    if (!isCurrent()) { done({ ok: false }); return; }
+    if (language === 'zh-CN' && !voice) { done({ ok: false, unavailable: true }); return; }
+    Speech.speak(text, {
+      language: voice?.language ?? language, voice: voice?.identifier, rate,
+      onDone: () => done({ ok: true }), onStopped: () => done({ ok: false }),
+      onError: () => done({ ok: false, unavailable: true }),
+    });
+  } catch {
+    done({ ok: false, unavailable: true });
+  }
 }
 
 async function shareCertificate(text: string, image: unknown) {

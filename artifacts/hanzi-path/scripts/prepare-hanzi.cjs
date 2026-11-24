@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { copy, urls, legalPage } = require('./legal.cjs');
+const installStudyFlow = require('./install-study-flow.cjs');
 
 const root = path.resolve(__dirname, '..');
 const upload = path.resolve(root, '../../attached_assets/Hanzi_Path_1795541110968.html');
@@ -13,6 +14,12 @@ function prepare() {
     if (!html.includes(from)) throw new Error(`Hanzi Path source anchor changed: ${from.slice(0, 100)}`);
     html = html.replace(from, () => to);
   };
+  const replaceSection = (start, end, contents) => {
+    const first = html.indexOf(start);
+    const last = html.indexOf(end, first + start.length);
+    if (first<0 || last<0) throw new Error(`Hanzi Path section changed: ${start}`);
+    replace(html.slice(first,last),contents);
+  };
   html = html.replace(/^<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com"[^\n]+\n<script>[^\n]+<\/script>\n/m, '');
   if (html.includes('fonts.googleapis.com')) throw new Error('Remove network-loaded fonts from the offline bundle.');
   replace('<head><meta charset=utf8>', `<head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="${csp}"><title>Hanzi Path</title>`);
@@ -23,6 +30,7 @@ function prepare() {
 #mic,#cmic,#rmi,#exm,#tim,#tsay,[data-say],[data-mz],[data-x="say"],.screen:has(#rz)>.statgrid>div:nth-child(3){display:none!important}
 .hanzi-legal h1{font-size:24px}.hanzi-legal h2{font-size:16px;margin-top:16px}.hanzi-legal a{color:var(--gold2)}
 ${fs.readFileSync(path.join(__dirname, 'study-design.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'study-flow.css'), 'utf8')}
 </style>`);
   // Access to offline material is independent of any paid entitlement.
   for (const [from, to] of [
@@ -39,8 +47,6 @@ ${fs.readFileSync(path.join(__dirname, 'study-design.css'), 'utf8')}
     ['const mockFreeLeft=()=>S.pro||S.mockWeek!==weekKey();', 'const mockFreeLeft=()=>true;'],
     ["${!S.pro&&L>1?'<span class=\"lk\">🔒</span>':''}", ''],
     ['${!S.pro&&L>1?`<button class="paper row" id="pw"', '${false?`<button class="paper row" id="pw"'],
-    ["${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", ''],
-    ["const d=$('#dbl',m); if(d) d.onclick=async()=>{ if(await rewarded()){ S.coins+=coins; save(); toast(t('doubled')); d.remove(); } };", 'hpMountRewardedOffer(m, coins, win);'],
     ["setTimeout(()=>{ if(pending[id]){ pending[id]({ok:false,timeout:true}); delete pending[id]; } },120000);", "if(!['prepareRewardedBonus','rewardedBonus','adPrivacy'].includes(type)) setTimeout(()=>{ if(pending[id]){ pending[id]({ok:false,timeout:true}); delete pending[id]; } },120000);"],
     ["${S.pro?t('unlimited'):`<span class=\"num\">${left}/${FREE_PLAYS}</span> ${t('playsLeft')}`}", "${t('unlimited')}"],
     ["if(!S.pro&&(S.plays[k]||0)>=FREE_PLAYS){", "if(false){"],
@@ -59,11 +65,12 @@ ${fs.readFileSync(path.join(__dirname, 'study-design.css'), 'utf8')}
     ["if(!wk){ const out=[]; try{ (new Function('console',src))({log:(...a)=>out.push(a.map(String).join(' '))}); res({out}); }catch(err){ res({out,err:err.name,msg:err.message}); } return; }", "if(!wk){ res({out:[],err:'Unavailable',msg:isAr()?'يتعذر تشغيل محرر الشيفرة على هذا الجهاز.':'The code runner is not available on this device.'}); return; }"],
     ['<nav>${TABS.map(([k,h])=>`<button class="tab" data-k="${k}"><b>${h}</b>${t(k)}</button>`).join(\'\')}</nav>', '<nav aria-label="${hpText(\'Main navigation\',\'التنقل الرئيسي\')}">${TABS.map(([k])=>`<button class="tab" data-k="${k}">${hpIcon(k)}<span>${t(k)}</span></button>`).join(\'\')}</nav>'],
   ]) replace(from, to);
+  installStudyFlow(replace,replaceSection);
   html = html.replaceAll("${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", '');
   html = html.replace(/function track\(ev,props=\{\}\)\{[^\n]+\}/, 'function track(){}');
   html = html.replace(/function interstitial\(\)\{[^\n]+\}/, 'function interstitial(){return Promise.resolve();}');
   html = html.replace(/const LEGAL=\{[^\n]+\};/, () => `const LEGAL=${JSON.stringify(urls)};`);
-  const adapters = ['release-runtime.js', 'study-design.js', 'rewarded-ad.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  const adapters = ['release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
   replace('render();</script>', `${adapters.join('\n')}\nrender();</script>`);
   html = html.replace('/* HANZI_LEGAL_COPY */ null', () => JSON.stringify(copy).replaceAll('<', '\\u003c'));
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });

@@ -9,7 +9,8 @@
     "serve": "node server/serve.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:auth": "node scripts/check-auth.cjs",
-    "check:ad-rewards": "node scripts/check-ad-rewards.cjs"
+    "check:ad-rewards": "node scripts/check-ad-rewards.cjs",
+    "check:study-browser": "node scripts/check-study-browser.cjs"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

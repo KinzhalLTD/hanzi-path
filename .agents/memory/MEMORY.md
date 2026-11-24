@@ -1,1 +1,2 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
+- [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve existing replay economics and require a single saved outcome before presenting completion.
