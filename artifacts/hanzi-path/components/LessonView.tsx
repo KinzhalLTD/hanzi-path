@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type RefAttributes } from 'react';
-import { Alert, Linking, Share, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Share, StyleSheet, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Asset } from 'expo-asset';
 import { File, Paths } from 'expo-file-system';
@@ -8,8 +8,10 @@ import * as Speech from 'expo-speech';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { AndroidWebViewProps, IOSWebViewProps } from 'react-native-webview/lib/WebViewTypes';
 import { LoadError, Loading } from './LessonStatus';
+import AccountSheet from './AccountSheet';
 import { StudyProgress, type Progress } from './StudyProgress';
-import { label, palette, type LessonViewProps } from './hanzi-ui';
+import { canOfferRewardedAds, openAdPrivacyOptions, prepareRewardedAd, showRewardedAd } from './rewardedAds';
+import { label, palette, type Appearance, type Language, type LessonViewProps } from './hanzi-ui';
 
 const bundle = require('../public/hanzi-path.html') as number;
 // The library's exported all-platform intersection collapses to never on RN 0.88.
@@ -23,6 +25,7 @@ const externalLinks = new Set([
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
 ]);
 const speakLanguages = new Set(['zh-CN', 'ar', 'ar-SA', 'en', 'en-US']);
+const accountEnabled = Platform.OS === 'ios' && process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true';
 type BundleState = { uri: string; saved: string };
 
 export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProps) {
@@ -31,6 +34,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   const saveWarning = useRef(false);
   const [loaded, setLoaded] = useState<BundleState>();
   const [progress, setProgress] = useState<Progress>();
+  const [account, setAccount] = useState<{ lang: Language; theme: Appearance }>();
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -96,6 +100,22 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         });
         return;
       }
+      case 'account': {
+        if (accountEnabled && ready) setAccount({
+          lang: message.lang === 'ar' ? 'ar' : 'en',
+          theme: message.theme === 'light' ? 'light' : 'dark',
+        });
+        return;
+      }
+      case 'prepareRewardedBonus':
+      case 'rewardedBonus':
+      case 'adPrivacy': {
+        if (!ready || typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)) return;
+        const request = type === 'prepareRewardedBonus' ? prepareRewardedAd()
+          : type === 'rewardedBonus' ? showRewardedAd() : openAdPrivacyOptions();
+        void request.then(result => reply(id, { result }));
+        return;
+      }
       case 'theme': if (message.theme === 'light' || message.theme === 'dark') onTheme(message.theme); return;
       case 'haptic':
         void (message.kind === 'error' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error) : Haptics.selectionAsync()).catch(() => {});
@@ -126,7 +146,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         });
         return;
       }
-      default: reply(id, { ok: false, unsupported: true }); // No account, ads, payment or microphone bridge.
+      default: reply(id, { ok: false, unsupported: true }); // Never pass account, ad SDK, payment or microphone data to the lesson.
     }
   }
 
@@ -152,13 +172,14 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       onContentProcessDidTerminate={() => setFailed(true)}
       onLoad={() => {
         const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
-        web.current?.injectJavaScript(`window.__restoreHanziState(${data}); true;`);
+        web.current?.injectJavaScript(`window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
         setReady(true);
       }}
     />}
     {!ready && !failed && <Loading lang={lang} />}
     {failed && <LoadError lang={lang} retry={retry} />}
     {progress && <StudyProgress value={progress} close={() => setProgress(undefined)} />}
+    {account && <AccountSheet {...account} close={() => setAccount(undefined)} />}
   </View>;
 }
 

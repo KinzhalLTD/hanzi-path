@@ -1,0 +1,25 @@
+# Apple and Google sign-in for Hanzi Path
+
+The iOS candidate uses the publisher’s existing Firebase Authentication project. Do not create a separate Auth project or delete existing records. The app stays usable as a guest without Firebase. The browser preview, Android build, and Expo Go do not implement this iOS sign-in flow. Use a signed iOS build to test it.
+
+## Publisher setup
+
+1. Confirm the Firebase project that holds Hanzi Path’s accounts. In that project, register the iOS app with `space.kinzhal.hanzipath`. In Apple Developer, enable **Sign in with Apple** on that same App ID. If another Apple App ID already handles Hanzi Path accounts, verify the grouping or transfer requirements with your Apple team before rollout. Test that returning accounts get the same Firebase user IDs.
+2. In Firebase Authentication, enable the **Apple** and **Google** providers. Follow Firebase’s [iOS Apple configuration](https://firebase.google.com/docs/auth/ios/apple) to configure the Apple credentials needed for token revocation. Configure relay support if the project sends email to Apple relay addresses. Enter Apple private keys only in the approved Apple/Firebase console, never in the app bundle or chat.
+3. In the corresponding Google Cloud project, configure the consent screen and use an **iOS OAuth client** registered for this bundle ID. Enable eligible test users before a restricted test. Confirm that the Firebase Google provider accepts the iOS client. The Expo config plugin registers the reversed client ID as an iOS URL scheme. The callback uses `com.googleusercontent.apps.<client-prefix>:/oauth2redirect`. Do not use a Web client secret in the mobile app.
+4. Set the following **client configuration** values in the project’s build environment. `EXPO_PUBLIC_` values are embedded in the app; never put service-account JSON, an Apple signing key, or a Google OAuth client secret in them.
+
+| Variable | Value |
+|---|---|
+| `EXPO_PUBLIC_HANZI_FIREBASE_PROJECT_ID` | Project ID from the existing Firebase project settings |
+| `EXPO_PUBLIC_HANZI_FIREBASE_APP_ID` | App ID from an app’s Firebase client configuration in that same project |
+| `EXPO_PUBLIC_HANZI_FIREBASE_API_KEY` | Public Firebase client API key from the same project’s Firebase SDK config; allow the Authentication APIs for this client |
+| `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID` | Google Cloud’s iOS client ID ending in `.apps.googleusercontent.com`, not the reversed scheme |
+| `EXPO_PUBLIC_HANZI_AUTH_ENABLED` | Leave unset until the other values are ready. Set to `true` for the signed iOS test build. |
+
+## Deletion and release gate
+
+- The app does not add account-owned records outside Firebase Authentication. Deletion reauthenticates the current account, revokes Apple’s token if Apple is linked, and then deletes the Firebase Auth account. The app does not claim success if revocation or Firebase deletion fails. It does not delete local lessons, progress, settings, or the user’s Apple or Google account.
+- **Before testing deletion against the existing project**, inventory any existing user data in Firestore, Realtime Database, Cloud Storage and elsewhere. Configure and verify the owner’s existing deletion workflow or Firebase’s [Delete User Data extension](https://firebase.google.com/docs/extensions/official/delete-user-data) for the verified UID-owned paths. Never point the extension at an assumed path or shared collection. Use dedicated, disposable accounts to test deletion; confirm both the Auth record and any associated account-owned data are removed.
+- On signed iOS, test both providers as a new and returning user, Apple Hide My Email, restored sessions after restart, provider cancellation, offline errors, sign-out, deletion and local study continuity. Review existing Apple UID continuity; do not ship if the new App ID unexpectedly forks accounts.
+- Publish the approved English and Arabic policy updates and fill out App Store Connect App Privacy for the sign-in build (review linked email address, user ID and name for app functionality; no tracking). Confirm the Firebase project’s actual data disclosures, retention, and downstream deletion before submission.

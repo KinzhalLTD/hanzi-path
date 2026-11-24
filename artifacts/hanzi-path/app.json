@@ -8,7 +8,8 @@
     "scheme": "hanzi-path",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "org.kinbss.hanzipath",
+      "bundleIdentifier": "space.kinzhal.hanzipath",
+      "usesAppleSignIn": true,
       "buildNumber": "1",
       "supportsTablet": false,
       "infoPlist": {
@@ -22,7 +23,26 @@
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyTrackingDomains": [],
-        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyCollectedDataTypes": [
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeUserID",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeName",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          }
+        ],
         "NSPrivacyAccessedAPITypes": [
           {
             "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
@@ -48,6 +68,9 @@
           "backgroundColor": "#0d0908"
         }
       ],
+      "expo-apple-authentication",
+      ["expo-secure-store", { "faceIDPermission": false, "configureAndroidBackup": false }],
+      "./auth/withGoogleRedirect.cjs",
       "expo-asset",
       "expo-web-browser"
     ],

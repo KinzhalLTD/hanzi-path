@@ -15,6 +15,8 @@ function hpLocalOnly() {
   for (const key of ['user','org','kpi','reports','refCode','pushOk','syncedAt']) delete S[key];
 }
 hpLocalOnly();
+// Account authentication and tokens live entirely in the native application.
+// The lesson gets only a flag to display the account entry point.
 window.__restoreHanziState = payload => {
   if (window.__hanziHydrated) return;
   if (payload && typeof payload === 'object' && !Array.isArray(payload)) S = Object.assign(hpFreshState(), payload);
@@ -54,6 +56,10 @@ SCREENS.me = (m,a) => {
   for (const selector of ['#pp','#acct','#notifset','#tutb','#teamb','#rs']) $(selector,m)?.remove();
   $('#cp',m)?.closest('.card')?.remove();
   $('#pv',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-progress">${hpText('Study progress','تقدّم الدراسة')}</button>`);
+  if (RN && window.__hanziAccountAvailable) {
+    $('#hp-progress',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-account">${hpText('Account','الحساب')}</button>`);
+    $('#hp-account',m).onclick = () => hpBridge('account', {lang:isAr()?'ar':'en', theme:S.theme==='light'?'light':'dark'});
+  }
   $('#pv',m).insertAdjacentHTML('afterend', `<button class="btn ghost block" id="hp-terms">${t('termsL')}</button><button class="btn ghost block" id="hp-support">${hpText('Support','الدعم')}</button>`);
   $('#hp-progress',m).onclick=hpOpenProgress;
   $('#hp-terms',m).onclick=()=>hpShowLegal('terms');

@@ -5,14 +5,14 @@ generated = []
 id = "XYe8ekSlZE1uz82QpddHz"
 uri = "file://generated-artifacts/Hanzi-Path-App-Store-Pack.zip"
 type = "unspecified"
-title = "Hanzi Path App Store preparation pack"
-description = "All listing copy, legal pages, the app icon, header, and six English and Arabic iPhone screenshot drafts."
+title = "Updated Hanzi Path App Store pack"
+description = "Corrected iOS bundle ID and refreshed bilingual listing, legal files, app icon, header and screenshot drafts."
 logical_id = "60960bc2-e48f-4d5f-a304-5ed2bd4b1f1b"
-content_hash = "sha256:578b511adcbea46c7a388d77b95d14a03830b301d5e0a0747e6479489940566a"
-size = 10478802
-mtime_ms = 1795542231466
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/60960bc2-e48f-4d5f-a304-5ed2bd4b1f1b/60222f08-e644-4eda-8d1c-7be6633fac03"
-storage_version_token = "1795542247445566"
+content_hash = "sha256:7fa6d48953c11a180f7b5f3b30327ad3b25e489a0fd4b426ac4255a16795063a"
+size = 9422043
+mtime_ms = 1795543825766
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/60960bc2-e48f-4d5f-a304-5ed2bd4b1f1b/f708667b-b248-4f90-bd98-a3ba099a891d"
+storage_version_token = "1795543840766537"
 content_type = "application/octet-stream"
 
 [[outputs]]
@@ -33,14 +33,14 @@ content_type = "image/png"
 id = "E3OD-X9qXJn2wDYtp6LpF"
 uri = "file://generated-artifacts/hanzi-path-store/preview-sheet.jpg"
 type = "image"
-title = "Hanzi Path — search results screenshot previews"
-description = "English and Arabic captures of learning, games, and character tracing. Original-size files are in the preparation pack."
+title = "Hanzi Path — refreshed English and Arabic screenshots"
+description = "The redesigned learning dashboard, games and writing screens. Full-size drafts are in the App Store pack."
 logical_id = "1e4756fa-3884-42a6-83ab-eba76ae8ef55"
-content_hash = "sha256:0625847d939c538f6bf6f33663cfa1d3d91b22359bbf473b1406ac5dcce08750"
-size = 221680
-mtime_ms = 1795542230986
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/1e4756fa-3884-42a6-83ab-eba76ae8ef55/1a8f6433-b507-40ad-a7f9-967d70afa5f1"
-storage_version_token = "1795542250012013"
+content_hash = "sha256:fbdd1db79afa44fbc775bb691b040ddc9787a1c67222792564784b98206c21fa"
+size = 219969
+mtime_ms = 1795543825418
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/1e4756fa-3884-42a6-83ab-eba76ae8ef55/063f2107-089f-4dc0-8bf0-071b65684b2e"
+storage_version_token = "1795543842059051"
 content_type = "image/jpeg"
 
 [[outputs]]

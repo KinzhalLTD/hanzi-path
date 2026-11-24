@@ -1,6 +1,6 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
-**Status: preparation complete for the offline candidate; not cleared to submit.** This is a new iOS build around the supplied Hanzi Path content. Nothing was submitted, published, or changed in an existing Apple or Firebase account.
+**Status: not cleared to submit.** Optional iOS sign-in is integrated in code and stays disabled until the publisher configures the existing Firebase project. Nothing was submitted, published, or changed in an existing Apple or Firebase account.
 
 ## App Store Connect record
 
@@ -8,7 +8,7 @@
 |---|---|
 | Seller / copyright owner | Kinzhal LTD Co. |
 | Copyright | 2026 Kinzhal LTD Co. |
-| iOS bundle ID | `org.kinbss.hanzipath` (configured; owner must confirm availability or match an existing App Store record before registration) |
+| iOS bundle ID | `space.kinzhal.hanzipath` (reverse-domain form of the publisher’s `https://kinzhal.space/`; confirm availability in the publisher’s Apple account) |
 | Version / build | `1.0.0` / `1` |
 | Categories | Education; Games (secondary if available with this record configuration) |
 | Localizations | English (U.S.), Arabic; right-to-left in the app |
@@ -25,21 +25,23 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 ## What is in the candidate
 
 - The supplied HTML remains unchanged. The Expo app packages a separate, locally generated offline edition: guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
-- The playable edition opens without registration. The native layer provides device speech playback, haptics, a localized study-progress sheet and local persistence; the profile includes a confirmation to delete local data.
+- The playable edition opens without registration. Home offers direct access to the next lesson, due vocabulary review, and handwriting practice, with real daily XP progress. The native layer provides device speech playback, haptics, a localized study-progress sheet and local persistence; the profile includes a confirmation to delete local data.
+- The configured iOS build offers **Me → Account** for Sign in with Apple, Google sign-in, sign-out, and account deletion. These actions run outside the lesson experience. They do not upload or delete local lesson progress. See the [publisher sign-in setup](artifacts/hanzi-path/AUTH_SETUP.md).
+- The managed candidate serves no ads. A separately built signed iOS QA adapter can test optional rewarded ads after mini-game wins using only the Google test unit. Do not advertise or enable live ads without the [AdMob consent, disclosure, and device checks](artifacts/hanzi-path/ADMOB_SETUP.md).
 - The app shows the bilingual Privacy Policy and Terms without a network request. Standalone copies are generated at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html` by `npm run check:store`. The owner of the existing Hanzi Path host must publish those files at the proposed paths or supply final, public HTTPS URLs. Both proposed links returned 404 during preparation.
-- The attachment had demo web flows and calls intended for a separate native app. No StoreKit setup, account backend, voice recording, ads, AI tutor, cloud sync, push notifications, or team service was supplied. Their controls are not advertised or enabled in the offline candidate. If an existing released edition has paying or signed-in users, **do not replace it with this build** until accounts, stored progress, entitlements and service continuity are confirmed.
+- The attachment had demo web flows and calls intended for a separate native app. StoreKit, voice recording, ads, AI tutor, cloud sync, push notifications, and team services are not included in this candidate. If an existing released edition has paying or signed-in users, **do not replace it with this build** until accounts, stored progress, entitlements and service continuity are confirmed.
 
 ## Compliance and review checks
 
 | Guideline / topic | Preparation and remaining verification |
 |---|---|
-| 2.1 App Completeness | No demo logins or fake purchase/ads in the candidate. TestFlight must confirm clean install, restart, airplane mode, the full learning and game loops, EN/AR, playback, reset, and functional legal/support links. |
+| 2.1 App Completeness | No demo logins or fake purchase/ads. An enabled sign-in build needs live Apple and Google providers and completed account and deletion tests. TestFlight must also confirm clean install, restart, airplane mode, the learning and game loops, EN/AR, playback, reset, and legal/support links. |
 | 2.3 Accurate Metadata | Listings describe only features available in the offline candidate. Use no claim of HSK accreditation or guaranteed learning outcomes. |
 | 2.5.2 Executable code | The imported programming lessons include an educational JavaScript editor. It runs local editable exercises in a worker, with a time limit, no network and no native bridge. Explain this to App Review and validate it on iOS. If it cannot meet Apple’s education exception, gate it off before submission. |
 | 3.1.1 In-App Purchase | No IAP in this candidate. If reinstating Pro, register official Apple IAP products, use StoreKit, verify entitlements, present localized App Store pricing and renewal disclosures, and test restore and subscription management in the sandbox. Do not ship simulated billing. |
 | 4.2 Minimum Functionality | Offline practice, native progress and system speech, haptics, and sharing provide app-specific functionality. The curriculum still renders in a WKWebView; the final decision is Apple's. Reviewers should be able to try the app offline and see native features in the review notes. |
-| 4.8 Login Services / 5.1.1(v) | Not applicable to this guest-only candidate. Local data deletion is not account deletion. If accounts are restored, implement in-app account deletion and associated data cleanup, revoke Apple tokens where applicable, and provide the required primary-account login option alongside third-party login. |
-| 5.1 Privacy / ATT | No ad/tracking SDKs are added; no ATT, microphone, camera or location prompt is needed for the active flows. Expo config generates `PrivacyInfo.xcprivacy`; confirm the final archive and all dependency privacy manifests. “Data Not Collected” is a proposed answer only after verifying the final binary and support practices. Confirm the policy with the publisher before hosting it. |
+| 4.8 Login Services / 5.1.1(v) | The enabled iOS flow offers Apple alongside Google, with in-app account deletion, fresh authentication and Apple token revocation. Verify the existing Firebase project also clears any data it associates with deleted users. Local data deletion remains a separate choice. |
+| 5.1 Privacy / ATT | No advertising or tracking. Expo config generates `PrivacyInfo.xcprivacy`; confirm the archive and all dependency manifests. For the enabled build, review linked user ID, email address and name for app functionality. Do not claim “Data Not Collected” for that build. Confirm how the Firebase project processes and retains data before publishing the policy. |
 | Age rating | Complete the current questionnaire; disclose the actual content and features rather than assigning a rating manually. Check Chinese chess/combat depictions, culture content, chance-based free rewards, sharing and the local editor against the current questions; do not select Made for Kids by default. |
 | Rights, classification and export | Verify rights/attribution for the uploaded word list, dictionary, illustrations, photos, sound and fonts; check the HSK and CC-CEDICT notices and Hanzi Writer/stroke data licenses. Verify the final export-compliance answers and any territory-specific requirements with the publisher, including Saudi distribution. |
 
@@ -51,14 +53,16 @@ The attached **Header** is optional marketing artwork, not a standard App Store 
 
 ## Reviewer notes — draft
 
-> No account is required. On first launch, select English or Arabic, then select the beginner path. From Home, continue into the first lesson to review a vocabulary card, play audio, and answer questions. Use the Games tab to open a mini-game, and Me → Study progress to see the native progress sheet. Practice data stays on the device. There are no ads or purchases in this build. Settings, Privacy Policy, Terms of Use and Delete local data are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
+> No account is required. On first launch, select English or Arabic, then select the beginner path. From Home, continue into the first lesson to review a vocabulary card, play audio, and answer questions. Use the Games tab to open a mini-game, and Me → Study progress to see the native progress sheet. For a sign-in-enabled build, Me → Account offers Apple and Google sign-in and the option to delete a signed-in account. Practice data stays on the device. There are no ads or purchases in this build. Settings, Privacy Policy, Terms of Use and Delete local data are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
 
 ## Before submission
 
 1. Sign in under **Kinzhal LTD Co.** and confirm the bundle ID against any existing Hanzi Path record. Verify legal name and agreements in Apple Developer and choose support/review contact details. Check that the WhatsApp and email links work for reviewers without needing an account to read instructions; supply a public support page if necessary.
 2. Publish the two legal files on a publisher-controlled HTTPS host, confirm both return HTTP 200 without sign-in, and use the final policy URL in App Store Connect. Update listing and app configuration if the host changes. Obtain publisher approval for the Arabic and English legal text.
 3. Use the iOS pipeline to build and sign under the publisher account. Apple’s published upload requirements include Xcode 26 or later and the iOS 26 SDK or later; recheck at the actual upload date. Confirm distribution tools, dependencies, privacy report and build number in the generated archive.
-4. Complete a TestFlight pass on a small iPhone and a recent iPhone, including first launch and offline restart; voice availability; light/dark themes; key screens with VoiceOver, larger text and Arabic RTL; preservation and deletion of local saves; game/lesson completion; certificate sharing; legal links; and the local code runner.
+4. Configure and verify both sign-in methods and associated account cleanup per `AUTH_SETUP.md` for the account-enabled release. Complete a TestFlight pass on a small iPhone and a recent iPhone, including first launch and offline restart; voice availability; light/dark themes; key screens with VoiceOver, larger text and Arabic RTL; preservation and deletion of local saves; game/lesson completion; certificate sharing; legal links; and the local code runner.
 5. Capture the final iOS screenshots, complete the privacy and age-rating forms, export compliance, content-rights and review contact fields, set regions and release timing, and submit only when the corresponding checks pass.
+
+A different bundle ID is a separate iOS app. A signed install under the old ID will not automatically receive this build as an update or share its on-device data.
 
 Official references: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [SDK and submission requirements](https://developer.apple.com/news/upcoming-requirements/) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Expo Launch iOS process](https://docs.replit.com/build/mobile-upload-ios).

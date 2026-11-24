@@ -22,12 +22,13 @@ function prepare() {
 .screen:has(#pv):has(#rz) :is(#rs,#pp,.card:has(> .row #cp)),.card:has(> #fn),
 #mic,#cmic,#rmi,#exm,#tim,#tsay,[data-say],[data-mz],[data-x="say"],.screen:has(#rz)>.statgrid>div:nth-child(3){display:none!important}
 .hanzi-legal h1{font-size:24px}.hanzi-legal h2{font-size:16px;margin-top:16px}.hanzi-legal a{color:var(--gold2)}
+${fs.readFileSync(path.join(__dirname, 'study-design.css'), 'utf8')}
 </style>`);
   // Access to offline material is independent of any paid entitlement.
   for (const [from, to] of [
     ["const KEY='hanzipath.v2';", "const KEY='hanzipath.offline.v1';"],
-    ["Say a word to the mic and I\\'ll score you 🎤", "Tap a word to hear its pronunciation 🔊"],
-    ["انطق كلمة أمام الميكروفون وسأعطيك درجة 🎤", "اضغط على كلمة للاستماع إلى نطقها 🔊"],
+    ["Say a word to the mic and I\\'ll score you 🎤", "Tap a word to hear its pronunciation"],
+    ["انطق كلمة أمام الميكروفون وسأعطيك درجة 🎤", "اضغط على كلمة للاستماع إلى نطقها"],
     ["let S=Object.assign({},DEFAULT);", "const hpFreshState=()=>JSON.parse(hpDefaults); const hpDefaults=JSON.stringify(DEFAULT); let S=hpFreshState();"],
     ['const unitFree=(l,i)=>S.pro||l===1||i<FREE_SAMPLE_UNITS;', 'const unitFree=()=>true;'],
     ['const tkFree=(d,i)=>S.pro||i===0;', 'const tkFree=()=>true;'],
@@ -39,6 +40,8 @@ function prepare() {
     ["${!S.pro&&L>1?'<span class=\"lk\">🔒</span>':''}", ''],
     ['${!S.pro&&L>1?`<button class="paper row" id="pw"', '${false?`<button class="paper row" id="pw"'],
     ["${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", ''],
+    ["const d=$('#dbl',m); if(d) d.onclick=async()=>{ if(await rewarded()){ S.coins+=coins; save(); toast(t('doubled')); d.remove(); } };", 'hpMountRewardedOffer(m, coins, win);'],
+    ["setTimeout(()=>{ if(pending[id]){ pending[id]({ok:false,timeout:true}); delete pending[id]; } },120000);", "if(!['prepareRewardedBonus','rewardedBonus','adPrivacy'].includes(type)) setTimeout(()=>{ if(pending[id]){ pending[id]({ok:false,timeout:true}); delete pending[id]; } },120000);"],
     ["${S.pro?t('unlimited'):`<span class=\"num\">${left}/${FREE_PLAYS}</span> ${t('playsLeft')}`}", "${t('unlimited')}"],
     ["if(!S.pro&&(S.plays[k]||0)>=FREE_PLAYS){", "if(false){"],
     ["${S.pro?'':`<button class=\"paper row\" id=\"pro\"", "${true?'':`<button class=\"paper row\" id=\"pro\""],
@@ -54,12 +57,14 @@ function prepare() {
 }`],
     ["function runCode(src,tests){ return new Promise(res=>{ let wk=null; try{ wk=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'}))); }catch(e){ wk=null; }", "function runCode(src,tests){ return new Promise(res=>{ let wk=null; const workerUrl=URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})); try{ wk=new Worker(workerUrl); }catch(e){ wk=null; } finally { URL.revokeObjectURL(workerUrl); }"],
     ["if(!wk){ const out=[]; try{ (new Function('console',src))({log:(...a)=>out.push(a.map(String).join(' '))}); res({out}); }catch(err){ res({out,err:err.name,msg:err.message}); } return; }", "if(!wk){ res({out:[],err:'Unavailable',msg:isAr()?'يتعذر تشغيل محرر الشيفرة على هذا الجهاز.':'The code runner is not available on this device.'}); return; }"],
+    ['<nav>${TABS.map(([k,h])=>`<button class="tab" data-k="${k}"><b>${h}</b>${t(k)}</button>`).join(\'\')}</nav>', '<nav aria-label="${hpText(\'Main navigation\',\'التنقل الرئيسي\')}">${TABS.map(([k])=>`<button class="tab" data-k="${k}">${hpIcon(k)}<span>${t(k)}</span></button>`).join(\'\')}</nav>'],
   ]) replace(from, to);
   html = html.replaceAll("${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", '');
   html = html.replace(/function track\(ev,props=\{\}\)\{[^\n]+\}/, 'function track(){}');
   html = html.replace(/function interstitial\(\)\{[^\n]+\}/, 'function interstitial(){return Promise.resolve();}');
   html = html.replace(/const LEGAL=\{[^\n]+\};/, () => `const LEGAL=${JSON.stringify(urls)};`);
-  replace('render();</script>', `${fs.readFileSync(path.join(__dirname, 'release-runtime.js'), 'utf8')}\nrender();</script>`);
+  const adapters = ['release-runtime.js', 'study-design.js', 'rewarded-ad.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  replace('render();</script>', `${adapters.join('\n')}\nrender();</script>`);
   html = html.replace('/* HANZI_LEGAL_COPY */ null', () => JSON.stringify(copy).replaceAll('<', '\\u003c'));
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });
   for (const which of ['privacy', 'terms']) writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));

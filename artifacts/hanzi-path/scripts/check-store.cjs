@@ -10,10 +10,18 @@ const root = path.resolve(__dirname, '..');
 
 assert.equal(expo.ios.bundleIdentifier, listing.bundleId, 'Bundle IDs must agree');
 assert.match(listing.bundleId, /^[a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){2,}$/);
+const publisherDomain = new URL(listing.publisherDomain);
+assert.equal(publisherDomain.protocol, 'https:');
+assert.equal(listing.bundleId, `${publisherDomain.hostname.split('.').reverse().join('.')}.hanzipath`);
 assert.equal(expo.version, listing.version);
 assert.match(expo.ios.buildNumber, /^\d+$/);
 assert.equal(expo.ios.privacyManifests.NSPrivacyTracking, false);
-assert.deepEqual(expo.ios.privacyManifests.NSPrivacyCollectedDataTypes, []);
+assert.equal(expo.ios.usesAppleSignIn, true);
+assert(expo.plugins.includes('./auth/withGoogleRedirect.cjs'));
+assert.deepEqual(expo.ios.privacyManifests.NSPrivacyCollectedDataTypes.map(type => type.NSPrivacyCollectedDataType), [
+  'NSPrivacyCollectedDataTypeEmailAddress', 'NSPrivacyCollectedDataTypeUserID', 'NSPrivacyCollectedDataTypeName',
+]);
+assert(expo.ios.privacyManifests.NSPrivacyCollectedDataTypes.every(type => type.NSPrivacyCollectedDataTypeLinked && !type.NSPrivacyCollectedDataTypeTracking));
 assert.deepEqual(expo.ios.infoPlist.CFBundleLocalizations, ['en', 'ar']);
 assert.equal(listing.privacyPolicyUrl, urls.privacy);
 assert.equal(listing.termsOfUseUrl, urls.terms);
@@ -38,6 +46,9 @@ const generated = fs.readFileSync(prepare(), 'utf8');
 assert(generated.includes("default-src 'none'") && !generated.includes('fonts.googleapis.com'));
 assert(generated.indexOf('Content-Security-Policy') < generated.indexOf('</head>'));
 assert(generated.includes('window.__restoreHanziState'));
+assert(generated.includes("hpBridge('account'"));
+assert(generated.includes('hpMountRewardedOffer(m, coins, win)'));
+assert(!generated.includes('<button class="btn red block" id="dbl">▶'));
 assert(!fs.readFileSync(upload, 'utf8').includes('window.__restoreHanziState'), 'Uploaded source must stay intact');
 for (const [n, match] of [...generated.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].entries()) {
   if (match[1].includes('application/json')) JSON.parse(match[2]);

@@ -1,0 +1,120 @@
+import { getApps, initializeApp } from '@firebase/app';
+import {
+  deleteUser, GoogleAuthProvider, initializeAuth, OAuthProvider,
+  reauthenticateWithCredential, signInWithCredential, type Auth, type User,
+} from '@firebase/auth';
+// Metro resolves the React Native export. The SDK's top-level types describe web.
+// @ts-expect-error getReactNativePersistence is only declared in dist/rn/index.rn.d.ts.
+import { getReactNativePersistence } from '@firebase/auth';
+import * as Apple from 'expo-apple-authentication';
+import * as AuthSession from 'expo-auth-session';
+import * as Crypto from 'expo-crypto';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
+import * as SecureStore from 'expo-secure-store';
+import { keychain } from './keychain';
+
+const firebaseConfig = {
+  apiKey: process.env.EXPO_PUBLIC_HANZI_FIREBASE_API_KEY?.trim(),
+  projectId: process.env.EXPO_PUBLIC_HANZI_FIREBASE_PROJECT_ID?.trim(),
+  appId: process.env.EXPO_PUBLIC_HANZI_FIREBASE_APP_ID?.trim(),
+};
+const googleClient = process.env.EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID?.trim() ?? '';
+export const authAvailable = process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true'
+  && Object.values(firebaseConfig).every(Boolean)
+  && /^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(googleClient)
+  && Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
+const googleDiscovery = {
+  authorizationEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth',
+  tokenEndpoint: 'https://oauth2.googleapis.com/token',
+};
+
+const appName = 'hanzi-path-account';
+let auth: Auth | undefined;
+export async function getAccountAuth() {
+  if (!authAvailable || !await SecureStore.isAvailableAsync()) throw new AccountIssue('unavailable');
+  if (!auth) {
+    const app = getApps().find(app => app.name === appName) ?? initializeApp(firebaseConfig, appName);
+    auth = initializeAuth(app, { persistence: getReactNativePersistence(keychain) });
+  }
+  return auth;
+}
+
+export class AccountIssue extends Error {
+  constructor(readonly code: 'unavailable' | 'cancelled' | 'provider' | 'apple-revoke' | 'unsupported') {
+    super(code);
+  }
+}
+
+async function appleCredential() {
+  if (!await Apple.isAvailableAsync()) throw new AccountIssue('unavailable');
+  const rawNonce = `${Crypto.randomUUID()}${Crypto.randomUUID()}`;
+  const nonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
+  const state = Crypto.randomUUID();
+  // Ask for no extra Apple profile fields. The existing Firebase provider keeps the account identifier.
+  const result = await Apple.signInAsync({ nonce, state });
+  if (result.state !== state || !result.identityToken) throw new AccountIssue('provider');
+  return {
+    credential: new OAuthProvider('apple.com').credential({ idToken: result.identityToken, rawNonce }),
+    authorizationCode: result.authorizationCode,
+  };
+}
+
+async function googleCredential() {
+  const scheme = googleClient.split('.').reverse().join('.');
+  const redirectUri = `${scheme}:/oauth2redirect`;
+  const request = await AuthSession.loadAsync({
+    clientId: googleClient, redirectUri, responseType: AuthSession.ResponseType.Code,
+    scopes: ['openid', 'email'], usePKCE: true,
+    extraParams: { prompt: 'select_account' },
+  }, googleDiscovery);
+  const result = await request.promptAsync(googleDiscovery);
+  if (result.type === 'cancel' || result.type === 'dismiss') throw new AccountIssue('cancelled');
+  if (result.type !== 'success' || !result.params.code || !request.codeVerifier || result.params.state !== request.state) throw new AccountIssue('provider');
+  const token = await AuthSession.exchangeCodeAsync({
+    clientId: googleClient, redirectUri, code: result.params.code,
+    extraParams: { code_verifier: request.codeVerifier },
+  }, googleDiscovery);
+  if (!token.idToken) throw new AccountIssue('provider');
+  return GoogleAuthProvider.credential(token.idToken);
+}
+
+export async function signInWithProvider(provider: 'apple' | 'google') {
+  const auth = await getAccountAuth();
+  const credential = provider === 'apple' ? (await appleCredential()).credential : await googleCredential();
+  return signInWithCredential(auth, credential);
+}
+
+async function revokeApple(user: User, code: string) {
+  const key = firebaseConfig.apiKey;
+  if (!key) throw new AccountIssue('unavailable');
+  const idToken = await user.getIdToken(true);
+  // Mirrors Firebase's iOS Auth revokeToken(withAuthorizationCode:) request.
+  // This is a native Apple code; it does not have a web OAuth redirectUri.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20_000);
+  try {
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key=${encodeURIComponent(key)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ providerId: 'apple.com', tokenType: '3', token: code, idToken, ...(user.tenantId ? { tenantId: user.tenantId } : {}) }),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new AccountIssue('apple-revoke');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function deleteAccount(user: User) {
+  const providers = new Set(user.providerData.map(item => item.providerId));
+  if (providers.has('apple.com')) {
+    const { credential, authorizationCode } = await appleCredential();
+    if (!authorizationCode) throw new AccountIssue('provider');
+    await reauthenticateWithCredential(user, credential);
+    await revokeApple(user, authorizationCode);
+  } else if (providers.has('google.com')) {
+    await reauthenticateWithCredential(user, await googleCredential());
+  } else {
+    throw new AccountIssue('unsupported');
+  }
+  await deleteUser(user);
+}

@@ -1,5 +1,6 @@
 {
-  "bundleId": "org.kinbss.hanzipath",
+  "bundleId": "space.kinzhal.hanzipath",
+  "publisherDomain": "https://kinzhal.space/",
   "version": "1.0.0",
   "publisher": "Kinzhal LTD Co.",
   "copyright": "2026 Kinzhal LTD Co.",
