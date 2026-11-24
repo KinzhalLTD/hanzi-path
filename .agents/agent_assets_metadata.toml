@@ -56,3 +56,45 @@ mtime_ms = 1795542169182
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/b2f84b98-7688-42c3-9036-f941cdf87832/01eb234d-ed27-427c-8f17-56c6660764e4"
 storage_version_token = "1795542251240495"
 content_type = "text/html"
+
+[[outputs]]
+id = "7ttObRH1ShjFIq8z1gU2U"
+uri = "file://generated-artifacts/hanzi-path-release-handoff/legal/privacy.html"
+type = "html"
+title = "Hanzi Path Privacy Policy · سياسة الخصوصية"
+description = "English and Arabic file for publisher approval and public HTTPS hosting. Not yet live."
+logical_id = "164ba430-ef46-43f9-a524-a34f59df9de1"
+content_hash = "sha256:21e77ed5e42e9105ca5b0beebb1db786a377ae8561096c3e18a10aa83ba3866b"
+size = 5498
+mtime_ms = 1795548979933
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/164ba430-ef46-43f9-a524-a34f59df9de1/403ed957-ec49-43ce-a57c-15cdd1d67953"
+storage_version_token = "1795548990968704"
+content_type = "text/html"
+
+[[outputs]]
+id = "c2fW6fI9NXdwbUMV70NvB"
+uri = "file://generated-artifacts/hanzi-path-release-handoff/legal/terms.html"
+type = "html"
+title = "Hanzi Path Terms of Use · شروط الاستخدام"
+description = "English and Arabic file for publisher approval and public HTTPS hosting. Not yet live."
+logical_id = "b9367963-0bf4-4088-8b4f-72efa010b5da"
+content_hash = "sha256:5b6bf6a35bc44b825e692b4a2f00fa23d92c49dd79cbc9b085df78ac2c889f3b"
+size = 3558
+mtime_ms = 1795548979933
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/b9367963-0bf4-4088-8b4f-72efa010b5da/0e801795-a2a7-4680-9389-85fb64c3a85b"
+storage_version_token = "1795548992887443"
+content_type = "text/html"
+
+[[outputs]]
+id = "bhV2KMbNk1FkGQeTCM_KO"
+uri = "file://generated-artifacts/Hanzi-Path-Release-Handoff.zip"
+type = "unspecified"
+title = "Hanzi Path App Store handoff"
+description = "Bilingual legal files, hosting instructions, listing metadata, signed device checklist, and App Review notes. Not an iOS build."
+logical_id = "75e19d32-b5e7-48ab-9735-e139b63d10b4"
+content_hash = "sha256:fcb7a8fc8fe854ee375e2dde7380005a44f52d2782e98881b14c4b43c0ef6c6b"
+size = 20581
+mtime_ms = 1795548980009
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/75e19d32-b5e7-48ab-9735-e139b63d10b4/161a5096-31ab-4c02-a714-4f2bf2e098b4"
+storage_version_token = "1795548994154086"
+content_type = "application/octet-stream"

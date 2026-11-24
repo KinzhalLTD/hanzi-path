@@ -1,6 +1,8 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
-**Status: not cleared to submit.** Optional iOS sign-in is integrated in code and stays disabled until the publisher configures the existing Firebase project. Nothing was submitted, published, or changed in an existing Apple or Firebase account.
+**Status: blocked — do not submit.** Both configured public legal pages returned HTTP 404 on November 24, 2026. The publisher confirmed that Apple and Google providers are enabled in the existing Firebase project and supplied the client configuration. Sign-in still needs verification in a signed iOS build with accounts enabled. No TestFlight build or App Store Connect record was verified. Nothing was submitted, published, or changed in an Apple or Firebase account.
+
+Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/README.md) and the [signed release evidence checklist](artifacts/hanzi-path/store/RELEASE_EVIDENCE.md). `npm run check:store` is the local package check. `npm run check:store:live` checks the public links without login and fails if either legal page is missing or differs from the candidate.
 
 ## App Store Connect record
 
@@ -12,7 +14,7 @@
 | Version / build | `1.0.0` / `1` |
 | Categories | Education; Games (secondary if available with this record configuration) |
 | Localizations | English (U.S.), Arabic; right-to-left in the app |
-| Pricing for this candidate | Free. No subscriptions, paid coins, ads, or external checkout |
+| Pricing for this candidate | Free. No subscriptions, in-app purchases, ads, or external checkout |
 | Support URL | https://wa.me/966547245934 |
 | Marketing URL | https://wa.me/966547245934 |
 | Support email | it@kinbss.org |
@@ -29,7 +31,7 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 - Lesson completion and earned rewards are saved before the results appear. Results show first-try accuracy, stars, coins, XP, and the next lesson. Listening exercises offer a written alternative. Lantern Riddles shows a real personal best and an achievable replay target.
 - The configured iOS build offers **Me → Account** for Sign in with Apple, Google sign-in, sign-out, and account deletion. These actions run outside the lesson experience. They do not upload or delete local lesson progress. See the [publisher sign-in setup](artifacts/hanzi-path/AUTH_SETUP.md).
 - The managed candidate serves no ads. A separately built signed iOS QA adapter can test optional rewarded ads after mini-game wins using only the Google test unit. Do not advertise or enable live ads without the [AdMob consent, disclosure, and device checks](artifacts/hanzi-path/ADMOB_SETUP.md).
-- The app shows the bilingual Privacy Policy and Terms without a network request. Standalone copies are generated at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html` by `npm run check:store`. The owner of the existing Hanzi Path host must publish those files at the proposed paths or supply final, public HTTPS URLs. Both proposed links returned 404 during preparation.
+- The app shows the bilingual Privacy Policy and Terms without a network request. `npm run check:store` generates matching standalone pages at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html`. The owner of the existing host must approve the text and publish those files at the configured paths, or approve replacement HTTPS URLs before updating the app and listing.
 - The attachment had demo web flows and calls intended for a separate native app. StoreKit, voice recording, ads, AI tutor, cloud sync, push notifications, and team services are not included in this candidate. If an existing released edition has paying or signed-in users, **do not replace it with this build** until accounts, stored progress, entitlements and service continuity are confirmed.
 
 ## Compliance and review checks
@@ -54,12 +56,16 @@ The attached **Header** is optional marketing artwork, not a standard App Store 
 
 ## Reviewer notes — draft
 
-> No account is required. On first launch, select English or Arabic, then select the beginner path. From Home, continue into the first lesson to review a vocabulary card, play audio, and answer questions. Use the Games tab to open a mini-game, and Me → Study progress to see the native progress sheet. For a sign-in-enabled build, Me → Account offers Apple and Google sign-in and the option to delete a signed-in account. Practice data stays on the device. There are no ads or purchases in this build. Settings, Privacy Policy, Terms of Use and Delete local data are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
+For the final ad-free build with sign-in enabled. Verify all routes and links on the signed candidate before copying:
+
+> No account is required. Choose English or Arabic, then select the beginner path and start the first lesson. Review a vocabulary card, try audio (or the written alternative), and answer the questions. The results screen shows stars, coins, XP and the next lesson. Open Games to play and replay a mini-game, or Me → Study progress to see the native progress sheet. Me → Account offers Apple and Google sign-in. After signing in, use Me → Account → Delete account to reauthenticate and delete that account. This is separate from Me → Delete local data. Practice progress stays on the device. No ads or purchases are available in this build. Privacy Policy and Terms of Use are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
+>
+> Public Privacy Policy: https://hanzi-path-64170.web.app/privacy.html · Terms of Use: https://hanzi-path-64170.web.app/terms.html
 
 ## Before submission
 
-1. Sign in under **Kinzhal LTD Co.** and confirm the bundle ID against any existing Hanzi Path record. Verify legal name and agreements in Apple Developer and choose support/review contact details. Check that the WhatsApp and email links work for reviewers without needing an account to read instructions; supply a public support page if necessary.
-2. Publish the two legal files on a publisher-controlled HTTPS host, confirm both return HTTP 200 without sign-in, and use the final policy URL in App Store Connect. Update listing and app configuration if the host changes. Obtain publisher approval for the Arabic and English legal text.
+1. Sign in under **Kinzhal LTD Co.** and confirm `space.kinzhal.hanzipath` in the Hanzi Path record, or confirm that this is a first release. Verify legal name and agreements in Apple Developer and choose support/review contact details. The WhatsApp contact page opened anonymously, but the publisher must confirm the contact and email are monitored and can receive reviewer requests.
+2. Approve the Arabic and English legal text against the existing Firebase data practices. Publish the two files at the configured paths and run `npm run check:store:live`. If the owner approves different URLs, update the listing, the in-app links, and reviewer notes together before signing the candidate.
 3. Use the iOS pipeline to build and sign under the publisher account. Apple’s published upload requirements include Xcode 26 or later and the iOS 26 SDK or later; recheck at the actual upload date. Confirm distribution tools, dependencies, privacy report and build number in the generated archive.
 4. Configure and verify both sign-in methods and associated account cleanup per `AUTH_SETUP.md` for the account-enabled release. Complete a TestFlight pass on a small iPhone and a recent iPhone, including first launch and offline restart; voice availability; light/dark themes; key screens with VoiceOver, larger text and Arabic RTL; preservation and deletion of local saves; game/lesson completion; certificate sharing; legal links; and the local code runner.
 5. Capture the final iOS screenshots, complete the privacy and age-rating forms, export compliance, content-rights and review contact fields, set regions and release timing, and submit only when the corresponding checks pass.
