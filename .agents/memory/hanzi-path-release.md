@@ -15,11 +15,11 @@ The publisher corrected the iOS app’s identity to use the reverse-domain form 
 
 **How to apply:** Use that domain for Hanzi Path’s iOS identity. Keep the separately supplied support contact unchanged.
 
-The publisher confirmed “This is the first release” and selected `kinzhal.space` when asked where to publish the legal pages.
+The publisher confirmed “This is the first release,” selected `kinzhal.space` for the legal pages, and said the website uses “netlify and git.”
 
 **Why:** These are explicit publisher confirmations, not conclusions from a public App Store lookup or domain availability.
 
-**How to apply:** Prepare the legal pages on that host without presuming hosting access or publication. Prior-app upgrade continuity is not applicable to this first release; still verify the new Apple record and the existing Firebase project's account/data behavior before launch.
+**How to apply:** Prepare legal files for the existing Netlify-connected website repository without presuming hosting access, the repository's publish directory or publication. Prior-app upgrade continuity is not applicable to this first release; still verify the new Apple record and the existing Firebase project's account/data behavior before launch.
 
 Use the publisher’s existing Firebase Authentication project for Apple and Google sign-in. Do not provision a separate account store as a default.
 

@@ -9,7 +9,19 @@
 | `hanzi-path/privacy.html` | `https://kinzhal.space/hanzi-path/privacy.html` |
 | `hanzi-path/terms.html` | `https://kinzhal.space/hanzi-path/terms.html` |
 
-Generate the files with `npm run check:store`. They are written to `artifacts/hanzi-path/public/legal/`. The owner should copy **only these two files** into a `hanzi-path` folder inside the `kinzhal.space` website's public document root, without replacing any other site content or deployment settings. The archive already contains that folder. The site's hosting provider is not yet confirmed. `firebase-headers.json` is an optional **merge example** only if that provider is Firebase Hosting, not a full `firebase.json`. For another host, apply the same response headers where practical.
+Generate the files with `npm run check:store`. They are written to `artifacts/hanzi-path/public/legal/`. The publisher confirmed the website uses **Netlify and Git**. Keep the website repository separate from the mobile app; upload no app source, client settings or secrets to the website.
+
+## Netlify + Git steps
+
+1. Open the existing Netlify project for `kinzhal.space`. In its build settings, note the connected repository, production branch, base directory and publish directory; `netlify.toml` may supply these settings. Do not change them.
+2. Download and extract the handoff. Copy the `hanzi-path` folder into the website repository's static-assets source. For Vite or Astro this is usually `public/hanzi-path/`; for a plain static site use `<publish-directory>/hanzi-path/`. Use the actual project's convention, not an assumed folder.
+3. Merge the provided `netlify-headers.txt` blocks into the website's existing `_headers` source. If none exists, create it in the static-assets source. Verify the build copies it to `<publish-directory>/_headers`. Do not replace existing headers or `netlify.toml`.
+4. Run the website's existing build. Confirm the final output contains `hanzi-path/privacy.html`, `hanzi-path/terms.html`, and `_headers` at the publish root. Do not commit generated output unless that is how this website is already deployed.
+5. Commit only the new legal pages and merged header changes on a review branch; open a pull request. Check both pages in the Netlify Deploy Preview, in English and Arabic. Verify neither is replaced by an SPA fallback or a forced redirect. Do not add a new site-wide redirect.
+6. After approving the legal text, merge into the website's configured production branch to let its existing Netlify integration deploy. This publishes the pages publicly; no agent has done this on your behalf.
+7. After Netlify reports a successful production deployment, check the exact `kinzhal.space` URLs below. A successful Deploy Preview is not production evidence.
+
+The archive contains `hanzi-path/` and `netlify-headers.txt`. The earlier Firebase header example is not needed for this Netlify site.
 
 The publisher selected `kinzhal.space` for these pages and confirmed this is a first release. Keep anonymous HTTPS access. Do not route either path to the app, a sign-in page, or a site-wide fallback. The prepared URLs are synchronized in the app, store listing and reviewer notes; they are not yet live.
 

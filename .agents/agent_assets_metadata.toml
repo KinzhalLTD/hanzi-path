@@ -112,3 +112,17 @@ mtime_ms = 1795632761410
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/36abdbbd-7515-47ce-a250-8b1bf5a21f61/db433654-4323-46ff-986e-cc9eb0146c40"
 storage_version_token = "1795632775720472"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "7HuzlOccHIk3hvIHlJWIJ"
+uri = "file://generated-artifacts/Hanzi-Path-Netlify-Legal-Pages.zip"
+type = "unspecified"
+title = "Hanzi Path legal pages for Netlify + Git"
+description = "English and Arabic privacy/terms pages, scoped header rules, and Git deployment steps. Merge into the existing website; nothing has been deployed."
+logical_id = "b0b35d3f-a59b-4e48-80d3-612c363c58f1"
+content_hash = "sha256:c7f85cb031c10ae313985a40ade43daaa42137bfc4728325355891e353c60114"
+size = 7440
+mtime_ms = 1795632897770
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/b0b35d3f-a59b-4e48-80d3-612c363c58f1/3260bd55-e292-437d-9873-031ac2253680"
+storage_version_token = "1795632908402034"
+content_type = "application/octet-stream"

@@ -6,7 +6,7 @@
 
 | Check | Evidence, 24 November 2026 (Riyadh) | Release decision |
 |---|---|---|
-| Public Privacy Policy and Terms URLs | Publisher selected `kinzhal.space`. Both prepared URLs, `https://kinzhal.space/hanzi-path/privacy.html` and `https://kinzhal.space/hanzi-path/terms.html`, returned HTTP 404. Bilingual files and response-header guidance are ready. | Blocked until text approval and publication. |
+| Public Privacy Policy and Terms URLs | Publisher selected `kinzhal.space` and confirmed Netlify with Git. Both prepared URLs, `https://kinzhal.space/hanzi-path/privacy.html` and `https://kinzhal.space/hanzi-path/terms.html`, returned HTTP 404 at the last check. Bilingual files and Netlify/Git publishing guidance are ready. | Blocked until text approval and publication. |
 | Support and marketing | The configured WhatsApp link reached its public contact route with HTTP 200. Delivery and monitoring of WhatsApp and email were not tested. | Publisher to confirm the reviewer support channel. |
 | Bundle ID and first release | Publisher confirmed this is the first release. Source and listing agree on `space.kinzhal.hanzipath`. A prior public lookup returned no matches; the publisher confirmation, not the lookup, establishes first-release intent. | Confirm the new App Store Connect record and Apple team before signing. |
 | Firebase | The publisher confirmed Apple and Google are enabled and supplied the four client settings. Local fixtures cover both provider branches, cancellation and deletion ordering. | Not verified: the exact account project/app binding on signed iOS, returning UID, Apple revocation and downstream account closure. |
