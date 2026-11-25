@@ -27,6 +27,7 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 ## What is in the candidate
 
 - The supplied HTML remains unchanged. The Expo app packages a separate, locally generated offline edition: guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
+- The required HTML source is packaged under `artifacts/hanzi-path/source/`. The remote iOS export no longer depends on chat attachments. `pnpm --filter @workspace/hanzi-path run check:portable-source` checks generation without an `attached_assets` directory.
 - The playable edition opens without registration. Home offers direct access to the next lesson, due vocabulary review, and handwriting practice, with real daily XP progress. The native layer provides device speech playback, haptics, a localized study-progress sheet and local persistence; the profile includes a confirmation to delete local data.
 - Lesson completion and earned rewards are saved before the results appear. Results show first-try accuracy, stars, coins, XP, and the next lesson. Listening exercises offer a written alternative. Lantern Riddles shows a real personal best and an achievable replay target.
 - The configured iOS build offers **Me → Account** for Sign in with Apple, Google sign-in, sign-out, and account deletion. These actions run outside the lesson experience. They do not upload or delete local lesson progress. See the [publisher sign-in setup](artifacts/hanzi-path/AUTH_SETUP.md).

@@ -4,7 +4,8 @@ const { copy, urls, legalPage } = require('./legal.cjs');
 const installStudyFlow = require('./install-study-flow.cjs');
 
 const root = path.resolve(__dirname, '..');
-const upload = path.resolve(root, '../../attached_assets/Hanzi_Path_1795541110968.html');
+// Required build input lives with the app. Expo Launch need not include chat uploads.
+const upload = path.join(root, 'source/hanzi-path.html');
 const output = path.join(root, 'public/hanzi-path.html');
 const csp = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src data: blob:; worker-src blob:; frame-src 'none'; form-action 'none'; base-uri 'none'";
 

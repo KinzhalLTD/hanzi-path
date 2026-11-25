@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:auth": "node scripts/check-auth.cjs",
     "check:ad-rewards": "node scripts/check-ad-rewards.cjs",
-    "check:study-browser": "node scripts/check-study-browser.cjs"
+    "check:study-browser": "node scripts/check-study-browser.cjs",
+    "check:portable-source": "node scripts/check-portable-source.cjs"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
