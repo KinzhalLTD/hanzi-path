@@ -13,7 +13,13 @@ The publisher corrected the iOS app’s identity to use the reverse-domain form 
 
 **Why:** The publisher explicitly designated `kinzhal.space` as the source for the bundle ID.
 
-**How to apply:** Use that domain for Hanzi Path’s iOS identity. Do not infer that the support address, legal page host, or a live Apple app record has moved as well.
+**How to apply:** Use that domain for Hanzi Path’s iOS identity. Keep the separately supplied support contact unchanged.
+
+The publisher confirmed “This is the first release” and selected `kinzhal.space` when asked where to publish the legal pages.
+
+**Why:** These are explicit publisher confirmations, not conclusions from a public App Store lookup or domain availability.
+
+**How to apply:** Prepare the legal pages on that host without presuming hosting access or publication. Prior-app upgrade continuity is not applicable to this first release; still verify the new Apple record and the existing Firebase project's account/data behavior before launch.
 
 Use the publisher’s existing Firebase Authentication project for Apple and Google sign-in. Do not provision a separate account store as a default.
 

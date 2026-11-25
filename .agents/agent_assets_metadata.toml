@@ -98,3 +98,17 @@ mtime_ms = 1795548980009
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/75e19d32-b5e7-48ab-9735-e139b63d10b4/161a5096-31ab-4c02-a714-4f2bf2e098b4"
 storage_version_token = "1795548994154086"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "iH3R98h6ft8hsXrbPKvfu"
+uri = "file://generated-artifacts/Hanzi-Path-Kinzhal-Legal-Handoff.zip"
+type = "unspecified"
+title = "Hanzi Path — kinzhal.space legal files"
+description = "Updated bilingual privacy and terms pages in the hanzi-path folder, plus publishing instructions and first-release App Store notes. Not yet published."
+logical_id = "36abdbbd-7515-47ce-a250-8b1bf5a21f61"
+content_hash = "sha256:b6156375bf4b0e67ae296502f84708be2f633789f273704c9577eb8c5091e1ef"
+size = 20457
+mtime_ms = 1795632761410
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/36abdbbd-7515-47ce-a250-8b1bf5a21f61/db433654-4323-46ff-986e-cc9eb0146c40"
+storage_version_token = "1795632775720472"
+content_type = "application/octet-stream"

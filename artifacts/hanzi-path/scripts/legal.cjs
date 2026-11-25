@@ -1,6 +1,6 @@
 const urls = {
-  privacy: 'https://hanzi-path-64170.web.app/privacy.html',
-  terms: 'https://hanzi-path-64170.web.app/terms.html',
+  privacy: 'https://kinzhal.space/hanzi-path/privacy.html',
+  terms: 'https://kinzhal.space/hanzi-path/terms.html',
   support: 'https://wa.me/966547245934',
   marketing: 'https://wa.me/966547245934',
   email: 'mailto:it@kinbss.org',

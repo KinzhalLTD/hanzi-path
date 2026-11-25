@@ -1,6 +1,6 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
-**Status: blocked — do not submit.** Both configured public legal pages returned HTTP 404 on November 24, 2026. The publisher confirmed that Apple and Google providers are enabled in the existing Firebase project and supplied the client configuration. Sign-in still needs verification in a signed iOS build with accounts enabled. No TestFlight build or App Store Connect record was verified. Nothing was submitted, published, or changed in an Apple or Firebase account.
+**Status: blocked — do not submit.** The publisher confirmed this is a first release and selected `kinzhal.space` for legal hosting. The prepared URLs `/hanzi-path/privacy.html` and `/hanzi-path/terms.html` both returned HTTP 404 when checked. The publisher also confirmed Apple and Google providers are enabled in the existing Firebase project and supplied the client configuration. Sign-in still needs verification in a signed iOS build with accounts enabled. No TestFlight build or App Store Connect record was verified. Nothing was submitted, published, or changed in an Apple or Firebase account.
 
 Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/README.md) and the [signed release evidence checklist](artifacts/hanzi-path/store/RELEASE_EVIDENCE.md). `npm run check:store` is the local package check. `npm run check:store:live` checks the public links without login and fails if either legal page is missing or differs from the candidate.
 
@@ -18,8 +18,8 @@ Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/REA
 | Support URL | https://wa.me/966547245934 |
 | Marketing URL | https://wa.me/966547245934 |
 | Support email | it@kinbss.org |
-| **Privacy Policy URL — not live** | https://hanzi-path-64170.web.app/privacy.html |
-| **Terms of Use URL — not live** | https://hanzi-path-64170.web.app/terms.html |
+| **Privacy Policy URL — awaiting publication** | https://kinzhal.space/hanzi-path/privacy.html |
+| **Terms of Use URL — awaiting publication** | https://kinzhal.space/hanzi-path/terms.html |
 | iOS license | Apple standard EULA; the separate use terms specify the laws of the Kingdom of Saudi Arabia subject to mandatory rights |
 
 Copy the names, subtitles, promotional text, descriptions, and keywords from [`store/listing.json`](artifacts/hanzi-path/store/listing.json). `npm run check:store` validates the field limits, including the 100-byte keyword limit in both languages.
@@ -60,11 +60,11 @@ For the final ad-free build with sign-in enabled. Verify all routes and links on
 
 > No account is required. Choose English or Arabic, then select the beginner path and start the first lesson. Review a vocabulary card, try audio (or the written alternative), and answer the questions. The results screen shows stars, coins, XP and the next lesson. Open Games to play and replay a mini-game, or Me → Study progress to see the native progress sheet. Me → Account offers Apple and Google sign-in. After signing in, use Me → Account → Delete account to reauthenticate and delete that account. This is separate from Me → Delete local data. Practice progress stays on the device. No ads or purchases are available in this build. Privacy Policy and Terms of Use are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
 >
-> Public Privacy Policy: https://hanzi-path-64170.web.app/privacy.html · Terms of Use: https://hanzi-path-64170.web.app/terms.html
+> Public Privacy Policy: https://kinzhal.space/hanzi-path/privacy.html · Terms of Use: https://kinzhal.space/hanzi-path/terms.html
 
 ## Before submission
 
-1. Sign in under **Kinzhal LTD Co.** and confirm `space.kinzhal.hanzipath` in the Hanzi Path record, or confirm that this is a first release. Verify legal name and agreements in Apple Developer and choose support/review contact details. The WhatsApp contact page opened anonymously, but the publisher must confirm the contact and email are monitored and can receive reviewer requests.
+1. The publisher confirmed this is a **first release**. In the publisher-controlled Apple account, confirm the App ID and new Hanzi Path app record use `space.kinzhal.hanzipath`. Verify the Kinzhal LTD Co. legal name, agreements, and support/review contact details. The WhatsApp contact page opened anonymously, but the publisher must confirm the contact and email are monitored and can receive reviewer requests.
 2. Approve the Arabic and English legal text against the existing Firebase data practices. Publish the two files at the configured paths and run `npm run check:store:live`. If the owner approves different URLs, update the listing, the in-app links, and reviewer notes together before signing the candidate.
 3. Use the iOS pipeline to build and sign under the publisher account. Apple’s published upload requirements include Xcode 26 or later and the iOS 26 SDK or later; recheck at the actual upload date. Confirm distribution tools, dependencies, privacy report and build number in the generated archive.
 4. Configure and verify both sign-in methods and associated account cleanup per `AUTH_SETUP.md` for the account-enabled release. Complete a TestFlight pass on a small iPhone and a recent iPhone, including first launch and offline restart; voice availability; light/dark themes; key screens with VoiceOver, larger text and Arabic RTL; preservation and deletion of local saves; game/lesson completion; certificate sharing; legal links; and the local code runner.

@@ -4,14 +4,14 @@
 
 ## Exact publication paths
 
-| File | Existing URL in the app and listing |
+| File in the handoff | Prepared URL on the publisher-selected host |
 |---|---|
-| `privacy.html` | `https://hanzi-path-64170.web.app/privacy.html` |
-| `terms.html` | `https://hanzi-path-64170.web.app/terms.html` |
+| `hanzi-path/privacy.html` | `https://kinzhal.space/hanzi-path/privacy.html` |
+| `hanzi-path/terms.html` | `https://kinzhal.space/hanzi-path/terms.html` |
 
-Generate the files with `npm run check:store`. They are written to `artifacts/hanzi-path/public/legal/`. The owner should copy **only these two files** into the root of the existing site's public content, without replacing any other content or deployment settings. For Firebase Hosting, use the existing project, site/target and public directory; stage and review the difference before releasing. `firebase-headers.json` is a **merge example** for those exact paths, not a full `firebase.json`. For another host, apply the same headers to these two responses where practical.
+Generate the files with `npm run check:store`. They are written to `artifacts/hanzi-path/public/legal/`. The owner should copy **only these two files** into a `hanzi-path` folder inside the `kinzhal.space` website's public document root, without replacing any other site content or deployment settings. The archive already contains that folder. The site's hosting provider is not yet confirmed. `firebase-headers.json` is an optional **merge example** only if that provider is Firebase Hosting, not a full `firebase.json`. For another host, apply the same response headers where practical.
 
-Keep anonymous HTTPS access. Do not route either path to the app, a sign-in page, or a site-wide fallback. A clean host change needs explicit approval of the final URLs before the app, store listing and reviewer notes change together. `kinzhal.space` is the source for the bundle ID; this is not approval to move the legal pages there.
+The publisher selected `kinzhal.space` for these pages and confirmed this is a first release. Keep anonymous HTTPS access. Do not route either path to the app, a sign-in page, or a site-wide fallback. The prepared URLs are synchronized in the app, store listing and reviewer notes; they are not yet live.
 
 ## Verify after the publisher publishes
 
@@ -22,4 +22,4 @@ Keep anonymous HTTPS access. Do not route either path to the app, a sign-in page
 
 ## تعليمات النشر
 
-الصفحتان مسودتان للمراجعة. بعد اعتماد النص بالعربية والإنجليزية، ينشر مالك الموقع ملفَّي `privacy.html` و`terms.html` في المسارين الموضحين أعلاه على الموقع الحالي، دون تغيير أي محتوى آخر. يجب أن تعمل الصفحتان عبر HTTPS دون تسجيل دخول. تحقّق باستخدام `npm run check:store:live`. لا تُرسل مفاتيح أو بيانات دخول، ولا تغيّر رابطَي المتجر والتطبيق إلا بعد اعتماد الروابط الجديدة.
+الصفحتان مسودتان للمراجعة. بعد اعتماد النص بالعربية والإنجليزية، ينشر مالك موقع `kinzhal.space` ملفَّي `privacy.html` و`terms.html` داخل مجلد `hanzi-path` في جذر الموقع العام، دون تغيير أي محتوى آخر. يجب أن تعمل الصفحتان عبر HTTPS دون تسجيل دخول. تحقّق باستخدام `npm run check:store:live`. لا تُرسل مفاتيح أو بيانات دخول.
