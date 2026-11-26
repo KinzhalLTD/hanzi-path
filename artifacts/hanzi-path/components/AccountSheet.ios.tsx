@@ -102,7 +102,7 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
         </Text>
         {state === 'loading' && <ActivityIndicator color={colors.gold} accessibilityLabel={t('Loading account', 'جارٍ تحميل الحساب')} />}
         {state === 'unavailable' && <Text style={[styles.copy, direction, { color: colors.muted }]}>
-          {t('Sign-in isn’t available in this build. You can continue as a guest.', 'تسجيل الدخول غير متاح في هذه النسخة. يمكنك المتابعة كضيف.')}
+          {t('Apple and Google sign-in needs an enabled, signed iOS build. It is unavailable in Expo Go. If you are using an older build, install the updated TestFlight version. You can continue as a guest.', 'يتطلب تسجيل الدخول باستخدام Apple وGoogle نسخة iOS موقّعة ومفعّلًا فيها تسجيل الدخول، ولا يتوفر في Expo Go. إذا كنت تستخدم نسخة قديمة، ثبّت النسخة المحدّثة من TestFlight. يمكنك المتابعة كضيف.')}
         </Text>}
         {state === 'failed' && <>
           <Text accessibilityRole="alert" style={[styles.copy, direction, { color: colors.muted }]}>{t('Could not load your account.', 'تعذّر تحميل حسابك.')}</Text>

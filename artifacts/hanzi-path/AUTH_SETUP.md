@@ -8,6 +8,8 @@ The publisher has confirmed both providers are enabled and supplied the four cli
 
 The November 27 investigation found the four client settings present but the sign-in enable flag missing. An already-built binary cannot pick up a new `EXPO_PUBLIC_` flag: refresh the published source/build settings and create a new iOS build through Expo Launch. The browser and Expo Go remain guest-only by design.
 
+The **Me → Account · Apple / Google** entry is visible even when sign-in is unsupported or disabled. On signed, configured iOS it opens the native account sheet. Browser and other unsupported previews explain that sign-in requires the enabled iOS build; they do not simulate provider authentication. An older installed binary needs an updated build to display this change.
+
 The account sheet now shows safe English/Arabic error references rather than provider tokens or raw error descriptions:
 
 - `AUTH_CONFIGURATION`: inspect the enabled provider in the existing Firebase project, allowed client API configuration, and Google iOS client binding and return URL for `space.kinzhal.hanzipath`.

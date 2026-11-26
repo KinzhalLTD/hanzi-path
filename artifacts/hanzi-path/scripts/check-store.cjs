@@ -47,6 +47,8 @@ assert(generated.includes("default-src 'none'") && !generated.includes('fonts.go
 assert(generated.indexOf('Content-Security-Policy') < generated.indexOf('</head>'));
 assert(generated.includes('window.__restoreHanziState'));
 assert(generated.includes("hpBridge('account'"));
+assert(generated.includes('id="hp-account"'), 'Account must remain discoverable in Me');
+assert(!generated.includes('if (RN && window.__hanziAccountAvailable)'), 'Do not hide Account in guest-only previews');
 assert(generated.includes('hpMountRewardedOffer(m, coins, win)'));
 assert(!generated.includes('<button class="btn red block" id="dbl">▶'));
 assert(!fs.readFileSync(upload, 'utf8').includes('window.__restoreHanziState'), 'Uploaded source must stay intact');

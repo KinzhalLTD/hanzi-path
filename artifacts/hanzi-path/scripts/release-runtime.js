@@ -16,7 +16,8 @@ function hpLocalOnly() {
 }
 hpLocalOnly();
 // Account authentication and tokens live entirely in the native application.
-// The lesson gets only a flag to display the account entry point.
+// Only the native application handles credentials. Account stays discoverable
+// even when the current preview cannot authenticate.
 window.__restoreHanziState = payload => {
   if (window.__hanziHydrated) return;
   if (payload && typeof payload === 'object' && !Array.isArray(payload)) S = Object.assign(hpFreshState(), payload);
@@ -56,10 +57,24 @@ SCREENS.me = (m,a) => {
   for (const selector of ['#pp','#acct','#notifset','#tutb','#teamb','#rs']) $(selector,m)?.remove();
   $('#cp',m)?.closest('.card')?.remove();
   $('#pv',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-progress">${hpText('Study progress','تقدّم الدراسة')}</button>`);
-  if (RN && window.__hanziAccountAvailable) {
-    $('#hp-progress',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-account">${hpText('Account','الحساب')}</button>`);
-    $('#hp-account',m).onclick = () => hpBridge('account', {lang:isAr()?'ar':'en', theme:S.theme==='light'?'light':'dark'});
-  }
+  $('#hp-progress',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-account">${hpText('Account · Apple / Google','الحساب · Apple / Google')}</button>`);
+  $('#hp-account',m).onclick = () => {
+    if (RN) return hpBridge('account', {lang:isAr()?'ar':'en', theme:S.theme==='light'?'light':'dark'});
+    const opener = $('#hp-account',m);
+    sheet(`<h2 id="hp-account-title" tabindex="-1">${hpText('Apple and Google sign-in','تسجيل الدخول باستخدام Apple وGoogle')}</h2>
+      <p>${hpText('Sign-in is available in the enabled, signed iOS app. It is not supported in this browser preview or Expo Go. You can keep studying as a guest; progress stays on this device.','يتوفر تسجيل الدخول في نسخة iOS الموقّعة والمفعّل فيها تسجيل الدخول، وليس في معاينة المتصفح أو Expo Go. يمكنك مواصلة الدراسة كضيف؛ يبقى تقدمك محفوظًا على هذا الجهاز.')}</p>
+      <button id="hp-account-close" class="btn block">${t('close')}</button>`, panel => {
+        panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true');
+        panel.setAttribute('aria-labelledby','hp-account-title');
+        const close = $('#hp-account-close',panel);
+        close.onclick=()=>{closeSheet();opener.focus();};
+        panel.onkeydown=event=>{
+          if(event.key==='Escape'){event.preventDefault();close.click();}
+          if(event.key==='Tab'){event.preventDefault();close.focus();}
+        };
+        $('#hp-account-title',panel).focus();
+      });
+  };
   $('#pv',m).insertAdjacentHTML('afterend', `<button class="btn ghost block" id="hp-terms">${t('termsL')}</button><button class="btn ghost block" id="hp-support">${hpText('Support','الدعم')}</button>`);
   $('#hp-progress',m).onclick=hpOpenProgress;
   $('#hp-terms',m).onclick=()=>hpShowLegal('terms');

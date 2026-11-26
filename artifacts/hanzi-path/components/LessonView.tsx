@@ -114,7 +114,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         return;
       }
       case 'account': {
-        if (accountEnabled && ready) setAccount({
+        if (ready) setAccount({
           lang: message.lang === 'ar' ? 'ar' : 'en',
           theme: message.theme === 'light' ? 'light' : 'dark',
         });
