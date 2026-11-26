@@ -140,3 +140,17 @@ mtime_ms = 1795732332614
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ae6fd9e4-138c-4d1c-82ee-a0f8316738f0/57c2ab37-d0b6-44f5-a902-af4fe2ef91c4"
 storage_version_token = "1795732376313213"
 content_type = "image/png"
+
+[[outputs]]
+id = "6W49VQU8_KgNQmg2POuNh"
+uri = "file://generated-artifacts/pro-story/pro-story-ar.png"
+type = "image"
+title = "Pro Plan — Arabic redesign"
+description = "Benefit-led Arabic storytelling, an HSK learning path, planned pricing and clear purchase availability."
+logical_id = "52bf7a39-6bf1-4787-a721-60a3f7313263"
+content_hash = "sha256:843399c05e84af0abf22b533cb705cce2af997b70549ea54dc2ec1ee577ce7a2"
+size = 139679
+mtime_ms = 1795734928040
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/52bf7a39-6bf1-4787-a721-60a3f7313263/cb521639-d915-48cf-9072-b9b25b2ed5a9"
+storage_version_token = "1795734987148906"
+content_type = "image/png"

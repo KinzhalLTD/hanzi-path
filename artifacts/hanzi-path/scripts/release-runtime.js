@@ -67,16 +67,72 @@ function hpOpenAccount(opener) {
         $('#hp-account-title',panel).focus();
       });
 }
+function hpOpenProInfo(opener) {
+  // Layout entry only: never resurrect the source's demo purchase/unlock flow.
+  sheet(`<div class="hp-pro-top">
+      <span class="hp-pro-badge"><bdi>HANZI PATH</bdi> <b>PRO</b></span>
+      <button id="hp-pro-dismiss" type="button" aria-label="${t('close')}">×</button>
+    </div>
+    <header class="hp-pro-story">
+      <p class="hp-pro-eyebrow">${hpText('A bigger world of Chinese','آفاق أوسع مع الصينية')}</p>
+      <h2 id="hp-pro-title" tabindex="-1">${hpText('Your next chapter starts here.','هنا يبدأ فصلك القادم.')}</h2>
+      <p>${hpText('From your first words to a deeper understanding. Give your curiosity a path to follow.','من كلماتك الأولى إلى فهم أعمق. امنح فضولك مسارًا يستحق أن تكمله.')}</p>
+      <div class="hp-pro-path" aria-label="${hpText('Planned learning path from HSK 2 to HSK 6','المسار المقترح من HSK 2 إلى HSK 6')}" dir="ltr">
+        <span>HSK 2</span><i aria-hidden="true"></i><span>3</span><i aria-hidden="true"></i><span>4</span><i aria-hidden="true"></i><span>5</span><i aria-hidden="true"></i><span>HSK 6</span>
+      </div>
+    </header>
+    <ul class="hp-pro-benefits">
+      <li><span aria-hidden="true">01</span><div><h3>${hpText('Keep discovering','واصل الاكتشاف')}</h3><p>${hpText('HSK 2–6 lessons. A clear direction for what comes next.','دروس HSK 2–6. خطوات واضحة لما بعد الأساسيات.')}</p></div></li>
+      <li><span aria-hidden="true">02</span><div><h3>${hpText('Make the pieces click','اربط الكلمات بالمعنى')}</h3><p>${hpText('Advanced grammar to explore how Chinese fits together.','قواعد متقدمة لتفهم كيف تُبنى الجملة الصينية.')}</p></div></li>
+    </ul>
+    <div class="hp-pro-price">
+      <div><span>${hpText('Planned monthly plan','الخطة الشهرية المقترحة')}</span><p><bdi class="hp-pro-amount">37.45</bdi> <span>${hpText('SAR / month','ر.س / شهريًا')}</span></p></div>
+      <span class="hp-pro-preserve">${hpText('Your progress stays yours','تقدّمك يبقى لك')}</span>
+    </div>
+    <p class="hp-pro-free">${hpText('Start free. Keep HSK 1 and core games free.','ابدأ مجانًا. يبقى HSK 1 والألعاب الأساسية مجانية.')}</p>
+    <div class="hp-pro-footer">
+      <p id="hp-pro-availability">${hpText('Purchases are not available in this build. Your current lesson access and saved progress are unchanged.','الشراء غير متاح في هذه النسخة. لم يتغير وصولك الحالي للدروس أو تقدمك المحفوظ.')}</p>
+      <button id="hp-pro-close" type="button" class="btn block">${hpText('Back to learning','العودة للتعلّم')}</button>
+    </div>`, panel=>{
+      panel.classList.add('hp-pro-sheet');
+      panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true');
+      panel.setAttribute('aria-labelledby','hp-pro-title');
+      panel.setAttribute('aria-describedby','hp-pro-availability');
+      const close=$('#hp-pro-close',panel);
+      close.onclick=()=>{closeSheet();opener.focus();};
+      $('#hp-pro-dismiss',panel).onclick=close.onclick;
+      panel.parentElement.onclick=event=>{if(event.target===panel.parentElement)close.click();};
+      panel.onkeydown=event=>{
+        if(event.key==='Escape'){event.preventDefault();close.click();}
+        if(event.key==='Tab'){
+          const first=$('#hp-pro-dismiss',panel);
+          if(event.shiftKey && (document.activeElement===first || document.activeElement===$('#hp-pro-title',panel))){
+            event.preventDefault();close.focus();
+          } else if(!event.shiftKey && document.activeElement===close){
+            event.preventDefault();first.focus();
+          }
+        }
+      };
+      $('#hp-pro-title',panel).focus({preventScroll:true});
+    });
+}
 function hpAccountEntry(m) {
   // Insert immediately after the header, not near legal links after Settings.
   const header = $('.topbar',m);
   if (!header) return;
-  header.insertAdjacentHTML('afterend',`<section class="hp-account-card" aria-labelledby="hp-account-heading">
-    <div><h2 id="hp-account-heading">${hpText('Your account','حسابك')}</h2>
-      <p>${hpText('Apple & Google · Optional sign-in','Apple وGoogle · تسجيل دخول اختياري')}</p></div>
-    <button id="hp-account" type="button" class="btn" aria-label="${hpText('Open Apple and Google sign-in','افتح تسجيل الدخول باستخدام Apple وGoogle')}">${hpText('Open account','افتح الحساب')}</button>
-    </section>`);
+  header.insertAdjacentHTML('afterend',`<div class="hp-quick-cards">
+    <section class="hp-account-card" aria-labelledby="hp-account-heading">
+      <div><h2 id="hp-account-heading">${hpText('Your account','حسابك')}</h2>
+        <p><bdi>Apple & Google</bdi></p></div>
+      <button id="hp-account" type="button" class="btn" aria-label="${hpText('Open Apple and Google sign-in','افتح تسجيل الدخول باستخدام Apple وGoogle')}">${hpText('Sign in','تسجيل الدخول')}</button>
+    </section>
+    <section class="hp-account-card hp-pro-card" aria-labelledby="hp-pro-heading">
+      <div><h2 id="hp-pro-heading">${hpText('Pro Plan','خطة Pro')}</h2>
+        <p><bdi>HSK 2–6</bdi> · ${hpText('Grammar','القواعد')}</p></div>
+      <button id="hp-pro" type="button" class="btn" aria-label="${hpText('View Pro Plan details','عرض تفاصيل خطة Pro')}">${hpText('View plan','عرض الخطة')}</button>
+    </section></div>`);
   $('#hp-account',m).onclick=()=>hpOpenAccount($('#hp-account',m));
+  $('#hp-pro',m).onclick=()=>hpOpenProInfo($('#hp-pro',m));
 }
 const hpProfile = SCREENS.me;
 SCREENS.me = (m,a) => {
