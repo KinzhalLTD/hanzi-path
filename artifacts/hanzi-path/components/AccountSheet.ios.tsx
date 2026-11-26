@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Apple from 'expo-apple-authentication';
 import { onAuthStateChanged, signOut, type User } from '@firebase/auth';
 import { authAvailable, deleteAccount, getAccountAuth, signInWithProvider } from '../auth/firebase.ios';
+import { accountError } from '../auth/account-errors';
 import { label, palette } from './hanzi-ui';
 import type { AccountSheetProps } from './AccountSheet';
 
@@ -34,8 +35,20 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
         if (!live) return;
         setUser(current);
         setState('ready');
-      }, () => { if (live) setState('failed'); });
-    }).catch(() => { if (live) setState('failed'); });
+      }, error => {
+        if (live) {
+          setState('failed');
+          const issue = accountError(error, ar);
+          if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
+        }
+      });
+    }).catch(error => {
+      if (live) {
+        setState('failed');
+        const issue = accountError(error, ar);
+        if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
+      }
+    });
     return () => { live = false; unsubscribe?.(); };
   }, [reload]);
 
@@ -59,20 +72,8 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
         if (task === 'delete') setFeedback({ type: 'error', message: t('Deletion cancelled. Your account was not deleted.', 'أُلغي الحذف. لم يُحذف حسابك.') });
         return;
       }
-      const message = code === 'auth/network-request-failed'
-        ? t('Check your connection and try again. You can keep studying offline.', 'تحقق من الاتصال وحاول مجددًا. يمكنك مواصلة الدراسة دون اتصال.')
-        : code === 'auth/account-exists-with-different-credential' || code === 'auth/credential-already-in-use'
-        ? t('Use the sign-in method you originally used for this account.', 'استخدم طريقة تسجيل الدخول الأصلية لهذا الحساب.')
-        : code === 'auth/user-mismatch'
-        ? t('Confirm with the same account you signed in with.', 'أكّد العملية باستخدام الحساب نفسه الذي سجلت الدخول به.')
-        : code === 'unsupported'
-        ? t('Contact support if you cannot reauthenticate this account.', 'تواصل مع الدعم إذا تعذّرت إعادة التحقق من هذا الحساب.')
-        : task === 'delete'
-        ? t('We couldn’t finish deleting your account. Try again or contact support.', 'تعذّر إكمال حذف الحساب. حاول مجددًا أو تواصل مع الدعم.')
-        : task === 'signout'
-        ? t('Could not sign out. Please try again.', 'تعذّر تسجيل الخروج. يُرجى المحاولة مجددًا.')
-        : t('Could not sign in. Try again or continue as a guest.', 'تعذّر تسجيل الدخول. حاول مجددًا أو تابع كضيف.');
-      setFeedback({ type: 'error', message });
+      const issue = accountError(error, ar);
+      if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
     } finally {
       running.current = false;
       setBusy(null);

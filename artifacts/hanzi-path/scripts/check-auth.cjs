@@ -17,7 +17,7 @@ const env = {
   EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID: '123-fixture.apps.googleusercontent.com',
 };
 
-function load({ settings = env, revokeOk = true, appleCancelled = false, googleState = 'request-state' } = {}) {
+function load({ settings = env, revokeOk = true, appleCancelled = false, googleState = 'request-state', googleResult, appleState, executionEnvironment = 'standalone' } = {}) {
   const events = [];
   const auth = {};
   const modules = {
@@ -35,7 +35,7 @@ function load({ settings = env, revokeOk = true, appleCancelled = false, googleS
       signInAsync: async options => {
         if (appleCancelled) throw Object.assign(new Error('Cancelled'), { code: 'ERR_REQUEST_CANCELED' });
         assert.equal(options.nonce, 'hashed-nonce');
-        return { state: options.state, identityToken: 'apple-identity', authorizationCode: 'apple-code' };
+        return { state: appleState ?? options.state, identityToken: 'apple-identity', authorizationCode: 'apple-code' };
       },
     },
     'expo-auth-session': {
@@ -43,7 +43,7 @@ function load({ settings = env, revokeOk = true, appleCancelled = false, googleS
       loadAsync: async options => {
         assert.equal(options.redirectUri, 'com.googleusercontent.apps.123-fixture:/oauth2redirect');
         assert.equal(options.usePKCE, true);
-        return { state: 'request-state', codeVerifier: 'fixture-verifier', promptAsync: async () => ({
+        return { state: 'request-state', codeVerifier: 'fixture-verifier', promptAsync: async () => googleResult ?? ({
           type: 'success', params: { state: googleState, code: 'google-code' },
         }) };
       },
@@ -60,7 +60,7 @@ function load({ settings = env, revokeOk = true, appleCancelled = false, googleS
         return 'hashed-nonce';
       },
     },
-    'expo-constants': { __esModule: true, default: { executionEnvironment: 'standalone' }, ExecutionEnvironment: { StoreClient: 'storeClient' } },
+    'expo-constants': { __esModule: true, default: { executionEnvironment }, ExecutionEnvironment: { StoreClient: 'storeClient' } },
     'expo-secure-store': { isAvailableAsync: async () => true },
     './keychain': { keychain: {} },
   };
@@ -87,6 +87,8 @@ const user = (...providers) => ({
   const off = load({ settings: {} });
   assert.equal(off.api.authAvailable, false);
   await assert.rejects(off.api.getAccountAuth(), { code: 'unavailable' });
+  assert.equal(load({ settings: { ...env, EXPO_PUBLIC_HANZI_AUTH_ENABLED: undefined } }).api.authAvailable, false);
+  assert.equal(load({ executionEnvironment: 'storeClient' }).api.authAvailable, false);
 
   const signedIn = load();
   assert.equal((await signedIn.api.signInWithProvider('apple')).idToken, 'apple-identity');
@@ -108,9 +110,34 @@ const user = (...providers) => ({
   const mismatch = load({ googleState: 'wrong-state' });
   await assert.rejects(mismatch.api.signInWithProvider('google'), { code: 'provider' });
   assert.deepEqual(mismatch.events, []);
+  const appleMismatch = load({ appleState: 'wrong-state' });
+  await assert.rejects(appleMismatch.api.signInWithProvider('apple'), { code: 'provider' });
+  assert.deepEqual(appleMismatch.events, []);
+
+  for (const type of ['cancel', 'dismiss']) {
+    const cancelled = load({ googleResult: { type } });
+    await assert.rejects(cancelled.api.signInWithProvider('google'), { code: 'cancelled' });
+    assert.deepEqual(cancelled.events, []);
+  }
+  const configuration = load({ googleResult: { type: 'error', params: { error: 'redirect_uri_mismatch' } } });
+  await assert.rejects(configuration.api.signInWithProvider('google'), { code: 'oauth-configuration' });
+  assert.deepEqual(configuration.events, []);
+
+  const errorModule = {};
+  runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname, '../auth/account-errors.ts'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText, { exports: errorModule });
+  for (const ar of [false,true]) {
+    assert.equal(errorModule.accountError({ code: 'cancelled' }, ar), undefined);
+    assert.equal(errorModule.accountError({ code: 'auth/invalid-api-key' }, ar).reference, 'AUTH_CONFIGURATION');
+    assert.equal(errorModule.accountError({ code: 'oauth-configuration' }, ar).reference, 'AUTH_CONFIGURATION');
+    assert.equal(errorModule.accountError({ code: 'auth/network-request-failed' }, ar).reference, 'NETWORK');
+    const safe = JSON.stringify(errorModule.accountError({ code: 'unknown-secret-token', message: 'https://private/token' }, ar));
+    assert(!safe.includes('unknown-secret-token') && !safe.includes('https://private/token'));
+  }
 
   const failedRevocation = load({ revokeOk: false });
   await assert.rejects(failedRevocation.api.deleteAccount(user('apple.com')), { code: 'apple-revoke' });
   assert.deepEqual(failedRevocation.events, ['reauthenticate', 'revoke']);
-  console.log('PASS: disabled setup, Apple and Google credential paths, OAuth state rejection, account deletion order, and revocation failure handling (fixtures).');
+  console.log('PASS: build flag/Expo Go gates, both providers, cancellation, Apple/Google state rejection, OAuth configuration feedback, bilingual safe errors, deletion order and failed revocation (fixtures).');
 })().catch(error => { console.error(error); process.exitCode = 1; });

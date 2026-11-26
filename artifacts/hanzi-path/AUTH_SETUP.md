@@ -4,6 +4,20 @@ The iOS candidate uses the publisher’s existing Firebase Authentication projec
 
 The publisher has confirmed both providers are enabled and supplied the four client settings. This is not yet evidence of sign-in, returning-account continuity, revocation, or deletion in the actual project. Use the [release evidence checklist](store/RELEASE_EVIDENCE.md) to record those tests against the signed build. Do not resend credentials in chat or attach them to test evidence.
 
+## Debugging the signed build
+
+The November 27 investigation found the four client settings present but the sign-in enable flag missing. An already-built binary cannot pick up a new `EXPO_PUBLIC_` flag: refresh the published source/build settings and create a new iOS build through Expo Launch. The browser and Expo Go remain guest-only by design.
+
+The account sheet now shows safe English/Arabic error references rather than provider tokens or raw error descriptions:
+
+- `AUTH_CONFIGURATION`: inspect the enabled provider in the existing Firebase project, allowed client API configuration, and Google iOS client binding and return URL for `space.kinzhal.hanzipath`.
+- `PROVIDER_CREDENTIAL`: retry once; verify the Apple capability and Firebase Apple configuration or Google client binding if it persists.
+- `NETWORK`: retry with connectivity; offline study is unaffected.
+- `ORIGINAL_PROVIDER` or `SAME_ACCOUNT`: use the original provider or the same account for reauthentication; do not create a replacement account.
+- `APPLE_REVOCATION`: deletion stopped before deleting the Firebase account; review Apple revocation setup in Firebase.
+
+Use disposable accounts on the signed candidate to verify both methods, restart/restore, cancellation and deletion. Local fixture tests cannot complete the native provider dialogs or validate project-console configuration.
+
 ## Publisher setup
 
 1. Confirm the Firebase project that holds Hanzi Path’s accounts. In that project, register the iOS app with `space.kinzhal.hanzipath`. In Apple Developer, enable **Sign in with Apple** on that same App ID. If another Apple App ID already handles Hanzi Path accounts, verify the grouping or transfer requirements with your Apple team before rollout. Test that returning accounts get the same Firebase user IDs.

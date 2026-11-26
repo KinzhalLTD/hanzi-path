@@ -40,7 +40,7 @@ export async function getAccountAuth() {
 }
 
 export class AccountIssue extends Error {
-  constructor(readonly code: 'unavailable' | 'cancelled' | 'provider' | 'apple-revoke' | 'unsupported') {
+  constructor(readonly code: 'unavailable' | 'cancelled' | 'provider' | 'apple-revoke' | 'unsupported' | 'oauth-configuration') {
     super(code);
   }
 }
@@ -69,6 +69,13 @@ async function googleCredential() {
   }, googleDiscovery);
   const result = await request.promptAsync(googleDiscovery);
   if (result.type === 'cancel' || result.type === 'dismiss') throw new AccountIssue('cancelled');
+  if (result.type === 'error') {
+    const code = result.error?.code ?? result.params.error;
+    if (['invalid_client', 'unauthorized_client', 'redirect_uri_mismatch', 'invalid_request'].includes(code ?? '')) {
+      throw new AccountIssue('oauth-configuration');
+    }
+    throw new AccountIssue('provider');
+  }
   if (result.type !== 'success' || !result.params.code || !request.codeVerifier || result.params.state !== request.state) throw new AccountIssue('provider');
   const token = await AuthSession.exchangeCodeAsync({
     clientId: googleClient, redirectUri, code: result.params.code,
