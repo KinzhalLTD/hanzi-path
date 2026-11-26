@@ -1,2 +1,3 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
 - [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve existing replay economics and require a single saved outcome before presenting completion.
+- [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Approved monthly SAR 37.45 for HSK 2–6 and advanced grammar; HSK 1 and core games stay free, with saves preserved.
