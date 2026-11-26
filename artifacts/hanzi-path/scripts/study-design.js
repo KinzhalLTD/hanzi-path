@@ -18,6 +18,7 @@ const hpOriginalHome = SCREENS.home;
 SCREENS.home = m => {
   hpOriginalHome(m);
   m.classList.add('hp-home');
+  hpAccountEntry(m);
 
   // Move the original lesson button rather than replacing its navigation or progress logic.
   const lesson = $('#cont',m).closest('.paper');

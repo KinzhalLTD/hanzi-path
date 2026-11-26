@@ -32,3 +32,9 @@ Use only optional rewarded ads in Hanzi Path. The other supplied AdMob placement
 **Why:** The publisher chose rewarded ads only.
 
 **How to apply:** Grant any bonus only after the native earned-reward callback, never reduce the normal payoff, and keep the signed test build on Google test inventory until device and privacy checks pass.
+
+For reports of missing account controls, verify the running preview and first-viewport position, not just DOM presence in the generated HTML.
+
+**Why:** An earlier visibility check passed while the account control was about 1,969 pixels below the top of the profile; the publisher still could not find it.
+
+**How to apply:** Check without auto-scrolling on Home and Me in English and Arabic. Keep native-provider authentication evidence separate from browser discoverability: an explanatory preview dialog is not a successful Apple or Google login.

@@ -11,7 +11,8 @@
     "check:auth": "node scripts/check-auth.cjs",
     "check:ad-rewards": "node scripts/check-ad-rewards.cjs",
     "check:study-browser": "node scripts/check-study-browser.cjs",
-    "check:portable-source": "node scripts/check-portable-source.cjs"
+    "check:portable-source": "node scripts/check-portable-source.cjs",
+    "check:account-browser": "node scripts/check-account-browser.cjs"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

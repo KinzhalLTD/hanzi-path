@@ -20,6 +20,15 @@
   --hp-dock: #fff9ee;
 }
 .hp-icon { width: 21px; height: 21px; flex: none; vertical-align: middle; }
+.hp-account-card {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+  padding:14px; margin-block:4px 14px; border:1px solid var(--hp-jade-fill);
+  border-radius:18px; background:var(--hp-jade-bg); min-width:0;
+}
+.hp-account-card > div { flex:1 1 150px; min-width:0; }
+.hp-account-card h2 { font-size:1.1rem; margin:0 0 4px; color:var(--hp-jade); }
+.hp-account-card p { font-size:.85rem; line-height:1.5; margin:0; color:var(--hp-muted); }
+.hp-account-card .btn { min-height:48px; white-space:normal; flex:0 1 auto; max-width:100%; }
 :root[dir="rtl"] .hp-icon-arrow { transform: scaleX(-1); }
 #app button:focus-visible, .hp-mascot-tip [role="button"]:focus-visible {
   outline: 3px solid var(--hp-jade);

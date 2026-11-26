@@ -126,3 +126,17 @@ mtime_ms = 1795632897770
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/b0b35d3f-a59b-4e48-80d3-612c363c58f1/3260bd55-e292-437d-9873-031ac2253680"
 storage_version_token = "1795632908402034"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Ja7QQaXiWrhNQgKYcezD0"
+uri = "file://generated-artifacts/account-visibility/account-en.png"
+type = "image"
+title = "Account entry in the live Replit preview"
+description = "Verified at the top of Me without scrolling. Home has the same shortcut. Native Apple/Google sign-in still requires the updated signed iOS build."
+logical_id = "ae6fd9e4-138c-4d1c-82ee-a0f8316738f0"
+content_hash = "sha256:f8ca9a6fdb6e2c5492199a90ea3546cdb41c369bd5a1e3844f0ec3c46d2c4830"
+size = 103854
+mtime_ms = 1795732332614
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ae6fd9e4-138c-4d1c-82ee-a0f8316738f0/57c2ab37-d0b6-44f5-a902-af4fe2ef91c4"
+storage_version_token = "1795732376313213"
+content_type = "image/png"

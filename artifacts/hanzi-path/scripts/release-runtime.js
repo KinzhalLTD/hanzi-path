@@ -51,16 +51,8 @@ function hpOpenProgress() {
     <div class="statgrid">${Object.entries(hpPrimary).map(([key,[en,ar]])=>`<div><b class="num">${key==='goal'?fmt(data.todayXP)+' / ':''}${fmt(data[key])}</b><span>${hpText(en,ar)}</span></div>`).join('')}</div>
     <button id="hp-progress-close" class="btn block">${t('close')}</button>`, s=>{$('#hp-progress-close',s).onclick=closeSheet;});
 }
-const hpProfile = SCREENS.me;
-SCREENS.me = (m,a) => {
-  hpProfile(m,a);
-  for (const selector of ['#pp','#acct','#notifset','#tutb','#teamb','#rs']) $(selector,m)?.remove();
-  $('#cp',m)?.closest('.card')?.remove();
-  $('#pv',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-progress">${hpText('Study progress','تقدّم الدراسة')}</button>`);
-  $('#hp-progress',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-account">${hpText('Account · Apple / Google','الحساب · Apple / Google')}</button>`);
-  $('#hp-account',m).onclick = () => {
+function hpOpenAccount(opener) {
     if (RN) return hpBridge('account', {lang:isAr()?'ar':'en', theme:S.theme==='light'?'light':'dark'});
-    const opener = $('#hp-account',m);
     sheet(`<h2 id="hp-account-title" tabindex="-1">${hpText('Apple and Google sign-in','تسجيل الدخول باستخدام Apple وGoogle')}</h2>
       <p>${hpText('Sign-in is available in the enabled, signed iOS app. It is not supported in this browser preview or Expo Go. You can keep studying as a guest; progress stays on this device.','يتوفر تسجيل الدخول في نسخة iOS الموقّعة والمفعّل فيها تسجيل الدخول، وليس في معاينة المتصفح أو Expo Go. يمكنك مواصلة الدراسة كضيف؛ يبقى تقدمك محفوظًا على هذا الجهاز.')}</p>
       <button id="hp-account-close" class="btn block">${t('close')}</button>`, panel => {
@@ -74,7 +66,25 @@ SCREENS.me = (m,a) => {
         };
         $('#hp-account-title',panel).focus();
       });
-  };
+}
+function hpAccountEntry(m) {
+  // Insert immediately after the header, not near legal links after Settings.
+  const header = $('.topbar',m);
+  if (!header) return;
+  header.insertAdjacentHTML('afterend',`<section class="hp-account-card" aria-labelledby="hp-account-heading">
+    <div><h2 id="hp-account-heading">${hpText('Your account','حسابك')}</h2>
+      <p>${hpText('Apple & Google · Optional sign-in','Apple وGoogle · تسجيل دخول اختياري')}</p></div>
+    <button id="hp-account" type="button" class="btn" aria-label="${hpText('Open Apple and Google sign-in','افتح تسجيل الدخول باستخدام Apple وGoogle')}">${hpText('Open account','افتح الحساب')}</button>
+    </section>`);
+  $('#hp-account',m).onclick=()=>hpOpenAccount($('#hp-account',m));
+}
+const hpProfile = SCREENS.me;
+SCREENS.me = (m,a) => {
+  hpProfile(m,a);
+  for (const selector of ['#pp','#acct','#notifset','#tutb','#teamb','#rs']) $(selector,m)?.remove();
+  $('#cp',m)?.closest('.card')?.remove();
+  hpAccountEntry(m);
+  $('#pv',m).insertAdjacentHTML('beforebegin', `<button class="btn ghost block" id="hp-progress">${hpText('Study progress','تقدّم الدراسة')}</button>`);
   $('#pv',m).insertAdjacentHTML('afterend', `<button class="btn ghost block" id="hp-terms">${t('termsL')}</button><button class="btn ghost block" id="hp-support">${hpText('Support','الدعم')}</button>`);
   $('#hp-progress',m).onclick=hpOpenProgress;
   $('#hp-terms',m).onclick=()=>hpShowLegal('terms');
