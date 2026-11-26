@@ -45,32 +45,43 @@
 .hp-pro-badge { display:inline-flex; gap:8px; align-items:center; color:var(--hp-accent); font-size:.7rem; letter-spacing:.08em; font-weight:700; }
 .hp-pro-badge b { padding:4px 7px; border:1px solid var(--hp-accent); border-radius:6px; letter-spacing:.03em; }
 #hp-pro-dismiss { display:grid; place-items:center; width:44px; height:44px; flex:none; background:transparent; color:var(--hp-muted); border:1px solid var(--line); border-radius:50%; font:400 1.6rem/1 var(--f-ui); cursor:pointer; }
-.hp-pro-story { min-width:0; }
+.hp-pro-story {
+  display:flex; align-items:center; gap:12px; min-width:0; padding:16px;
+  border:1px solid color-mix(in srgb,var(--hp-accent) 38%,transparent); border-radius:20px;
+  background:linear-gradient(130deg,color-mix(in srgb,#9d3126 32%,var(--hp-tile)),var(--hp-tile) 85%);
+}
+.hp-pro-hero-copy { flex:1; min-width:0; }
 .hp-pro-story .hp-pro-eyebrow { color:var(--hp-accent); font-size:.8rem; font-weight:700; margin:0 0 7px; }
-.hp-pro-story #hp-pro-title { color:var(--text); font-size:clamp(1.7rem,7vw,2.25rem); line-height:1.2; letter-spacing:-.025em; margin:0 0 12px; max-width:18ch; text-wrap:balance; }
+.hp-pro-story #hp-pro-title { color:var(--text); font-size:clamp(1.25rem,5vw,1.65rem); line-height:1.3; letter-spacing:-.025em; margin:0 0 8px; text-wrap:balance; }
 .hp-pro-story #hp-pro-title:focus { outline:none; }
 :root[dir="rtl"] .hp-pro-story #hp-pro-title { letter-spacing:normal; line-height:1.45; }
-.hp-pro-story > p:last-of-type { color:var(--hp-muted); font-size:.9rem; line-height:1.65; margin:0; }
-.hp-pro-path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:18px; color:var(--hp-accent); font:600 .72rem/1.3 var(--f-ui); }
-.hp-pro-path span { flex:none; border:1px solid var(--line); border-radius:9px; padding:7px 6px; background:var(--hp-tile); }
-.hp-pro-path span:last-child { background:var(--hp-accent); color:var(--hp-tile); border-color:var(--hp-accent); }
-.hp-pro-path i { flex:1; height:1px; background:var(--hp-accent); opacity:.5; min-width:3px; }
-.hp-pro-benefits { list-style:none; padding:0; margin:0; display:grid; gap:14px; }
-.hp-pro-benefits li { display:flex; gap:12px; align-items:flex-start; }
-.hp-pro-benefits li > span { color:var(--hp-jade); background:var(--hp-jade-bg); border-radius:10px; padding:8px; font:700 .75rem/1.4 var(--f-ui); flex:none; }
-.hp-pro-benefits h3 { font-size:.95rem; line-height:1.45; margin:0 0 3px; color:var(--text); }
-.hp-pro-benefits p { font-size:.82rem; line-height:1.55; color:var(--hp-muted); margin:0; }
-.hp-pro-price { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--hp-tile); }
+.hp-pro-hero-copy > p:last-child { color:var(--hp-muted); font-size:.8rem; line-height:1.65; margin:0; }
+.hp-pro-mascot { display:grid; place-items:center; flex:none; width:80px; height:80px; border:2px solid var(--hp-accent); border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--hp-accent) 30%,var(--hp-tile)),var(--hp-tile)); box-shadow:0 0 24px color-mix(in srgb,var(--hp-accent) 12%,transparent); }
+.hp-pro-mascot svg { display:block; max-width:100%; }
+:root[dir="rtl"] .hp-pro-mascot { order:-1; }
+.hp-pro-comparison { border:1px solid var(--line); border-radius:17px; overflow:hidden; }
+.hp-pro-comparison table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.75rem; line-height:1.55; }
+.hp-pro-comparison caption { padding:10px 12px; font-weight:600; text-align:start; color:var(--hp-muted); background:var(--hp-tile); }
+.hp-pro-comparison th, .hp-pro-comparison td { padding:10px 8px; text-align:center; vertical-align:middle; overflow-wrap:anywhere; border:0; border-top:1px solid var(--line); }
+.hp-pro-comparison th:first-child { text-align:start; width:42%; padding-inline-start:12px; }
+.hp-pro-comparison thead th { font-weight:700; color:var(--hp-muted); background:var(--hp-tile); }
+.hp-pro-comparison tbody th { font-weight:500; color:var(--text); }
+.hp-pro-comparison td { color:var(--hp-muted); }
+.hp-pro-comparison tbody tr:nth-child(odd) { background:color-mix(in srgb,var(--hp-muted) 5%,transparent); }
+.hp-pro-comparison thead .hp-pro-column, .hp-pro-comparison td:last-child { color:var(--hp-accent); font-weight:700; background:color-mix(in srgb,var(--hp-accent) 7%,transparent); }
+.hp-pro-price { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:16px; border:1px solid var(--hp-accent); border-radius:17px; background:linear-gradient(120deg,color-mix(in srgb,var(--hp-accent) 8%,var(--hp-tile)),var(--hp-tile)); }
 .hp-pro-price span { color:var(--hp-muted); font-size:.75rem; }
+.hp-pro-price .hp-pro-period { color:var(--text); font-weight:700; font-size:.85rem; }
+.hp-pro-price-note { display:flex; flex-direction:column; gap:6px; align-items:center; }
+.hp-pro-price-note bdi { background:var(--hp-accent); color:var(--hp-tile); padding:5px 12px; border-radius:30px; font:800 .7rem/1.4 var(--f-ui); }
 .hp-pro-price p { display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; margin:3px 0 0; }
 .hp-pro-amount { color:var(--hp-accent); font:750 1.85rem/1.2 var(--f-ui); }
-.hp-pro-price .hp-pro-preserve { color:var(--hp-jade); font-weight:600; }
 .hp-pro-sheet .hp-pro-free { color:var(--hp-jade); font-size:.8rem; line-height:1.6; margin:0; }
 .hp-pro-footer { display:grid; gap:12px; }
 .hp-pro-footer p { color:var(--hp-muted); font-size:.75rem; line-height:1.6; margin:0; }
 .hp-pro-footer .btn { min-height:48px; white-space:normal; }
 .hp-pro-sheet button:focus-visible { outline:3px solid var(--hp-jade); outline-offset:3px; }
-@media (max-width:360px) { .hp-pro-path { gap:3px; font-size:.65rem; } }
+@media (max-width:360px) { .hp-pro-story { flex-wrap:wrap; } .hp-pro-mascot { width:64px; height:64px; } .hp-pro-hero-copy { flex-basis:100%; } }
 @media (max-width:279px) { .hp-quick-cards { grid-template-columns:1fr; } }
 :root[dir="rtl"] .hp-icon-arrow { transform: scaleX(-1); }
 #app button:focus-visible, .hp-mascot-tip [role="button"]:focus-visible {

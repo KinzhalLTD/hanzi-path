@@ -57,11 +57,13 @@ async function pairedCards(app) {
       await app.locator('#hp-pro').click();
       assert(await app.locator('[role="dialog"] #hp-pro-title').isVisible());
       assert(await app.locator('#hp-pro-title').evaluate(el=>el.parentElement.textContent.includes(
-        document.documentElement.lang==='ar'?'هنا يبدأ':'Your next chapter')));
+        document.documentElement.lang==='ar'?'مسار هانزي':'The Hanzi Path')));
       assert(await app.locator('#hp-pro-availability').evaluate(el=>el.textContent.includes(
         document.documentElement.lang==='ar'?'الشراء غير متاح':'Purchases are not available')));
       assert.equal(await app.locator('.hp-pro-amount').textContent(),'37.45');
-      assert.equal(await app.locator('.hp-pro-benefits li').count(),2);
+      assert.equal(await app.locator('.hp-pro-comparison tbody tr').count(),5);
+      assert.equal(await app.locator('.hp-pro-comparison thead th').count(),3);
+      assert.equal(await app.locator('.hp-pro-mascot svg').count(),1);
       await app.locator('#hp-pro-title').evaluate(el=>{
         el.ownerDocument.documentElement.style.setProperty('--hp-font-scale','2');
       });

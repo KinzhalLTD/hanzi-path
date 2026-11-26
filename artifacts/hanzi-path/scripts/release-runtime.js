@@ -74,20 +74,29 @@ function hpOpenProInfo(opener) {
       <button id="hp-pro-dismiss" type="button" aria-label="${t('close')}">×</button>
     </div>
     <header class="hp-pro-story">
-      <p class="hp-pro-eyebrow">${hpText('A bigger world of Chinese','آفاق أوسع مع الصينية')}</p>
-      <h2 id="hp-pro-title" tabindex="-1">${hpText('Your next chapter starts here.','هنا يبدأ فصلك القادم.')}</h2>
-      <p>${hpText('From your first words to a deeper understanding. Give your curiosity a path to follow.','من كلماتك الأولى إلى فهم أعمق. امنح فضولك مسارًا يستحق أن تكمله.')}</p>
-      <div class="hp-pro-path" aria-label="${hpText('Planned learning path from HSK 2 to HSK 6','المسار المقترح من HSK 2 إلى HSK 6')}" dir="ltr">
-        <span>HSK 2</span><i aria-hidden="true"></i><span>3</span><i aria-hidden="true"></i><span>4</span><i aria-hidden="true"></i><span>5</span><i aria-hidden="true"></i><span>HSK 6</span>
+      <div class="hp-pro-hero-copy">
+        <p class="hp-pro-eyebrow">${hpText('Go beyond your first words','تجاوز كلماتك الأولى')}</p>
+        <h2 id="hp-pro-title" tabindex="-1">${hpText('The Hanzi Path. With Pro.','مسار هانزي مع PRO')}</h2>
+        <p>${hpText('More chapters. Deeper understanding. Explore HSK 2–6 and advanced grammar, one lesson at a time.','فصول أكثر. فهم أعمق. اكتشف دروس HSK 2–6 والقواعد المتقدمة، خطوة بخطوة.')}</p>
       </div>
+      <div class="hp-pro-mascot" aria-hidden="true">${bao('cool',76)}</div>
     </header>
-    <ul class="hp-pro-benefits">
-      <li><span aria-hidden="true">01</span><div><h3>${hpText('Keep discovering','واصل الاكتشاف')}</h3><p>${hpText('HSK 2–6 lessons. A clear direction for what comes next.','دروس HSK 2–6. خطوات واضحة لما بعد الأساسيات.')}</p></div></li>
-      <li><span aria-hidden="true">02</span><div><h3>${hpText('Make the pieces click','اربط الكلمات بالمعنى')}</h3><p>${hpText('Advanced grammar to explore how Chinese fits together.','قواعد متقدمة لتفهم كيف تُبنى الجملة الصينية.')}</p></div></li>
-    </ul>
+    <div class="hp-pro-comparison">
+      <table>
+        <caption>${hpText('Find your next step · Planned plans','اختر خطوتك القادمة · مقارنة الخطط المقترحة')}</caption>
+        <thead><tr><th scope="col">${hpText('Your learning','تجربة التعلّم')}</th><th scope="col">${hpText('Free','مجاني')}</th><th scope="col" class="hp-pro-column"><bdi>PRO</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">${hpText('HSK 1 lessons','دروس HSK 1')}</th><td>${hpText('Included','متاحة')}</td><td>${hpText('Included','متاحة')}</td></tr>
+          <tr><th scope="row">${hpText('HSK 2–6 lessons','دروس HSK 2–6')}</th><td>${hpText('Not included','غير متاحة')}</td><td>${hpText('All 5 levels','المستويات الخمسة')}</td></tr>
+          <tr><th scope="row">${hpText('Advanced grammar','القواعد المتقدمة')}</th><td>${hpText('Not included','غير متاحة')}</td><td>${hpText('Included','متاحة')}</td></tr>
+          <tr><th scope="row">${hpText('Core games','الألعاب الأساسية')}</th><td>${hpText('Included','متاحة')}</td><td>${hpText('Included','متاحة')}</td></tr>
+          <tr><th scope="row">${hpText('Saved progress','تقدّمك المحفوظ')}</th><td>${hpText('Preserved','محفوظ')}</td><td>${hpText('Preserved','محفوظ')}</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="hp-pro-price">
-      <div><span>${hpText('Planned monthly plan','الخطة الشهرية المقترحة')}</span><p><bdi class="hp-pro-amount">37.45</bdi> <span>${hpText('SAR / month','ر.س / شهريًا')}</span></p></div>
-      <span class="hp-pro-preserve">${hpText('Your progress stays yours','تقدّمك يبقى لك')}</span>
+      <div><span class="hp-pro-period">${hpText('Monthly','شهري')}</span><p><bdi class="hp-pro-amount">37.45</bdi> <span>${hpText('SAR / month','ر.س / شهريًا')}</span></p></div>
+      <div class="hp-pro-price-note"><bdi>PRO</bdi><span>${hpText('Planned price','السعر المقترح')}</span></div>
     </div>
     <p class="hp-pro-free">${hpText('Start free. Keep HSK 1 and core games free.','ابدأ مجانًا. يبقى HSK 1 والألعاب الأساسية مجانية.')}</p>
     <div class="hp-pro-footer">

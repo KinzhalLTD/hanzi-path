@@ -154,3 +154,17 @@ mtime_ms = 1795734928040
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/52bf7a39-6bf1-4787-a721-60a3f7313263/cb521639-d915-48cf-9072-b9b25b2ed5a9"
 storage_version_token = "1795734987148906"
 content_type = "image/png"
+
+[[outputs]]
+id = "EtBwfbbOhzVVY-WGjlbzo"
+uri = "file://generated-artifacts/pro-comparison/pro-story-ar.png"
+type = "image"
+title = "Reference-inspired Pro comparison"
+description = "Hanzi Path mascot header, bilingual Free vs Pro comparison and the planned SAR 37.45 monthly plan."
+logical_id = "41ebe295-83d1-42bb-9220-399b2f3d09a3"
+content_hash = "sha256:0254549d871b5b241d16bccfa53e4e5696d99fcca3c3b5c256e406540a0809ca"
+size = 157690
+mtime_ms = 1795735478160
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/41ebe295-83d1-42bb-9220-399b2f3d09a3/06cd2e90-ddca-4f68-a6d3-6831643c294d"
+storage_version_token = "1795735538953751"
+content_type = "image/png"
