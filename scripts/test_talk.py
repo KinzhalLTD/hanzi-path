@@ -12,7 +12,7 @@ async def main():
             pg = await b.new_page(viewport={'width': 390, 'height': 780}, is_mobile=True, has_touch=True)
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             await pg.goto('file://' + P); await pg.wait_for_timeout(300)
-            await pg.click(f'.lang button[data-l="{lang}"]'); await pg.wait_for_timeout(200); await pg.click('#onew'); await pg.wait_for_timeout(200)
+            await pg.click(f'.lang button[data-l="{lang}"]'); await pg.wait_for_timeout(200); await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest'); await pg.wait_for_timeout(200)
             # data checks
             d = await pg.evaluate("""(()=>{ const e=[]; let n=0, al=0; TALK.forEach(d=>d.scenes.forEach(s=>{ if(s.turns.length!==5) e.push(s.k+' turns');
                 s.turns.forEach(tn=>{ const lines=[tn.p,...tn.o.map(o=>[o.zh,o.py])]; lines.forEach(l=>{ n++; if(alignPy(l[0],l[1])) al++; });

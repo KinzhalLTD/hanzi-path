@@ -30,7 +30,7 @@ async def main():
             pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and errs.append(L + ' console: ' + m.text[:160]))
             await pg.goto('file://' + H); await pg.wait_for_timeout(400)
             await pg.click(f'.lang button[data-l="{L}"]'); await pg.wait_for_timeout(200)
-            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(200)
+            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest'); await pg.wait_for_timeout(200)
             await pg.click('#tgr'); await pg.wait_for_timeout(300)
             if await pg.evaluate("route.name") != 'grammar': errs.append(L + ': home card does not open grammar')
             n1 = await pg.locator('.grpt').count(); total = await pg.evaluate("GR().length")

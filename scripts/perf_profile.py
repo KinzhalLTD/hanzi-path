@@ -22,7 +22,7 @@ async def main():
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
         pg = await ctx.new_page(); await pg.goto('file://' + a.html); await pg.wait_for_timeout(400)
         await pg.click('.lang button[data-l="ar"]')
-        if await pg.locator('#onew').count(): await pg.click('#onew')
+        if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
         cdp = await ctx.new_cdp_session(pg); await cdp.send('Emulation.setCPUThrottlingRate', {'rate': a.cpu})
         await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {'interval': 200})
         await cdp.send('Profiler.start'); await pg.reload(); await pg.wait_for_timeout(1500)

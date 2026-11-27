@@ -7,7 +7,7 @@ async def start(pg, L):
     if APP == 'cp': await pg.click(f'[data-l="{L}"]'); await pg.click('[data-g="se"]'); await pg.click('#guest')
     else:
         await pg.click(f'.lang button[data-l="{L}"]'); await pg.wait_for_timeout(200)
-        if await pg.locator('#onew').count(): await pg.click('#onew')
+        if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
     await pg.evaluate("S.music=false;save()")
 async def main():
     errs = []

@@ -744,3 +744,11 @@ button,.btn,.chip,.tab,.opt,.tok,.speak,.seg,.fchip,.fxdoor,.srow,.plan,.mode,.j
 /* certificates: sample preview */
 .certfacts{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
 .vsample .tok{background:rgba(179,38,30,.07)}.vsample .tok .py{color:var(--red)}.vsample .tok .han{color:var(--ink)}
+/* onboarding account step (as in Cipher Path) */
+.onbmed{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--red2),var(--red-deep) 78%);border:5px solid var(--gold);box-shadow:0 0 0 10px rgba(232,182,92,.12),0 18px 50px -10px rgba(179,38,30,.6);overflow:hidden}
+.brushtitle{font:400 60px/1.05 var(--f-brush);color:var(--gold);text-shadow:0 2px 0 var(--red-deep),0 0 30px rgba(179,38,30,.4);direction:ltr}
+:root[data-theme="light"] .brushtitle{color:var(--red);text-shadow:none}
+.onbname{font-size:26px;margin:0}
+.onbacct{width:100%;max-width:420px;margin:0 auto}
+.onbacct .link{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.onbacct .sso{min-height:52px;border-radius:16px;font-size:16px}.onbacct .sso.apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.22)}

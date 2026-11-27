@@ -34,7 +34,7 @@ async def main():
             # onboarding second step
             if lang=='ar':
                 assert await pg.locator('#oknow').count(), 'onboarding level question missing'
-            await pg.click('#onew'); await pg.wait_for_timeout(200)
+            await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest'); await pg.wait_for_timeout(200)
             if lang=='ar':
                 r=await pg.evaluate(UNIT); out['unit']=r; errs+=['unit: '+x for x in r['e']]
             # render each kind directly, answer correctly, then wrongly

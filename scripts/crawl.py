@@ -61,7 +61,7 @@ async def main():
         pg.on('dialog', lambda d: asyncio.ensure_future(d.dismiss()))
         await pg.goto('file://' + H); await pg.wait_for_timeout(400)
         await pg.click(f'.lang button[data-l="{LANG}"]'); await pg.wait_for_timeout(200)
-        if await pg.locator('#onew').count(): await pg.click('#onew')
+        if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
         meta = await pg.evaluate("({culture:CULTURE.length,cards:CULTURE.map(c=>c.cards.length),recipes:RECIPES.length,games:GAMES.map(g=>g[1]||g[0]),sectors:SECTORS.length,code:CODE_UNITS.length,talk:TALK.map(d=>[d.k,d.scenes.length])})")
         meta['games'] = await pg.evaluate("GAMES.map(g=>Object.values(g)[0])")   # internal key (mahjong, xiangqi, ...)
         ONLY = sys.argv[6] if len(sys.argv) > 6 else ''

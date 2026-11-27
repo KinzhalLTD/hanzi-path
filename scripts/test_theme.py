@@ -20,7 +20,7 @@ async def main():
             pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and errs.append(L + ' console: ' + m.text[:160]))
             await pg.goto('file://' + H); await pg.wait_for_timeout(400)
             await pg.click(f'.lang button[data-l="{L}"]'); await pg.wait_for_timeout(200)
-            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(200)
+            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest'); await pg.wait_for_timeout(200)
             await pg.evaluate("go('home')"); await pg.wait_for_timeout(300)
             s = await pg.evaluate(STATE)
             if s['attr'] or s['t'] == 'light' or lum(s['bg']) > 60: errs.append(f'{L}: app should start dark {s}')

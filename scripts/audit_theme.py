@@ -67,7 +67,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
             await pg.goto('file://' + H); await pg.wait_for_timeout(400)
             await pg.click('.lang button[data-l="en"]')
-            if await pg.locator('#onew').count(): await pg.click('#onew')
+            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
             await pg.evaluate(f"S.pro=true;S.coins=500;S.theme='{theme}';save(); if(typeof applyTheme==='function') applyTheme();")
             await pg.add_style_tag(content='*,*::before,*::after{animation:none!important;transition:none!important}')
             groups = {}; total = aa = 0

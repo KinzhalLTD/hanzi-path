@@ -10,8 +10,20 @@ SCREENS.onboard=app=>{
     m.innerHTML=`<div class="glow"></div><div class="result rise" style="padding-top:40px"><div class="bao-hop">${bao('happy',110)}</div><h1>${t('plAsk')}</h1>
       <div class="lang"><button id="onew"><i>新</i><div class="grow">${t('plNew')}<div class="sub">HSK 1 · ${t('unit')} 1</div></div>›</button>
       <button id="oknow"><i>考</i><div class="grow">${t('plKnow')}<div class="sub">${t('plCardSub')}</div></div>›</button></div></div>`;
-    $('#onew',m).onclick=()=>{ SFX.tap(); go('home'); }; $('#oknow',m).onclick=()=>{ SFX.tap(); go('placement'); }; });
+    $('#onew',m).onclick=()=>{ SFX.tap(); onbAccount(m,'home'); }; $('#oknow',m).onclick=()=>{ SFX.tap(); onbAccount(m,'placement'); }; });
 };
+/* last onboarding step (same as Cipher Path): create an account with Apple / Google, or continue as a guest */
+function onbAccount(m,to){ if(S.user) return go(to); const ar=isAr();
+  m.innerHTML=`<div class="glow"></div><div class="col rise" style="align-items:center;gap:12px;text-align:center;padding-top:8px">
+    <div class="onbmed">${bao('happy',112)}</div><div class="brushtitle" lang="zh">汉字之路</div><h1 class="onbname">مسار هانزي · Hanzi Path</h1>
+    <p class="sub" style="max-width:36ch;margin:0">${t('saveProgressB')}</p></div>
+   <div class="col onbacct" style="gap:10px"><h2 style="text-align:center;margin:6px 0 0">${ar?'أنشئ حسابك':'Create your account'}</h2>
+    <p class="sub" style="text-align:center;margin:0">${ar?'حساب واحد يحفظ مستواك وكلماتك وسلسلتك على كل أجهزتك.':'One account keeps your level, words and streak on all your devices.'}</p>
+    ${loginButtons()}<button class="btn ghost block" id="guest">${t('guest')}</button>${AUTH_DEMO?`<div class="fine">${t('authDemo')}</div>`:''}
+    <div class="fine">${t('authLegal')} <button class="link" data-lg="terms">${ar?'شروط الاستخدام':'Terms of use'}</button> · <button class="link" data-lg="privacy">${ar?'سياسة الخصوصية':'Privacy Policy'}</button></div></div>`;
+  $$('[data-sso]',m).forEach(b=>b.onclick=async()=>{ SFX.tap(); route={name:to}; S.askedLogin=1; await signIn(b.dataset.sso); if(S.user&&!$('main.screen .tabbar')&&route.name===to) render(); });
+  $$('[data-lg]',m).forEach(b=>b.onclick=()=>openUrl(LEGAL[b.dataset.lg]));
+  $('#guest',m).onclick=()=>{ SFX.tap(); S.guest=true; S.askedLogin=1; save(); track('login_skip',{where:'onboard'}); go(to); }; }
 /* ---------- home ---------- */
 SCREENS.home=m=>{
   const l=curLevel(), u=unitsOf(l), cu=Math.min(curUnit(l),u.length-1), pct=Math.min(1,S.todayXP/S.goal), C=2*Math.PI*33;

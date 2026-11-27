@@ -61,7 +61,7 @@ async def main():
         ctx, pg, cdp = await fresh(b, html, 1, None)
         await pg.goto('file://' + html); await pg.wait_for_timeout(500)
         await pg.click('.lang button[data-l="ar"]'); await pg.wait_for_timeout(200)
-        if await pg.locator('#onew').count(): await pg.click('#onew')
+        if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
         await pg.evaluate("S.coins=500;S.pro=true;save()")
         state = await pg.evaluate("(()=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(localStorage.getItem(k).includes('\"lang\"')) return [k,localStorage.getItem(k)]}})()")
         await ctx.close()

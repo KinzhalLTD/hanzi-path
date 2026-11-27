@@ -27,7 +27,7 @@ async def main():
         await pg.add_init_script(f"({BRIDGE})({json.dumps(clips)})")
         await pg.goto('file://' + H); await pg.wait_for_timeout(400)
         await pg.click('.lang button[data-l="ar"]')
-        if await pg.locator('#onew').count(): await pg.click('#onew')
+        if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
         await pg.evaluate("S.sound=true;save()")
         # 1 every sampled studio line plays from its clip, decodes and finishes
         for t, v in sample:

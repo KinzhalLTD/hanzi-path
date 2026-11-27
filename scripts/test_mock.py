@@ -11,7 +11,7 @@ async def main():
             pg = await b.new_page(viewport={'width': 390, 'height': 844}); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             await pg.goto('file://' + H); await pg.wait_for_timeout(400)
             await pg.click(f'.lang button[data-l="{L}"]'); await pg.wait_for_timeout(200)
-            if await pg.locator('#onew').count(): await pg.click('#onew')
+            if await pg.locator('#onew').count(): await pg.click('#onew'); await pg.wait_for_timeout(150); (await pg.locator('#guest').count()) and await pg.click('#guest')
             await pg.evaluate("S.music=false;S.pro=false;S.mockWeek=null;save();go('home')"); await pg.wait_for_timeout(1200); await pg.evaluate("closeSheet()")
             if not await pg.locator('#mockc').count(): errs.append(f'{L}: no mock card on home')
             for lv in (1, 3, 6):
