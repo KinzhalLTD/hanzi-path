@@ -1,6 +1,6 @@
 /* ===== Career paths: "Junior SOC analyst" and "Junior developer". Each path strings together modules and labs the
    learner already has, adds an interview question bank (think → reveal the key points → rate yourself) and an
-   AI mock interview (PRO, through the tutor), and ends in a "job-ready" certificate. Readiness = 70 % path items + 30 % interview. ===== */
+   and ends in a "job-ready" certificate. Readiness = 70 % path items + 30 % interview. ===== */
 const CAREERS={
  soc:{ic:'🛡️',zh:'安全运营分析师',py:'ānquán yùnyíng fēnxīshī',ar:'محلل مركز عمليات أمنية (مبتدئ)',en:'Junior SOC analyst',tr:'cy',
   sa:'تراقب التنبيهات، وتفرز الحوادث، وتحقق في السجلات، وتصعّد ما هو حقيقي. أول باب لأغلب مسارات الأمن السيبراني.',se:'You watch alerts, triage incidents, dig through logs and escalate what is real. The usual first door into a security career.',
@@ -50,7 +50,7 @@ function careerScore(id){ const c=CAREERS[id], done=c.items.filter(careerItem).l
 function careerOpen(it){ const [t,k]=it; if(t==='mod') return go('module',k); if(t==='code') return typeof openCodeLab==='function'?openCodeLab(k):go('codelab',k); return openLab(k); }
 SCREENS.careers=m=>{ const ar=isAr();
   m.innerHTML=`<div class="screen"><div class="row" style="gap:10px"><button class="icon-btn" id="cb" aria-label="${ar?'رجوع':'Back'}">${ar?'›':'‹'}</button><h1 class="grow" style="margin:0">${ar?'المسارات المهنية':'Career paths'}</h1></div>
-   <p class="sub" style="margin:0">${ar?'مسار عملي نحو أول وظيفة: وحدات ومختبرات مختارة، وأسئلة مقابلات حقيقية، ومقابلة تجريبية بالذكاء الاصطناعي.':'A practical route to a first job: chosen modules and labs, real interview questions and an AI mock interview.'}</p>
+   <p class="sub" style="margin:0">${ar?'مسار عملي نحو أول وظيفة: وحدات ومختبرات مختارة، وأسئلة مقابلات حقيقية للتدرّب عليها.':'A practical route to a first job: chosen modules and labs, and real interview questions to practise.'}</p>
    ${Object.entries(CAREERS).map(([id,c])=>{ const s=careerScore(id); return `<button class="card col careercard" data-id="${id}"><div class="row" style="gap:12px"><span class="fbi" aria-hidden="true">${c.ic}</span><div class="grow" style="text-align:start;min-width:0"><b>${ar?c.ar:c.en}</b><div class="sub"><span class="han">${c.zh}</span> · <span class="py" style="font-weight:500">${c.py}</span></div></div><b class="num">${s.pct}%</b></div>
      <div class="bar"><i style="width:${s.pct}%"></i></div><div class="sub" style="text-align:start">${ar?c.sa:c.se}</div></button>`; }).join('')}</div>`;
   $('#cb',m).onclick=()=>typeof goBack==='function'?goBack('home'):go('home');
@@ -59,13 +59,13 @@ SCREENS.career=(m,id)=>{ const ar=isAr(), c=CAREERS[id]||CAREERS.soc; id=CAREERS
   m.innerHTML=`<div class="screen"><div class="row" style="gap:10px"><button class="icon-btn" id="cb" aria-label="${ar?'رجوع':'Back'}">${ar?'›':'‹'}</button><h1 class="grow" style="margin:0">${c.ic} ${ar?c.ar:c.en}</h1></div>
    <div class="card col" style="gap:8px"><div class="row"><b class="grow">${ar?'الجاهزية للوظيفة':'Job readiness'}</b><b class="num">${s.pct}%</b></div><div class="bar"><i style="width:${s.pct}%"></i></div>
      <div class="sub">${ar?`${s.done}/${s.n} من خطوات المسار · ${s.ivDone}/${s.ivN} أسئلة مقابلة`:`${s.done}/${s.n} path steps · ${s.ivDone}/${s.ivN} interview questions`}</div></div>
-   <div class="row" style="gap:8px"><button class="btn grow" id="ivp">🎤 ${ar?'تدرّب على المقابلة':'Interview practice'}</button><button class="btn ghost grow" id="ivai">🐉 ${ar?'مقابلة تجريبية بالذكاء الاصطناعي':'AI mock interview'}</button></div>
+   <div class="row" style="gap:8px"><button class="btn grow" id="ivp">🎤 ${ar?'تدرّب على المقابلة':'Interview practice'}</button></div>
    <b>${ar?'خطوات المسار':'Path steps'}</b>
    <div class="col" style="gap:6px">${c.items.map((it,i)=>`<button class="card row cstep${careerItem(it)?' done':''}" data-i="${i}"><span class="cchk" aria-hidden="true">${careerItem(it)?'✓':i+1}</span><span class="grow" style="text-align:start;min-width:0">${esc(careerItemName(it))}</span><span aria-hidden="true">${fwdA?fwdA():'›'}</span></button>`).join('')}</div></div>`;
   $('#cb',m).onclick=()=>go('careers');
   $$('.cstep',m).forEach(b=>b.onclick=()=>{ SFX.tap(); careerOpen(c.items[+b.dataset.i]); });
   $('#ivp',m).onclick=()=>{ SFX.tap(); go('interview',{id,i:0}); };
-  $('#ivai',m).onclick=()=>{ SFX.tap(); if(!S.pro){ paywall('interview'); return; } track('iv_ai_start',{path:id}); go('tutor',{iv:id}); }; };
+};
 /* flashcard practice: question → think → reveal key points → rate yourself (0 missed, 1 partly, 2 nailed) */
 SCREENS.interview=(m,{id,i})=>{ const ar=isAr(), c=CAREERS[id], n=c.iv.length; i=Math.max(0,Math.min(n-1,i|0)); const q=c.iv[i]; let shown=false;
   S.iv=S.iv||{}; S.iv[id]=S.iv[id]||{};

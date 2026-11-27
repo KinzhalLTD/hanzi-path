@@ -44,7 +44,6 @@ const JOKES=[
  ['التشفير مثل الصداقة: المفتاح الخاص لا تعطه لأحد.','Encryption is like friendship: never share your private key.'],
  ['الفرق بين الفيروس والدودة؟ الدودة لا تحتاج دعوة للحفلة.','Virus vs worm? The worm doesn’t need an invitation to the party.'],
  ['أنا لا أكتب أخطاء، أنا أضيف ميزات غير موثقة.','I don’t write bugs. I write undocumented features.'],
- ['سألت الذكاء الاصطناعي عن كلمة مرور قوية فقال: لا تسألني!','I asked an AI for a strong password. It said: “Don’t ask me!”'],
  ['ثلاث كلمات تخيف المبرمج: «عندي فكرة صغيرة».','Three words that scare developers: “Just a quick change.”'],
  ['التاريخ لا يُمحى… خصوصًا تاريخ Git.','History can’t be erased… especially Git history.'],
  ['اسم الثغرة يوم صفر لأن عدد ساعات نومك صفر بعد اكتشافها.','It’s called a zero-day because that’s how many hours you’ll sleep.'],
