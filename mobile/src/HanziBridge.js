@@ -173,7 +173,7 @@ export default function HanziBridge({ uri, onReady }) {
     // ---------- in-app purchases ----------
     purchase: async ({ sku }) => buy(sku),
     restore: async () => restore(),
-    openUrl: async ({ url }) => { if (/^https:\/\//.test(url)) await Linking.openURL(url); },
+    openUrl: async ({ url }) => { if (/^https:\/\//.test(url) || url === 'weixin://') { try { await Linking.openURL(url); } catch (e) {} } },   // weixin://: open WeChat to paste an invite
     // ---------- ads (free users) ----------
     interstitial: async () => showInterstitial(),
     rewarded: async () => showRewarded(),

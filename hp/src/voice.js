@@ -13,7 +13,7 @@ function cyrb53(str,seed=0){ let h1=0xdeadbeef^seed, h2=0x41c6ce57^seed;
   return 4294967296*(2097151&h2)+(h1>>>0); }
 const voiceKey=(v,t,py)=>cyrb53(v+'|'+String(t).replace(/[\s·・]+/g,'')+(py?'#'+py:'')).toString(36);   // py: a reading-specific recording (车 'ju1')
 const VOICE={cache:new Map(), cur:null, gen:0, studio:null, clips:0, web:{}};
-const vSpeedMul=()=>S.vSpeed==='slow'?0.72:S.vSpeed==='fast'?1.15:1;
+const VSPEED={xslow:.55,slow:.72,normal:1,fast:1.15}; const vSpeedMul=()=>VSPEED[S.vSpeed]||1;
 async function voiceInfo(){ if(!RN) return {studio:false,clips:0}; if(VOICE.studio!==null) return {studio:VOICE.studio,clips:VOICE.clips};
   const r=await native('voiceInfo',{}); VOICE.studio=!!(r&&r.ok&&r.clips>0); VOICE.clips=(r&&r.clips)||0; return {studio:VOICE.studio,clips:VOICE.clips}; }
 async function studioClip(v,text,py){ if(!RN||VOICE.studio===false) return null; const k=voiceKey(v,text,py);
@@ -37,9 +37,10 @@ function webVoice(lang,role){ try{ const vs=speechSynthesis.getVoices(); if(!vs.
 try{ speechSynthesis.onvoiceschanged=()=>{ VOICE.web={}; }; }catch(e){}
 function ttsSay(text,{voice='n',rate=.8,lang='zh-CN'}={}){ const r=Math.max(.35,Math.min(1.4,rate*vSpeedMul()));
   if(RN) return native('speak',{text,lang,rate:r,voice}).then(()=>{});
-  return new Promise(res=>{ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=r;
+  return new Promise(res=>{ try{ const sp=speechSynthesis, busy=sp.speaking||sp.pending; if(busy) sp.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=r;
       const wv=webVoice(lang,voice); if(wv) u.voice=wv; if(voice==='p'&&wv&&wv===webVoice(lang,'n')) u.pitch=1.18;
-      u.onend=u.onerror=()=>res(); speechSynthesis.speak(u); setTimeout(res,1500+[...text].length*450/r); }catch(e){ res(); } }); }
+      u.onend=u.onerror=()=>res(); const go=()=>{ try{ sp.resume(); }catch(e){} sp.speak(u); }; busy?setTimeout(go,90):go(); setTimeout(res,1500+[...text].length*450/r); }catch(e){ res(); } }); }
+try{ speechSynthesis.getVoices(); }catch(e){}
 function stopVoice(){ VOICE.gen++; if(VOICE.cur){ try{ VOICE.cur.pause(); }catch(e){} VOICE.cur=null; }
   try{ if(RN) RN.postMessage(JSON.stringify({type:'speakStop'})); else speechSynthesis.cancel(); }catch(e){} }
 function say(text,o={}){ if(!S.sound||!text) return Promise.resolve(); text=String(text).trim(); if(!text) return Promise.resolve();
@@ -69,6 +70,26 @@ function karaoke(el,secs){ const toks=el?[...el.querySelectorAll(':scope > .tok'
   tm.push(setTimeout(off,secs*1000+250)); return ()=>{ tm.forEach(clearTimeout); off(); }; }
 /* play several lines in order, alternating voices: [[text,'p'],[text,'n'],…]; returns a stop function */
 function sayAll(lines,gap=350){ let stop=false; (async()=>{ for(const [t,v] of lines){ if(stop) return; await say(t,{voice:v}); if(stop) return; await new Promise(r=>setTimeout(r,gap)); } })(); return ()=>{ stop=true; stopVoice(); }; }
-const VOICE_TEST='你好！我们一起学习中文吧。';
-Object.assign(T.ar,{vSpeed:'سرعة النطق',vSlow:'بطيئة',vNorm:'عادية',vFast:'سريعة',vTest:'جرّب الصوت',vStudio:'صوت استوديو طبيعي · {n} تسجيل',vPhone:'صوت الجهاز'});
-Object.assign(T.en,{vSpeed:'Voice speed',vSlow:'Slow',vNorm:'Normal',vFast:'Fast',vTest:'Test the voice',vStudio:'studio voice · {n} recordings',vPhone:'phone voice'});
+const VOICE_TEST='你好！我们一起学习中文吧。', VOICE_TEST_PY='Nǐ hǎo! Wǒmen yìqǐ xuéxí Zhōngwén ba.';
+/* Me → voice card: status (studio / phone voice / no Chinese voice), four speeds, a sample that lights up while it plays,
+   both voices (narrator and conversation partner), and how to add a better Chinese voice on the phone */
+function voiceCard(){ const ar=isAr(), cur=S.vSpeed||'normal';
+  return `<div class="vbox" id="vbox"><div class="row" style="gap:8px"><div class="sub grow">🗣️ ${t('vSpeed')}</div><span class="vstat" id="vst">…</span></div>
+    <div class="seg" id="vsp">${[['xslow','vXSlow'],['slow','vSlow'],['normal','vNorm'],['fast','vFast']].map(([v,k])=>`<button data-v="${v}" aria-pressed="${cur===v}">${t(k)}<small class="num">×${VSPEED[v]}</small></button>`).join('')}</div>
+    <div class="paper vsample">${analyseHTML2(VOICE_TEST,VOICE_TEST_PY)}<div class="sub" style="color:var(--ink2)">${ar?'مرحبًا! لنتعلّم الصينية معًا.':'Hello! Let’s learn Chinese together.'}</div></div>
+    <div class="row" style="gap:8px"><button class="btn ghost sm grow" id="vtest" data-v="n">🔊 ${ar?'صوت الراوي':'Narrator voice'}</button><button class="btn ghost sm grow" id="vtest2" data-v="p">🔊 ${ar?'صوت المحاوِرة':'Partner voice'}</button></div>
+    <div id="vwarn"></div></div>`; }
+function voiceCardBind(m){ const ar=isAr(), box=$('#vbox',m); if(!box) return;
+  const play=b=>{ $$('#vbox .btn.on',m).forEach(x=>x.classList.remove('on')); b.classList.add('on'); const p=say(VOICE_TEST,{voice:b.dataset.v,hl:$('.vsample .seg-sent',m)}); const off=()=>b.classList.remove('on'); p.then(off,off);
+    if(!S.sound) toast((ar?'الصوت مغلق: شغّله من «':'Sound is off: turn on «')+t('sound')+(ar?'» في الإعدادات':'» in settings')); };
+  $$('#vsp button',m).forEach(b=>b.onclick=()=>{ S.vSpeed=b.dataset.v; save(); $$('#vsp button',m).forEach(x=>x.setAttribute('aria-pressed',x===b)); play($('#vtest',m)); });
+  $('#vtest',m).onclick=e=>{ SFX.tap(); play(e.currentTarget); }; $('#vtest2',m).onclick=e=>{ SFX.tap(); play(e.currentTarget); };
+  const help=`<details class="faq vhelp"><summary>${ar?'كيف أحصل على صوت صيني أوضح؟':'How do I get a clearer Chinese voice?'}</summary><p>${ar?'في الآيفون: الإعدادات ‹ تسهيلات الاستخدام ‹ المحتوى المنطوق ‹ الأصوات ‹ الصينية (البر الرئيسي)، ثم نزّل صوتًا «محسّنًا» مثل Lilian أو Yu-shu. تأكد أيضًا أن الهاتف ليس على الوضع الصامت.':'On iPhone: Settings › Accessibility › Spoken Content › Voices › Chinese (China mainland), then download an Enhanced voice such as Lilian or Yu-shu. Also check the phone is not on silent.'}</p></details>`;
+  const show=()=>voiceInfo().then(r=>{ const st=$('#vst',m), w=$('#vwarn',m); if(!st||!w) return;
+    if(r.studio){ st.textContent=t('vStudio').replace('{n}',r.clips.toLocaleString()); st.className='vstat ok'; w.innerHTML=''; return; }
+    let name='', none=false; if(!RN){ try{ const vs=speechSynthesis.getVoices(); if(vs.length){ const v=webVoice('zh-CN','n'); if(v) name=v.name.replace(/\s*\(.*\)\s*$/,''); else none=true; } }catch(e){ none=true; } }
+    st.textContent=none?(ar?'لا يوجد صوت صيني':'No Chinese voice'):t('vPhone')+(name?' · '+name:''); st.className='vstat'+(none?' bad':'');
+    w.innerHTML=(none?`<div class="vnote">${ar?'هاتفك لا يملك صوتًا صينيًا مثبّتًا، لذلك قد لا تسمع الكلمات. أضف واحدًا بالخطوات أدناه.':'This phone has no Chinese voice installed, so words may stay silent. Add one with the steps below.'}</div>`:'')+help; });
+  show(); try{ speechSynthesis.addEventListener('voiceschanged',()=>{ if(box.isConnected) show(); }); }catch(e){} }
+Object.assign(T.ar,{vSpeed:'سرعة النطق',vXSlow:'بطيئة جدًا',vSlow:'بطيئة',vNorm:'عادية',vFast:'سريعة',vTest:'جرّب الصوت',vStudio:'صوت استوديو طبيعي · {n} تسجيل',vPhone:'صوت الجهاز'});
+Object.assign(T.en,{vSpeed:'Voice speed',vXSlow:'Very slow',vSlow:'Slow',vNorm:'Normal',vFast:'Fast',vTest:'Test the voice',vStudio:'studio voice · {n} recordings',vPhone:'phone voice'});

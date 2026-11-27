@@ -88,7 +88,7 @@ async def main():
             # help
             await ev("go('help')"); await pg.wait_for_timeout(250); chk(await pg.locator('details.faq').count() == await ev("FAQ.length"), 'faq list')
             await pg.fill('#hq', 'PRO'); await pg.wait_for_timeout(120); chk(0 < await pg.locator('details.faq').count() < await ev("FAQ.length"), 'faq filter')
-            chk(await pg.locator('.fxprices > div').count() == 3, 'prices'); await pg.screenshot(path=f'{O}/flex_help_{L}.png', full_page=True)
+            chk(await pg.locator('.fxprices > div').count() == 2, 'prices'); await pg.screenshot(path=f'{O}/flex_help_{L}.png', full_page=True)
             # settings
             await ev("go('me')"); await pg.wait_for_timeout(300); chk(await pg.locator('#fxset').count() == 1 and await pg.locator('.fxq .fxdoor').count() == 4, 'me settings and doors')
             await pg.click('#hpy button[data-v="1"]'); chk(await ev("document.documentElement.classList.contains('nopy')&&S.hidePy===true"), 'hide pinyin'); await pg.click('#hpy button[data-v="0"]')

@@ -18,7 +18,7 @@ const certName=()=>S.certName||(S.user&&S.user.name)||'';
 function certCode(c){ let h=2166136261; for(const ch of (S.cid||'x')+'|'+c.id) { h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } const s=h.toString(36).toUpperCase().padStart(7,'0');
   return `${CAPP.toUpperCase()}-${s.slice(0,4)}-${s.slice(4)}${c.id.length%10}`; }
 /* draw at 1600×1131 (A-series ratio, landscape) */
-async function certCanvas(c){ try{ await document.fonts.ready; }catch(e){} const W=1600,H=1131, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+async function certCanvas(c,o={}){ try{ await document.fonts.ready; }catch(e){} const W=1600,H=1131, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
   const paper=x.createLinearGradient(0,0,W,H); paper.addColorStop(0,'#fbf3e2'); paper.addColorStop(1,'#f1e2c4'); x.fillStyle=paper; x.fillRect(0,0,W,H);
   x.strokeStyle='#b8862e'; x.lineWidth=10; x.strokeRect(40,40,W-80,H-80); x.lineWidth=2; x.strokeRect(62,62,W-124,H-124);
   // corner cloud marks
@@ -41,7 +41,19 @@ async function certCanvas(c){ try{ await document.fonts.ready; }catch(e){} const
   x.save(); x.translate(W/2,878); x.rotate(-.06); x.fillStyle='#b3261e'; x.globalAlpha=.92; const r=26; x.beginPath(); x.moveTo(-90+r,-90); x.arcTo(90,-90,90,90,r); x.arcTo(90,90,-90,90,r); x.arcTo(-90,90,-90,-90,r); x.arcTo(-90,-90,90,-90,r); x.fill();
   x.globalAlpha=1; x.strokeStyle='#fbf3e2'; x.lineWidth=5; x.strokeRect(-72,-72,144,144); x.fillStyle='#fbf3e2'; x.textAlign='center'; x.font=`700 104px ${serif}`; x.fillText(CBRAND.seal,0,36); x.restore();
   x.textAlign='center'; x.fillStyle='#3b2a1a'; x.font=`700 30px ${ui}`; x.fillText(`${CBRAND.en}  ·  ${CBRAND.zh}`,W/2,1010); x.direction='rtl'; x.font=`600 24px ${arf}`; x.fillText(CBRAND.ar,W/2,1044); x.direction='ltr';
+  if(o.sample){ x.save(); x.translate(W/2,H/2); x.rotate(-.32); x.textAlign='center'; x.globalAlpha=.13; x.fillStyle='#7a1610'; x.font=`800 190px ${ui}`; x.fillText('SAMPLE',0,-10);
+    x.direction='rtl'; x.font=`700 150px ${arf}`; x.fillText('عيّنة',0,170); x.restore(); }
   return cv; }
+/* what the first certificate will look like, and how far the learner is from it */
+function certSample(){ const ar=isAr();
+  try{ if(CAPP==='hp'){ const L=typeof curLevel==='function'?curLevel():1, chs=chaptersOf(L), ch=chs.find(x=>!gateDone(L,x.c))||chs[0]; const n=ch.to-ch.from, d=Array.from({length:n},(_,i)=>unitDone(L,ch.from+i)).filter(Boolean).length;
+      return {c:{id:'sample',big:false,zh:`HSK ${L} · ${ch.place[0]}`,ar:`المرحلة ${ch.c+1} من HSK ${L}: ${ch.place[2]}`,en:`HSK ${L}, stage ${ch.c+1}: ${ch.place[1]}`},done:d,total:n,
+        what:ar?`أنهِ وحدات المرحلة ${ch.c+1} من HSK ${L} («${ch.place[2]}»)، ثم اجتز اختبار البوابة بنسبة 80% أو أكثر.`:`Finish the units of HSK ${L} stage ${ch.c+1} (${ch.place[1]}), then pass its gate test with 80% or more.`,
+        unit:ar?'وحدات':'units',go:()=>go('level',L)}; }
+    const tr=S.focus==='cy'?'cy':'se', chs=chapOf(tr), ch=chs.find(x=>!((S.gates||{})[gateKey(x)]||{}).ok)||chs[0], trn=tr==='se'?['软件工程','هندسة البرمجيات','Software engineering']:['网络安全','الأمن السيبراني','Cybersecurity'];
+    const d=ch.mods.filter(x=>(S.mods[x.k]||{}).done).length;
+    return {c:{id:'sample',big:false,zh:`${trn[0]} · ${ch.c[0]}`,ar:`${trn[1]}: الفصل ${ch.ci+1}، ${ch.c[2]}`,en:`${trn[2]}, chapter ${ch.ci+1}: ${ch.c[3]}`},done:d,total:ch.mods.length,
+      what:ar?`أكمل وحدات الفصل ${ch.ci+1} («${ch.c[2]}»)، ثم اجتز بوابة الفصل.`:`Finish the modules of chapter ${ch.ci+1} (${ch.c[3]}), then pass the chapter gate.`,unit:ar?'وحدات':'modules',go:()=>go('learn')}; }catch(e){ return null; } }
 async function certShare(c){ const cv=await certCanvas(c), url=cv.toDataURL('image/png'), ar=isAr();
   const text=ar?`أتممت «${c.ar}» في تطبيق ${CBRAND.ar} 🎓 رمز التحقق: ${certCode(c)}`:`I completed "${c.en}" in ${CBRAND.en} 🎓 Verification code: ${certCode(c)}`;
   track('cert_share',{cert:c.id});
@@ -59,9 +71,19 @@ function certSheet(c){ const ar=isAr();
 SCREENS.certs=m=>{ const ar=isAr(), list=certEarned();
   m.innerHTML=`<div class="screen"><div class="row" style="gap:10px"><button class="icon-btn" id="cb" aria-label="${ar?'رجوع':'Back'}">${ar?'›':'‹'}</button><h1 class="grow" style="margin:0">🎓 ${ar?'شهاداتي':'My certificates'}</h1></div>
    ${list.length?`<div class="col" style="gap:8px">${list.map(c=>`<button class="card row certitem${c.big?' big':''}" data-id="${c.id}"><span class="certseal" aria-hidden="true">${CBRAND.seal}</span><div class="grow" style="text-align:start;min-width:0"><b>${esc(ar?c.ar:c.en)}</b><div class="sub"><span class="han">${esc(c.zh)}</span> · ${new Date(S.certAt[c.id]).toLocaleDateString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB')}</div></div><span aria-hidden="true">📤</span></button>`).join('')}</div>`
-   :`<div class="card col" style="align-items:center;text-align:center;gap:8px">${CAPP==='hp'?bao('happy',80):dragon('happy',80)}<b>${ar?'لا شهادات بعد':'No certificates yet'}</b><p class="sub" style="margin:0">${CAPP==='hp'?(ar?'اجتز اختبار بوابة أي مرحلة في رحلة HSK لتحصل على أول شهادة.':'Pass any stage gate on your HSK journey to earn your first certificate.'):(ar?'اجتز بوابة أي فصل في المسار لتحصل على أول شهادة.':'Pass any chapter gate in a track to earn your first certificate.')}</p></div>`}</div>`;
+   :`<div class="card col" style="align-items:center;text-align:center;gap:8px">${CAPP==='hp'?bao('happy',72):dragon('happy',72)}<b>${ar?'لا شهادات بعد':'No certificates yet'}</b><p class="sub" style="margin:0">${CAPP==='hp'?(ar?'اجتز اختبار بوابة أي مرحلة في رحلة HSK لتحصل على أول شهادة.':'Pass any stage gate on your HSK journey to earn your first certificate.'):(ar?'اجتز بوابة أي فصل في المسار لتحصل على أول شهادة.':'Pass any chapter gate in a track to earn your first certificate.')}</p></div>
+   <div class="card col certprev" style="gap:10px"><div class="row"><b class="grow">${ar?'هكذا ستبدو شهادتك':'This is how your certificate will look'}</b><span class="soon">${ar?'عيّنة':'Sample'}</span></div>
+     <div class="certwrap"><img id="csimg" alt="${ar?'عيّنة من الشهادة':'Sample certificate'}"></div>
+     <ul class="certfacts"><li>${ar?'اسمك بالخط الذي تختاره، والإنجاز بالعربية والإنجليزية والصينية':'Your name, and the achievement in Arabic, English and Chinese'}</li><li>${ar?'التاريخ ورمز تحقق خاص بك':'The date and your own verification code'}</li><li>${ar?'تُشارَك صورةً على لينكدإن وواتساب وإكس':'Shared as a picture to LinkedIn, WhatsApp or X'}</li></ul>
+     <div id="csnext"></div>
+     <label class="col" style="gap:6px"><span class="sub">${ar?'الاسم على الشهادة (جرّبه الآن)':'Name on the certificate (try it now)'}</span><input id="csname" class="certname" maxlength="40" value="${esc(certName())}" placeholder="${ar?'اكتب اسمك':'Your name'}"></label></div>`}</div>`;
   $('#cb',m).onclick=()=>typeof goBack==='function'?goBack('home'):go('home');
-  $$('.certitem',m).forEach(b=>b.onclick=()=>{ SFX.tap(); certSheet(list.find(c=>c.id===b.dataset.id)); }); };
+  $$('.certitem',m).forEach(b=>b.onclick=()=>{ SFX.tap(); certSheet(list.find(c=>c.id===b.dataset.id)); });
+  const sp=!list.length&&certSample(), img=$('#csimg',m); if(!img) return; if(!sp){ $('.certprev',m).hidden=true; return; }
+  const draw=async()=>{ const cv=await certCanvas(sp.c,{sample:true}); if(img.isConnected) img.src=cv.toDataURL('image/png'); }; draw();
+  $('#csnext',m).innerHTML=`<div class="sub">${ar?'أقرب شهادة لك':'Your nearest certificate'}</div><div>${esc(sp.what)}</div><div class="row" style="gap:8px"><div class="bar grow"><i style="width:${(sp.done/Math.max(1,sp.total)*100).toFixed(0)}%"></i></div><span class="sub num">${sp.done}/${sp.total}</span><span class="sub">${sp.unit}</span></div><button class="btn block" id="csgo">${ar?'تابع نحو الشهادة':'Keep going to earn it'}</button>`;
+  $('#csgo',m).onclick=()=>{ SFX.tap(); sp.go(); };
+  let tm; $('#csname',m).oninput=e=>{ S.certName=e.target.value.trim(); save(); clearTimeout(tm); tm=setTimeout(draw,250); }; };
 /* announce a newly earned certificate once (checked when Home or Me renders) */
 function certCheck(){ const list=certEarned(); S.certSeen=S.certSeen||{}; const n=list.find(c=>!S.certSeen[c.id]); if(!n) return; list.forEach(c=>S.certSeen[c.id]=1); save();
   if(document.querySelector('.sheet')) return; setTimeout(()=>{ if(document.querySelector('.sheet')) return; confetti(70); certSheet(n); },900); }

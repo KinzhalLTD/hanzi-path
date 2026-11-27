@@ -45,7 +45,7 @@ export async function initPurchases({ onPro, onPrices }) {
 
 async function loadPrices() {
   const subs = await Purchases.getProducts([SKU.pro_monthly, SKU.pro_yearly, SKU.pro_yearly_sale, SKU.pass_yearly], PRODUCT_CATEGORY.SUBSCRIPTION);
-  const other = await Purchases.getProducts([SKU.pro_lifetime, SKU.coins_c1, SKU.coins_c2, SKU.coins_c3], PRODUCT_CATEGORY.NON_SUBSCRIPTION);
+  const other = await Purchases.getProducts([SKU.coins_c1, SKU.coins_c2, SKU.coins_c3], PRODUCT_CATEGORY.NON_SUBSCRIPTION);
   const prices = {};
   for (const p of [...subs, ...other]) {
     products[p.identifier] = p;

@@ -33,7 +33,7 @@ App Store Connect → the app → Subscriptions → the PRO group → add subscr
 `space.kinzhal.hanzipath.pro.yearly.sale` / `space.kinzhal.cipherpath.pro.yearly.sale`, 1 year, suggested 107.99 SAR
 (40 % off 179.99), no free trial; in RevenueCat attach it to entitlement `pro`.
 
-Suggested SAR price points: monthly 29.99, yearly 179.99 (7-day trial), lifetime 449, yearly sale 107.99, Kinzhal Pass 239.99/yr.
+Suggested SAR price points: monthly ≈37.45 (USD 9.99 base), yearly 179.99 (7-day trial), yearly sale 107.99, Kinzhal Pass 239.99/yr.
 
 ## 4. Kinzhal Pass – one subscription, both apps (owner step: RevenueCat + 2 products)
 1. Put both apps in **one** RevenueCat project (add the second app to the first app's project).

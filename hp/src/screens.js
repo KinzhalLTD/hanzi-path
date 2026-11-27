@@ -240,7 +240,7 @@ SCREENS.me=m=>{ const L=learnedIds().length, r=rankOf(S.xp);
    <div class="statgrid"><div><b class="num">${fmt(L)}</b><span>${t('learned')}</span></div><div><b class="num">${nW}</b><span>✍️ ${t('wWritten')}</span></div><div><b class="num">${S.pron||0}</b><span>🎤 ${t('xSay')}</span></div><div><b class="num">${nC}/${CODE_UNITS.length}</b><span>💻 ${t('units')}</span></div><div><b class="num">${nCh}</b><span>🏆 ${t('cChallenge')}</span></div><div><b class="num">${nCu}/${CULTURE.length}</b><span>文 ${t('culture')}</span></div></div>
    ${S.pro?`<div class="card row"><span class="chip" style="color:var(--gold2)">PRO</span><span>${t('proOn')}</span></div>`:`<button class="btn block" id="pp">✦ ${t('proTitle')}</button>`}
    <div class="card col"><div class="row"><h3 class="grow">${t('invite')}</h3><span class="brush" style="color:var(--gold);font-size:22px">朋友</span></div><div class="sub">${t('inviteD')}</div>
-     <div class="row"><div class="grow num" style="font:800 20px Inter;letter-spacing:.12em">${S.refCode}</div><button class="btn sm ghost" id="cp">${t('copy')}</button></div></div>
+     ${inviteCard()}</div>
    <h2>${t('achievements')}</h2><div class="ach">${ach.map(([h,n,on])=>`<div class="${on?'on':''}"><b>${h}</b>${n}</div>`).join('')}</div>
    ${accountCard()}
    ${notifCard()}
@@ -252,26 +252,22 @@ SCREENS.me=m=>{ const L=learnedIds().length, r=rankOf(S.xp);
      <div><div class="sub">🎶 ${t('musicVol')} <span style="opacity:.6">· ${MUS.cur?MUS.cur.name:''}</span></div><div class="seg" id="mvol">${[[0,'off'],[.35,'soft'],[.6,'normal'],[.9,'loud']].map(([v,k])=>`<button data-v="${v}" aria-pressed="${musVol()===v}">${t(k)}</button>`).join('')}</div></div>
      <div><div class="sub">${t('sound')}</div><div class="seg" id="snd"><button data-v="1" aria-pressed="${S.sound}">${t('on')}</button><button data-v="0" aria-pressed="${!S.sound}">${t('off')}</button></div></div>
      <div><div class="sub">🌗 ${t('themeT')}</div><div class="seg" id="thm">${[['dark','🌙 '+t('themeDark')],['light','☀️ '+t('themeLight')]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${(S.theme||'dark')===v}">${l}</button>`).join('')}</div></div>
-     <div><div class="sub">🗣️ ${t('vSpeed')} <span id="vst" style="opacity:.7"></span></div><div class="seg" id="vsp">${[['slow','vSlow'],['normal','vNorm'],['fast','vFast']].map(([v,k])=>`<button data-v="${v}" aria-pressed="${(S.vSpeed||'normal')===v}">${t(k)}</button>`).join('')}</div>
-       <button class="btn ghost sm" id="vtest" style="margin-top:8px">🔊 ${t('vTest')}</button></div>
+     ${voiceCard()}
      <button class="btn ghost block" id="revb">复 ${t('review')} · <span class="num">${dueIds().length}</span></button>
      <button class="btn ghost block" id="shopb">${coinHTML} ${t('shop')}</button>
      <button class="btn ghost block" id="rs">${t('restore')}</button><button class="btn ghost block" id="pv">${t('privacy')}</button>${RN&&window.__adPrivacy?`<button class="btn ghost block" id="adp">${t('adPrivacy')}</button>`:''}
      <button class="btn ghost block" id="rz" style="color:var(--bad)">${t('reset')}</button></div>
    <div class="fine">${t('credit')}</div>`);
   const pp=$('#pp',m); if(pp) pp.onclick=paywall;
-  $('#cp',m).onclick=()=>{ const txt=(isAr()?'تعلّم الصينية معي في مسار هانزي! رمز الدعوة: ':'Learn Chinese with me on Hanzi Path! Invite code: ')+S.refCode;
-    track('invite_share'); if(RN) RN.postMessage(JSON.stringify({type:'share',text:txt})); navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast(t('copied'))).catch(()=>toast(S.refCode)); };
+  inviteBind(m);
   $$('#lg button',m).forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;save();render();});
   $$('#gl button',m).forEach(b=>b.onclick=()=>{S.goal=+b.dataset.v;save();render();});
   bindAccount(m); bindNotif(m);
   $$('#hf button',m).forEach(b=>b.onclick=()=>{ S.hanFont=b.dataset.v; save(); SFX.tap(); render(); });
   $$('#mvol button',m).forEach(b=>b.onclick=()=>{ musSetVol(+b.dataset.v); render(); });
   $$('#snd button',m).forEach(b=>b.onclick=()=>{S.sound=b.dataset.v==='1';save();render();});
-  $$('#vsp button',m).forEach(b=>b.onclick=()=>{ S.vSpeed=b.dataset.v; save(); $$('#vsp button',m).forEach(x=>x.setAttribute('aria-pressed',x===b)); say(VOICE_TEST); });
-  $('#vtest',m).onclick=()=>{ SFX.tap(); say(VOICE_TEST); };
   $$('#thm button',m).forEach(b=>b.onclick=()=>{ SFX.tap(); if((S.theme||'dark')!==b.dataset.v) toggleTheme(); render(); });
-  voiceInfo().then(r=>{ const el=$('#vst',m); if(el) el.textContent='· '+(r.studio?t('vStudio').replace('{n}',r.clips.toLocaleString()):t('vPhone')); });
+  voiceCardBind(m);
   $('#shopb',m).onclick=shop; $('#revb',m).onclick=()=>go('review');
   $('#rs',m).onclick=async()=>{ const r=await restorePurchases(); if(r&&r.active){S.pro=true;save();toast(t('proOn'));render();} else toast(t('restored')); };
   $('#pv',m).onclick=()=>openUrl(LEGAL.privacy); const ap=$('#adp',m); if(ap) ap.onclick=()=>native('ads:privacy',{});
@@ -298,7 +294,7 @@ function shop(){
 }
 /* ---------- paywall ---------- */
 function paywall(src='general'){ let plan='yearly'; track('paywall_view',{src});
-  const plans=[['monthly',price('monthly'),t('perMonth')],['yearly',yearlyLabel(),t('perYear')],['lifetime',price('lifetime'),t('once')]];
+  const plans=[['monthly',price('monthly'),t('perMonth')],['yearly',yearlyLabel(),t('perYear')]];   // no lifetime plan (owner's choice): monthly and yearly only
   sheet(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><div class="seal" style="width:62px;height:62px;font-size:38px;border-radius:16px">汉</div><h1>${t('proTitle')}</h1><div class="sub">${t('proSub')}</div></div>
     <ul class="perks"><li><i>六</i>${t('perk1')}</li><li><i>写</i>${t('perk6')}</li><li><i>码</i>${t('perk7')}</li><li><i>谈</i>${t('perk8')}</li><li><i>语</i>${t('perk9')}</li><li><i>戏</i>${t('perk2')}</li><li><i>静</i>${t('perk3')}</li><li><i>金</i>${t('perk4')}</li></ul>
     <div class="plans" style="margin-top:8px">${plans.map(([k,p,per])=>`<button class="plan" data-k="${k}" aria-pressed="${k===plan}">${k==='yearly'?`<span class="tag">${t('best')}</span>`:''}<b>${t(k)}</b><span class="price num">${p}</span><span class="per">${per}</span></button>`).join('')}</div>

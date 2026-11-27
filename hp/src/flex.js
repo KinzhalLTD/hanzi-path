@@ -44,7 +44,7 @@ function quizToolsBind(m,o){ bmBind(m); const ar=FX(), q=o.q, hint=hintable(q)&&
 function quizMenu(m,o){ const ar=FX(), q=o.q, w=o.w, seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
   const rid=w&&w.id?'w'+w.id+':'+(q?q.k:'intro'):'';
   sheet(`<h2>${ar?'خيارات التمرين':'Exercise options'}</h2>${q?`<div class="sub">${ar?'نوع التمرين':'Exercise type'}: ${qkName(q.k)}</div>`:''}
-    <div><div class="sub">🗣️ ${t('vSpeed')}</div>${seg('qmv',[['slow',t('vSlow')],['normal',t('vNorm')],['fast',t('vFast')]],S.vSpeed||'normal')}</div>
+    <div><div class="sub">🗣️ ${t('vSpeed')}</div>${seg('qmv',[['xslow',t('vXSlow')],['slow',t('vSlow')],['normal',t('vNorm')],['fast',t('vFast')]],S.vSpeed||'normal')}</div>
     <div><div class="sub">${t('sound')}</div>${seg('qms',[['1',t('on')],['0',t('off')]],S.sound?'1':'0')}</div>
     <div><div class="sub">${ar?'البينيين فوق كلمات الجمل':'Pinyin above sentence words'}</div>${seg('qmp',[['0',ar?'إظهار':'Show'],['1',ar?'إخفاء':'Hide']],S.hidePy?'1':'0')}</div>
     ${o.skip?`<button class="btn ghost block" id="qmk">${ar?'تخطَّ هذا السؤال الآن (يعود في النهاية)':'Skip this question for now (it comes back at the end)'}</button>`:''}
@@ -115,7 +115,7 @@ function fxIndex(){ if(FX_IDX) return FX_IDX; const I=[]; const add=(ty,o)=>{ o.
   [['stats','📈','الإحصاءات','Statistics','تقدم سلسلة دقة وقت progress streak accuracy'],['saved','★','المحفوظات','Saved items','bookmarks wordbook دفتر مفضلة'],['help','?','المساعدة والأسئلة الشائعة','Help and FAQ','support subscription اشتراك دعم'],['review','复','المراجعة','Review','spaced repetition تكرار'],
    ['grammar','语','القواعد','Grammar','نحو'],['talk','💬','محادثات العمل','Workplace conversations','حوار dialogue'],['mock','考','اختبار HSK التجريبي','HSK mock exam','امتحان test'],['writehub','✍','الكتابة','Writing','خط strokes'],['code','💻','الصينية للمبرمجين','Chinese for coders','برمجة'],
    ['sectors','🏭','مفردات القطاعات','Sector vocabulary','مهنة عمل work'],['builder','🧩','بنّاء الكلمات','Word builder','mistakes radicals أخطاء جذور'],['games','戏','الألعاب','Games','play'],['culture','文','الثقافة','Culture','تاريخ history'],['festivals','🏮','التقويم الصيني','Chinese calendar','festival عيد'],
-   ['certs','🎓','الشهادات','Certificates',''],['tutor','🥟','المعلّم باو','Bao the AI tutor','اسأل ask ذكاء'],['placement','🎯','اختبار تحديد المستوى','Placement test','level'],['me','⚙','الإعدادات','Settings','لغة مظهر صوت تذكير language theme sound reminder music']]
+   ['certs','🎓','الشهادات','Certificates',''],['placement','🎯','اختبار تحديد المستوى','Placement test','level'],['me','⚙','الإعدادات','Settings','لغة مظهر صوت تذكير language theme sound reminder music']]
     .forEach(([r,ic,a,e,x])=>{ if(SCREENS[r]) add('app',{ic,a,e,x,run:()=>go(r)}); });
   add('app',{ic:'🎯',a:'تدريب حر',e:'Free practice',x:'practice quiz تمرين',run:()=>practiceSetup({from:'home'})});
   const seen=new Set(); W.concat(CODE_UNITS.flatMap(u=>u._w),SECTORS.flatMap(s=>s._w)).forEach(w=>{ if(seen.has(w.id)||!byId[w.id]) return; seen.add(w.id);
@@ -248,7 +248,7 @@ SCREENS.help=(m,arg)=>{ const ar=FX(); let q=(arg&&arg.q)||'';
   <h2>${ar?'الاشتراك':'Subscription'}</h2>
   <div class="card col" style="gap:10px"><div class="row"><span class="chip" style="color:var(--gold2)">PRO</span><b class="grow">${S.pro?(ar?'اشتراكك مفعّل':'Your PRO is active'):(ar?'أنت على الخطة المجانية':'You are on the free plan')}</b></div>
     <ul class="fxlist">${(ar?[`كل مستويات HSK 1–6: ${fmt(W.length)} كلمة`,`كل نقاط القواعد الـ${GR().length}`,'كل محادثات العمل ومفردات القطاعات','اختبارات HSK تجريبية بلا حد','الكتابة بترتيب الخطوط لكل الحروف','بلا إعلانات']:[`Every HSK 1–6 level: ${fmt(W.length)} words`,`All ${GR().length} grammar points`,'Every workplace conversation and sector vocabulary','Unlimited HSK mock exams','Stroke-order writing for every character','No ads']).map(x=>`<li>${x}</li>`).join('')}</ul>
-    ${S.pro?'':`<div class="fxprices">${[['monthly',ar?'شهري':'Monthly'],['yearly',ar?'سنوي':'Yearly'],['lifetime',ar?'مدى الحياة':'Lifetime']].map(([k,l])=>`<div><span class="sub">${l}</span><b class="num">${esc(price(k))}</b></div>`).join('')}</div><div class="sub">${ar?'الأسعار كما تظهر في متجر Apple لبلدك. الاشتراك يتجدد تلقائيًا حتى تلغيه.':'Prices as shown by the App Store for your country. Subscriptions renew until you cancel.'}</div><button class="btn block" id="hp">✦ ${t('proTitle')}</button>`}
+    ${S.pro?'':`<div class="fxprices">${[['monthly',ar?'شهري':'Monthly'],['yearly',ar?'سنوي':'Yearly']].map(([k,l])=>`<div><span class="sub">${l}</span><b class="num">${esc(price(k))}</b></div>`).join('')}</div><div class="sub">${ar?'الأسعار كما تظهر في متجر Apple لبلدك. الاشتراك يتجدد تلقائيًا حتى تلغيه.':'Prices as shown by the App Store for your country. Subscriptions renew until you cancel.'}</div><button class="btn block" id="hp">✦ ${t('proTitle')}</button>`}
     <button class="btn ghost block" id="hm">${ar?'إدارة الاشتراك':'Manage subscription'}</button><button class="btn ghost block" id="hr">${t('restore')}</button></div>
   <h2>${ar?'البيانات والخصوصية':'Data and privacy'}</h2>
   <div class="card col" style="gap:8px"><button class="btn ghost block" id="hd">${ar?'إدارة البيانات: نسخ، استعادة، مسح جزئي':'Manage data: copy, restore, partial reset'}</button><button class="btn ghost block" id="hv">${t('privacy')}</button><button class="btn ghost block" id="ht">${ar?'شروط الاستخدام':'Terms of use'}</button><button class="btn ghost block" id="hs">${ar?'موقع الدعم':'Support website'}</button></div>
@@ -331,3 +331,28 @@ applyPy();
     const rt=$('#rtm',m); if(rt) rt.onchange=()=>{ if(!/^\d\d:\d\d$/.test(rt.value)) return; nset().time=rt.value; save(); try{ scheduleNative(); }catch(e){} $$('#ntime button',m).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===rt.value)); toast((ar?'التذكير اليومي: ':'Daily reminder: ')+rt.value); };
     const fd=$('#fxd',m); if(fd) fd.onclick=()=>{ SFX.tap(); dataSheet(); }; const fp=$('#fxp',m); if(fp) fp.onclick=()=>{ SFX.tap(); practiceSetup({from:'me'}); };
   }catch(e){} }; }
+
+/* ---------- invite: a link to share on WhatsApp, WeChat or anywhere ----------
+   The link opens the invite page (server/dashboard/hp.html on the kinzhal-teams Hosting site), which shows the code and
+   the App Store button. WhatsApp: wa.me opens the app with the message ready. WeChat has no web share link, so the
+   message is copied and WeChat is opened (weixin://) for the learner to paste it into a chat. */
+const INVITE_BASE='https://kinzhal-teams.web.app/hp.html';
+const inviteLink=()=>INVITE_BASE+'?c='+encodeURIComponent(S.refCode||'');
+const inviteMsg=()=>isAr()?`تعلّم الصينية معي في «مسار هانزي» 🇨🇳\nدروس HSK بالعربية، وكتابة الحروف، ومحادثات عمل حقيقية.\nرمز الدعوة: ${S.refCode}\n${inviteLink()}`
+  :`Learn Chinese with me on Hanzi Path 🇨🇳\nHSK lessons, character writing and real workplace conversations.\nInvite code: ${S.refCode}\n${inviteLink()}`;
+function inviteCard(){ const ar=isAr(); return `<div class="invlink"><span class="grow" dir="ltr">${esc(inviteLink().replace(/^https:\/\//,''))}</span><button class="btn sm ghost" id="cp">${t('copy')}</button></div>
+  <div class="row sub" style="gap:6px"><span>${ar?'رمز الدعوة':'Invite code'}</span><b class="num" dir="ltr" style="color:var(--text);letter-spacing:.08em">${esc(S.refCode)}</b></div>
+  <div class="invbtns"><button class="btn sm invwa" id="iwa">💬 ${ar?'واتساب':'WhatsApp'}</button><button class="btn sm invwc" id="iwc">💬 ${ar?'وي تشات':'WeChat'}</button><button class="btn sm ghost" id="imo">${ar?'المزيد':'More'}</button></div>`; }
+function inviteBind(m){ const ar=isAr(), cp=$('#cp',m); if(!cp) return;
+  cp.onclick=()=>{ track('invite_share',{via:'copy'}); copyText(inviteLink()); };
+  $('#iwa',m).onclick=()=>{ SFX.tap(); track('invite_share',{via:'whatsapp'}); openUrl('https://wa.me/?text='+encodeURIComponent(inviteMsg())); };
+  $('#iwc',m).onclick=()=>{ SFX.tap(); track('invite_share',{via:'wechat'}); const msg=inviteMsg();
+    try{ navigator.clipboard.writeText(msg).catch(()=>{}); }catch(e){}
+    sheet(`<h2>${ar?'شارك في وي تشات':'Share on WeChat'}</h2><p class="sub" style="margin:0">${ar?'نسخنا رسالة الدعوة مع الرابط. افتح وي تشات، اختر المحادثة، ثم اضغط مطوّلًا على خانة الكتابة واختر «لصق».':'We copied the invite message with the link. Open WeChat, choose a chat, then press and hold the text box and tap Paste.'}</p>
+      <div class="paper invmsg" dir="auto">${esc(msg).replace(/\n/g,'<br>')}</div>
+      <button class="btn block invwc" id="iwo">${ar?'افتح وي تشات':'Open WeChat'}</button><button class="btn ghost block" id="iwx">${ar?'انسخ الرسالة مرة أخرى':'Copy the message again'}</button>`,el=>{
+      $('#iwo',el).onclick=()=>{ closeSheet(); if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url:'weixin://'})); else toast(ar?'افتح وي تشات في هاتفك والصق الرسالة':'Open WeChat on your phone and paste the message'); };
+      $('#iwx',el).onclick=()=>copyText(msg); }); };
+  $('#imo',m).onclick=async()=>{ SFX.tap(); track('invite_share',{via:'more'}); const msg=inviteMsg();
+    if(RN) return RN.postMessage(JSON.stringify({type:'share',text:msg}));
+    try{ if(navigator.share) return await navigator.share({text:msg}); }catch(e){ return; } copyText(msg); }; }

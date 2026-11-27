@@ -29,7 +29,7 @@ Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي با�
 
 | Reference name | Product ID | Duration | Price (Saudi Arabia) |
 |---|---|---|---|
-| Pro Monthly | `space.kinzhal.hanzipath.pro.monthly` | 1 month | SAR 29.99 |
+| Pro Monthly | `space.kinzhal.hanzipath.pro.monthly` | 1 month | USD 9.99 base (owner's target ≈ SAR 37.45; Apple shows its nearest Saudi price point, VAT included) |
 | Pro Yearly | `space.kinzhal.hanzipath.pro.yearly` | 1 year | SAR 179.99 |
 
 On **Pro Yearly → Subscription Prices → Introductory Offers → +**: all countries · type **Free** · duration **1 week**.
@@ -38,7 +38,6 @@ Set the Saudi price and let Apple fill the other countries automatically.
 ### 3b. Lifetime and coins (Monetization → In-App Purchases)
 | Type | Reference name | Product ID | Price (SAR) |
 |---|---|---|---|
-| Non-Consumable | Pro Lifetime | `space.kinzhal.hanzipath.pro.lifetime` | 449.99 (nearest price point) |
 | Consumable | 600 Coins | `space.kinzhal.hanzipath.coins.600` | 9.99 |
 | Consumable | 1,500 Coins | `space.kinzhal.hanzipath.coins.1500` | 19.99 |
 | Consumable | 3,500 Coins | `space.kinzhal.hanzipath.coins.3500` | 39.99 |
@@ -50,7 +49,6 @@ The app always shows Apple's real localized price, so exact price points are nev
 |---|---|---|---|---|
 | pro.monthly | Pro Monthly | All HSK 1–6, writing and coding, no ads | برو شهري | كل HSK والكتابة والبرمجة بلا إعلانات |
 | pro.yearly | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
-| pro.lifetime | Pro Lifetime | Pay once, keep Pro forever | برو مدى الحياة | ادفع مرة واحدة واحتفظ ببرو للأبد |
 | coins.600 | 600 Coins | Coins for hints, themes and streak saves | ٦٠٠ عملة | عملات للتلميحات والسمات وحماية السلسلة |
 | coins.1500 | 1,500 Coins | Coins for hints, themes and streak saves | ١٬٥٠٠ عملة | عملات للتلميحات والسمات وحماية السلسلة |
 | coins.3500 | 3,500 Coins | Coins for hints, themes and streak saves | ٣٬٥٠٠ عملة | عملات للتلميحات والسمات وحماية السلسلة |
@@ -73,7 +71,7 @@ Give these to **RevenueCat only** (step 5). **Never send the .p8 to anyone else 
 3. Copy the **App Store Server Notifications URL** RevenueCat shows → App Store Connect → your app →
    **App Information → App Store Server Notifications** → paste it for **Production** and **Sandbox** (Version 2).
 4. **Product catalog → Products → + New**: add the 6 product IDs from step 3.
-5. **Entitlements → + New**: identifier **`pro`** → attach **pro.monthly, pro.yearly, pro.lifetime** (not the coins).
+5. **Entitlements → + New**: identifier **`pro`** → attach **pro.monthly, pro.yearly** (not the coins; there is no lifetime plan).
 6. (Optional) **Offerings → default** with packages Monthly, Annual, Lifetime – lets you change the paywall later without an app update.
 7. **API keys** → copy the **App Store public SDK key** (`appl_…`) → **send it to Claude**. It is public and safe to ship.
 
