@@ -126,11 +126,11 @@ SCREENS.lesson=(m,{k,i,s})=>{ const x=MOD[k], n=x.L.length; i=Math.max(0,Math.mi
       <div id="lfb" class="lfb" role="status" aria-live="polite">${ok0?`<b>✓</b> ${inl(L(q,'wa','we'))}`:''}</div></div>`; }
   const nextLbl=lastStep?(i<n-1?t('nextLesson'):t('finish')+' ✓'):p.t==='info'&&st[s+1]&&st[s+1].t==='fun'?(ar?'استراحة مرح':'Fun break'):st[s+1]&&st[s+1].t==='check'?(ar?'إلى السؤال':'To the question'):t('next');
   const backLbl=s>0?t('back'):i>0?t('prevLesson'):t('back');
-  m.innerHTML=`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">${ICON.close}</button><div class="lsteps" aria-hidden="true">${seg}</div><span class="sub num" aria-label="${ar?'الدرس':'Lesson'} ${i+1}/${n}">${i+1}/${n}</span></div>
+  m.innerHTML=`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">${ICON.close}</button><div class="lsteps" aria-hidden="true">${seg}</div><span class="sub num" aria-label="${ar?'الدرس':'Lesson'} ${i+1}/${n}">${i+1}/${n}</span>${bmBtn('l',lqId(k,i))}<button class="icon-btn" id="lm" aria-label="${ar?'قائمة الدرس':'Lesson menu'}">⋯</button></div>
   <div class="lkind sub"><span>${kindLbl}</span><span class="num">${s+1}/${ns}</span></div>
   ${body}
   <div class="grow"></div>${navPair(backLbl,nextLbl,{bid:'pv',nid:'nx'})}`;
-  $('#qx',m).onclick=()=>go('module',k); const sy=$('#say',m); if(sy) sy.onclick=()=>speak(x.zh);
+  $('#qx',m).onclick=()=>go('module',k); const sy=$('#say',m); if(sy) sy.onclick=()=>speak(x.zh); bmBind(m); $('#lm',m).onclick=()=>{ SFX.tap(); lessonMenu(x,i,s,st,goStep); }; mst(k).at=Date.now(); S.last={k,i,s}; save();
   const nx=$('#nx',m); if(p.t==='check'&&!solved()){ nx.disabled=true; nx.setAttribute('aria-disabled','true'); }
   if(p.t==='fun'){ try{ SFX.open(); haptic('light'); }catch(e){} }
   if(p.t==='check'){ const q=l.q; let tries=0;
@@ -159,8 +159,10 @@ function runQuiz(m,{qs,title,exam,seconds,boss,hearts:H0,onDone,onQuit}){ let i=
   function draw(){ const q=qs[i]; $$('.feedback').forEach(f=>f.remove());
     m.innerHTML=`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">${ICON.close}</button><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>${seconds?`<span class="timer num" id="qt">${fmtT(Math.round((end-Date.now())/1000))}</span>`:`<span class="sub num">${i+1}/${qs.length}</span>`}</div>
       ${boss?bossBox():`<span class="eyebrow">${esc(title)}${q.mod?' · '+esc(L(q.mod)):''}</span>`}<div class="qtext rise">${q.q}</div>
-      <div class="col" style="gap:10px">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="ol">${'ABCD'[j]}</span><span class="grow">${o.h}</span></button>`).join('')}</div>`;
-    $('#qx',m).onclick=()=>{ clearInterval(timer); COMBO=0; onQuit(); };
+      <div class="col" style="gap:10px">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="ol">${'ABCD'[j]}</span><span class="grow">${o.h}</span></button>`).join('')}</div>
+      ${quizTools(q,{exam,boss,last:i>=qs.length-1})}`;
+    $('#qx',m).onclick=()=>{ const quit=()=>{ clearInterval(timer); COMBO=0; onQuit(); }; if(!i) return quit(); quizLeave(quit,i,qs.length); };
+    quizToolsBind(m,q,{skip:()=>{ q._sk=1; qs.push(qs.splice(i,1)[0]); SFX.tap(); draw(); }});
     $$('.opt',m).forEach(b=>b.onclick=()=>{ if(m.dataset.lock) return; const o=q.opts[+b.dataset.j]; log.push({q,ok:o.ok,pick:o}); qMark(q,o.ok); if(o.ok){ right++; S.right=(S.right||0)+1; }
       comboHit(o.ok); if(o.ok) questEvent('right');
       if(exam){ SFX.tap(); i++; i<qs.length?draw():finish(); return; }
@@ -169,13 +171,13 @@ function runQuiz(m,{qs,title,exam,seconds,boss,hearts:H0,onDone,onQuit}){ let i=
       if(boss){ const bs=$('#bs',m); if(o.ok){ SFX.hit(); $('#hp',m).style.width=(100-right/qs.length*100)+'%'; $('#bf',m).classList.add('ouch'); $('#tn',m).textContent=pickL(HITS); floatText('-'+Math.round(100/qs.length)+' HP',$('#bf',m)); }
         else { hearts--; bs.classList.add('shake'); $('#tn',m).textContent=pickL(TAUNTS); $('.hearts',m).innerHTML='❤️'.repeat(hearts)+'🖤'.repeat(hearts0-hearts); } }
       let lost=boss&&hearts<=0; const canRevive=lost&&!revived&&!exam, f=document.createElement('div'); f.className='feedback '+(o.ok?'good':'bad');
-      f.innerHTML=`<div><div class="row"><b class="v grow">${o.ok?t('correct'):t('wrong')}</b><span class="sub">${esc(pickL(o.ok?QUIP_OK:QUIP_BAD))}</span>${q.id?`<button class="icon-btn qrep" id="qr" aria-label="${isAr()?'أبلغ عن خطأ في هذا السؤال':'Report a problem with this question'}">⚑</button>`:''}</div><div class="sub" style="color:var(--text)">${q.why}</div>
+      f.innerHTML=`<div><div class="row"><b class="v grow">${o.ok?t('correct'):t('wrong')}</b><span class="sub">${esc(pickL(o.ok?QUIP_OK:QUIP_BAD))}</span>${q.id?bmBtn('q',q.id,'qrep')+`<button class="icon-btn qrep" id="qr" aria-label="${isAr()?'أبلغ عن خطأ في هذا السؤال':'Report a problem with this question'}">⚑</button>`:''}</div><div class="sub" style="color:var(--text)">${q.why}</div>
         ${!o.ok&&!boss?`<button class="link tutwhy" id="tw">🐉 ${isAr()?'اسأل لونغباو: لماذا؟':'Ask Longbao why'}</button>`:''}
         ${canRevive?`<button class="btn block revive" id="rv">❤️ ${t('reviveT')} · ${reviveLabel()}</button>`:''}<button class="btn ${canRevive?'ghost ':''}block" id="fn">${lost?(isAr()?'النتيجة':'See result'):t('next')+' '+fwdA()}</button></div>`;
-      document.body.appendChild(f); const qr=$('#qr',f); if(qr) qr.onclick=()=>reportQ(q.id,qr); const tw=$('#tw',f); if(tw) tw.onclick=()=>{ const tx=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; }; tutorExplain({question:tx(q.q),options:q.opts.map(x=>tx(x.h)),right:tx(q.opts.find(x=>x.ok).h),chosen:tx(o.h),why:tx(q.why)}); };
+      document.body.appendChild(f); bmBind(f); const qr=$('#qr',f); if(qr) qr.onclick=()=>reportQ(q.id,qr); const tw=$('#tw',f); if(tw) tw.onclick=()=>{ const tx=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; }; tutorExplain({question:tx(q.q),options:q.opts.map(x=>tx(x.h)),right:tx(q.opts.find(x=>x.ok).h),chosen:tx(o.h),why:tx(q.why)}); };
       $('#fn',f).onclick=()=>{ f.remove(); delete m.dataset.lock; i++; (i<qs.length&&!lost)?draw():finish(); };
       const rv=$('#rv',f); if(rv) rv.onclick=async()=>{ rv.disabled=true; if(await reviveUse()){ revived=true; lost=false; hearts=1; log.pop(); qs[i]=Object.assign({},q,{opts:shuffle(q.opts)}); f.remove(); delete m.dataset.lock; draw(); SFX.ok(); toast('❤️ '+t('reviveOn')); } else rv.disabled=false; }; }); }
-  function finish(){ clearInterval(timer); $$('.feedback').forEach(f=>f.remove()); save(); onDone(right,qs.length,log,hearts===hearts0); }
+  function finish(){ clearInterval(timer); $$('.feedback').forEach(f=>f.remove()); save(); onDone(right,qs.length,log,hearts===hearts0); try{ quizReview(m,log); }catch(e){} }
   draw(); }
 
 SCREENS.quizrun=(m,{k})=>{ const x=MOD[k], b=bossOf(k); const qs=fightPick(x).map(q=>qFrom(q,x));

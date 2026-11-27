@@ -10,7 +10,7 @@ H, O = os.path.abspath(sys.argv[1]), sys.argv[2]
 ROUTES = ["go('festivals')", "go('certs')", "go('tutor')", "go('careers')", "go('career','soc')", "go('interview',{id:'dev',i:2})", "go('home');festSheet('midautumn')", "go('home');teamSheet()", "go('home')", "go('learn')", "go('track','se')", "go('track','cy')", "go('module','se-fund')", "go('lesson',{k:'se-fund',i:0})", "go('lesson',{k:'se-fund',i:0,s:-2})", "go('lesson',{k:'cy-ir',i:3,s:-1})",
           "go('quizrun',{k:'cy-net'})", "go('gaterun',{tr:'se',c:0})", "go('exam','cy')", "go('labs')", "go('codelab','sum')", "go('seclab',{lab:'phish',i:0})",
           "go('seclab',{lab:'logs',i:0})", "go('seclab',{lab:'review',i:2})", "go('ctflab',{i:7})", "go('fwlab',{lv:2})", "go('pwlab')", "go('zh')", "go('terms')",
-          "go('practice',{k:'cy-iam'})", "go('talk')", "go('talkscene',{d:'soft',i:0})", "go('game','ports')", "go('game','bits')", "go('me')", "go('weak')",
+          "go('practice',{k:'cy-iam'})", "go('talk')", "go('talkscene',{d:'soft',i:0})", "go('game','ports')", "go('game','bits')", "go('me')", "go('stats')", "go('saved')", "go('help')", "go('search',{q:'git'})", "go('qpractice',{k:'se-fund',n:5})", "go('weak')",
           "go('home');paywall('module')", "go('home');shop()", "go('home');accountSheet()", "go('module','se-git');dialogSheet(MOD['se-git'])", "go('home');fortuneSheet()"]
 CHECK = r"""() => { const out = []; const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const hidden = e => !!e.closest('[aria-hidden="true"]');

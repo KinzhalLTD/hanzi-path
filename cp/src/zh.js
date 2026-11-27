@@ -18,30 +18,33 @@ SCREENS.zh=m=>{ const due=dueIds().length, learned=Object.keys(S.srs).length;
 
 function termSheet(w){ const x=MOD[w.mod]; const ex=x.D.find(d=>d.zh.includes(w.h));
   sheet(`<div class="fcard"><div class="h">${esc(w.h)}</div><div class="py" style="font-size:18px">${esc(w.p)}</div><div style="font-size:17px">${esc(mean(w))}</div><button class="speak" id="sp" aria-label="${isAr()?'استمع':'Listen'}">${ICON.speak}</button></div>
-    <div class="row"><span class="tag ${x.tr}">${x.ic} ${esc(L(x))}</span><div class="grow"></div>${S.srs[w.id]?`<span class="tag ok">✓ ${t('learned')}</span>`:''}</div>
+    <div class="row"><span class="tag ${x.tr}">${x.ic} ${esc(L(x))}</span><div class="grow"></div>${S.srs[w.id]?`<span class="tag ok">✓ ${t('learned')}</span>`:''}${bmBtn('t',w.id)}</div>${termMeta(w)}
     ${ex?`<div class="card col" style="gap:4px"><div class="zhline han">${esc(ex.zh)}</div><div class="py" style="font-size:13px">${esc(ex.py)}</div><div class="sub" dir="auto">${esc(L(ex))}</div><button class="btn sm ghost" id="se" style="align-self:flex-start">🔊</button></div>`:''}
     <button class="btn ghost block" id="gm">${t('learn')}: ${esc(L(x))} →</button>`,el=>{
-    $('#sp',el).onclick=()=>speak(w.h); const se=$('#se',el); if(se) se.onclick=()=>speak(ex.zh); speak(w.h);
+    $('#sp',el).onclick=()=>speak(w.h); const se=$('#se',el); if(se) se.onclick=()=>speak(ex.zh); if(S.autoSay!==false) speak(w.h); bmBind(el); termMetaBind(el,w);
     $('#gm',el).onclick=()=>{ closeSheet(); modFree(x)?go('module',x.k):paywall('talk'); }; }); }
 
 SCREENS.terms=(m,arg)=>{ const mk=arg&&arg.k; let tr='all', q='';
   m.insertAdjacentHTML('beforeend',`${topbar()}<div class="row"><button class="icon-btn" id="bk" aria-label="${t('back')}">${backIcon()}</button><div class="grow"><span class="eyebrow">${t('zhT')}</span><h1>${mk?esc(MOD[mk].zh):t('termBank')}</h1>${mk?`<div class="sub">${esc(L(MOD[mk]))}</div>`:''}</div></div>
   ${mk?`<button class="btn block" id="pm">🎯 ${t('practice')} · <span class="num">${MOD[mk].T.length}</span></button>`:`<input class="field" id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}">
   <div class="seg" id="fs"><button data-t="all" aria-pressed="true">${t('all')}</button><button data-t="se" aria-pressed="false">💻 ${t('trSE')}</button><button data-t="cy" aria-pressed="false">🛡️ ${t('trCY')}</button></div>`}
+  ${termFilters()}<div class="sub" id="tcount"></div>
   <div class="col" id="tl" style="gap:8px"></div>`);
+  let stf='all', srt='def';
   const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s']/g,'');
   // 2,400 terms: search text is normalised once, rows are rendered in pages of 80 as the list scrolls
-  const key=w=>w._n||(w._n=norm(w.h+w.p+w.ar+w.en)); const row=w=>`<button class="term-row" data-id="${w.id}"><span class="h">${esc(w.h)}</span><div class="grow"><div class="py" style="font-size:13px">${esc(w.p)}</div><div>${esc(mean(w))}</div></div>${S.srs[w.id]?'<span class="tag ok">✓</span>':''}</button>`;
+  const key=w=>w._n||(w._n=norm(w.h+w.p+w.ar+w.en)); const row=w=>`<button class="term-row" data-id="${w.id}"><span class="h">${esc(w.h)}</span><div class="grow"><div class="py" style="font-size:13px">${esc(w.p)}</div><div>${esc(mean(w))}</div></div>${S.srs[w.id]?'<span class="tag ok">✓</span>':''}${bmHas('t',w.id)?'<span class="tag" aria-hidden="true">★</span>':''}</button>`;
   let list=[], shown=0, io=null; const tl=$('#tl',m);
   const more=()=>{ const sen=$('#tsen',tl); if(sen) sen.remove(); const n=io?80:list.length; tl.insertAdjacentHTML('beforeend',list.slice(shown,shown+n).map(row).join('')); shown+=n;
     if(shown<list.length){ tl.insertAdjacentHTML('beforeend',`<div id="tsen" class="sub" style="text-align:center;padding:12px"><span class="num">${shown}</span> / <span class="num">${list.length}</span></div>`); if(io) io.observe($('#tsen',tl)); } };
   if('IntersectionObserver' in window) io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); more(); } }),{rootMargin:'600px'});
   tl.onclick=e=>{ const b=e.target.closest('.term-row'); if(b){ SFX.tap(); termSheet(byId[b.dataset.id]); } };
-  const draw=()=>{ const nq=norm(q); list=TERMS.filter(w=>(mk?w.mod===mk:tr==='all'||w.tr===tr)&&(!nq||key(w).includes(nq))); shown=0;
+  const draw=()=>{ const nq=norm(q); list=termSort(TERMS.filter(w=>(mk?w.mod===mk:tr==='all'||w.tr===tr)&&(!nq||key(w).includes(nq))&&termStatus(w,stf)),srt); shown=0; const tc=$('#tcount',m); if(tc) tc.innerHTML=`<span class="num">${list.length}</span> ${isAr()?'مصطلحًا':'terms'}`;
     if(!list.length){ tl.innerHTML=`<div class="empty">${t('noResults')}</div>`; return; } tl.innerHTML=''; more(); };
   $('#bk',m).onclick=()=>goBack('zh');
   const qi=$('#q',m); if(qi) qi.oninput=e=>{ q=e.target.value; draw(); };
   $$('#fs button',m).forEach(b=>b.onclick=()=>{ tr=b.dataset.t; $$('#fs button',m).forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
+  termFiltersBind(m,(a,b)=>{ stf=a; srt=b; draw(); });
   const pm=$('#pm',m); if(pm) pm.onclick=()=>go('practice',{k:mk}); draw(); };
 
 /* practice: new terms are introduced as cards first, then each term gets one question of a random kind */
@@ -50,11 +53,12 @@ function makeQs(words,pool){ return words.map(w=>{ const others=pick(pool.filter
   if(k==='mean') return {w,k,opts:shuffle([w,...others]).map(x=>({h:esc(mean(x)),ok:x===w}))};
   return {w,k,opts:shuffle([w,...others]).map(x=>({h:`<span class="han" style="font-size:22px">${esc(x.h)}</span>`,ok:x===w}))}; }); }
 SCREENS.practice=(m,arg)=>{ const mk=arg&&arg.k; let words;
-  if(mk){ const all=TERMS.filter(w=>w.mod===mk), fresh=all.filter(w=>!S.srs[w.id]), dn=new Set(dueIds()), d=all.filter(w=>dn.has(w.id)); words=(fresh.length?fresh:d.length?d:shuffle(all.slice())).slice(0,10); }   // 100 terms per module: sets of 10, new terms first
+  if(arg&&arg.ids){ words=shuffle(arg.ids.map(id=>byId[id]).filter(Boolean)).slice(0,20); }
+  else if(mk){ const all=TERMS.filter(w=>w.mod===mk), fresh=all.filter(w=>!S.srs[w.id]), dn=new Set(dueIds()), d=all.filter(w=>dn.has(w.id)); words=(fresh.length?fresh:d.length?d:shuffle(all.slice())).slice(0,S.pn||10); }   // 100 terms per module: sets of 10, new terms first
   else { const due=dueIds().map(id=>byId[id]); const fresh=TERMS.filter(w=>!S.srs[w.id]&&modFree(MOD[w.mod])); words=(due.length?due:fresh).slice(0,12); if(due.length<8) words=words.concat(fresh.filter(w=>!words.includes(w)).slice(0,Math.max(0,8-words.length))); }
   if(!words.length){ m.innerHTML=`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">${ICON.close}</button></div><div class="empty">✓</div>`; $('#qx',m).onclick=()=>go('zh'); return; }
   const pool=TERMS.filter(w=>w.tr===words[0].tr), intro=words.filter(w=>!S.srs[w.id]); let ii=0;
-  const back=()=>mk?go('module',mk):go('zh');
+  const back=()=>arg&&arg.ids?go('saved',{tab:'t'}):mk?go('module',mk):go('zh');
   function card(){ const w=intro[ii];
     m.innerHTML=`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">${ICON.close}</button><div class="bar zh"><i style="width:${ii/intro.length*100}%"></i></div><span class="sub num">${ii+1}/${intro.length}</span></div>
     <span class="eyebrow">${t('terms')}</span><div class="fcard rise"><div class="h">${esc(w.h)}</div><div class="py" style="font-size:20px">${esc(w.p)}</div><div style="font-size:18px">${esc(mean(w))}</div><button class="speak" id="sp" aria-label="${isAr()?'استمع':'Listen'}">${ICON.speak}</button></div>

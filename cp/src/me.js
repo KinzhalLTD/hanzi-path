@@ -38,7 +38,7 @@ SCREENS.me=m=>{ const r=rankOf(S.xp), nx=RANK_XP[r+1], labsN=Object.keys(S.labs)
 
 /* ---------- local notifications: daily reminder, streak rescue, festivals (notify:schedule replaces the whole set) ---------- */
 function remindItems(){ const v=S.remind||'0', ar=isAr(), it=[]; if(v==='0') return it;
-  it.push({id:'daily',repeat:'daily',hour:+v,minute:0,title:'Cipher Path 码道',body:ar?'5 دقائق اليوم تحافظ على سلسلتك 🔥':'5 minutes today keeps your streak going 🔥'});
+  it.push({id:'daily',repeat:'daily',hour:+v,minute:+S.remindM||0,title:'Cipher Path 码道',body:ar?'5 دقائق اليوم تحافظ على سلسلتك 🔥':'5 minutes today keeps your streak going 🔥'});
   if(S.streak>0&&S.lastActive!==today()){ const at=new Date(); at.setHours(21,30,0,0); if(+at>Date.now()) it.push({id:'streak',at:at.toISOString(),title:'🔥 '+S.streak,body:ar?`سلسلة ${S.streak} يومًا ستنطفئ الليلة! سؤال واحد يكفي.`:`Your ${S.streak}-day streak ends tonight! One question saves it.`}); }
   return it; }
 function scheduleAll(){ if(!RN) return; native('notify:schedule',{items:remindItems().concat(festItems())}); }

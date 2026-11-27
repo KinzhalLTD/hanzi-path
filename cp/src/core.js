@@ -151,22 +151,23 @@ function fitTop(){ const tb=$('.topbar'); if(!tb) return; tb.classList.remove('t
 addEventListener('resize',()=>fitTop());
 function updateTop(){ setTimeout(fitTop,0); $$('[data-coins]').forEach(e=>e.textContent=fmtK(S.coins)); $$('[data-streak]').forEach(e=>e.textContent=S.streak); }
 function topbar(){ return `<div class="topbar"><div class="logo"><div class="seal" aria-hidden="true">码</div><div class="wordmark"><b>CIPHER PATH</b><span>${isAr()?'مسار الشيفرة · 码道':'码道 · mǎdào'}</span></div></div>
-  <div class="chips"><button class="chip" data-act="theme" aria-label="${isAr()?'الوضع الفاتح أو الداكن':'Light or dark theme'}" aria-pressed="${S.theme==='light'}">${ICON[S.theme==='light'?'moon':'sun']}</button>
+  <div class="chips"><button class="chip" data-act="search" aria-label="${isAr()?'بحث':'Search'}">${ICON.search||'🔍'}</button><button class="chip" data-act="theme" aria-label="${isAr()?'الوضع الفاتح أو الداكن':'Light or dark theme'}" aria-pressed="${S.theme==='light'}">${ICON[S.theme==='light'?'moon':'sun']}</button>
   <button class="chip" data-act="mus" aria-label="${isAr()?'الموسيقى':'Music'}" aria-pressed="${S.music!==false}">${S.music!==false?ICON.music:ICON.musicOff}</button>
   <button class="chip" data-act="streak" aria-label="${t('streak')}"><span style="color:var(--zh);display:inline-flex">${ICON.flame}</span><span class="num" data-streak>${S.streak}</span></button>
   <button class="chip" data-act="shop" aria-label="${t('shop')}">${coinHTML}<span class="num" data-coins>${fmtK(S.coins)}</span></button>
   ${S.pro?'<span class="chip pro">PRO</span>':`<button class="chip pro" data-act="pro">PRO</button>`}</div></div>`; }
-function bindTop(m){ fitTop(); $$('[data-act="shop"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); shop(); }); $$('[data-act="pro"]',m).forEach(b=>b.onclick=()=>paywall('topbar'));
+function bindTop(m){ fitTop(); $$('[data-act="search"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); go('search'); });
+  $$('[data-act="shop"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); shop(); }); $$('[data-act="pro"]',m).forEach(b=>b.onclick=()=>paywall('topbar'));
   $$('[data-act="theme"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); toggleTheme(); if(route.name==='me') render(); });
   $$('[data-act="streak"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); go('me'); });
   $$('[data-act="mus"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); musSet(S.music===false?(S.mv||'low'):'off'); toast((S.music!==false?'🎵 ':'🔇 ')+(isAr()?(S.music!==false?'موسيقى الغوجنغ':'الموسيقى متوقفة'):(S.music!==false?'Guzheng music on':'Music off'))); if(route.name==='me') render(); }); }
-function tabOf(n){ return TABS.some(x=>x[0]===n)?n:['track','module','exam','msum'].includes(n)?'learn':['codelab','seclab','pwlab','fwlab','ctflab'].includes(n)?'labs':['terms','talk'].includes(n)?'zh':''; }
+function tabOf(n){ return TABS.some(x=>x[0]===n)?n:['track','module','exam','msum'].includes(n)?'learn':['stats','saved','help','search'].includes(n)?'me':['codelab','seclab','pwlab','fwlab','ctflab'].includes(n)?'labs':['terms','talk'].includes(n)?'zh':''; }
 function tabLabel(k){ return k==='zh'?`<span class="zhi" aria-hidden="true">中</span>`:ICON[k]; }
 function render(){
   applyLang(); rollDay();
   const app=$('#app'); let tb=$('#app > .tabbar'); [...app.children].forEach(c=>{ if(c!==tb) c.remove(); });
   if(!S.lang){ if(tb) tb.remove(); SCREENS.onboard(app); return; }
-  const full=['lesson','quizrun','examrun','codelab','seclab','ctflab','fwlab','practice','talkscene','game','daily'].includes(route.name);
+  const full=['lesson','quizrun','examrun','codelab','seclab','ctflab','fwlab','practice','talkscene','game','daily','qpractice'].includes(route.name);
   const m=document.createElement('main'); m.className='screen'+(full?' full':''); app.insertBefore(m,tb);
   if(!full) m.insertAdjacentHTML('afterbegin','<div class="glow"></div>');
   (SCREENS[route.name]||SCREENS.home)(m,route.arg); bindTop(m);
