@@ -19,18 +19,21 @@ const appUrl=k=>APP_IDS[k]?'https://apps.apple.com/app/id'+APP_IDS[k]:'';
 }catch(e){} })();
 /* ---------- seasonal sales (Saudi calendar; Chinese New Year only in Hanzi Path) ---------- */
 const SALE_NAMES={ramadan:['🌙','عرض رمضان','Ramadan offer'],founding:['🇸🇦','عرض يوم التأسيس','Founding Day offer'],national:['🇸🇦','عرض اليوم الوطني','National Day offer'],
-  school:['🎒','عرض العودة للدراسة','Back-to-school offer'],white:['🏷️','عرض الجمعة البيضاء','White Friday offer'],cny:['🧧','عرض رأس السنة الصينية','Chinese New Year offer']};
+  school:['🎒','عرض العودة للدراسة','Back-to-school offer'],launch:['🎉','عرض الإطلاق','Launch offer'],white:['🏷️','عرض الجمعة البيضاء','White Friday offer'],cny:['🧧','عرض رأس السنة الصينية','Chinese New Year offer']};
 const ymdNow=()=>{ const d=new Date(); return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); };
-function saleNow(){ const k=ymdNow(); return SALES.find(s=>(s[0]!=='cny'||GAPP==='hp')&&k>=s[1]&&k<=s[2])||null; }
+/* Hanzi Path: a standing yearly offer (regular yearly 421.20 SAR, offer product 337 SAR) instead of seasonal windows;
+   like every sale it only shows when the offer product pro_yearly_sale really exists in the App Store */
+const STANDING_OFFER={hp:'launch'};
+function saleNow(){ if(STANDING_OFFER[GAPP]) return [STANDING_OFFER[GAPP],null,null]; const k=ymdNow(); return SALES.find(s=>(s[0]!=='cny'||GAPP==='hp')&&k>=s[1]&&k<=s[2])||null; }
 /* a sale is shown only when the discounted product really exists (native price loaded) – never a fake "% off" */
-function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'199.99 ر.س':'$53.99'):(isAr()?'252.72 ر.س':'$67.49')):''); return p?{k:s[0],end:s[2],p}:null; }
+function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'337 ر.س':'$89.99'):(isAr()?'252.72 ر.س':'$67.49')):''); return p?{k:s[0],end:s[2],p}:null; }
 const saleSku=sku=>sku==='pro_yearly'&&saleOn()?'pro_yearly_sale':sku;
 const pnum=s=>{ const m=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,(?=\d{3}\b)/g,'').match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):NaN; };
 const pfmt=(like,n)=>String(like).replace(/\d+(?:[.,]\d+)?/,n.toFixed(2));
 function saleOff(){ const s=saleOn(); if(!s) return 0; const a=pnum(price('yearly')), b=pnum(s.p); return a>0&&b>0&&b<a?Math.round((1-b/a)*100):0; }
 function saleBanner(){ const s=saleOn(); if(!s) return ''; const n=SALE_NAMES[s.k]||['🏷️','عرض','Offer'], off=saleOff(), ar=isAr();
-  const end=new Date(+s.end.slice(0,4),+s.end.slice(4,6)-1,+s.end.slice(6,8)).toLocaleDateString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long'});
-  return `<div class="salebar"><span aria-hidden="true">${n[0]}</span><div class="grow"><b>${ar?n[1]:n[2]}${off?` · ${ar?'خصم':''} ${off}%${ar?'':' off'}`:''}</b><div class="sub">${ar?'على الاشتراك السنوي حتى':'on yearly, until'} ${end}</div></div></div>`; }
+  const end=s.end?new Date(+s.end.slice(0,4),+s.end.slice(4,6)-1,+s.end.slice(6,8)).toLocaleDateString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long'}):'';
+  return `<div class="salebar"><span aria-hidden="true">${n[0]}</span><div class="grow"><b>${ar?n[1]:n[2]}${off?` · ${ar?'خصم':''} ${off}%${ar?'':' off'}`:''}</b><div class="sub">${end?`${ar?'على الاشتراك السنوي حتى':'on yearly, until'} ${end}`:(ar?'على الاشتراك السنوي':'on the yearly plan')}</div></div></div>`; }
 /* yearly price label: struck original + sale price during a sale; variant b adds the price per day */
 function yearlyLabel(){ const s=saleOn(), ar=isAr(); let h=s?`<s class="was"><bdi>${price('yearly')}</bdi></s> <bdi>${s.p}</bdi>`:price('yearly');
   if(S.pwv==='b'){ const n=pnum(s?s.p:price('yearly')); if(n>0) h+=`<span class="perday">≈ <bdi>${pfmt(s?s.p:price('yearly'),n/365)}</bdi> ${ar?'يوميًا':'a day'}</span>`; }
