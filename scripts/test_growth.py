@@ -23,7 +23,7 @@ async def main():
             await pg.evaluate("S.pwv='b';S.pro=false;closeSheet&&closeSheet();go('home')"); await pg.wait_for_timeout(1300)
             await pg.evaluate("closeSheet();paywall('module')"); await pg.wait_for_timeout(500)
             sb = await pg.evaluate("(document.querySelector('.salebar')||{}).textContent||''")
-            want = ('Launch offer', 'عرض الإطلاق') if APP == 'hp' else ('White Friday', 'الجمعة البيضاء')   # Hanzi Path: standing offer
+            want = ('Launch offer', 'عرض الإطلاق')   # both apps: standing yearly offer
             if not any(w in sb for w in want): errs.append(f'{L}: no sale banner: {sb!r}')
             if not await pg.locator('.sheet s.was').count(): errs.append(f'{L}: no struck price')
             if not await pg.locator('.sheet .perday').count(): errs.append(f'{L}: variant b per-day missing')
@@ -47,8 +47,7 @@ async def main():
             await pg.add_init_script(CLOCK % '2026,11,10,12,0')
             await pg.goto('file://' + H); await pg.wait_for_timeout(400); await start(pg, L)
             await pg.evaluate("closeSheet();S.pro=false;paywall('module')"); await pg.wait_for_timeout(400)
-            if APP == 'cp' and await pg.locator('.salebar').count(): errs.append(f'{L}: sale banner outside a sale')
-            if APP == 'hp' and not await pg.locator('.salebar').count(): errs.append(f'{L}: standing offer missing')
+            if not await pg.locator('.salebar').count(): errs.append(f'{L}: standing offer missing')
             await pg.close()
         await b.close()
     print('errors', errs)

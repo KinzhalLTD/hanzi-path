@@ -77,7 +77,7 @@ function purchase(sku){ return RN?native('purchase',{sku}):Promise.resolve({ok:t
 const LEGAL={terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacy:'https://cipher-path-kinzhal.web.app/privacy.html',support:'https://cipher-path-kinzhal.web.app/support.html'};
 function openUrl(url){ if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url})); else window.open(url,'_blank','noopener'); }
 function restorePurchases(){ return RN?native('restore',{}):Promise.resolve({ok:false}); }
-const PRICES={ar:{monthly:'46.80 ر.س',yearly:'421.20 ر.س',yearlyPm:'35.10 ر.س',lifetime:'449 ر.س'},en:{monthly:'$12.49',yearly:'$112.49',yearlyPm:'$9.37',lifetime:'$119.99'}};
+const PRICES={ar:{monthly:'46.80 ر.س',yearly:'573.90 ر.س',yearlyPm:'47.83 ر.س',lifetime:'449 ر.س'},en:{monthly:'$12.49',yearly:'$152.99',yearlyPm:'$12.75',lifetime:'$119.99'}};
 const price=k=>(window.__prices&&window.__prices[k])||PRICES[S.lang||'en'][k];
 /* ---------- sound ---------- */
 let AC=null;

@@ -15,8 +15,8 @@ Subscription group `Cipher Path Pro` (display name EN **Cipher Path PRO**, AR **
 | Type | Reference name | Product ID | Price (Saudi Arabia) |
 |---|---|---|---|
 | Auto-renewable, 1 month | Pro Monthly | `space.kinzhal.cipherpath.pro.monthly` | owner's target SAR 46.80 (≈ USD 12.49 base; Apple picks the nearest Saudi point) |
-| Auto-renewable, 1 year | Pro Yearly | `space.kinzhal.cipherpath.pro.yearly` | owner's target SAR 421.20 = 9 × monthly (≈ USD 112.49 base; 1-week free trial, see below) |
-| Non-consumable | Pro Lifetime | `space.kinzhal.cipherpath.pro.lifetime` | SAR 449.99 |
+| Auto-renewable, 1 year | Pro Yearly | `space.kinzhal.cipherpath.pro.yearly` | regular price SAR 573.90 (≈ USD 152.99 base) |
+| Auto-renewable, 1 year | Pro Yearly Offer | `space.kinzhal.cipherpath.pro.yearly.sale` | standing offer SAR 421.20 (≈ USD 112.49 base), same subscription group; this is what the yearly button buys, shown as ~~573.90~~ 421.20 |
 | Consumable | Bits 600 | `space.kinzhal.cipherpath.bits.600` | SAR 7.99 (US $1.99) |
 | Consumable | Bits 1500 | `space.kinzhal.cipherpath.bits.1500` | SAR 14.99 (US $3.99) |
 | Consumable | Bits 3500 | `space.kinzhal.cipherpath.bits.3500` | SAR 29.99 (US $7.99) |
@@ -31,7 +31,6 @@ Localization (name ≤ 30, description ≤ 45 characters):
 |---|---|---|---|---|
 | pro.monthly | PRO Monthly | All modules, labs and exams, no ads | PRO شهري | كل الوحدات والمختبرات والاختبارات بلا إعلانات |
 | pro.yearly | PRO Yearly | Best value: everything unlocked, no ads | PRO سنوي | الأوفر: كل شيء مفتوح وبلا إعلانات |
-| pro.lifetime | PRO Lifetime | Pay once, keep PRO forever | PRO مدى الحياة | ادفع مرة واحدة واحتفظ بـ PRO للأبد |
 
 Review notes for each product: “PRO unlocks all 24 modules, all labs, unlimited practice exams, certificates and all conversations, and removes ads.
 The paywall opens from the PRO chip at the top of every screen, from Me → Get PRO, and from any locked item.”

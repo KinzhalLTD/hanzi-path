@@ -92,7 +92,7 @@ const fxNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u
 let FX_IDX=null;
 function fxIndex(){ if(FX_IDX) return FX_IDX; const I=[]; const add=(ty,o)=>{ o.ty=ty; o.n=fxNorm([o.a,o.e,o.x||''].join(' ')); I.push(o); };
   [['stats','📊','الإحصاءات','Statistics','تقدم سلسلة دقة وقت'],['saved','★','المحفوظات','Saved items','bookmarks favourites مفضلة'],['help','❓','المساعدة والأسئلة الشائعة','Help and FAQ','support contact subscription اشتراك دعم'],['exam','📝','الاختبار التجريبي','Mock exam','امتحان test'],
-   ['certs','🎓','الشهادات','Certificates',''],['careers','🧭','المسارات المهنية','Career paths','وظيفة مقابلة interview job'],['tutor','🐉','المعلّم الذكي','AI tutor','اسأل ask'],['weak','🎯','نقاط الضعف','Weak spots','أخطاء mistakes'],['talk','💬','محادثات العمل','Workplace conversations','صينية chinese'],
+   ['certs','🎓','الشهادات','Certificates',''],['careers','🧭','المسارات المهنية','Career paths','وظيفة مقابلة interview job'],['weak','🎯','نقاط الضعف','Weak spots','أخطاء mistakes'],['talk','💬','محادثات العمل','Workplace conversations','صينية chinese'],
    ['me','⚙️','الإعدادات','Settings','لغة سمة صوت تذكير حجم النص language theme sound reminder text size music'],['festivals','🏮','التقويم الصيني','Chinese calendar','festival عيد']].forEach(([r,ic,a,e,x])=>{ if(SCREENS[r]) add('app',{ic,a,e,x,run:()=>go(r)}); });
   MODS.forEach(x=>{ add('mod',{ic:x.ic,a:x.ar,e:x.en,x:x.zh+' '+x.py+' '+x.sa+' '+x.se,sa:x.sa,se:x.se,lock:()=>!modFree(x),run:()=>go('module',x.k)});
     x.L.forEach((l,i)=>add('les',{ic:x.ic,a:l.ta,e:l.te,x:l.a+' '+l.e+' '+(l.x||[]).map(d=>d.a+' '+d.e).join(' '),sa:x.ar+' · '+(i+1),se:x.en+' · '+(i+1),lock:()=>!modFree(x),run:()=>go('lesson',{k:x.k,i})})); });

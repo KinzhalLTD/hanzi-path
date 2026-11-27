@@ -8,7 +8,6 @@ Nothing is designed to trick or pressure: every ad except the capped interstitia
 |---|---|---|---|
 | PRO yearly, **7-day free trial** (Apple intro offer, shown only when Apple says the learner is eligible) | `space.kinzhal.cipherpath.pro.yearly` | $47.99 / SAR 179.99 | Paywall (preselected) |
 | PRO monthly | `…pro.monthly` | $7.99 / SAR 29.99 | Paywall |
-| PRO lifetime | `…pro.lifetime` | $119.99 / SAR 449.99 | Paywall |
 | Bit packs (consumable) | `…bits.600 / .1500 / .3500` | $1.99 / $3.99 / $7.99 (SAR 7.99 / 14.99 / 29.99) | Shop |
 | Rewarded ads (opt-in, max 5 a day) | AdMob rewarded | – | Revive in a fight, double bits after a module, extra exam, +25 bits in the shop |
 | Interstitial ads | AdMob interstitial | – | Only at break points (end of a module, lab, game or exam); every second break point, max 6 a day, never for PRO |
@@ -52,7 +51,7 @@ Learning: `quiz`, `gate_start`, `gate_pass`, `streak_day`, `music {level}`.
 | Install → trial start | 6% |
 | Trial → paid yearly | 40% → 240 yearly subscribers |
 | Install → monthly | 0.8% → 80 (average 3 paid months) |
-| Install → lifetime | 0.2% → 20 |
+| Install → lifetime | (lifetime plan removed Nov 2026) |
 | Install → bit pack | 1% → 100 × $3 average |
 | Average daily active free users | 1,500 |
 | Ads per free DAU per day | 1.5 interstitial + 0.8 rewarded |
@@ -62,7 +61,7 @@ Learning: `quiz`, `gate_start`, `gate_pass`, `streak_day`, `music {level}`.
 |---|---|
 | Yearly: 240 × $47.99 | 11,518 |
 | Monthly: 80 × $7.99 × 3 | 1,918 |
-| Lifetime: 20 × $119.99 | 2,400 |
+| Lifetime: removed (Nov 2026) | 0 |
 | Bit packs: 100 × $3 | 300 |
 | **In-app purchases** | **16,136** |
 | Apple commission at 15% (App Store Small Business Program, under $1M a year) | −2,420 |
@@ -87,4 +86,4 @@ Running costs are small next to this. Firebase Auth and Firestore fit the free t
 - PRO comes only from the App Store entitlement (RevenueCat `pro`), never from synced data or from the web app.
 - Trial text appears only when Apple reports eligibility (`checkTrialOrIntroductoryPriceEligibility`). The price after the trial is always shown under the button.
 - Ads are never shown to PRO users, never in the middle of a lesson or question, and at most 6 interstitials and 5 rewarded ads a day.
-- App Store products to create: see `docs/IN_APP_PURCHASES.md` (subscriptions, lifetime and the three bit packs).
+- App Store products to create: see `docs/IN_APP_PURCHASES.md` (subscriptions and the three bit packs; no lifetime plan).
