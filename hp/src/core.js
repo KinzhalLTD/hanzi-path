@@ -154,7 +154,7 @@ function bindTop(m){ fitTop(); $$('[data-act="shop"]',m).forEach(b=>b.onclick=sh
   $$('[data-act="theme"]',m).forEach(b=>b.onclick=()=>{ SFX.tap(); toggleTheme(); if(route.name==='me') render(); });
   $$('[data-act="streak"]',m).forEach(b=>b.onclick=checkinSheet); }
 /* which tab owns a route (the tab bar stays mounted between screens; only its highlight changes) */
-function tabOf(n){ return TABS.some(x=>x[0]===n)?n:['level','review','writehub','code','codeunit','talk','grammar','gpoint'].includes(n)?'home':['word','builder','sectors','sector','accents'].includes(n)?'dict':['section','recipe'].includes(n)?'culture':''; }
+function tabOf(n){ return TABS.some(x=>x[0]===n)?n:['level','review','writehub','code','codeunit','talk','grammar','gpoint'].includes(n)?'home':['word','builder','sectors','sector','accents'].includes(n)?'dict':['section','recipe'].includes(n)?'culture':['stats','saved','help','search'].includes(n)?'me':''; }
 function render(){
   applyLang(); rollDay();
   const app=$('#app'); let tb=$('#app > .tabbar'); [...app.children].forEach(c=>{ if(c!==tb) c.remove(); });

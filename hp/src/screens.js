@@ -79,9 +79,12 @@ SCREENS.level=(m,L)=>{
 // sector/code/review sets: practise only the given words; HSK lessons also add sentences and weak older words (learn.js)
 function makeQuestions(words,pool,opts){ return lessonPlan(words,pool,opts||{review:true}); }
 function runQuiz(m,{intro,questions,onDone,back,gate}){
-  let i=0,correct=0,streak=0,best=0,introI=0,sel=null,answered=false,qStart=0,fast=0; const m0={}; const orig=questions.length; let firstOK=0; const steps=intro?intro.length:0, total=()=>steps+questions.length, t0=Date.now();
-  const head=()=>`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">✕</button><div class="bar grow"><i style="width:${((introI+i)/total()*100).toFixed(1)}%"></i></div>${streak>=3?`<span class="chip">🔥 ${streak}</span>`:''}</div>`;
-  const bindX=()=>{ $('#qx',m).onclick=()=>{ $$('.feedback').forEach(f=>f.remove()); back(); }; };
+  let i=0,correct=0,streak=0,best=0,introI=0,sel=null,answered=false,qStart=0,fast=0; const m0={}, log=[]; const curW=()=>introI<steps?intro[introI]:(questions[i]||{}).w; const orig=questions.length; let firstOK=0; const steps=intro?intro.length:0, total=()=>steps+questions.length, t0=Date.now();
+  const head=()=>`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">✕</button><div class="bar grow"><i style="width:${((introI+i)/total()*100).toFixed(1)}%"></i></div>${streak>=3?`<span class="chip">🔥 ${streak}</span>`:''}${quizHeadBtns(curW())}</div>`;
+  const quit=()=>{ $$('.feedback').forEach(f=>f.remove()); back(); };
+  const skip=()=>{ if(answered||gate||introI<steps||i>=questions.length-1) return; const q=questions.splice(i,1)[0]; q._sk=1; questions.push(q); SFX.tap(); ask(); };
+  const bindX=()=>{ $('#qx',m).onclick=()=>{ (introI+i)>0?quizLeave(quit,introI+i,total()):quit(); };
+    const inQ=introI>=steps, q=inQ?questions[i]:null; quizToolsBind(m,{w:curW(),q,gate,quit,skip:q&&!gate&&!q._sk&&i<questions.length-1?skip:null,locked:()=>answered}); };
   const wcls=w=>{const n=[...w.h].length; return n>=4?'w4':n===3?'w3':n===2?'w2':'';};
   function card(){ const w=intro[introI];
     m.innerHTML=`${head()}<div class="eyebrow" style="text-align:center">✦ ${t('newWord')}</div>
@@ -89,8 +92,8 @@ function runQuiz(m,{intro,questions,onDone,back,gate}){
      <div class="prompt"><div class="row" style="gap:14px"><span class="py" style="font-size:26px">${esc(w.p)}</span><button class="speak" id="sp">🔊</button><button class="speak" id="mic">🎤</button></div>
        <div class="meaning">${mean(w,3)}</div>${extrasHTML(w)}</div>
      ${w.ex?`<div class="paper excard col" style="gap:4px;padding:16px"><div class="sub">${t('example')} · ${t('tapWords')}</div>${analyseHTML2(w.ex.zh,w.ex.py)}<div>${esc(isAr()?w.ex.ar:(w.ex.en||''))}</div></div>`:''}
-     <div class="grow"></div><button class="btn block" id="go">${t('got')}</button>`;
-    speak(w.h); $('#sp',m).onclick=()=>speak(w.h); $('#mic',m).onclick=()=>pronCheck(w.h); bindTokens(m); bindExtras(m,w); $('#go',m).onclick=()=>{SFX.tap(); introI++; introI<steps?card():ask();}; bindX(); }
+     <div class="grow"></div><button class="btn block" id="go">${t('got')}</button>${introNav(introI,steps)}`;
+    if(S.autoSay!==false) speak(w.h); const ip=$('#ipv',m), is=$('#isk',m); if(ip) ip.onclick=()=>{ SFX.tap(); introI--; card(); }; if(is) is.onclick=()=>{ SFX.tap(); introI=steps; ask(); }; $('#sp',m).onclick=()=>speak(w.h); $('#mic',m).onclick=()=>pronCheck(w.h); bindTokens(m); bindExtras(m,w); $('#go',m).onclick=()=>{SFX.tap(); introI++; introI<steps?card():ask();}; bindX(); }
   function pairs(q){ let pickL=null, left=4;
     const L=shuffle(q.ws), R=shuffle(q.ws);
     m.innerHTML=`${head()}<div class="prompt rise" style="padding-top:8px"><div class="row" style="gap:10px;justify-content:center">${bao('think',54)}<div class="sub" style="max-width:220px;text-align:start">${t('pairsHelp')}</div></div></div>
@@ -126,11 +129,11 @@ function runQuiz(m,{intro,questions,onDone,back,gate}){
   function verdict(ok,w,q,extra=''){ answered=true; const quick=ok&&Date.now()-qStart<(['build','slisten','pinyin'].includes(q.k)?15000:6000); if(quick) fast++;
       if(ok&&i<orig) firstOK++;
       if(ok){ correct++; streak++; best=Math.max(best,streak); SFX.ok(); haptic('success'); if(streak%5===0) confetti(40); } else { streak=0; SFX.bad(); haptic('error'); if(!gate) questions.push({...q,opts:q.opts?shuffle(q.opts):q.opts,tiles:q.tiles?shuffle(q.tiles):q.tiles}); }
-      if(!(w.id in m0)) m0[w.id]=mastery(w.id); srsMark(w.id,ok); save();
+      if(!(w.id in m0)) m0[w.id]=mastery(w.id); srsMark(w.id,ok); log.push({w,k:q.k,ok}); fxAcc(q.k,ok); save();
       const f=document.createElement('div'); f.className='feedback rise '+(ok?'good':'bad');
       const mood=ok?(streak>=5?'cool':quick?'wow':'happy'):'oops', line=ok?(streak>=3&&streak%3===0?quip('streak'):quip('ok')):quip('bad');
       f.innerHTML=`<div>${extra}<div class="row" style="gap:12px;align-items:center"><div class="bao-hop">${bao(mood,58)}</div><div class="grow"><h3 style="color:${ok?'var(--p-7be3b0)':'var(--p-ff9a8f)'}">${ok?t('correct')+(streak>=3?` 🔥${streak}`:'')+(quick?' ⚡':''):t('wrong')}</h3><div class="bubble">${esc(line)}</div></div></div>${ok||extra?'':`<div class="row"><span class="han" style="font-size:26px">${esc(w.h)}</span><span class="py">${esc(w.p)}</span><span class="grow">${mean(w)}</span></div>${storyOf(w.h)?`<div class="sub" style="color:var(--ivory)">😄 ${esc(isAr()?storyOf(w.h)[2]:storyOf(w.h)[1])}</div>`:''}${extrasHTML(w)}`}<button class="btn block ${ok?'jade':'red'}" id="nx">${t('next')}</button></div>`;
-      document.body.appendChild(f); bindExtras(f,w); $('#ck',m).hidden=true; addReport(f,'w'+w.id+':'+q.k);
+      document.body.appendChild(f); bindExtras(f,w); $('#ck',m).hidden=true; addReport(f,'w'+w.id+':'+q.k); fxFeedback(f,w);
       if(!ok&&!gate){ f.firstElementChild.insertAdjacentHTML('beforeend',`<button class="tutwhy" id="tw">🥟 ${isAr()?'اسأل باو: لماذا؟':'Ask Bao why'}</button>`);
         $('#tw',f).onclick=()=>{ const st=x=>String(x||'').replace(/<[^>]+>/g,''); const ch=(($('.opt.wrong',m)||{}).textContent||'').trim();
           tutorExplain({question:`${q.k} · ${w.h}`,options:(q.opts||[]).map(o=>typeof o==='string'?o:st(o.h||'')),right:`${w.h} (${w.p}) = ${st(mean(w))}`,chosen:ch,why:''}); }; }
@@ -143,7 +146,7 @@ function runQuiz(m,{intro,questions,onDone,back,gate}){
       ${r.pass?`<div class="row" style="justify-content:center;font:800 22px Inter;gap:14px"><span>✦ +40</span><span>${coinHTML} +${c}</span></div>`:''}
       ${r.pass?`<div class="paper" style="padding:14px;text-align:start"><div class="sub" style="font-weight:700">💡 ${t('didYouKnow')}</div><div>${esc(placeFact(p))}</div></div>`:''}
       <button class="btn block" id="dn">${t('next')}</button></div>`;
-    $('#dn',m).onclick=async()=>{ await interstitial(); go('level',gate.L); }; }
+    quizReview(m,log); $('#dn',m).onclick=async()=>{ await interstitial(); go('level',gate.L); }; }
   function finish(){ if(gate) return gateFinish(); const n0=questions.length-(questions.length-i); const acc=Math.round(correct/questions.length*100); const xp=10+correct*2+fast+(acc===100?10:0); addXP(xp); const c=addCoins(acc===100?15:10);
     const ups=Object.keys(m0).map(Number).filter(id=>mastery(id)>m0[id]).map(id=>byId[id]).filter(Boolean);
     const secs=Math.round((Date.now()-t0)/1000); SFX.win(); confetti(acc===100?110:60);
@@ -152,7 +155,7 @@ function runQuiz(m,{intro,questions,onDone,back,gate}){
       <div class="row" style="justify-content:center;font:800 22px Inter">${coinHTML} +${c}</div>
       ${ups.length?`<div class="card col lvlups" style="gap:8px;text-align:start"><div class="eyebrow">⬆ ${t('lvlUp')} · <span class="num">${ups.length}</span></div>${ups.slice(0,6).map(w=>`<div class="row" style="gap:10px"><span class="han" style="font-size:22px;min-width:52px">${esc(w.h)}</span><span class="py grow">${esc(w.p)}</span>${crownsHTML(mastery(w.id))}<span class="sub" style="min-width:64px;text-align:end">${t('masteryN')[mastery(w.id)]}</span></div>`).join('')}</div>`:''}
       ${factCardHTML(whyFact())}<button class="btn block" id="dn">${t('next')}</button></div>`;
-    bindFact(m); $('#dn',m).onclick=async()=>{ onDone&&onDone(); await interstitial(); render(); };
+    bindFact(m); quizReview(m,log); $('#dn',m).onclick=async()=>{ onDone&&onDone(); await interstitial(); render(); };
   }
   steps?card():ask();
 }
@@ -163,28 +166,28 @@ SCREENS.review=m=>{
   const due=dueIds().map(id=>byId[id]).filter(Boolean);
   m.insertAdjacentHTML('beforeend',`${topbar()}<div class="row"><h1 class="grow">${t('review')}</h1><span class="brush" style="font-size:36px;color:var(--red2)">复习</span></div>`);
   if(!due.length){ m.insertAdjacentHTML('beforeend',`<div class="paper col" style="align-items:center;text-align:center"><div class="brush" style="font-size:64px;color:var(--red)">静</div><p style="margin:0">${isAr()?'لا توجد كلمات للمراجعة الآن. تعلّم دروسًا جديدة وستظهر هنا في الوقت المناسب.':'Nothing to review right now. Learn new lessons and words will return here at the right time.'}</p><button class="btn" id="h">${t('cont')}</button></div>`); $('#h',m).onclick=()=>go('home'); return; }
-  const set=due.slice(0,S.pro?20:10); const pool=learnedIds().map(id=>byId[id]).filter(Boolean);
+  const set=due.slice(0,fxRevN()); const pool=learnedIds().map(id=>byId[id]).filter(Boolean);
   m.insertAdjacentHTML('beforeend',`<div class="paper col"><div class="stamp">复</div><h2><span class="num">${due.length}</span> ${t('due')}</h2><div class="han" style="font-size:28px;text-align:start">${set.slice(0,8).map(w=>esc(w.h)).join(' ')}</div><button class="btn block" id="go">${t('reviewGo')}</button></div>`);
   $('#go',m).onclick=()=>{ route={name:'lesson'}; render(); const mm=$('main'); runQuiz(mm,{questions:makeQuestions(set,pool.length>=6?pool:W.slice(0,60)),back:()=>go('review'),onDone:()=>{ track('review_complete'); S.lessonsToday++;save();route={name:'home'};}}); };
 };
 /* ---------- dictionary ---------- */
-SCREENS.dict=m=>{ let lv=0;
+SCREENS.dict=(m,a)=>{ let lv=(a&&a.l)||0, stf=(a&&a.st)||'all', so='def';
   m.insertAdjacentHTML('beforeend',`${topbar()}<div class="row"><h1 class="grow">${t('dict')}</h1><span class="brush" style="font-size:36px;color:var(--gold)">词典</span></div>
    ${photo('dict',96)}
    <div class="row" style="gap:8px"><button class="btn ghost sm grow" id="dbk">⭐ ${t('wordbook')} · <span class="num">${Object.keys(S.book||{}).length}</span></button><button class="btn ghost sm grow" id="dbl">🧩 ${t('builder')}</button><button class="btn ghost sm grow" id="dsec">🏭 ${t('secTitle')}</button></div>
    <input class="search" id="q" type="search" placeholder="${t('search')}" autocomplete="off">
-   <div class="seg" id="seg">${[0,1,2,3,4,5,6,9].map(L=>`<button data-l="${L}" aria-pressed="${L===0}">${L===9?'💻 IT':L?'HSK '+L:t('all')}</button>`).join('')}</div>
-   <div id="det"></div><div class="sub" id="cnt"></div><ul class="list" id="dl"></ul>${S.pro?'':`<div class="banner">${t('ad').toUpperCase()} · BANNER</div>`}`);
+   <div class="seg" id="seg">${[0,1,2,3,4,5,6,9].map(L=>`<button data-l="${L}" aria-pressed="${L===lv}">${L===9?'💻 IT':L?'HSK '+L:t('all')}</button>`).join('')}</div>
+   ${dictFilters(stf)}<div id="det"></div><div class="sub" id="cnt"></div><ul class="list" id="dl"></ul>${S.pro?'':`<div class="banner">${t('ad').toUpperCase()} · BANNER</div>`}`);
   const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'u').toLowerCase().replace(/[\s'·\-]/g,'');
   const arN=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
   const DW=W.concat(CODE_UNITS.flatMap(u=>u._w),SECTORS.flatMap(s=>s._w).filter(w=>w.sector)); DW.forEach(w=>{ if(w._s===undefined){ w._s=strip(w.p); w._a=w.ar?arN(w.ar.join(' ')):''; w._e=(w.en||[]).join(' ').toLowerCase(); } });
   function draw(){ const raw=$('#q',m).value.trim(), q=strip(raw), qa=arN(raw), ql=raw.toLowerCase();
-    let r=DW.filter(w=>!lv||(lv===9?w.code:w.l===lv));
+    let r=DW.filter(w=>(!lv||(lv===9?w.code:w.l===lv))&&wordStatus(w,stf));
     if(raw){ r=r.filter(w=>w.h.includes(raw)||w.t.includes(raw)||(q&&w._s.startsWith(q))||(qa&&w._a.includes(qa))||(ql.length>1&&w._e.includes(ql)));
-      r.sort((a,b)=>(b.h===raw)-(a.h===raw)||(b._s===q)-(a._s===q)||a.h.length-b.h.length||a.l-b.l); }
+      r.sort((a,b)=>(b.h===raw)-(a.h===raw)||(b._s===q)-(a._s===q)||a.h.length-b.h.length||a.l-b.l); } else r=wordSort(r,so);
     $('#cnt',m).innerHTML=`<span class="num">${fmt(r.length)}</span> ${t('words')}`;
     $('#dl',m).innerHTML=r.slice(0,80).map(w=>`<li data-id="${w.id}"><span class="han">${esc(w.h)}</span><span class="py">${esc(w.p)}</span><span class="lv">${w.code?'IT':w.sector?(SECTORS.find(s=>s.k===w.sector)||{}).icon||'业':'HSK'+w.l}</span><span style="min-width:0;font-size:14px">${mean(w)}</span></li>`).join(''); }
-  $('#q',m).oninput=draw; $('#dbk',m).onclick=()=>go('builder',{mode:'book'}); $('#dbl',m).onclick=()=>go('builder'); $('#dsec',m).onclick=()=>go('sectors');
+  $('#q',m).oninput=draw; dictFiltersBind(m,(f,o)=>{ stf=f; so=o; draw(); }); $('#dbk',m).onclick=()=>go('builder',{mode:'book'}); $('#dbl',m).onclick=()=>go('builder'); $('#dsec',m).onclick=()=>go('sectors');
   $$('#seg button',m).forEach(b=>b.onclick=()=>{lv=+b.dataset.l; $$('#seg button',m).forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();});
   $('#dl',m).onclick=e=>{ const li=e.target.closest('li'); if(!li) return; SFX.tap(); S._wback={name:'dict'}; go('word',+li.dataset.id); };
   draw();

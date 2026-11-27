@@ -74,7 +74,7 @@ SCREENS.word=(m,id)=>{ const w=byId[id]; if(!w) return go('dict'); track('word_v
   $('#bk',m).onclick=()=>history.length&&S._wback?go(S._wback.name,S._wback.arg):go('dict');
   $('#sp',m).onclick=()=>speak(w.h); $('#mic',m).onclick=()=>pronCheck(w.h); const wrb=$('#wr',m); if(wrb) wrb.onclick=()=>go('write',{chars:[...new Set([...w.h])].filter(canWrite),title:w.h});
   $('#bm',m).onclick=e=>{ toggleBook(w.id); e.currentTarget.textContent=inBook(w.id)?'★':'☆'; e.currentTarget.style.color=inBook(w.id)?'var(--gold2)':'inherit'; toast(inBook(w.id)?t('saved'):t('removed')); };
-  speak(w.h); body(); bindExtras(m,w); };
+  if(S.autoSay!==false) speak(w.h); body(); bindExtras(m,w); };
 /* --- word builder (生词本 + study modes) --- */
 const RAD_TOP=(()=>{ const n={}; W.forEach(w=>[...w.h].forEach(c=>{ const d=CH.c[c]; if(d&&CH.m[d[0]]&&CH.m[d[0]][1]) (n[d[0]]=n[d[0]]||new Set()).add(w.id); })); return Object.entries(n).map(([r,s])=>[r,[...s]]).sort((a,b)=>b[1].length-a[1].length).slice(0,40); })();
 function builderWords(mode,arg){ const lv=curLevel();
