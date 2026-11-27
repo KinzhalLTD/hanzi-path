@@ -186,7 +186,7 @@ SCREENS.dict=(m,a)=>{ let lv=(a&&a.l)||0, stf=(a&&a.st)||'all', so='def';
     if(raw){ r=r.filter(w=>w.h.includes(raw)||w.t.includes(raw)||(q&&w._s.startsWith(q))||(qa&&w._a.includes(qa))||(ql.length>1&&w._e.includes(ql)));
       r.sort((a,b)=>(b.h===raw)-(a.h===raw)||(b._s===q)-(a._s===q)||a.h.length-b.h.length||a.l-b.l); } else r=wordSort(r,so);
     $('#cnt',m).innerHTML=`<span class="num">${fmt(r.length)}</span> ${t('words')}`;
-    $('#dl',m).innerHTML=r.slice(0,80).map(w=>`<li data-id="${w.id}"><span class="han">${esc(w.h)}</span><span class="py">${esc(w.p)}</span><span class="lv">${w.code?'IT':w.sector?(SECTORS.find(s=>s.k===w.sector)||{}).icon||'业':'HSK'+w.l}</span><span style="min-width:0;font-size:14px">${mean(w)}</span></li>`).join(''); }
+    $('#dl',m).innerHTML=r.slice(0,80).map(w=>`<li data-id="${w.id}"><span class="han">${esc(w.h)}</span><span class="py">${esc(w.p)}</span><span class="lv">${w.code?'IT':w.sector?(SECTORS.find(s=>s.k===w.sector)||{}).icon||'业':lvTag(w)}</span><span style="min-width:0;font-size:14px">${mean(w)}</span></li>`).join(''); }
   $('#q',m).oninput=draw; dictFiltersBind(m,(f,o)=>{ stf=f; so=o; draw(); }); $('#dbk',m).onclick=()=>go('builder',{mode:'book'}); $('#dbl',m).onclick=()=>go('builder'); $('#dsec',m).onclick=()=>go('sectors');
   $$('#seg button',m).forEach(b=>b.onclick=()=>{lv=+b.dataset.l; $$('#seg button',m).forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();});
   $('#dl',m).onclick=e=>{ const li=e.target.closest('li'); if(!li) return; SFX.tap(); S._wback={name:'dict'}; go('word',+li.dataset.id); };

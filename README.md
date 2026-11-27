@@ -1,6 +1,6 @@
 # Hanzi Path 汉字之路
 
-Chinese for Arabic and English speakers: all of HSK 1–6 (4,995 words), each with an Arabic meaning,
+Chinese for Arabic and English speakers: all of HSK 1–6 exactly as the official lists (5,001 entries: 150 · 151 · 300 · 600 · 1,300 · 2,500), each with an Arabic meaning,
 corrected pinyin and a four-language example sentence, plus culture, legends, writing practice, traditional
 games, a Chinese-for-programmers path, 9 industry vocabularies (979 terms), Chinese dialects and an adaptive soundtrack.
 

@@ -2,6 +2,7 @@
 
 - Source lives in `hp/src/*.js`; never edit `hp/dist/` by hand. Build with `bash scripts/build.sh` (must print "build OK").
 - Module order and placeholders (`__SAMPLES__`, `__PHOTOS__`, `__CHARS__`, `__STROKES__`, `__SECEXT__`, `__KL__`, `__TANGRAMS__`) are defined in `scripts/build_hp.py`.
+- HSK levels follow the official HSK 2.0 (2012) lists exactly: `content/hsk_official.tsv` (level|hanzi|traditional|pinyin, 5,001 entries = 150/151/300/600/1300/2500) sets every word's level in `merge_hsk.py`; words outside the lists stay as extra vocabulary with level 0 (`lvTag`, not taught in units). Official words that had no content are in `content/hsk_official_{a,b,c}.tsv` (8 fields); the 6 words listed at two levels (长 zhǎng, 得 děi, 等 etc., 过 guo, 还 huán, 喂 feed) are own entries from `content/hsk_senses.tsv` (level first). Check new lines with `python3 -I scripts/check_official.py "$PWD" <cedict_base.json>` (errors 0). Word ids are stable via `content/word_ids.json` (never edit or renumber). `unitsOf` folds a last unit under 5 words into the previous one.
 - Content: HSK TSV formats are 8 fields `hanzi|pinyin|arabic|english|ex zh|ex pinyin|ex ar|ex en` or 7 fields (no English gloss). After editing, run `bash scripts/merge_all.sh` then build.
 - Validate pinyin against CC-CEDICT with `scripts/check_content.py` before merging. Polyphonic characters need hand-checked readings.
 - Bilingual UI: every string needs Arabic and English (`hp/src/i18n.js` or inline `isAr()?…:…`). Check RTL layout.

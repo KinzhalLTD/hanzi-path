@@ -8,6 +8,7 @@
 | Make Me a Hanzi dictionary | LGPL | Character decomposition/etymology in `out/chars.json` |
 | CC-CEDICT | CC BY-SA 4.0 | Pinyin/readings validation and dictionary glosses |
 | complete-hsk-vocabulary | MIT | HSK word list (`sources/`) |
+| hskhsk.com word lists (Alan Davies) | MIT | Official HSK 2.0 (2012) level lists (`content/hsk_official.tsv`) |
 | Photos | Created by the owner in Canva | `art/photos.json`, `art/sectors/` |
 | Melodies 茉莉花, 送别, 新年好, 两只老虎 | Public domain | Soundtrack; all other pieces are original |
 

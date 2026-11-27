@@ -1,0 +1,9 @@
+# Words the official HSK 2.0 (2012) list gives twice, at a second level with another reading or use.
+# Each becomes its own entry at that level. Format (9 fields):
+# level|hanzi|pinyin|arabic (;)|english (;)|example zh|example pinyin|example arabic|example english
+3|长|zhǎng|ينمو؛ يكبر؛ رئيس|to grow; chief|孩子长得真快。|Háizi zhǎng de zhēn kuài.|ينمو الأطفال بسرعة حقًّا.|Children really grow fast.
+4|得|děi|يجب؛ لا بدّ أن|must; to have to|太晚了，我得走了。|Tài wǎn le, wǒ děi zǒu le.|تأخّر الوقت، يجب أن أذهب.|It's late, I have to go.
+4|等|děng|إلخ؛ وغير ذلك|etc.; and so on|我买了苹果、香蕉等水果。|Wǒ mǎile píngguǒ, xiāngjiāo děng shuǐguǒ.|اشتريت فواكه كالتفاح والموز وغيرهما.|I bought apples, bananas and other fruit.
+3|过|guo|(أداة بعد الفعل تدلّ على تجربة سابقة)|(after a verb: have done before)|我去过北京两次。|Wǒ qùguo Běijīng liǎng cì.|زرت بكين مرّتين.|I have been to Beijing twice.
+3|还|huán|يُعيد؛ يردّ (شيئًا)|to give back; to return|明天我把书还给你。|Míngtiān wǒ bǎ shū huán gěi nǐ.|سأعيد إليك الكتاب غدًا.|I'll give you back the book tomorrow.
+6|喂|wèi|يُطعم|to feed|她每天早上喂猫。|Tā měitiān zǎoshang wèi māo.|تطعم القطّة كل صباح.|She feeds the cat every morning.

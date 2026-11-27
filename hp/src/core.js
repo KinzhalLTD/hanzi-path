@@ -26,7 +26,11 @@ function applyLang(){ try{applyHanFont();}catch(e){} document.documentElement.la
 const byLevel={}; W.forEach(w=>{(byLevel[w.l]=byLevel[w.l]||[]).push(w);});
 const byId={}; W.forEach(w=>byId[w.id]=w);
 const UNIT=10, FREE_SAMPLE_UNITS=2;
-const unitsOf=l=>{const a=byLevel[l]||[],u=[];for(let i=0;i<a.length;i+=UNIT)u.push(a.slice(i,i+UNIT));return u;};
+const unitsOf=l=>{const a=byLevel[l]||[],u=[];for(let i=0;i<a.length;i+=UNIT)u.push(a.slice(i,i+UNIT));
+  if(u.length>1&&u[u.length-1].length<5) u[u.length-2]=u[u.length-2].concat(u.pop());   // never a tiny last unit (HSK 2 has 151 words)
+  return u;};
+const HSK_N=W.filter(w=>w.l>0).length;   // words in the official HSK 1–6 lists (others are extra vocabulary, level 0)
+const lvTag=w=>w.l>0?'HSK'+w.l:(isAr()?'إضافية':'extra');
 const unitFree=(l,i)=>S.pro||l===1||i<FREE_SAMPLE_UNITS;
 const meaningList=w=>isAr()?(w.ar||w.en||[]):(w.en&&w.en.length?w.en:(w.ar||[]));
 const meaning=(w,n=2)=>meaningList(w).slice(0,n).join(isAr()?'، ':'; ');
