@@ -3305,7 +3305,7 @@ function termSort(list,s){ if(s==='def') return list; const l=list.slice(), n=x=
   if(s==='py') l.sort((a,b)=>n(a.p).localeCompare(n(b.p))); if(s==='mean') l.sort((a,b)=>mean(a).localeCompare(mean(b),FX()?'ar':'en')); if(s==='len') l.sort((a,b)=>[...a.h].length-[...b.h].length); return l; }
 
 /* ---------- global search ---------- */
-const fxNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٕـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ');
+const fxNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ');
 let FX_IDX=null;
 function fxIndex(){ if(FX_IDX) return FX_IDX; const I=[]; const add=(ty,o)=>{ o.ty=ty; o.n=fxNorm([o.a,o.e,o.x||''].join(' ')); I.push(o); };
   [['stats','📊','الإحصاءات','Statistics','تقدم سلسلة دقة وقت'],['saved','★','المحفوظات','Saved items','bookmarks favourites مفضلة'],['help','❓','المساعدة والأسئلة الشائعة','Help and FAQ','support contact subscription اشتراك دعم'],['exam','📝','الاختبار التجريبي','Mock exam','امتحان test'],
