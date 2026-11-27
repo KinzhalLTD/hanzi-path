@@ -14,8 +14,8 @@ Subscription group `Cipher Path Pro` (display name EN **Cipher Path PRO**, AR **
 
 | Type | Reference name | Product ID | Price (Saudi Arabia) |
 |---|---|---|---|
-| Auto-renewable, 1 month | Pro Monthly | `space.kinzhal.cipherpath.pro.monthly` | SAR 29.99 |
-| Auto-renewable, 1 year | Pro Yearly | `space.kinzhal.cipherpath.pro.yearly` | SAR 179.99 (1-week free trial, see below) |
+| Auto-renewable, 1 month | Pro Monthly | `space.kinzhal.cipherpath.pro.monthly` | owner's target SAR 46.80 (≈ USD 12.49 base; Apple picks the nearest Saudi point) |
+| Auto-renewable, 1 year | Pro Yearly | `space.kinzhal.cipherpath.pro.yearly` | owner's target SAR 421.20 = 9 × monthly (≈ USD 112.49 base; 1-week free trial, see below) |
 | Non-consumable | Pro Lifetime | `space.kinzhal.cipherpath.pro.lifetime` | SAR 449.99 |
 | Consumable | Bits 600 | `space.kinzhal.cipherpath.bits.600` | SAR 7.99 (US $1.99) |
 | Consumable | Bits 1500 | `space.kinzhal.cipherpath.bits.1500` | SAR 14.99 (US $3.99) |

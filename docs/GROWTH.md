@@ -30,10 +30,10 @@ White Friday (Wed before Black Friday → Cyber Monday), and Chinese New Year (H
 During a window the paywall shows a banner with the real discount and the yearly plan buys `pro_yearly_sale` instead of
 `pro_yearly` – **only if that product exists** (its price arrived from the App Store). No product → no banner (no fake "% off").
 App Store Connect → the app → Subscriptions → the PRO group → add subscription
-`space.kinzhal.hanzipath.pro.yearly.sale` / `space.kinzhal.cipherpath.pro.yearly.sale`, 1 year, suggested 107.99 SAR
-(40 % off 179.99), no free trial; in RevenueCat attach it to entitlement `pro`.
+`space.kinzhal.hanzipath.pro.yearly.sale` / `space.kinzhal.cipherpath.pro.yearly.sale`, 1 year, suggested 40 % off the yearly price: Hanzi Path ≈199.99 SAR (of 337), Cipher Path ≈252.72 SAR
+(of 421.20), no free trial; in RevenueCat attach it to entitlement `pro`.
 
-Suggested SAR price points: monthly 29.99, yearly 179.99 (7-day trial), lifetime 449, yearly sale 107.99, Kinzhal Pass 239.99/yr.
+Suggested SAR price points: monthly ≈37.45 (USD 9.99 base), yearly ≈337 = 9 months (7-day trial), yearly sale ≈199.99 (Hanzi) / ≈252.72 (Cipher), Kinzhal Pass 239.99/yr.
 
 ## 4. Kinzhal Pass – one subscription, both apps (owner step: RevenueCat + 2 products)
 1. Put both apps in **one** RevenueCat project (add the second app to the first app's project).
