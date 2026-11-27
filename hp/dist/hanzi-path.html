@@ -939,8 +939,8 @@ const LEGAL={terms:'https://www.apple.com/legal/internet-services/itunes/dev/std
 function openUrl(url){ if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url})); else window.open(url,'_blank','noopener'); }
 function restorePurchases(){ return RN?native('restore',{}):Promise.resolve({ok:false}); }
 /* prices: the native app replaces these with localized App Store prices */
-const PRICES={ar:{monthly:'37.45 ر.س',yearly:'179.99 ر.س',yearlyPm:'15 ر.س',lifetime:'449 ر.س',c1:'9.99 ر.س',c2:'19.99 ر.س',c3:'39.99 ر.س'},
-  en:{monthly:'$9.99',yearly:'$47.99',yearlyPm:'$4.00',lifetime:'$119.99',c1:'$2.99',c2:'$5.99',c3:'$9.99'}};
+const PRICES={ar:{monthly:'37.45 ر.س',yearly:'337 ر.س',yearlyPm:'28.08 ر.س',lifetime:'449 ر.س',c1:'9.99 ر.س',c2:'19.99 ر.س',c3:'39.99 ر.س'},
+  en:{monthly:'$9.99',yearly:'$89.99',yearlyPm:'$7.50',lifetime:'$119.99',c1:'$2.99',c2:'$5.99',c3:'$9.99'}};
 const price=k=>(window.__prices&&window.__prices[k])||PRICES[S.lang||'en'][k];
 /* ---------- sound ---------- */
 let AC=null;
@@ -1911,6 +1911,8 @@ function shop(){
     $('#cl',s).onclick=closeSheet; });
 }
 /* ---------- paywall ---------- */
+/* a yearly price divided by 12, keeping the currency text: '199.99 ر.س' -> '16.67 ر.س' */
+const perMonth=p=>String(p).replace(/[\d.,]+/,m=>(parseFloat(m.replace(/,/g,''))/12).toFixed(2));
 function paywall(src='general'){ let plan='yearly'; track('paywall_view',{src});
   const plans=[['monthly',price('monthly'),t('perMonth')],['yearly',yearlyLabel(),t('perYear')]];   // no lifetime plan (owner's choice): monthly and yearly only
   sheet(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><div class="seal" style="width:62px;height:62px;font-size:38px;border-radius:16px">汉</div><h1>${t('proTitle')}</h1><div class="sub">${t('proSub')}</div></div>
@@ -1920,7 +1922,7 @@ function paywall(src='general'){ let plan='yearly'; track('paywall_view',{src});
     <button class="btn block" id="buy"></button><button class="btn ghost block" id="rs">${t('restore')}</button><button class="btn ghost sm" id="lt" style="align-self:center;border:0">${t('later')}</button>
     <div class="fine">${t('legal')}</div><div class="fine" style="display:flex;gap:14px;justify-content:center"><a href="#" class="legal-a" id="lterms">${t('termsL')}</a><a href="#" class="legal-a" id="lpriv">${t('privacy')}</a></div>`,s=>{
     $('#lterms',s).onclick=e=>{ e.preventDefault(); openUrl(LEGAL.terms); }; $('#lpriv',s).onclick=e=>{ e.preventDefault(); openUrl(LEGAL.privacy); };
-    const upd=()=>{ $('#tr',s).innerHTML=plan==='yearly'&&(window.__trialOk===false||saleOn())?`<span class="num">${saleOn()?saleOn().p:price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:plan==='yearly'?`${t('trial')} <span class="num">${price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:''; $('#buy',s).textContent=plan==='yearly'&&window.__trialOk!==false&&!saleOn()?t('startTrial'):t('buy'); };
+    const upd=()=>{ $('#tr',s).innerHTML=plan==='yearly'&&(window.__trialOk===false||saleOn())?`<span class="num">${saleOn()?saleOn().p:price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${saleOn()?perMonth(saleOn().p):price('yearlyPm')}</span> ${t('perMonth')})`:plan==='yearly'?`${t('trial')} <span class="num">${price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:''; $('#buy',s).textContent=plan==='yearly'&&window.__trialOk!==false&&!saleOn()?t('startTrial'):t('buy'); };
     upd(); $$('.plan',s).forEach(b=>b.onclick=()=>{ plan=b.dataset.k; SFX.tap(); $$('.plan',s).forEach(x=>x.setAttribute('aria-pressed',x===b)); upd(); });
     $('#buy',s).onclick=async()=>{ const b=$('#buy',s); b.disabled=true; const r=await purchase(saleSku('pro_'+plan)); b.disabled=false;
       if(r&&!r.ok&&!r.cancelled) toast(t('buyFail')); if(r&&r.ok&&r.active){ track(plan==='yearly'&&window.__trialOk!==false&&!saleOn()?'trial_start':'purchase',{plan,src,sale:saleOn()?saleOn().k:''}); S.pro=true; save(); closeSheet(); SFX.gong(); confetti(140); toast(t('proOn')); render(); } };
@@ -4401,7 +4403,7 @@ const SALE_NAMES={ramadan:['🌙','عرض رمضان','Ramadan offer'],founding:
 const ymdNow=()=>{ const d=new Date(); return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); };
 function saleNow(){ const k=ymdNow(); return SALES.find(s=>(s[0]!=='cny'||GAPP==='hp')&&k>=s[1]&&k<=s[2])||null; }
 /* a sale is shown only when the discounted product really exists (native price loaded) – never a fake "% off" */
-function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(isAr()?'107.99 ر.س':'$28.99'):''); return p?{k:s[0],end:s[2],p}:null; }
+function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'199.99 ر.س':'$53.99'):(isAr()?'107.99 ر.س':'$28.99')):''); return p?{k:s[0],end:s[2],p}:null; }
 const saleSku=sku=>sku==='pro_yearly'&&saleOn()?'pro_yearly_sale':sku;
 const pnum=s=>{ const m=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,(?=\d{3}\b)/g,'').match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):NaN; };
 const pfmt=(like,n)=>String(like).replace(/\d+(?:[.,]\d+)?/,n.toFixed(2));

@@ -78,8 +78,8 @@ const LEGAL={terms:'https://www.apple.com/legal/internet-services/itunes/dev/std
 function openUrl(url){ if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url})); else window.open(url,'_blank','noopener'); }
 function restorePurchases(){ return RN?native('restore',{}):Promise.resolve({ok:false}); }
 /* prices: the native app replaces these with localized App Store prices */
-const PRICES={ar:{monthly:'37.45 ر.س',yearly:'179.99 ر.س',yearlyPm:'15 ر.س',lifetime:'449 ر.س',c1:'9.99 ر.س',c2:'19.99 ر.س',c3:'39.99 ر.س'},
-  en:{monthly:'$9.99',yearly:'$47.99',yearlyPm:'$4.00',lifetime:'$119.99',c1:'$2.99',c2:'$5.99',c3:'$9.99'}};
+const PRICES={ar:{monthly:'37.45 ر.س',yearly:'337 ر.س',yearlyPm:'28.08 ر.س',lifetime:'449 ر.س',c1:'9.99 ر.س',c2:'19.99 ر.س',c3:'39.99 ر.س'},
+  en:{monthly:'$9.99',yearly:'$89.99',yearlyPm:'$7.50',lifetime:'$119.99',c1:'$2.99',c2:'$5.99',c3:'$9.99'}};
 const price=k=>(window.__prices&&window.__prices[k])||PRICES[S.lang||'en'][k];
 /* ---------- sound ---------- */
 let AC=null;

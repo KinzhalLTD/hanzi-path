@@ -30,7 +30,7 @@ Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي با�
 | Reference name | Product ID | Duration | Price (Saudi Arabia) |
 |---|---|---|---|
 | Pro Monthly | `space.kinzhal.hanzipath.pro.monthly` | 1 month | USD 9.99 base (owner's target ≈ SAR 37.45; Apple shows its nearest Saudi price point, VAT included) |
-| Pro Yearly | `space.kinzhal.hanzipath.pro.yearly` | 1 year | SAR 179.99 |
+| Pro Yearly | `space.kinzhal.hanzipath.pro.yearly` | 1 year | owner's target SAR 337 (= 9 × monthly; ≈ USD 89.99 base, Apple picks the nearest Saudi point) |
 
 On **Pro Yearly → Subscription Prices → Introductory Offers → +**: all countries · type **Free** · duration **1 week**.
 Set the Saudi price and let Apple fill the other countries automatically.

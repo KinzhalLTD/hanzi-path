@@ -293,6 +293,8 @@ function shop(){
     $('#cl',s).onclick=closeSheet; });
 }
 /* ---------- paywall ---------- */
+/* a yearly price divided by 12, keeping the currency text: '199.99 ر.س' -> '16.67 ر.س' */
+const perMonth=p=>String(p).replace(/[\d.,]+/,m=>(parseFloat(m.replace(/,/g,''))/12).toFixed(2));
 function paywall(src='general'){ let plan='yearly'; track('paywall_view',{src});
   const plans=[['monthly',price('monthly'),t('perMonth')],['yearly',yearlyLabel(),t('perYear')]];   // no lifetime plan (owner's choice): monthly and yearly only
   sheet(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><div class="seal" style="width:62px;height:62px;font-size:38px;border-radius:16px">汉</div><h1>${t('proTitle')}</h1><div class="sub">${t('proSub')}</div></div>
@@ -302,7 +304,7 @@ function paywall(src='general'){ let plan='yearly'; track('paywall_view',{src});
     <button class="btn block" id="buy"></button><button class="btn ghost block" id="rs">${t('restore')}</button><button class="btn ghost sm" id="lt" style="align-self:center;border:0">${t('later')}</button>
     <div class="fine">${t('legal')}</div><div class="fine" style="display:flex;gap:14px;justify-content:center"><a href="#" class="legal-a" id="lterms">${t('termsL')}</a><a href="#" class="legal-a" id="lpriv">${t('privacy')}</a></div>`,s=>{
     $('#lterms',s).onclick=e=>{ e.preventDefault(); openUrl(LEGAL.terms); }; $('#lpriv',s).onclick=e=>{ e.preventDefault(); openUrl(LEGAL.privacy); };
-    const upd=()=>{ $('#tr',s).innerHTML=plan==='yearly'&&(window.__trialOk===false||saleOn())?`<span class="num">${saleOn()?saleOn().p:price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:plan==='yearly'?`${t('trial')} <span class="num">${price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:''; $('#buy',s).textContent=plan==='yearly'&&window.__trialOk!==false&&!saleOn()?t('startTrial'):t('buy'); };
+    const upd=()=>{ $('#tr',s).innerHTML=plan==='yearly'&&(window.__trialOk===false||saleOn())?`<span class="num">${saleOn()?saleOn().p:price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${saleOn()?perMonth(saleOn().p):price('yearlyPm')}</span> ${t('perMonth')})`:plan==='yearly'?`${t('trial')} <span class="num">${price('yearly')}</span> ${t('perYear')} (≈ <span class="num">${price('yearlyPm')}</span> ${t('perMonth')})`:''; $('#buy',s).textContent=plan==='yearly'&&window.__trialOk!==false&&!saleOn()?t('startTrial'):t('buy'); };
     upd(); $$('.plan',s).forEach(b=>b.onclick=()=>{ plan=b.dataset.k; SFX.tap(); $$('.plan',s).forEach(x=>x.setAttribute('aria-pressed',x===b)); upd(); });
     $('#buy',s).onclick=async()=>{ const b=$('#buy',s); b.disabled=true; const r=await purchase(saleSku('pro_'+plan)); b.disabled=false;
       if(r&&!r.ok&&!r.cancelled) toast(t('buyFail')); if(r&&r.ok&&r.active){ track(plan==='yearly'&&window.__trialOk!==false&&!saleOn()?'trial_start':'purchase',{plan,src,sale:saleOn()?saleOn().k:''}); S.pro=true; save(); closeSheet(); SFX.gong(); confetti(140); toast(t('proOn')); render(); } };
