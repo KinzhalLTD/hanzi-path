@@ -91,7 +91,7 @@ function runQuiz(m,{intro,questions,onDone,back,gate}){
      <div class="tzg ${wcls(w)} rise"><span class="han">${esc(w.h)}</span></div>
      <div class="prompt"><div class="row" style="gap:14px"><span class="py" style="font-size:26px">${esc(w.p)}</span><button class="speak" id="sp">🔊</button><button class="speak" id="mic">🎤</button></div>
        <div class="meaning">${mean(w,3)}</div>${extrasHTML(w)}</div>
-     ${w.ex?`<div class="paper excard col" style="gap:4px;padding:16px"><div class="sub">${t('example')} · ${t('tapWords')}</div>${analyseHTML2(w.ex.zh,w.ex.py)}<div>${esc(isAr()?w.ex.ar:(w.ex.en||''))}</div></div>`:''}
+     ${w.ex?`<div class="paper excard col" style="gap:4px;padding:16px"><div class="row exhd"><div class="sub grow">${t('example')} · ${t('tapWords')}</div>${exPlay(w.ex.zh)}</div>${analyseHTML2(w.ex.zh,w.ex.py)}<div>${esc(isAr()?w.ex.ar:(w.ex.en||''))}</div></div>`:''}
      <div class="grow"></div><button class="btn block" id="go">${t('got')}</button>${introNav(introI,steps)}`;
     if(S.autoSay!==false) speak(w.h); const ip=$('#ipv',m), is=$('#isk',m); if(ip) ip.onclick=()=>{ SFX.tap(); introI--; card(); }; if(is) is.onclick=()=>{ SFX.tap(); introI=steps; ask(); }; $('#sp',m).onclick=()=>speak(w.h); $('#mic',m).onclick=()=>pronCheck(w.h); bindTokens(m); bindExtras(m,w); $('#go',m).onclick=()=>{SFX.tap(); introI++; introI<steps?card():ask();}; bindX(); }
   function pairs(q){ let pickL=null, left=4;

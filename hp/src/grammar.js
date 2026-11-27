@@ -69,7 +69,7 @@ SCREENS.gpoint=(m,arg)=>{ const p=grByKey(arg&&arg.k); if(!p) return go('grammar
     <div class="card grexp"><p style="margin:0;line-height:1.75;font-size:16.5px">${esc(isAr()?p.xa:p.xe)}</p></div>
     <h3 style="margin:6px 0 0">${t('grExamples')}</h3>
     <div class="col" style="gap:10px">${p.ex.map((e,j)=>`<div class="paper grex"><div class="row" style="gap:10px;align-items:flex-start"><div class="grow" style="min-width:0">${analyseHTML2(e[0],e[1])}
-      <div class="sub" style="color:var(--ink2);margin-top:4px" dir="ltr">${esc(e[1])}</div><div style="margin-top:2px" dir="auto">${esc(isAr()?e[2]:e[3])}</div></div><button class="speak sm" data-j="${j}" aria-label="🔊">🔊</button></div></div>`).join('')}</div>
+      <div class="sub" style="color:var(--ink2);margin-top:4px" dir="ltr">${esc(e[1])}</div><div style="margin-top:2px" dir="auto">${esc(isAr()?e[2]:e[3])}</div></div><button class="speak sm" data-j="${j}" aria-label="${isAr()?'استمع للجملة':'Play the sentence'}">🔊</button></div></div>`).join('')}</div>
     ${p.tip?`<div class="card grtip"><b>💡 ${t('grTip')}</b><div style="margin-top:4px;line-height:1.7" dir="auto">${esc(isAr()?p.tip[0]:p.tip[1])}</div></div>`:''}
     ${p.err.length?`<div class="card grerr"><b>⚠️ ${t('grMistake')}</b>${p.err.map(([w,r])=>`<div class="grpair" dir="ltr"><span class="grx">✗</span><span class="han">${esc(w)}</span></div><div class="grpair" dir="ltr"><span class="grok">✓</span><span class="han">${esc(r)}</span><button class="speak sm grsp" data-z="${esc(r)}" aria-label="🔊">🔊</button></div>`).join('')}</div>`:''}
     <button class="btn block" id="gpr">🎯 ${t('grPractise')}</button>
@@ -100,7 +100,7 @@ SCREENS.gpractice=(m,arg)=>{ const one=arg&&arg.k?grByKey(arg.k):null; const L=o
   const back=()=>one?go('gpoint',{k:one.k}):go('grammar',{l:L});
   let i=0, first=0; const orig=qs.length, missed=new Set();
   const head=()=>`<div class="qhead"><button class="icon-btn" id="qx" aria-label="${t('close')}">✕</button><div class="bar grow"><i style="width:${(Math.min(i,orig)/orig*100).toFixed(1)}%"></i></div><span class="chip">HSK ${L}</span></div>`;
-  const reveal=e=>`<div class="paper excard col" style="gap:4px;padding:14px">${analyseHTML2(e[0],e[1])}<div class="sub" style="color:var(--ink2)" dir="ltr">${esc(e[1])}</div><div dir="auto">${esc(isAr()?e[2]:e[3])}</div></div>`;
+  const reveal=e=>`<div class="paper excard col" style="gap:4px;padding:14px"><div class="row exhd"><div class="sub grow" style="color:var(--ink2)">${t('example')}</div>${exPlay(e[0])}</div>${analyseHTML2(e[0],e[1])}<div class="sub" style="color:var(--ink2)" dir="ltr">${esc(e[1])}</div><div dir="auto">${esc(isAr()?e[2]:e[3])}</div></div>`;
   const verdict=(ok,q,extra)=>{ if(ok){ if(!missed.has(q)) first++; SFX.ok(); haptic('success'); } else { missed.add(q); SFX.bad(); haptic('error'); qs.push(q); }
     const f=document.createElement('div'); f.className='feedback rise '+(ok?'good':'bad');
     f.innerHTML=`<div>${extra||''}<div class="row" style="gap:12px;align-items:center"><div class="bao-hop">${bao(ok?'happy':'oops',58)}</div><div class="grow"><h3 style="color:${ok?'var(--p-7be3b0)':'var(--p-ff9a8f)'}">${ok?t('correct'):t('wrong')}</h3><div class="bubble">${esc(quip(ok?'ok':'bad'))}</div></div></div>

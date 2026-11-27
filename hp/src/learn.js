@@ -118,7 +118,11 @@ function lessonPlan(words,pool,{review=false}={}){ const qs=[]; const others=w=>
   return out; }
 
 /* ---------- renderers (called from runQuiz.ask with its context) ---------- */
-function sentenceReveal(w){ const ex=w.ex; return `<div class="paper excard col" style="gap:4px;padding:14px">${analyseHTML2(ex.zh,ex.py)}<div class="sub" style="color:var(--ink2)"><bdi dir="ltr">${esc(ex.py)}</bdi></div><div>${esc(exMeaning(ex))}</div></div>`; }
+/* play buttons for a whole example sentence (normal + slow); one delegated handler serves every screen and sheet */
+function exPlay(zh){ const ar=isAr(); return `<span class="explay"><button class="speak sm exslow" data-say="${esc(zh)}" data-slow="1" aria-label="${ar?'استمع للجملة ببطء':'Play the sentence slowly'}">🐢</button><button class="speak sm" data-say="${esc(zh)}" aria-label="${ar?'استمع للجملة':'Play the sentence'}">🔊</button></span>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-say]'); if(!b) return; e.stopPropagation();
+  $$('[data-say].on').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const p=speak(b.dataset.say,b.dataset.slow?.5:.8); const off=()=>b.classList.remove('on'); if(p&&p.then) p.then(off,off); else setTimeout(off,1500); });
+function sentenceReveal(w){ const ex=w.ex; return `<div class="paper excard col" style="gap:4px;padding:14px"><div class="row exhd"><div class="sub grow" style="color:var(--ink2)">${t('example')}</div>${exPlay(ex.zh)}</div>${analyseHTML2(ex.zh,ex.py)}<div class="sub" style="color:var(--ink2)"><bdi dir="ltr">${esc(ex.py)}</bdi></div><div>${esc(exMeaning(ex))}</div></div>`; }
 const LEARN_Q={
   gap(q,C){ const w=q.w, ex=w.ex, parts=ex.zh.split(w.h);
     C.m.innerHTML=`${C.head()}<div class="prompt rise" style="padding-top:10px"><div class="sub">✏️ ${t('qGap')}</div>

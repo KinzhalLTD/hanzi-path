@@ -734,3 +734,7 @@ details.faq p{margin:8px 0 0;color:var(--muted);line-height:1.75}
 html.nopy .list .py{display:none}html.nopy .seg-sent .tok .py{visibility:hidden}html.nopy .feedback .seg-sent .tok .py,html.nopy .sheet .seg-sent .tok .py{visibility:visible}
 @media (max-width:340px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .statgrid b span{font:inherit;color:inherit}
+/* example sentence: play normal / slow */
+.exhd{gap:8px;align-items:center}.explay{display:inline-flex;gap:6px;flex:none}
+.explay .speak.sm{width:40px;height:40px}.explay .exslow{font-size:17px}
+.speak.on{box-shadow:0 0 0 3px rgba(232,182,92,.55);transform:scale(1.06)}
