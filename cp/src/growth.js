@@ -23,7 +23,7 @@ const SALE_NAMES={ramadan:['🌙','عرض رمضان','Ramadan offer'],founding:
 const ymdNow=()=>{ const d=new Date(); return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); };
 function saleNow(){ const k=ymdNow(); return SALES.find(s=>(s[0]!=='cny'||GAPP==='hp')&&k>=s[1]&&k<=s[2])||null; }
 /* a sale is shown only when the discounted product really exists (native price loaded) – never a fake "% off" */
-function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(isAr()?'107.99 ر.س':'$28.99'):''); return p?{k:s[0],end:s[2],p}:null; }
+function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'199.99 ر.س':'$53.99'):(isAr()?'107.99 ر.س':'$28.99')):''); return p?{k:s[0],end:s[2],p}:null; }
 const saleSku=sku=>sku==='pro_yearly'&&saleOn()?'pro_yearly_sale':sku;
 const pnum=s=>{ const m=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,(?=\d{3}\b)/g,'').match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):NaN; };
 const pfmt=(like,n)=>String(like).replace(/\d+(?:[.,]\d+)?/,n.toFixed(2));
