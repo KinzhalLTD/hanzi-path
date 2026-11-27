@@ -692,7 +692,7 @@ html[lang="ar"] :is(input,textarea,select,button,.btn){font-family:var(--f-ar)}
 .qhead .qhb{width:36px;height:36px;border-radius:12px;font-size:17px}
 .feedback .qbk2{inset-inline-end:36px;font-size:16px}
 .inav{min-height:30px}
-.fxlink{background:none;border:0;padding:6px 2px;color:var(--gold);font:600 13.5px var(--f-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.fxlink{background:none;border:0;padding:6px 2px;min-height:44px;display:inline-flex;align-items:center;color:var(--gold);font:600 13.5px var(--f-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
 .fxempty{padding:18px 14px;border:1px dashed var(--line2);border-radius:16px;color:var(--muted);text-align:center;font-size:14px;line-height:1.7}
 .fxsel{height:38px;min-width:0;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:600 14px var(--f-ui)}
 textarea.search{height:auto;min-height:84px;font-size:13px;direction:ltr}
