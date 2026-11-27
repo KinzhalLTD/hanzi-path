@@ -21,12 +21,12 @@ const appUrl=k=>APP_IDS[k]?'https://apps.apple.com/app/id'+APP_IDS[k]:'';
 const SALE_NAMES={ramadan:['🌙','عرض رمضان','Ramadan offer'],founding:['🇸🇦','عرض يوم التأسيس','Founding Day offer'],national:['🇸🇦','عرض اليوم الوطني','National Day offer'],
   school:['🎒','عرض العودة للدراسة','Back-to-school offer'],launch:['🎉','عرض الإطلاق','Launch offer'],white:['🏷️','عرض الجمعة البيضاء','White Friday offer'],cny:['🧧','عرض رأس السنة الصينية','Chinese New Year offer']};
 const ymdNow=()=>{ const d=new Date(); return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); };
-/* Hanzi Path: a standing yearly offer (regular yearly 421.20 SAR, offer product 337 SAR) instead of seasonal windows;
+/* Standing yearly offer in both apps (Hanzi Path 421.20 → 337 SAR, Cipher Path 573.90 → 421.20 SAR) instead of seasonal windows;
    like every sale it only shows when the offer product pro_yearly_sale really exists in the App Store */
-const STANDING_OFFER={hp:'launch'};
+const STANDING_OFFER={hp:'launch',cp:'launch'};
 function saleNow(){ if(STANDING_OFFER[GAPP]) return [STANDING_OFFER[GAPP],null,null]; const k=ymdNow(); return SALES.find(s=>(s[0]!=='cny'||GAPP==='hp')&&k>=s[1]&&k<=s[2])||null; }
 /* a sale is shown only when the discounted product really exists (native price loaded) – never a fake "% off" */
-function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'337 ر.س':'$89.99'):(isAr()?'252.72 ر.س':'$67.49')):''); return p?{k:s[0],end:s[2],p}:null; }
+function saleOn(){ if(S.pro) return null; const s=saleNow(); if(!s) return null; const p=(window.__prices||{}).yearlySale||(!RN?(GAPP==='hp'?(isAr()?'337 ر.س':'$89.99'):(isAr()?'421.20 ر.س':'$112.49')):''); return p?{k:s[0],end:s[2],p}:null; }
 const saleSku=sku=>sku==='pro_yearly'&&saleOn()?'pro_yearly_sale':sku;
 const pnum=s=>{ const m=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,(?=\d{3}\b)/g,'').match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):NaN; };
 const pfmt=(like,n)=>String(like).replace(/\d+(?:[.,]\d+)?/,n.toFixed(2));
