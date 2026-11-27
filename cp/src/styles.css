@@ -717,3 +717,8 @@ details.faq p{margin:8px 0 0;color:var(--muted);line-height:1.7}.mdet details.fa
 html.nopy .term-row .py,html.nopy .dlg .py{display:none}
 @media (max-width:340px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 code{direction:ltr;unicode-bidi:isolate}
+/* buttons and controls never start a text selection or the iOS magnifier on a long press */
+button,.btn,.chip,.tab,.opt,.speak,.seg,.fchip,.fxdoor,.srow,.lrow,.plan,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* certificates: sample preview */
+.certfacts{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.certprev .soon{font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--line2);border-radius:99px;padding:2px 8px;white-space:nowrap}

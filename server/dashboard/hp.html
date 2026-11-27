@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مسار هانزي · Hanzi Path – دعوة</title>
+<meta name="description" content="تعلّم الصينية بالعربية: دروس HSK من 1 إلى 6، كتابة الحروف، ومحادثات عمل حقيقية. Learn Chinese in Arabic and English.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تعلّم الصينية معي في مسار هانزي · Learn Chinese with me">
+<meta property="og:description" content="دروس HSK بالعربية، كتابة الحروف، ومحادثات عمل حقيقية · HSK lessons, character writing and real workplace conversations">
+<meta property="og:image" content="https://kinzhal-teams.web.app/hp-invite.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+:root{--bg:#0d0908;--surface:#1a1311;--text:#f6efe6;--muted:#b9a898;--gold:#e8b65c;--red:#b3261e;--line:rgba(227,178,90,.25);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.6 "IBM Plex Sans Arabic",Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+[dir=ltr] body{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+main{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:12px}.seal{width:54px;height:54px;border-radius:14px;background:linear-gradient(150deg,#d23a2f,#5c110d);color:#f7d894;display:grid;place-items:center;font:700 30px "Noto Serif SC",serif;flex:none}
+.top b{display:block;font-size:20px}.top span{color:var(--muted);font-size:14px}.lang{margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
+h1{margin:6px 0 0;font-size:28px;line-height:1.3}p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.code{display:flex;align-items:center;gap:10px}.code b{flex:1;font:800 26px Inter,sans-serif;letter-spacing:.1em;direction:ltr;text-align:start}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--text);font:700 16px inherit;text-decoration:none;cursor:pointer;padding:0 16px}
+.btn.gold{background:linear-gradient(180deg,#f7d894,#c8963c);color:#1d1512;border:0}.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}li::marker{color:var(--gold)}
+.fine{font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="seal" aria-hidden="true">汉</div><div><b data-t="name"></b><span>汉字之路</span></div><button class="lang" id="lg"></button></div>
+  <div><h1 data-t="h"></h1><p data-t="sub"></p></div>
+  <div class="card"><ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul></div>
+  <div class="card" id="cbox"><span data-t="code"></span><div class="code"><b id="code"></b><button class="btn" id="cp" data-t="copy"></button></div><p data-t="codeD"></p></div>
+  <a class="btn gold" id="store" data-t="store"></a>
+  <div class="fine">Hanzi Path · Kinzhal</div>
+</main>
+<script>
+/* Invite landing page for Hanzi Path. Link: https://kinzhal-teams.web.app/hp.html?c=HP-XXXXX
+   APP_ID: the numeric Apple ID from App Store Connect (same value as APP_IDS.hp in hp/src/growth.js). */
+const APP_ID='';
+const T={ar:{name:'مسار هانزي',h:'صديقك يدعوك لتعلّم الصينية',sub:'تطبيق لتعلّم الصينية بالعربية والإنجليزية، من الصفر حتى HSK 6.',f1:'دروس HSK 1–6 مع أمثلة مسموعة',f2:'كتابة الحروف بترتيب الخطوط',f3:'محادثات عمل حقيقية: هندسة، تجارة، طب',f4:'قواعد واضحة واختبارات HSK تجريبية',code:'رمز الدعوة',copy:'نسخ',copied:'تم النسخ ✓',codeD:'احتفظ بالرمز لتدخله في التطبيق.',store:'حمّل من App Store',soon:'قريبًا على App Store',other:'English'},
+ en:{name:'Hanzi Path',h:'A friend invited you to learn Chinese',sub:'Learn Chinese in Arabic and English, from zero to HSK 6.',f1:'HSK 1–6 lessons with spoken examples',f2:'Stroke-order character writing',f3:'Real workplace conversations: engineering, trade, medicine',f4:'Clear grammar and HSK mock exams',code:'Invite code',copy:'Copy',copied:'Copied ✓',codeD:'Keep the code to enter it in the app.',store:'Download on the App Store',soon:'Coming soon to the App Store',other:'العربية'}};
+const q=new URLSearchParams(location.search), code=(q.get('c')||'').replace(/[^A-Z0-9-]/gi,'').slice(0,16).toUpperCase();
+let L=(q.get('l')||(navigator.language||'').slice(0,2))==='ar'?'ar':(q.get('l')==='en'?'en':((navigator.language||'').startsWith('ar')?'ar':'en'));
+function draw(){ const t=T[L]; document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]); document.getElementById('lg').textContent=t.other;
+  document.getElementById('code').textContent=code; document.getElementById('cbox').hidden=!code;
+  const s=document.getElementById('store'); if(APP_ID){ s.href='https://apps.apple.com/app/id'+APP_ID; s.textContent=t.store; s.removeAttribute('aria-disabled'); } else { s.removeAttribute('href'); s.textContent=t.soon; s.setAttribute('aria-disabled','true'); } }
+document.getElementById('lg').onclick=()=>{ L=L==='ar'?'en':'ar'; draw(); };
+document.getElementById('cp').onclick=e=>{ const b=e.currentTarget; const ok=()=>{ b.textContent=T[L].copied; setTimeout(()=>b.textContent=T[L].copy,1600); };
+  try{ navigator.clipboard.writeText(code).then(ok,()=>{}); }catch(err){} };
+draw();
+</script>
+</body>
+</html>

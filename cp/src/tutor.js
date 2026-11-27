@@ -56,6 +56,6 @@ SCREENS.tutor=(m,arg)=>{ const ar=isAr(); const iv=arg&&arg.iv&&typeof CAREERS!=
   $('#tclr',m).onclick=()=>{ S[LK]=[]; save(); render(); };
   if(arg&&arg.seed&&LOG().length&&LOG()[LOG().length-1].role==='user'&&arg.used===1){ arg.used=2; const last=LOG().pop(); send(last.content); } };
 /* doors: Me and Home */
-{ const _tm=SCREENS.me; SCREENS.me=(m,a)=>{ _tm(m,a); try{ const anchor=$('#certb',m)||$('#fcalb',m); if(!anchor||$('#tutb',m)) return; const ar=isAr();
+{ const _tm=SCREENS.me; SCREENS.me=(m,a)=>{ _tm(m,a); try{ if(TAPP==='hp') return; /* Hanzi Path: no tutor door on Me (owner's choice); Bao still explains wrong answers */ const anchor=$('#certb',m)||$('#fcalb',m); if(!anchor||$('#tutb',m)) return; const ar=isAr();
   anchor.insertAdjacentHTML('afterend',`<button class="card row fbanner" id="tutb"><span class="fbi" aria-hidden="true">${TAPP==='hp'?'🥟':'🐉'}</span><div class="grow" style="text-align:start;min-width:0"><b>${ar?'المعلّم الذكي':'AI tutor'}</b><div class="sub">${TAPP==='hp'?(ar?'محادثة صينية مع باو':'Chinese conversation with Bao'):(ar?'اسأل لونغباو أي سؤال':'Ask Longbao anything')}</div></div><span class="chip">AI</span></button>`);
   $('#tutb',m).onclick=()=>{ SFX.tap(); go('tutor'); }; }catch(e){} }; }

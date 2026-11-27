@@ -27,7 +27,7 @@ async def main():
             await pg.evaluate("void tutorExplain({question:'q',options:['a','b'],right:'a',chosen:'b',why:'w'})"); await pg.wait_for_timeout(900)
             if not (await pg.evaluate("(document.querySelector('#tx')||{}).textContent||''")).strip(): errs.append(f'{L}: explain empty')
             await pg.evaluate("closeSheet();go('me')"); await pg.wait_for_timeout(300)
-            if not await pg.locator('#tutb').count(): errs.append(f'{L}: no tutor door on Me')
+            if (await pg.locator('#tutb').count()) != (APP == 'cp'): errs.append(f'{L}: tutor door on Me should be {"shown" if APP=="cp" else "hidden"}')
             if await pg.evaluate("document.documentElement.scrollWidth>innerWidth+1"): errs.append(f'{L}: overflow')
             await pg.close()
             # native mock
