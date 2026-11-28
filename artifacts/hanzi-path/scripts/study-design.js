@@ -9,10 +9,67 @@ const hpIconPaths = {
   write: '<path d="m13 5 6 6M4 20l5-1 11-11a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  bag: '<path d="M5 7h14l1 14H4L5 7zm3 0V6a4 4 0 0 1 8 0v1"/>',
+  progress: '<path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/>',
+  shield: '<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3zm-4 9 3 3 5-6"/>',
+  document: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 0v6h6M8 13h8m-8 4h6"/>',
+  support: '<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 12H3v6h4v-6H4zm16 0h1v6h-4v-6h3zm0 6v1a3 3 0 0 1-3 3h-4"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+  trash: '<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',
 };
 function hpIcon(name) {
   return `<svg class="hp-icon hp-icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${hpIconPaths[name]}</svg>`;
 }
+
+// Move the existing controls, not clones: navigation, consent and the
+// two-step local-data deletion confirmation keep their original handlers.
+const hpOriginalProfileMenu = SCREENS.me;
+SCREENS.me = (m,a) => {
+  hpOriginalProfileMenu(m,a);
+  const settings = $('#rz',m)?.closest('.card');
+  if (!settings || !$('#revb',m) || !$('#shopb',m)) return;
+  const tools = document.createElement('section');
+  tools.className = 'hp-profile-tools';
+  tools.setAttribute('aria-label',hpText('Learning tools and support','أدوات التعلّم والمساعدة'));
+  const shortcuts = document.createElement('div');
+  shortcuts.className = 'hp-menu-shortcuts';
+  shortcuts.setAttribute('role','group');
+  shortcuts.setAttribute('aria-label',hpText('Learning shortcuts','اختصارات التعلّم'));
+  for (const [id,icon,label] of [
+    ['revb','review',t('review')],
+    ['shopb','bag',t('shop')],
+    ['hp-progress','progress',hpText('Study progress','تقدّم الدراسة')],
+  ]) {
+    const button = $(`#${id}`,m);
+    button.className = 'btn hp-menu-tile';
+    button.type = 'button';
+    button.innerHTML = `<span class="hp-menu-tile-top"><span class="hp-menu-icon">${hpIcon(icon)}</span>${id==='revb'?`<span class="hp-menu-count num">${dueIds().length}</span>`:''}</span><span class="hp-menu-label">${label}</span>`;
+    shortcuts.append(button);
+  }
+  const resources = document.createElement('div');
+  resources.className = 'hp-menu-resources';
+  resources.setAttribute('role','group');
+  resources.setAttribute('aria-label',hpText('Privacy, legal and help','الخصوصية والشروط والمساعدة'));
+  for (const [id,icon,label] of [
+    ['pv','shield',t('privacy')],
+    ['hp-terms','document',t('termsL')],
+    ['hp-support','support',hpText('Support','الدعم')],
+    ['adp','shield',t('adPrivacy')],
+  ]) {
+    const button = $(`#${id}`,m);
+    if (!button) continue;
+    button.className = 'btn hp-menu-row';
+    button.type = 'button';
+    button.innerHTML = `<span class="hp-menu-icon">${hpIcon(icon)}</span><span class="hp-menu-label">${label}</span>${hpIcon('chevron')}`;
+    resources.append(button);
+  }
+  const reset = $('#rz',m);
+  reset.className = 'btn hp-menu-row hp-menu-danger';
+  reset.type = 'button';
+  reset.innerHTML = `<span class="hp-menu-icon">${hpIcon('trash')}</span><span class="hp-menu-label">${hpText('Delete local data','حذف البيانات المحلية')}</span>`;
+  tools.append(shortcuts,resources,reset);
+  settings.after(tools);
+};
 
 const hpOriginalHome = SCREENS.home;
 SCREENS.home = m => {
