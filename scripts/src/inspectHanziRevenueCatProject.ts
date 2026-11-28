@@ -29,6 +29,8 @@ const apps = await all<App>(`${base}/apps`);
 const products = await all<Product>(`${base}/products`);
 const entitlements = await all<Entitlement>(`${base}/entitlements`);
 const offerings = await all<Offering>(`${base}/offerings`);
+const pro = entitlements.find((e) => e.lookup_key === "pro");
+const proGrants = pro ? await all<Product>(`${base}/entitlements/${pro.id}/products`) : [];
 console.log(JSON.stringify({
   project: { id: project.id, name: project.name },
   apps: apps.map((a) => ({
@@ -41,5 +43,6 @@ console.log(JSON.stringify({
   })),
   products: products.map((p) => ({ id: p.id, appId: p.app_id, storeIdentifier: p.store_identifier, type: p.type })),
   entitlements: entitlements.map((e) => ({ id: e.id, lookupKey: e.lookup_key })),
+  proGrants: proGrants.map((p) => ({ id: p.id, appId: p.app_id, storeIdentifier: p.store_identifier, type: p.type })),
   offerings: offerings.map((o) => ({ id: o.id, lookupKey: o.lookup_key, isCurrent: o.is_current })),
 }, null, 2));

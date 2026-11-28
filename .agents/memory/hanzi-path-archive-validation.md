@@ -15,6 +15,18 @@ The owner subsequently approved preparing the existing RevenueCat project and wi
 
 **How to apply:** Keep billing preparation in the isolated release and retain the original content/price boundaries. Still require the owner's next-phase authorization before promotion, native/device verification or submission.
 
+The owner confirmed that the existing App Store Connect/TestFlight app uses `app.replit.hanzipath` and explicitly approved aligning **only the separate uploaded release** with that identity. Preserve all original `space.kinzhal.hanzipath.*` purchase identifiers and prices.
+
+**Why:** The existing Apple record, not the publisher's website domain, determines the shipping bundle ID. Renaming product IDs alongside a bundle alignment was not authorized.
+
+**How to apply:** Keep bundle identity separate from product-ID prefixes. Do not propagate this isolated-copy approval into the running app, new signed builds or publishing. Recheck the remote sign-in registrations rather than guessing replacement OAuth client IDs.
+
+RevenueCat can retain historical entitlement and package links after an app record disappears from the active app/product lists.
+
+**Why:** Read-back exposed retained subscription and package associations from the removed iOS record while only replacement products appeared in the active catalog.
+
+**How to apply:** Verify links for the explicitly selected app, report historical associations separately, and do not detach them just to make a project-wide count match; doing so could affect past access.
+
 Do not infer that RevenueCat Test Store supports the production currency.
 
 **Why:** The Test Store API rejected SAR pricing with an explicit USD-only error despite generic setup examples showing multiple currencies.

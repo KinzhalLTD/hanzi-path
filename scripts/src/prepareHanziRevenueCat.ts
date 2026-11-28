@@ -1,12 +1,12 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import {
-  createApp, createEntitlement, createOffering, createPackages, createProduct,
+  createEntitlement, createOffering, createPackages, createProduct,
   attachProductsToEntitlement, attachProductsToPackage, updateOffering,
   type App, type Product, type Entitlement, type Offering, type Package,
 } from "@replit/revenuecat-sdk";
 import { getUncachableRevenueCatClient } from "./revenueCatClient";
-import { hanziReleaseCatalog, hanziReleaseOffering } from "./hanziReleaseCatalog";
+import { hanziReleaseCatalog, hanziReleaseOffering, hanziIosBundleId, hanziProductPrefix } from "./hanziReleaseCatalog";
 
 // This script never creates a project, deletes a record, buys a product or writes to Apple.
 const projectId = process.env.REVENUECAT_PROJECT_ID;
@@ -19,10 +19,10 @@ const mobile = resolve(sourceDir, "mobile");
 const reportDir = resolve(sourceDir, "..", "revenuecat", projectId);
 const appConfig = JSON.parse(await readFile(join(mobile, "app.json"), "utf8"));
 const bundleId: string = appConfig.expo.ios.bundleIdentifier;
-if (bundleId !== "space.kinzhal.hanzipath") throw new Error("Unexpected release bundle ID");
+if (bundleId !== hanziIosBundleId) throw new Error("Release bundle ID must match the owner-confirmed Apple record");
 const purchaseSource = await readFile(join(mobile, "src/purchases.js"), "utf8");
 for (const entry of hanziReleaseCatalog) {
-  if (!purchaseSource.includes(`${entry.key}: '${bundleId}.${entry.suffix}'`)) {
+  if (!purchaseSource.includes(`${entry.key}: '${hanziProductPrefix}.${entry.suffix}'`)) {
     throw new Error(`Release product ID differs for ${entry.key}; refusing changes`);
   }
 }
@@ -58,7 +58,7 @@ const products = await listAll<Product>(`${base}/products`);
 const entitlements = await listAll<Entitlement>(`${base}/entitlements`);
 const offerings = await listAll<Offering>(`${base}/offerings`);
 await mkdir(reportDir, { recursive: true });
-const snapshot = join(reportDir, "catalog-before.json");
+const snapshot = join(reportDir, `catalog-before-${bundleId}.json`);
 // Retain the first snapshot across retries; public keys are never included.
 try {
   await writeFile(snapshot, JSON.stringify({ projectId, apps, products, entitlements, offerings }, null, 2), { flag: "wx" });
@@ -68,11 +68,8 @@ try {
 const testApp = apps.find((a) => a.type === "test_store");
 if (!testApp) throw new Error("Existing Test Store is missing; refusing to create a project");
 const matches = apps.filter((a) => a.type === "app_store" && a.app_store.bundle_id === bundleId);
-if (matches.length > 1) throw new Error("Multiple iOS apps match this bundle; choose explicitly");
-const iosApp = matches[0] || requireData(await createApp({
-  client, path: { project_id: projectId },
-  body: { name: "Hanzi Path iOS", type: "app_store", app_store: { bundle_id: bundleId } },
-}), "Create iOS app");
+if (matches.length !== 1) throw new Error("Expected one existing iOS app matching Apple's bundle ID; no new app or credentials will be created");
+const iosApp = matches[0];
 console.log("Using existing project; iOS record:", iosApp.id);
 const pro = entitlements.find((e) => e.lookup_key === "pro") || requireData(await createEntitlement({
   client, path: { project_id: projectId }, body: { lookup_key: "pro", display_name: "Hanzi Path Pro — Release" },
@@ -84,7 +81,7 @@ const offering = offerings.find((o) => o.lookup_key === hanziReleaseOffering) ||
 const packages = await listAll<Package>(`${base}/offerings/${offering.id}/packages`);
 const releaseProducts: Product[] = [];
 for (const [position, entry] of hanziReleaseCatalog.entries()) {
-  const storeId = `${bundleId}.${entry.suffix}`;
+  const storeId = `${hanziProductPrefix}.${entry.suffix}`;
   const pair: Product[] = [];
   // Do not invent USD conversions for this SAR release: Test Store supports USD only.
   // Native iOS sandbox testing uses these App Store products after Apple setup.
@@ -137,5 +134,5 @@ const manifest = {
   appleCredentialsWrittenByThisScript: false, appleProductsCreatedByThisScript: false,
 };
 await writeFile(join(reportDir, "prepared.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log("RevenueCat preparation complete. Apple credentials, prices and sandbox verification are still pending.");
+console.log("RevenueCat product links prepared. Existing Apple credentials were untouched; Apple product availability, pricing and native sandbox purchases still require verification.");
 console.log(JSON.stringify({ projectId, iosAppId: iosApp.id, testAppId: testApp.id, offeringId: offering.id, products: releaseProducts.length }));

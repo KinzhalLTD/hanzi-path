@@ -1,4 +1,8 @@
 /** Catalog seed inputs only. Apple owns pricing; the app displays offering prices. */
+export const hanziIosBundleId = "app.replit.hanzipath";
+// Product IDs are already approved and must not change with the native bundle ID.
+export const hanziProductPrefix = "space.kinzhal.hanzipath";
+
 export const hanziReleaseCatalog = [
   { key: "pro_monthly", suffix: "pro.monthly", title: "Pro Monthly", type: "subscription", packageKey: "$rc_monthly" },
   { key: "pro_yearly", suffix: "pro.yearly", title: "Pro Yearly", type: "subscription", packageKey: "$rc_annual" },
