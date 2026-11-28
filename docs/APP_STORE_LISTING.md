@@ -1,6 +1,6 @@
 # Cipher Path – App Store Connect information
 
-Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English and Arabic, 7 each).
+Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English, Arabic and Simplified Chinese, 7 each).
 
 ## App Information (all platforms)
 
@@ -104,6 +104,48 @@ Privacy: https://kinzhal.space/cipher-path/privacy/
 الخصوصية: https://kinzhal.space/cipher-path/privacy/
 ```
 
+## Listing – Chinese (Simplified)
+
+- **Name** (10): 码道：编程与网络安全
+- **Subtitle** (10): 一步一步走进科技职业
+- **Promotional text** (55): 成为初级开发者或安全运营分析师：168 节短课、真实的代码和安全实验、面试练习，外加科技中文。每天都有新挑战。
+- **Keywords** (79 bytes): 编程,网络安全,程序员,JavaScript,CTF,面试,求职,代码,安全,学习
+- **What's New** (5): 首次发布。
+
+**Description** (1115 characters):
+
+```
+码道是一条一步一步走进科技职业的路径。应用界面为阿拉伯语和英语。选择你的目标——初级开发者或初级安全运营（SOC）分析师——然后通过短课学习，在真实实验中证明每项技能，并练习面试。每个主题还附带全球科技团队使用的中文术语。
+
+两条路线，24 个模块
+• 软件工程：编程基础、数据结构、算法与复杂度、面向对象设计、设计模式、Git、测试、Web 与 API、数据库与 SQL、系统设计、DevOps 与云、敏捷开发。
+• 网络安全：CIA 三要素与风险、密码学、身份与访问管理、网络安全、OWASP Top 10、安全编码、恶意软件与钓鱼、安全运营、事件响应与取证、云安全与 DevSecOps、治理与合规（ISO 27001、NIST CSF、沙特 NCA 控制项、PDPL），以及道德黑客方法论。
+
+168 节课，624 道 Boss 题
+每节课都以真实案例、最常见的错误和要点总结结尾。每场 Boss 战从 26 道题的题库中抽取 8 道，所以每次重来都不一样。章节关卡测试整章内容，“薄弱点”会把你答错的题再拿出来，直到你连续答对两次。
+
+动手实验，安全且在本地运行
+• 38 个代码实验：编写真实的 JavaScript，运行自动测试，看清哪里失败以及原因。
+• 钓鱼侦探：在逼真的邮件中找出危险信号。
+• 日志猎人：发现暴力破解登录、SQL 注入、通过 DNS 泄露的数据、勒索软件和邮箱接管。
+• 安全代码审查：找出有漏洞的那一行并说出问题，再看更安全的修复。
+• 密码工坊：解码 Base64、十六进制、ROT、XOR 等，夺取旗帜。
+• 防火墙模拟器以及密码与哈希实验。
+所有场景都是虚构的，只在你的手机上运行，不会接触任何真实系统。
+
+职业路径和面试
+沿着通往初级开发者或初级 SOC 分析师的路径前进，看着你的岗位准备度不断提高，并用优秀答案示例练习真实的面试问题。
+
+科技中文
+2400 个专业术语，配拼音和发音，间隔复习，以及有声职场对话：站会、代码评审、版本回滚、事故通话、审计和渗透测试范围确定。
+
+更多：按模块分析的模拟考试、证书、每日挑战、小游戏、连续学习天数、深色和浅色主题，阿拉伯语和英语界面。没有 AI 聊天：每节课和每个实验都由人工编写和审核。
+
+码道 PRO 解锁所有模块、实验、考试和对话，并去除广告。订阅会自动续期，除非在当前周期结束前至少 24 小时取消；可在 App Store 账户设置中管理订阅。
+条款：https://kinzhal.space/cipher-path/terms/
+隐私：https://kinzhal.space/cipher-path/privacy/
+```
+
 ## Age rating questionnaire
 
 | Question | Answer |
@@ -165,3 +207,4 @@ Cipher Path is an educational app for coding and defensive cybersecurity, in Ara
 ## Before you submit
 
 - iPad: supportsTablet is true, so iPad screenshots are required. On iPad the app runs as a centred phone-width column (shown honestly in the iPad screenshots). Either keep it (allowed) or set supportsTablet to false to ship iPhone-only.
+- Simplified Chinese listing: the app interface stays Arabic and English (the Chinese description says so). A zh-Hans listing appears in every store where Chinese is the device language. Selling in mainland China additionally needs an ICP filing number entered in App Store Connect; until you have one, untick China mainland under Pricing and Availability.
