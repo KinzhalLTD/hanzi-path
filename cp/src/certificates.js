@@ -2,7 +2,7 @@
    and finishing a level/track, drawn on a canvas as a bilingual Chinese-style certificate, shared as an image
    (LinkedIn, X, WhatsApp…) through the native share sheet. Each has a verification code derived from the learner's id. ===== */
 const CAPP=typeof bao==='function'?'hp':'cp';
-const CBRAND=CAPP==='hp'?{seal:'汉',zh:'汉字之路',ar:'مسار هانزي',en:'Hanzi Path',web:'hanzi-path-64170.web.app'}:{seal:'码',zh:'码道',ar:'مسار الشيفرة',en:'Cipher Path',web:'cipher-path-kinzhal.web.app'};
+const CBRAND=CAPP==='hp'?{seal:'汉',zh:'汉字之路',ar:'مسار هانزي',en:'Hanzi Path',web:'kinzhal.space/hanzi-path'}:{seal:'码',zh:'码道',ar:'مسار الشيفرة',en:'Cipher Path',web:'kinzhal.space/cipher-path'};
 /* list of earned certificates: {id, big (level/track), zh, ar, en (what was completed)} */
 function certEarned(){ const out=[];
   try{ if(CAPP==='hp'){ for(let L=1;L<=6;L++){ const chs=chaptersOf(L); let all=chs.length>0;

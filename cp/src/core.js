@@ -74,7 +74,7 @@ function interstitial(){ if(S.pro) return Promise.resolve(); S.adCount++; save()
 function rewarded(placement='other'){ track('ad_rewarded',{placement}); return (RN?native('rewarded',{}):simAd(true)).then(r=>{ if(r&&r.unavailable) toast(t('adNone')); return !!(r&&r.ok!==false&&!r.unavailable); }); }
 /* In the native app PRO comes ONLY from a verified App Store purchase (RevenueCat entitlement "pro"). The web preview simulates it. */
 function purchase(sku){ return RN?native('purchase',{sku}):Promise.resolve({ok:true,active:/^(pro|pass)_/.test(sku),demo:true}); }
-const LEGAL={terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacy:'https://cipher-path-kinzhal.web.app/privacy.html',support:'https://cipher-path-kinzhal.web.app/support.html'};
+const LEGAL={terms:'https://kinzhal.space/cipher-path/terms/',privacy:'https://kinzhal.space/cipher-path/privacy/',support:'https://kinzhal.space/cipher-path/support/',eula:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'};
 function openUrl(url){ if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url})); else window.open(url,'_blank','noopener'); }
 function restorePurchases(){ return RN?native('restore',{}):Promise.resolve({ok:false}); }
 const PRICES={ar:{monthly:'46.80 ر.س',yearly:'573.90 ر.س',yearlyPm:'47.83 ر.س',lifetime:'449 ر.س'},en:{monthly:'$12.49',yearly:'$152.99',yearlyPm:'$12.75',lifetime:'$119.99'}};

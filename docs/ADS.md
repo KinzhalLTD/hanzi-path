@@ -20,8 +20,8 @@ cd mobile && npm run check:store; cd .. && git commit -am "AdMob ids" && git pus
 AdMob → **Privacy & messaging**: European regulations, US state regulations and the IDFA explainer → choose Cipher Path → English + Arabic → Publish.
 
 ## 3. app-ads.txt
-`website/app-ads.txt` already has your publisher line. Deploy the website (docs/APP_STORE_SUBMISSION.md §1) and set the developer website in the
-App Store listing to `https://cipher-path-kinzhal.web.app`.
+The shared `https://kinzhal.space/app-ads.txt` (repo KinzhalLTD/Kinzhal.space, `site.json` → `adsTxt`) has your publisher line.
+Set the Marketing URL in the App Store listing to `https://kinzhal.space/cipher-path/` – AdMob finds app-ads.txt on that domain.
 
 ## 4. Mediation
 The adapters for AppLovin, Unity Ads, Liftoff, Mintegral, Pangle and Meta are already in the build (same as Hanzi Path). In each network add
