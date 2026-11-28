@@ -64,7 +64,7 @@ if (exists(web)) {
   const html = read(web);
   warn(!/const APP_IDS=\{hp:'',cp:''\}/.test(html), 'sister-app cross-promo off: paste both Apple IDs in APP_IDS (src/growth.js of both apps), then rebuild');
   need(html.includes('viewport-fit=cover'), 'web app shell has no phone viewport');
-  need(html.includes('hanzi-path-64170.web.app/privacy.html'), 'privacy policy link missing in the web app');
+  need(html.includes('kinzhal.space/hanzi-path/privacy/'), 'privacy policy link missing in the web app');
 }
 
 // studio voice packs (docs/VOICE.md): optional, the app falls back to the phone voice

@@ -1,0 +1,169 @@
+# Hanzi Path – App Store Connect information
+
+Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English and Arabic, 7 each).
+
+## App Information (all platforms)
+
+- **Bundle ID:** space.kinzhal.hanzipath
+- **SKU:** HANZIPATH001
+- **Primary language:** Arabic (primary) + English (U.S.) localization
+- **Primary category:** Education
+- **Secondary category:** Reference
+- **Content rights:** Yes, it contains third-party content, and I have the necessary rights. (CC-CEDICT dictionary data, CC BY-SA 4.0; HSK 2.0 word lists via hskhsk.com, MIT; Make Me a Hanzi stroke data, LGPL; Unihan; fonts under the SIL Open Font License. Credits are shown in the app.)
+- **Age rating:** 4+ (answers below)
+- **Copyright:** 2026 Kinzhal LTD Co.
+
+### URLs (hosted on kinzhal.space, repo KinzhalLTD/Kinzhal.space)
+
+- **Privacy Policy URL:** https://kinzhal.space/hanzi-path/privacy/
+- **Support URL:** https://kinzhal.space/hanzi-path/support/
+- **Marketing URL:** https://kinzhal.space/hanzi-path/
+- **Terms of Use (EULA):** https://kinzhal.space/hanzi-path/terms/ (or keep Apple's standard EULA)
+
+## Listing – English (U.S.)
+
+- **Name** (29): Hanzi Path: Learn Chinese HSK
+- **Subtitle** (29): HSK 1–6 words, grammar, voice
+- **Promotional text** (156): All 5,000 official HSK words with natural voice, real sentences, clear grammar, handwriting and workplace conversations. Learn Chinese in Arabic or English.
+- **Keywords** (97 bytes): mandarin,pinyin,characters,vocabulary,grammar,flashcards,writing,tones,speak,arabic,business,exam
+- **What's New** (14): First release.
+
+**Description** (2100 characters):
+
+```
+Hanzi Path takes you from your first word to HSK 6, in Arabic or English. Every official HSK word is taught in short units with natural voice, pinyin, tones and a real example sentence, then practised until it sticks.
+
+THE FULL HSK 1–6 SYLLABUS
+• All 5,000 words of the official HSK 2.0 lists, level by level (150 · 151 · 300 · 600 · 1,300 · 2,500).
+• 335 grammar points from HSK 1 to 6, each with its pattern, a clear explanation, examples you can hear, a common mistake and a short practice.
+• HSK mock exams with listening, reading and writing sections, timed and scored on the HSK scale.
+
+LEARN IN REAL SENTENCES
+Fill the gap, build the sentence, listen and choose, type the pinyin, train tone pairs. Spaced review brings each word back just before you would forget it, and every word shows how well you know it.
+
+HEAR EVERYTHING
+Studio-quality Mandarin voice for words and sentences, with slow and very slow speeds and karaoke highlighting.
+
+WRITE BY HAND
+The writing studio shows the stroke order, lets you trace, then asks you to write from memory. Funny character stories help you remember.
+
+CHINESE FOR WORK
+40 workplace conversations (business, engineering, MEP, construction, infrastructure, medicine, software) and 2,470 professional terms in 12 fields.
+
+DISCOVER CHINA
+91 culture cards on history, festivals, etiquette, food, music, science, symbols and legends, plus recipes, 47 idioms and traditional games: mahjong solitaire, Chinese chess, Huarongdao and lantern riddles.
+
+ALSO
+A Chinese-calendar festival guide, certificates for each level, statistics, a wordbook and saved items, search across the whole app, dark and light themes, and full Arabic and English.
+
+No AI chat, no gimmicks: content written and checked by people.
+
+Hanzi Path PRO unlocks every level, unit, grammar point, conversation and mock exam, and removes ads. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage them in your App Store account settings.
+Terms: https://kinzhal.space/hanzi-path/terms/
+Privacy: https://kinzhal.space/hanzi-path/privacy/
+```
+
+## Listing – Arabic
+
+- **Name** (25): مسار هانزي: تعلّم الصينية
+- **Subtitle** (23): من HSK 1 إلى 6 بالعربية
+- **Promotional text** (116): كل كلمات HSK الرسمية الـ5000 بنطق طبيعي وجمل حقيقية وقواعد واضحة وكتابة باليد وحوارات للعمل. تعلّم الصينية بالعربية.
+- **Keywords** (94 bytes): صيني,ماندرين,بينيين,حروف,مفردات,قواعد,نطق,كتابة,لغة
+- **What's New** (14): الإصدار الأول.
+
+**Description** (1789 characters):
+
+```
+مسار هانزي يأخذك من أول كلمة صينية حتى HSK 6، بالعربية أو الإنجليزية. كل كلمة في قوائم HSK الرسمية تتعلّمها في وحدات قصيرة مع نطق طبيعي والبينيين والنغمات وجملة مثال حقيقية، ثم تتدرّب عليها حتى تثبت.
+
+منهج HSK كاملًا من 1 إلى 6
+• كل كلمات قوائم HSK 2.0 الرسمية (5000 كلمة)، مستوى بعد مستوى.
+• 335 نقطة قواعد من HSK 1 إلى 6، لكل منها نمطها وشرح واضح وأمثلة مسموعة وخطأ شائع وتدريب قصير.
+• اختبارات HSK تجريبية بأقسام الاستماع والقراءة والكتابة، بوقت محدد ودرجة على مقياس HSK.
+
+تعلّم بجمل حقيقية
+أكمل الفراغ، ركّب الجملة، استمع واختر، اكتب البينيين، تدرّب على أزواج النغمات. المراجعة المتباعدة تعيد كل كلمة قبل أن تنساها، وترى مستوى حفظك لكل كلمة.
+
+استمع إلى كل شيء
+نطق صيني بجودة استوديو للكلمات والجمل، بسرعة بطيئة وبطيئة جدًا، مع تظليل الكلمة أثناء النطق.
+
+اكتب بيدك
+استوديو الكتابة يريك ترتيب الضربات، ثم تتبّعها، ثم تكتب الحرف من ذاكرتك. وقصص طريفة للحروف تساعدك على الحفظ.
+
+الصينية للعمل
+40 حوارًا في بيئة العمل (الأعمال، الهندسة، الأنظمة الكهروميكانيكية، الإنشاءات، البنية التحتية، الطب، البرمجيات) و2470 مصطلحًا مهنيًا في 12 مجالًا.
+
+اكتشف الصين
+91 بطاقة ثقافية عن التاريخ والمهرجانات والآداب والمطبخ والموسيقى والعلوم والرموز والأساطير، مع وصفات و47 مثلًا صينيًا وألعاب تقليدية: سوليتير الماجونغ، الشطرنج الصيني، هوا رونغ داو، وأحاجي الفوانيس.
+
+وأيضًا
+دليل المهرجانات بالتقويم الصيني، وشهادات لكل مستوى، وإحصاءات، ودفتر كلمات ومحفوظات، وبحث في التطبيق كله، ومظهر داكن وفاتح، وعربية وإنجليزية كاملتان.
+
+بلا محادثة ذكاء اصطناعي: محتوى كتبه أشخاص وراجعوه.
+
+اشتراك PRO يفتح كل المستويات والوحدات ونقاط القواعد والحوارات والاختبارات التجريبية ويزيل الإعلانات. يتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية الفترة الحالية، ويمكنك إدارته من إعدادات حسابك في App Store.
+الشروط: https://kinzhal.space/hanzi-path/terms/
+الخصوصية: https://kinzhal.space/hanzi-path/privacy/
+```
+
+## Age rating questionnaire
+
+| Question | Answer |
+|---|---|
+| Parental controls | No |
+| Age assurance | No |
+| Unrestricted web access | No (links open only our own pages and Apple pages) |
+| User-generated content | No |
+| Messaging and chat | No |
+| Advertising | Yes (free users only) |
+| Profanity or crude humour | None |
+| Horror or fear themes | None |
+| Alcohol, tobacco or drug use or references | None. The only references are ordinary dictionary words from the official HSK lists (such as 啤酒 "beer"). If you prefer to be strict, choose "Infrequent", which raises the rating to 13+. |
+| Mature or suggestive themes | None |
+| Sexual content or nudity | None |
+| Cartoon or fantasy violence | None |
+| Realistic violence | None |
+| Prolonged graphic or sadistic violence | None |
+| Guns or other weapons | None |
+| Medical or treatment information | None |
+| Simulated gambling | None |
+| Contests | None |
+| Loot boxes | No |
+
+Result: **4+**.
+
+## App Privacy (Data types)
+
+Guests keep everything on the device. "Data used to track you": only the advertising rows, and only after the ATT prompt.
+
+| Data type | When / why | Purpose | Linked to user | Tracking |
+|---|---|---|---|---|
+| Name, email address | Only when the learner signs in with Apple or Google (account, sync, team seats) | App Functionality | Yes | No |
+| User ID | Firebase account ID, only when signed in | App Functionality | Yes | No |
+| Other User Content (learning progress) | Cloud backup and sync, only when signed in | App Functionality | Yes | No |
+| Purchase History | PRO status through RevenueCat | App Functionality | No | No |
+| Product Interaction | Anonymous usage events (Google Analytics 4) | Analytics | No | No |
+| Device ID (IDFA) | Only if the learner allows tracking (ATT), free users only | Third-Party Advertising | No | Yes |
+| Advertising Data | Ads shown to free users (Google AdMob) | Third-Party Advertising | No | Yes |
+| Coarse Location | Approximate, from IP, by the ad SDK | Third-Party Advertising | No | Yes |
+| Crash Data, Performance Data | Collected by the ad and purchase SDKs | App Functionality | No | No |
+
+## App Review Information
+
+- Sign-in required: **No** (guest mode gives full access).
+- Contact: Kinzhal LTD Co. · support@kinzhal.space
+
+Notes:
+```
+Hanzi Path is a Chinese (Mandarin) course for Arabic and English speakers.
+• An account is optional. On the first screen choose a language, then "I'm new", then "Continue as guest" for full access without an account. Sign in with Apple or Google only backs up and syncs progress (Firebase). Accounts can be deleted in the app: Me → Account → Delete account (5.1.1(v)).
+• To see PRO content, tap the PRO chip at the top of any screen and buy with a sandbox account. Restore Purchases is on the paywall and on Me.
+• Ads (Google AdMob) are shown only to free users, after the consent form and the App Tracking Transparency prompt.
+• The app has no AI chat or generated content. Voice clips are pre-recorded studio audio bundled with the app.
+• Contact: support@kinzhal.space
+```
+
+## Before you submit
+
+- Microphone: the app declares NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription and shows "Say it" pronunciation buttons, but speech recognition is not yet wired in the native bridge (HanziBridge answers "listen" with nothing). Before submitting, either wire expo-speech-recognition or hide the mic buttons in the native app and remove both keys. Otherwise App Review may see a feature that does not work (2.1).
+- iPad: supportsTablet is true, so iPad screenshots are required. On iPad the app runs as a centred phone-width column (shown honestly in the iPad screenshots). Either keep it (allowed) or set supportsTablet to false to ship iPhone-only.

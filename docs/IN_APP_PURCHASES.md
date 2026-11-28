@@ -102,4 +102,4 @@ On the iPhone: Settings → App Store → **Sandbox Account** → sign in with i
 - The web app receives `{type:'prices'}` and `{type:'pro', active}` messages. **Pro is set only from the verified
   `pro` entitlement** – it is excluded from cloud sync, so it cannot be copied or faked.
 - Paywall meets App Review 3.1.2: plan name, length and price, auto-renew terms, trial terms, Restore,
-  Terms of Use (Apple standard EULA) and Privacy Policy links (hosted at `https://hanzi-path-64170.web.app/privacy.html` – deployed with the website step).
+  Terms of Use (Apple standard EULA) and Privacy Policy links (hosted at `https://kinzhal.space/hanzi-path/privacy/` and `/terms/` – repo KinzhalLTD/Kinzhal.space, Netlify).

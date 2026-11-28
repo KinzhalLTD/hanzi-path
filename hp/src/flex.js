@@ -258,7 +258,7 @@ SCREENS.help=(m,arg)=>{ const ar=FX(); let q=(arg&&arg.q)||'';
   $('#hq',m).oninput=e=>{ q=e.target.value; draw(); }; draw();
   const hp=$('#hp',m); if(hp) hp.onclick=()=>paywall('help'); $('#hm',m).onclick=()=>openUrl('https://apps.apple.com/account/subscriptions');
   $('#hr',m).onclick=async()=>{ const r=await restorePurchases(); toast(r&&r.active?t('proOn'):t('restored')); };
-  $('#hd',m).onclick=()=>{ SFX.tap(); dataSheet(); }; $('#hv',m).onclick=()=>openUrl(LEGAL.privacy); $('#ht',m).onclick=()=>openUrl(LEGAL.terms); $('#hs',m).onclick=()=>openUrl(LEGAL.privacy.replace(/privacy\.html$/,'')); $('#bk',m).onclick=()=>fxBack('me'); };
+  $('#hd',m).onclick=()=>{ SFX.tap(); dataSheet(); }; $('#hv',m).onclick=()=>openUrl(LEGAL.privacy); $('#ht',m).onclick=()=>openUrl(LEGAL.terms); $('#hs',m).onclick=()=>openUrl(LEGAL.support); $('#bk',m).onclick=()=>fxBack('me'); };
 
 /* ---------- data: export / import code and selective resets ---------- */
 const FX_KEEP=['pro','user','guest','cid','inst','org','pwv','syncedAt','pushOk','refCode','owned'];   // never taken from an imported code

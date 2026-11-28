@@ -74,7 +74,7 @@ function adWrap(p){ try{ if(AC&&AC.state==='running') AC.suspend(); }catch(e){} 
 function rewarded(){ track('ad_rewarded'); return adWrap(RN?native('rewarded',{}):simAd(true)).then(r=>{ if(r&&r.unavailable) toast(t('adNone')); return !!(r&&r.ok!==false&&!r.unavailable); }); }
 /* In the native app Pro comes ONLY from a verified App Store purchase (RevenueCat entitlement "pro"). The web preview simulates. */
 function purchase(sku){ return RN?native('purchase',{sku}):Promise.resolve({ok:true,active:/^(pro|pass)_/.test(sku),demo:true}); }
-const LEGAL={terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacy:'https://hanzi-path-64170.web.app/privacy.html'};
+const LEGAL={terms:'https://kinzhal.space/hanzi-path/terms/',privacy:'https://kinzhal.space/hanzi-path/privacy/',support:'https://kinzhal.space/hanzi-path/support/',eula:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'};
 function openUrl(url){ if(RN) RN.postMessage(JSON.stringify({type:'openUrl',url})); else window.open(url,'_blank','noopener'); }
 function restorePurchases(){ return RN?native('restore',{}):Promise.resolve({ok:false}); }
 /* prices: the native app replaces these with localized App Store prices */
