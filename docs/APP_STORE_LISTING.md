@@ -1,6 +1,6 @@
 # Hanzi Path – App Store Connect information
 
-Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English and Arabic, 7 each).
+Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English, Arabic and Simplified Chinese, 7 each).
 
 ## App Information (all platforms)
 
@@ -106,6 +106,49 @@ Privacy: https://kinzhal.space/hanzi-path/privacy/
 الخصوصية: https://kinzhal.space/hanzi-path/privacy/
 ```
 
+## Listing – Chinese (Simplified)
+
+- **Name** (13): 汉字之路：用阿语英语学中文
+- **Subtitle** (16): HSK 1–6 词汇、语法和发音
+- **Promotional text** (56): 官方 HSK 全部 5000 词，配自然语音、真实例句、清晰语法、手写练习和职场对话。用阿拉伯语或英语学习中文。
+- **Keywords** (82 bytes): HSK,汉语,普通话,拼音,汉字,词汇,语法,书写,声调,阿拉伯语,考试
+- **What's New** (5): 首次发布。
+
+**Description** (845 characters):
+
+```
+汉字之路带你从第一个汉字一直学到 HSK 6 级。应用界面为阿拉伯语和英语，专为说阿拉伯语和英语的中文学习者设计。官方 HSK 的每个词都在简短的单元中学习，配有自然语音、拼音、声调和真实例句，再反复练习直到记牢。
+
+完整的 HSK 1–6 级大纲
+• 官方 HSK 2.0 词汇表全部 5000 个词，按级别学习（150 · 151 · 300 · 600 · 1300 · 2500）。
+• HSK 1 至 6 级共 335 个语法点，每个都有句型、清楚的讲解、可以收听的例句、常见错误和简短练习。
+• HSK 模拟考试：听力、阅读和书写，限时作答，按 HSK 分数计分。
+
+在真实句子中学习
+填空、组句、听后选择、输入拼音、练习声调组合。间隔复习会在你快要忘记之前让每个词再次出现，并显示你对每个词的掌握程度。
+
+每个词都能听
+词语和句子都有录音室品质的普通话语音，可调慢速和超慢速，并随朗读高亮显示。
+
+亲手写汉字
+书写工作室先演示笔顺，再让你描红，最后默写。有趣的汉字故事帮你记住字形。
+
+职场中文
+40 段职场对话（商务、工程、机电、建筑、基础设施、医疗、软件）以及 12 个领域的 2470 个专业词汇。
+
+发现中国
+91 张文化卡片，涵盖历史、节日、礼仪、美食、音乐、科技、象征和传说；还有菜谱、47 个成语和传统游戏：麻将接龙、象棋、华容道和猜灯谜。
+
+更多功能
+中国农历节日指南、各级证书、学习统计、生词本和收藏、全应用搜索、深色和浅色主题，阿拉伯语和英语界面。
+
+没有 AI 聊天：所有内容均由人工编写和审核。
+
+汉字之路 PRO 解锁所有级别、单元、语法点、对话和模拟考试，并去除广告。订阅会自动续期，除非在当前周期结束前至少 24 小时取消；可在 App Store 账户设置中管理订阅。
+条款：https://kinzhal.space/hanzi-path/terms/
+隐私：https://kinzhal.space/hanzi-path/privacy/
+```
+
 ## Age rating questionnaire
 
 | Question | Answer |
@@ -167,3 +210,4 @@ Hanzi Path is a Chinese (Mandarin) course for Arabic and English speakers.
 
 - Microphone: the app declares NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription and shows "Say it" pronunciation buttons, but speech recognition is not yet wired in the native bridge (HanziBridge answers "listen" with nothing). Before submitting, either wire expo-speech-recognition or hide the mic buttons in the native app and remove both keys. Otherwise App Review may see a feature that does not work (2.1).
 - iPad: supportsTablet is true, so iPad screenshots are required. On iPad the app runs as a centred phone-width column (shown honestly in the iPad screenshots). Either keep it (allowed) or set supportsTablet to false to ship iPhone-only.
+- Simplified Chinese listing: the app interface stays Arabic and English (the Chinese description says so). A zh-Hans listing appears in every store where Chinese is the device language. Selling in mainland China additionally needs an ICP filing number entered in App Store Connect; until you have one, untick China mainland under Pricing and Availability.
