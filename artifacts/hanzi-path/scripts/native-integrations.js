@@ -63,6 +63,8 @@ function hpReceiveIntegrations(value){
   if(changed&&['home','me','level','grammar'].includes(route.name)&&!$('.sheet')) render();
 }
 let hpSelectedProPlan='monthly';
+// Publisher-approved display references, never catalogue data or checkout input.
+const hpBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.45',yearly:'SAR 337.05'});
 function hpStorePlan(key){
   const b=hpNativeStatus.billing;
   // Older signed clients can still use monthly; never invent yearly availability.
@@ -86,10 +88,13 @@ function hpUpdateProDetails(){
   for(const key of ['monthly','yearly']){
     const card=$(`[data-pro-plan="${key}"]`,panel);if(!card)continue;
     card.setAttribute('aria-checked',String(key===hpSelectedProPlan));card.disabled=busy;
-    const plan=hpStorePlan(key),amount=$('.hp-pro-amount',card),price=hpPlanPrice(plan);
+    const plan=hpStorePlan(key),amount=$('.hp-pro-amount',card),price=RN?hpPlanPrice(plan):hpBrowserPreviewPrices[key];
     amount.textContent=price||(billing.status==='loading'
       ?hpText('Loading price…','جارٍ تحميل السعر…'):hpText('Price unavailable','السعر غير متاح'));
-    amount.dataset.priceState=price?'available':'missing';
+    amount.dataset.priceState=!RN?'preview':price?'available':'missing';
+    const reference=$('.hp-pro-preview-label',card);
+    reference.hidden=!!RN;
+    reference.textContent=hpText('Preview price','سعر مرجعي للعرض');
   }
   const monthly=hpStorePlan('monthly'),yearly=hpStorePlan('yearly'),badge=$('#hp-yearly-saving',panel);
   const saving=monthly.status==='ready'&&yearly.status==='ready'&&monthly.currency===yearly.currency
@@ -97,6 +102,7 @@ function hpUpdateProDetails(){
   if(badge){badge.hidden=saving<=0;badge.textContent=hpText(`Save ${saving}% vs monthly`,`وفّر ${saving}٪ مقارنة بالشهري`);}
   const selectedPrice=hpPlanPrice(selected);
   buy.textContent=(hpSelectedProPlan==='yearly'?hpText('Subscribe yearly','اشترك سنويًا'):hpText('Subscribe monthly','اشترك شهريًا'))+(selectedPrice?' · '+selectedPrice:'');
+  if(!RN)buy.textContent=hpText('Purchases unavailable in preview','الشراء غير متاح في العرض التجريبي');
   if(!busy)buy.disabled=!RN||panel.dataset.pendingPurchase==='true'||billing.status!=='ready'||selected.status!=='ready'||billing.active||hpNativeStatus.team?.active===true;
   if(billing.active&&panel.dataset.pendingPurchase==='true'){
     delete panel.dataset.pendingPurchase;
@@ -105,11 +111,11 @@ function hpUpdateProDetails(){
   $('#hp-renewal-note',panel).textContent=(hpSelectedProPlan==='yearly'
     ?hpText('Yearly subscription. The full yearly amount is charged at once. ','اشتراك سنوي. تُحصّل القيمة السنوية كاملةً دفعة واحدة. ')
     :hpText('Monthly subscription. ','اشتراك شهري. '))+hpText('Payment is charged to your Apple account. Renews automatically unless cancelled at least 24 hours before the period ends. Manage or cancel in iPhone Settings → your name → Subscriptions. Apple confirms the localized price before payment.','تُحصّل الدفعة من حساب Apple. يتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل نهاية الفترة بـ24 ساعة على الأقل. للإدارة أو الإلغاء: إعدادات الآيفون ← اسمك ← الاشتراكات. تؤكد Apple السعر المحلي قبل الدفع.');
-  if(billing.active||hpNativeStatus.team?.active)$('#hp-pro-availability',panel).textContent=hpText('Pro is active. Your saved progress is preserved.','خطة Pro فعّالة. تقدمك المحفوظ محفوظ.');
+  if(!RN)$('#hp-pro-availability',panel).textContent=hpText('Preview prices—purchases unavailable. Apple confirms the actual localized price in the signed iOS app.','أسعار مرجعية للعرض فقط — الشراء غير متاح. تؤكد Apple السعر المحلي الفعلي داخل تطبيق iOS الموقّع.');
+  else if(billing.active||hpNativeStatus.team?.active)$('#hp-pro-availability',panel).textContent=hpText('Pro is active. Your saved progress is preserved.','خطة Pro فعّالة. تقدمك المحفوظ محفوظ.');
   else if(billing.status==='loading')$('#hp-pro-availability',panel).textContent=hpText('Checking your account and Apple’s store…','جارٍ فحص حسابك ومتجر Apple…');
-  else if(!RN)$('#hp-pro-availability',panel).textContent=hpText('Purchases require the signed iOS app. This preview cannot complete checkout.','يتطلب الشراء تطبيق iOS الموقّع. لا يمكن إكمال الدفع في هذا العرض.');
   else $('#hp-pro-availability',panel).textContent=billing.status==='ready'&&selected.status==='ready'?hpText('Choose monthly or yearly. Both unlock the same Pro benefits.','اختر الاشتراك الشهري أو السنوي. كلاهما يفتح مزايا Pro نفسها.'):hpIntegrationError(selected.reason||billing.reason||'product-unavailable');
-  if(!hpPlanPrice(selected))$('#hp-pro-availability',panel).textContent+=' '+hpText(
+  if(RN&&!hpPlanPrice(selected))$('#hp-pro-availability',panel).textContent+=' '+hpText(
     'Prices appear after Apple’s store connects. Open the signed iOS app and refresh the store. Checkout stays disabled until a verified price is available.',
     'تظهر الأسعار بعد الاتصال بمتجر Apple. افتح تطبيق iOS الموقّع ثم حدّث المتجر. يبقى الدفع معطّلًا حتى يتوفر سعر مؤكّد.');
 }
@@ -156,6 +162,7 @@ hpOpenProInfo=opener=>{
     ${['monthly','yearly'].map(key=>`<button type="button" role="radio" aria-checked="${key==='monthly'}" class="hp-pro-plan" data-pro-plan="${key}">
       <span class="hp-pro-period">${key==='monthly'?hpText('Monthly','شهري'):hpText('Yearly','سنوي')}</span>
       <bdi class="hp-pro-amount">—</bdi>
+      <span class="hp-pro-plan-term hp-pro-preview-label" hidden></span>
       <span class="hp-pro-plan-term">${key==='monthly'?hpText('Billed each month','تُحصّل شهريًا'):hpText('Billed in full each year','تُحصّل كاملةً كل سنة')}</span>
       ${key==='yearly'?'<span id="hp-yearly-saving" class="hp-pro-saving" hidden></span>':''}
     </button>`).join('')}</div>`;

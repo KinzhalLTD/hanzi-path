@@ -35,6 +35,14 @@ required for existing TestFlight users; native-device localization and widget
 rendering still require verification. Bundled Chinese legal explanations do not
 publish or verify the external privacy/terms URLs. Existing release gates remain.
 
+## Browser reference prices — display only
+
+The publisher approved displaying SAR 37.45/month and SAR 337.05/year in the
+browser with explicit preview labels and a purchases-unavailable notice in
+English, Arabic and Simplified Chinese. These references do not populate billing
+state, enable checkout or grant Pro. Signed iOS still uses actual Apple prices;
+an unavailable native catalogue never falls back to these references.
+
 ## Monthly and yearly Pro selection
 
 Approved totals: **SAR 37.45/month** or **SAR 337.05/year**, with the annual
