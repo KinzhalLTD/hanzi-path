@@ -2,10 +2,19 @@
 // backup, membership or OS permission. Uploaded progress cannot grant Pro.
 let hpNativeStatus={signedIn:false,epoch:0,cloudReady:false,billing:{status:'unavailable',active:false},team:null};
 function hpContentAccess(){
-  // Preserve this candidate's existing offline access until Apple returns its
-  // real monthly catalogue. Never lock a learner behind an unavailable checkout.
-  return !RN || hpNativeStatus.billing.status!=='ready' || hpNativeStatus.billing.active || hpNativeStatus.team?.active===true;
+  // Catalogue/network availability is not entitlement evidence. RevenueCat's
+  // supported cached CustomerInfo can retain verified active access offline.
+  return hpNativeStatus.billing.active===true || hpNativeStatus.team?.active===true;
 }
+const hpGoBeforePaidLessons=go;
+go=(name,arg)=>{
+  // Home Continue, results/retry and map buttons must share the same boundary.
+  // Custom vocabulary review and HSK 1 remain free.
+  if(name==='lesson'&&arg&&!arg.custom&&+arg.l>1&&!hpContentAccess()){
+    hpOpenProInfo();return;
+  }
+  return hpGoBeforePaidLessons(name,arg);
+};
 function hpIntegrationError(code){
   const messages={
     signin:['Sign in from the Account card first.','سجّل الدخول من بطاقة الحساب أولًا.'],
@@ -33,7 +42,7 @@ function hpIntegrationError(code){
 async function hpNativeCall(type,payload={}){
   if(!RN) throw Error('signed-ios-required');
   const response=await native(type,payload);
-  if(response?.cancelled)return response;
+  if(response?.cancelled||response?.pending)return response;
   if(!response?.ok) throw Error(response?.error||'integration-unavailable');
   if(response.snapshot) hpReceiveIntegrations(response.snapshot);
   return response;
@@ -88,7 +97,11 @@ function hpUpdateProDetails(){
   if(badge){badge.hidden=saving<=0;badge.textContent=hpText(`Save ${saving}% vs monthly`,`وفّر ${saving}٪ مقارنة بالشهري`);}
   const selectedPrice=hpPlanPrice(selected);
   buy.textContent=(hpSelectedProPlan==='yearly'?hpText('Subscribe yearly','اشترك سنويًا'):hpText('Subscribe monthly','اشترك شهريًا'))+(selectedPrice?' · '+selectedPrice:'');
-  if(!busy)buy.disabled=billing.status!=='ready'||selected.status!=='ready'||billing.active||hpNativeStatus.team?.active===true;
+  if(!busy)buy.disabled=!RN||panel.dataset.pendingPurchase==='true'||billing.status!=='ready'||selected.status!=='ready'||billing.active||hpNativeStatus.team?.active===true;
+  if(billing.active&&panel.dataset.pendingPurchase==='true'){
+    delete panel.dataset.pendingPurchase;
+    $('#hp-native-error',panel).textContent=hpText('Pro is active. Enjoy your next lesson.','خطة Pro فعّالة. استمتع بدرسك التالي.');
+  }
   $('#hp-renewal-note',panel).textContent=(hpSelectedProPlan==='yearly'
     ?hpText('Yearly subscription. The full yearly amount is charged at once. ','اشتراك سنوي. تُحصّل القيمة السنوية كاملةً دفعة واحدة. ')
     :hpText('Monthly subscription. ','اشتراك شهري. '))+hpText('Payment is charged to your Apple account. Renews automatically unless cancelled at least 24 hours before the period ends. Manage or cancel in iPhone Settings → your name → Subscriptions. Apple confirms the localized price before payment.','تُحصّل الدفعة من حساب Apple. يتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل نهاية الفترة بـ24 ساعة على الأقل. للإدارة أو الإلغاء: إعدادات الآيفون ← اسمك ← الاشتراكات. تؤكد Apple السعر المحلي قبل الدفع.');
@@ -165,6 +178,7 @@ hpOpenProInfo=opener=>{
     hpUpdateProDetails();
     const result=await hpNativeCall('purchase',{sku});
     if(result.cancelled){$('#hp-native-error',panel).textContent=hpText('Purchase cancelled. No access was changed.','أُلغي الشراء. لم يتغير الوصول.');return;}
+    if(result.pending){panel.dataset.pendingPurchase='true';$('#hp-native-error',panel).textContent=hpText('Purchase is awaiting Apple approval. Pro will unlock only after the purchase is confirmed. Do not buy again while it is pending.','الشراء بانتظار موافقة Apple. لن تُفتح Pro إلا بعد تأكيد الشراء. لا تكرر الشراء أثناء الانتظار.');return;}
     $('#hp-native-error',panel).textContent=result.active?hpText('Pro is active. Enjoy your next lesson.','خطة Pro فعّالة. استمتع بدرسك التالي.'):hpText('No active Pro entitlement was confirmed. Retry Restore purchases later.','لم يُؤكّد استحقاق Pro فعّال. حاول استعادة المشتريات لاحقًا.');
   });
   $('#hp-restore',panel).onclick=()=>hpIntegrationRun(panel,$('#hp-restore',panel),async()=>{

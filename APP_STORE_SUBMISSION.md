@@ -115,10 +115,10 @@ records the imported updates, preservation checks and remaining release limits.
 | Seller / copyright owner | Kinzhal LTD Co. |
 | Copyright | 2026 Kinzhal LTD Co. |
 | iOS bundle ID | `app.replit.hanzipath` — confirmed by the publisher from App Store Connect; source and listing aligned during the approved ZIP merge. Existing `space.kinzhal.hanzipath.*` product identifiers are intentionally unchanged. |
-| Version / build | `1.0.0` / `1` |
+| Source version / build | `1.0.0` / `1`; not a signed-build evidence record. Select a build number above the highest actual App Store Connect build before signing. |
 | Categories | Education; Games (secondary if available with this record configuration) |
-| Localizations | English (U.S.), Arabic; right-to-left in the app |
-| Pricing for integrated release | HSK 1/core games free; optional monthly Pro for HSK 2–6/advanced grammar. Saudi configuration SAR 37.45, actual localized Apple price at checkout. No annual/trial/paid coins/external checkout. Existing rewarded-only QA setup unchanged. |
+| Localizations | Store drafts: English (U.S.) and Arabic. App interfaces: English, Arabic RTL and Simplified Chinese. |
+| Pricing for integrated release | HSK 1/core games free; optional monthly SAR 37.45 or yearly SAR 337.05 Pro for the same HSK 2–6/advanced grammar benefits. Actual localized Apple total and period are shown before checkout. Annual is charged in full each year, not monthly installments. No trial, paid coins or external checkout. Existing rewarded-only QA setup unchanged. |
 | Support URL | https://wa.me/966547245934 |
 | Marketing URL | https://wa.me/966547245934 |
 | Support email | it@kinbss.org |
@@ -130,7 +130,7 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 
 ## What is in the candidate
 
-- Original attachments remain unchanged. The app-owned HTML source has been updated only to remove the old generated tutor/chat, answer-explanation and mock-interview functionality, including hidden routes, native request calls, entry points and unused styles. These features are removed, not simply hidden. The Expo app still packages guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
+- Original attachments and imported source remain unchanged. Build adapters remove the old generated tutor/chat, answer-explanation and mock-interview functionality, including hidden routes, native request calls, entry points and unused styles. These features are removed, not simply hidden. The Expo app still packages guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
 - `npm run check:store` now also enforces the no-AI feature guard. Normal vocabulary about artificial intelligence, game tutorials, computer opponents, pronunciation playback and scripted conversations are not generative features and remain intact. English/Arabic release notes were updated.
 - The required HTML source is packaged under `artifacts/hanzi-path/source/`. The remote iOS export no longer depends on chat attachments. `pnpm --filter @workspace/hanzi-path run check:portable-source` checks generation without an `attached_assets` directory.
 - The playable edition opens without registration. Home offers direct access to the next lesson, due vocabulary review, and handwriting practice, with real daily XP progress. The native layer provides device speech playback, haptics, a localized study-progress sheet and local persistence; the profile includes a confirmation to delete local data.
@@ -138,7 +138,7 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 - The configured iOS build offers **Me → Account** for Sign in with Apple, Google sign-in, sign-out, and account deletion. These actions run outside the lesson experience. They do not upload or delete local lesson progress. See the [publisher sign-in setup](artifacts/hanzi-path/AUTH_SETUP.md).
 - The managed candidate serves no ads. A separately built signed iOS QA adapter can test optional rewarded ads after mini-game wins using only the Google test unit. Do not advertise or enable live ads without the [AdMob consent, disclosure, and device checks](artifacts/hanzi-path/ADMOB_SETUP.md).
 - The app shows the bilingual Privacy Policy and Terms without a network request. `npm run check:store` generates matching standalone pages at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html`. The owner of the existing host must approve the text and publish those files at the configured paths, or approve replacement HTTPS URLs before updating the app and listing.
-- The attachment had demo web flows and calls intended for a separate native app. StoreKit, voice recording, ads, AI tutor, cloud sync, push notifications, and team services are not included in this candidate. If an existing released edition has paying or signed-in users, **do not replace it with this build** until accounts, stored progress, entitlements and service continuity are confirmed.
+- The attachment's demo auth/billing handlers are not used. The wrapper uses the official RevenueCat SDK for StoreKit purchases, restoration and verified access. Cloud/team integration is staged and disabled pending separate provider deployment approval; local reminders are opt-in. Microphone recording, generative features, live ads and remote push are not enabled. **Do not replace a live edition** until accounts, stored progress, entitlements and service continuity are confirmed.
 
 ### Uploaded release boundary / حدود الإصدار المرفوع
 
@@ -152,25 +152,37 @@ introduced. The original archives and all embedded course datasets remain intact
 The existing Expo Router/native wrapper was retained, not replaced by the ZIP's
 older auth, deletion, analytics and advertising handlers. The compact Profile menu,
 current Apple/Google account sheet, privacy/legal handling, optional rewarded-only
-QA adapter, and current offline content access are preserved. Browser and native
+QA adapter, and free offline HSK 1/core-game access are preserved. Browser and native
 save keys are unchanged. Returning learners keep the exact original word IDs in
 each completed lesson, despite 511 HSK reclassifications. A pre-merge progress
 backup is retained; confirmed full local-data deletion clears it as well.
 Progress-code import and full/partial resets wait for storage acknowledgement
 before reporting success. If Clipboard API access is denied, export shows a
-selectable code instead of a disappearing toast. Help and FAQ describe the
-actual current free/offline access, planned monthly Pro, and manual progress
-transfer; the archive's annual plan, fake restore success and automatic cloud-sync
-claims are not exposed.
+selectable code instead of a disappearing toast. Help and FAQ describe free HSK 1,
+monthly/yearly Pro and manual progress transfer. Fake restore success and automatic
+cloud-sync claims are not exposed.
 
-RevenueCat project `projed43ef3e`, iOS app `app12f5b57402` and its public-key
-configuration were not modified. The separate release's native purchase module
-was **not** substituted for this candidate's informational Pro card. The approved
-plan remains monthly SAR 37.45, HSK 2–6 plus advanced grammar, with HSK 1 and core
-games free; enabling paid access remains a separate pending task. Annual plans,
-trials, extra purchases and interstitials from the archive were not enabled.
-The last catalog verification found all six Apple products `not_found`; source
-alignment does not resolve that external store setup or prove purchase readiness.
+The existing RevenueCat project `projed43ef3e` and Apple app were reused rather
+than duplicated. A read-only audit on 29 November confirmed bundle
+`app.replit.hanzipath`, current offering `hanzi_path_release`, `$rc_monthly` and
+`$rc_annual` bound to their approved products, and the `pro` entitlement. The owner
+subsequently authorized yearly SAR 337.05 alongside monthly SAR 37.45; that later
+approval supersedes the original monthly-only task scope. Historical sale/coin
+records were not deleted, but are never sold by this checkout.
+
+Home has compact Account and Pro cards in the first viewport. All upgrade prompts
+open the same plan sheet. Checkout uses only the current offering's whitelisted
+products and real Apple prices; mismatched Saudi totals/periods or unapproved
+introductory offers block that plan. No account is required to purchase or restore.
+Loading or an unavailable catalogue does not grant paid content. Active access is
+derived from RevenueCat CustomerInfo (including its supported native cache) or a
+server-verified organisation seat, never a local saved Pro flag. Transient failures
+do not revoke already-verified access; SDK-confirmed inactivity does.
+Pending approval grants nothing and prevents another purchase from that open
+sheet. SDK approval updates access; cancellation and failure do not award access.
+Restore, Apple subscription management and bilingual renewal disclosures remain
+available. Deleting an app account does not cancel Apple subscriptions; the native
+Account sheet includes a separate Apple subscription-management link.
 
 No cloud function, provider credential, production service, native build or
 published application was changed. Verify Firebase/Google's remote iOS bindings
@@ -179,8 +191,10 @@ against `app.replit.hanzipath` before the next signed build.
 دُمجت تحديثات محتوى وواجهة ZIP في التطبيق الحالي بعد موافقة الناشر، مع إضافة
 201 مدخل مفردات والحفاظ على مسار الدروس والتقدم المحفوظ والقائمة المدمجة.
 حُوفظ على تسجيل Apple وGoogle وإعدادات RevenueCat وخيار الإعلانات الاختيارية
-بمكافأة فقط. لم تُفعّل الخطط السنوية أو الإعلانات البينية أو ميزات توليدية.
-لم تُنشر نسخة جديدة، ولا يزال تفعيل المشتريات وفحص النسخة الموقّعة مطلوبين.
+بمكافأة فقط. أُضيفت الخطة السنوية بسعر 337.05 ر.س بعد موافقة الناشر، إلى جانب
+الشهرية 37.45 ر.س، بالمزايا نفسها. لا إعلانات بينية أو ميزات توليدية. لا تُفتح
+الدروس المدفوعة بسبب تعذّر المتجر أو انتظار الموافقة. لم تُنشر نسخة جديدة؛
+لا يزال فحص المشتريات الفعلية والنسخة الموقّعة مطلوبًا.
 
 ## Compliance and review checks
 
@@ -189,10 +203,10 @@ against `app.replit.hanzipath` before the next signed build.
 | 2.1 App Completeness | No demo logins or fake purchase/ads. An enabled sign-in build needs live Apple and Google providers and completed account and deletion tests. TestFlight must also confirm clean install, restart, airplane mode, the learning and game loops, EN/AR, playback, reset, and legal/support links. |
 | 2.3 Accurate Metadata | Listings describe only features available in the offline candidate. Use no claim of HSK accreditation or guaranteed learning outcomes. |
 | 2.5.2 Executable code | The imported programming lessons include an educational JavaScript editor. It runs local editable exercises in a worker, with a time limit, no network and no native bridge. Explain this to App Review and validate it on iOS. If it cannot meet Apple’s education exception, gate it off before submission. |
-| 3.1.1 In-App Purchase | No IAP in this candidate. If reinstating Pro, register official Apple IAP products, use StoreKit, verify entitlements, present localized App Store pricing and renewal disclosures, and test restore and subscription management in the sandbox. Do not ship simulated billing. |
+| 3.1.1 / 3.1.2 In-App Purchase | Official RevenueCat/StoreKit monthly and yearly Pro; localized total/period, explicit plan choice, renewal/cancellation terms, restore/manage, privacy/terms links and verified access. Saudi price mismatches block checkout. Browser/Expo Go cannot purchase or simulate an entitlement. Real sandbox receipts, both Saudi prices, renewal, pending approval, refund/expiry and offline/account continuity remain signed-device gates. |
 | 4.2 Minimum Functionality | Offline practice, native progress and system speech, haptics, and sharing provide app-specific functionality. The curriculum still renders in a WKWebView; the final decision is Apple's. Reviewers should be able to try the app offline and see native features in the review notes. |
 | 4.8 Login Services / 5.1.1(v) | The enabled iOS flow offers Apple alongside Google, with in-app account deletion, fresh authentication and Apple token revocation. Verify the existing Firebase project also clears any data it associates with deleted users. Local data deletion remains a separate choice. |
-| 5.1 Privacy / ATT | No advertising or tracking. Expo config generates `PrivacyInfo.xcprivacy`; confirm the archive and all dependency manifests. For the enabled build, review linked user ID, email address and name for app functionality. Do not claim “Data Not Collected” for that build. Confirm how the Firebase project processes and retains data before publishing the policy. |
+| 5.1 Privacy / ATT | No live advertising or tracking. Expo config generates `PrivacyInfo.xcprivacy`; confirm the final archive and dependency manifests/report. Declare applicable linked identifiers, name/email and purchase history for app functionality. If cloud/team features are activated, include uploaded gameplay/study content. Do not claim “Data Not Collected.” Confirm Firebase/RevenueCat processing and retention before publishing the policy. |
 | Age rating | Complete the current questionnaire; disclose the actual content and features rather than assigning a rating manually. Check Chinese chess/combat depictions, culture content, chance-based free rewards, sharing and the local editor against the current questions; do not select Made for Kids by default. |
 | Rights, classification and export | Verify rights/attribution for the uploaded word list, dictionary, illustrations, photos, sound and fonts; check the HSK and CC-CEDICT notices and Hanzi Writer/stroke data licenses. Verify the final export-compliance answers and any territory-specific requirements with the publisher, including Saudi distribution. |
 
@@ -206,13 +220,13 @@ The attached **Header** is optional marketing artwork, not a standard App Store 
 
 For the final ad-free build with sign-in enabled. Verify all routes and links on the signed candidate before copying:
 
-> No account is required. Choose English or Arabic, then select the beginner path and start the first lesson. Review a vocabulary card, try audio (or the written alternative), and answer the questions. The results screen shows stars, coins, XP and the next lesson. Open Games to play and replay a mini-game, or Me → Study progress to see the native progress sheet. Me → Account offers Apple and Google sign-in. After signing in, use Me → Account → Delete account to reauthenticate and delete that account. This is separate from Me → Delete local data. Practice progress stays on the device. No ads or purchases are available in this build. Privacy Policy and Terms of Use are in Me. Core lessons and games work offline; speech uses the device’s installed voices.
+> No account is required for free study, purchase or restore. Choose English, Arabic or Simplified Chinese and start the first HSK 1 lesson. Review a vocabulary card, play its Chinese example at normal or slow speed (or use the written alternative), and answer the questions. Results show stars, coins, XP and the next lesson. Home has adjacent Account and Pro cards. Pro opens monthly/yearly selection with the full localized price and period; HSK 2–6 lessons and advanced grammar require verified Pro access. HSK 1 and core games remain free. Restore and Apple subscription management are in the same sheet, along with Privacy and Terms. No live ads, trial or paid coins are sold. Account offers Apple/Google sign-in and reauthenticated account deletion; deleting the app account does not cancel an Apple subscription. Local progress deletion is a separate action. Cloud/team operations are disabled pending deployment and are not required to review this build. Core free study works offline; speech uses installed device voices.
 >
 > Public Privacy Policy: https://kinzhal.space/hanzi-path/privacy.html · Terms of Use: https://kinzhal.space/hanzi-path/terms.html
 
 ## Before submission
 
-1. The publisher confirmed this is a **first release**. In the publisher-controlled Apple account, confirm the App ID and new Hanzi Path app record use `space.kinzhal.hanzipath`. Verify the Kinzhal LTD Co. legal name, agreements, and support/review contact details. The WhatsApp contact page opened anonymously, but the publisher must confirm the contact and email are monitored and can receive reviewer requests.
+1. The publisher confirmed this is a **first release** and App Store Connect uses `app.replit.hanzipath`. Retain that exact bundle ID, not the historical `space.kinzhal.hanzipath` source identifier. Product identifiers remain `space.kinzhal.hanzipath.*`. Verify Kinzhal LTD Co., agreements and monitored support/review contact details.
 2. Approve the Arabic and English legal text against the existing Firebase data practices. Publish the two files at the configured paths and run `npm run check:store:live`. If the owner approves different URLs, update the listing, the in-app links, and reviewer notes together before signing the candidate.
 3. Use the iOS pipeline to build and sign under the publisher account. Apple’s published upload requirements include Xcode 26 or later and the iOS 26 SDK or later; recheck at the actual upload date. Confirm distribution tools, dependencies, privacy report and build number in the generated archive.
 4. Configure and verify both sign-in methods and associated account cleanup per `AUTH_SETUP.md` for the account-enabled release. Complete a TestFlight pass on a small iPhone and a recent iPhone, including first launch and offline restart; voice availability; light/dark themes; key screens with VoiceOver, larger text and Arabic RTL; preservation and deletion of local saves; game/lesson completion; certificate sharing; legal links; and the local code runner.

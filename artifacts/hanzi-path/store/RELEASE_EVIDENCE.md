@@ -1,5 +1,61 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — paid Pro on Home
+
+**Source feature implemented; release remains blocked.** Later publisher approval
+of yearly SAR 337.05 supersedes the original monthly-only task. Monthly remains
+SAR 37.45; both unlock the same HSK 2–6 lessons and advanced grammar. HSK 1 and
+core games remain free. No new product, provider setting, build or purchase was
+created by this verification.
+
+Read-only `auditHanziPro.ts` confirmed the existing RevenueCat project
+`projed43ef3e`, Apple app bundle `app.replit.hanzipath`, current offering
+`hanzi_path_release`, approved `$rc_monthly` / `$rc_annual` bindings and `pro`
+entitlement. Legacy coin/sale records remain untouched and are not offered by
+checkout. This does **not** prove Apple product approval or Saudi storefront pricing.
+
+Local evidence: TypeScript and `check:store` passed. The single coherent EN/AR
+Chromium bridge-flow pass covered Home card visibility, shared monthly/yearly
+checkout, rapid-tap suppression, cancellation, pending approval with no unlock,
+success/restore, explicit SKU selection, unavailable-store access rejection,
+cached active access, unchanged XP/coin economics and responsive layouts.
+Home Continue and results/next/retry share a route-entry guard, not just map
+button checks, so alternate lesson entry points cannot bypass paid access.
+These are owned fixture responses, not StoreKit receipts. Native unit fixtures
+also covered account-switch failure/retry, offline restart as the SDK's existing
+owner, transient network/catalogue failure, SDK-confirmed expiry, and explicit
+rejection of RevenueCat Test Store/unknown-store entitlement sources.
+
+The public Privacy and Terms URLs were rechecked: **both HTTP 404**. Publish the
+prepared pages through the existing approved Git/Netlify process before submission.
+The signed version/build, iOS/device, storefront, receipt outcomes and archive
+privacy report remain **NOT RUN / NOT AVAILABLE**, not inferred from source.
+
+| Required signed-device evidence | Expected outcome | Actual result |
+|---|---|---|
+| Guest monthly and yearly purchase, Saudi storefront | Exact approved total/period, Apple sheet, only verified entitlement unlocks content; no app account required | NOT RUN |
+| Cancel, pending approval, later approval | No grant on cancel/pending; no repeat checkout in the pending sheet; SDK-confirmed approval updates access | NOT RUN |
+| Restore active/no-entitlement, reinstall | Correct Apple purchaser restored; no false success; local study meaning preserved where data exists | NOT RUN |
+| Renewal, expiry and refund | SDK updates paid access correctly without changing XP, coins, bookmarks or results | NOT RUN |
+| Offline reopen, account switch, sign-out/re-entry | SDK-supported cache belongs to the resolved owner; unavailable catalogue never grants access | NOT RUN |
+| Delete app account / manage subscriptions | Reauthentication and cleanup; independent Apple subscription warning and management link | NOT RUN |
+| Exact archive and App Privacy | Record signed version/build, revision, iOS/device/locale; inspect SDK manifests, required reasons, identifiers and purchase history | NOT RUN |
+
+No build, Apple submission, legal-host deployment or live charge was attempted.
+
+### Release gate summary — NO-GO for submission
+
+| Gate | Result |
+|---|---|
+| Secrets and logging | PASS for these changes: no credential values, customer records or receipts logged |
+| Owner isolation | PASS in local fixtures; live-provider/signed-device confirmation pending |
+| Sensitive data and disclosures | BLOCKED: public legal pages and compiled SDK privacy report still need verification |
+| Dependencies | Unchanged; prior audit recorded no high/critical advisories and one existing moderate Expo-tooling advisory |
+| Main flows | PASS in EN/AR browser bridge fixtures and native unit fixtures; real StoreKit behavior NOT RUN |
+| Production data | No database migration or provider write; cloud/team activation remains off |
+| Revertibility | PASS: source changes only; no destructive data changes or remote catalogue edits |
+| Store distribution | BLOCKED: publish the legal pages and verify the exact signed iPhone candidate before submission |
+
 ## 29 November 2026 — native source integration
 
 The compatible native features are now wired into the running project; see
@@ -46,7 +102,7 @@ Record version, TestFlight build number, git revision, iOS version and device mo
 
 | Test case | What must happen | Signed evidence |
 |---|---|---|
-| Clean install and guest use | Language chooser, beginner lesson, first-try feedback, reward screen, next lesson, game and replay work without signing in. No ad offer or buy flow. | Not run |
+| Clean install and guest use | Language chooser, beginner lesson, first-try feedback, reward screen, next lesson, game and replay work without signing in. Home Account/Pro cards and optional purchase/restore are discoverable; no forced ad or subscription. | Not run |
 | Save, restart, offline and reset | Force-close at the completion screen. Reopen offline and confirm the lesson and rewards survived together. Replay as intended; then reset only the disposable install via Me. Check the reset confirmation, empty-state recovery and no network dependency. | Not run |
 | Voice, VoiceOver, text size, Arabic | Check native speech with an installed Mandarin voice and the written fallback without one. Check VoiceOver focus and announcements, large text, reduced motion, touch targets and Arabic RTL on both devices. | Not run |
 | Sign in, restore and sign out | Apple and Google both work. Include a returning test Apple relay account if applicable, without expecting an email-sharing prompt when the candidate requests no profile fields. Cancel each provider once; test offline error and return after restart. Sign out; sign back in to the same test account. Verify progress is still local. | Not run |
@@ -58,7 +114,7 @@ Record version, TestFlight build number, git revision, iOS version and device mo
 
 ## App Store Connect review fields
 
-- **App Privacy:** For the expected signed sign-in build, start with linked **Name**, **Email Address**, and **User ID** for **App Functionality**, as appropriate when supplied by the chosen provider. No tracking is expected in the managed ad-free binary. Do not select “Data Not Collected” for a sign-in build. Validate collection, service logging, retention, transfers, required-reason APIs and downstream deletion against the actual Firebase project and SDK report before submitting. Local study data is not uploaded by this app.
+- **App Privacy:** For the signed sign-in/purchase build, review linked **Name**, **Email Address**, **User ID** and **Purchase History** for **App Functionality**, as applicable to the enabled providers. No tracking is expected in the managed ad-free binary. Do not select “Data Not Collected.” Study data is not uploaded automatically; if staged cloud/team services are separately activated, declare the uploaded gameplay/study content too. Validate collection, service logging, retention, transfers, required-reason APIs and downstream deletion against the actual Firebase/RevenueCat configuration and compiled SDK report.
 - **Age rating:** Use the current questionnaire on the actual build. Review any depicted conflict in mini-games, the local code editor, outbound links and optional certificate sharing, and free variable rewards. Do not automatically select Kids Category or infer the resulting rating.
 - **Rights and export compliance:** The uploaded attachment contains word-list/CC-CEDICT notices and Hanzi Writer/Arphic references; these do not establish redistribution rights for the entire work. Check the uploaded text and illustrations, fonts, audio, icon and screenshots, and supply required attribution before certifying content rights. Confirm the signed binary’s encryption/export answer and territorial requirements, including Saudi Arabia.
 - **App Review:** Use the exact build and reviewer notes in `APP_STORE_SUBMISSION.md`. Attach English/Arabic screenshots matching that build. Explain how guest mode, local data reset and in-app account deletion differ. Include a monitored reviewer contact and any disposable review access that Apple requires via App Store Connect, not chat. Explain that the optional educational editor runs only visible, editable exercises locally with a worker timeout, no network or native bridge; verify it on signed iOS and evaluate [Guideline 2.5.2](https://developer.apple.com/app-store/review/guidelines/) before submission.

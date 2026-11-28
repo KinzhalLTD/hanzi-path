@@ -74,26 +74,28 @@ async function main(){
   await reminders.clearReminders();assert.equal(schedules.length,0);assert(!cancelled.includes('another-feature'));
   console.log('PASS: reminders default off, explicit permission, validated scheduling and owned-only cancellation.');
 
-  let active=false,bought=0,productPrice=37.45,period='P1M',listener;
+  let active=false,bought=0,productPrice=37.45,period='P1M',listener,customerFails=false,offeringFails=false,sdkUid='guest-fixture';
   let yearlyPrice=337.05,yearlyPeriod='P1Y',yearlyAvailable=true,yearlyIntro=null,purchaseMode='ok',lastBought;
-  const customer=()=>({entitlements:{active:active?{pro:{isActive:true}}:{}}});
+  let entitlementStore='APP_STORE';
+  const customer=()=>({entitlements:{active:active?{pro:{isActive:true,store:entitlementStore}}:{}}});
   const rc={
     setLogLevel:()=>{},configure:()=>{},addCustomerInfoUpdateListener:fn=>{listener=fn;},
-    getCustomerInfo:async()=>customer(),isAnonymous:async()=>true,logIn:async()=>{},logOut:async()=>{},
-    getOfferings:async()=>({current:{availablePackages:[
+    getCustomerInfo:async()=>{if(customerFails)throw Error('fixture offline');return customer();},getAppUserID:async()=>sdkUid,isAnonymous:async()=>true,logIn:async uid=>{sdkUid=uid;},logOut:async()=>{},
+    getOfferings:async()=>{if(offeringFails)throw Error('fixture catalogue offline');return{current:{availablePackages:[
       ...(yearlyAvailable?[{product:{identifier:policy.YEARLY_PRODUCT,subscriptionPeriod:yearlyPeriod,currencyCode:'SAR',price:yearlyPrice,priceString:`SAR ${yearlyPrice}`,introPrice:yearlyIntro}}]:[]),
       {identifier:'monthly',product:{identifier:policy.MONTHLY_PRODUCT,subscriptionPeriod:period,currencyCode:'SAR',price:productPrice,priceString:'SAR 37.45'}},
-    ]}}),
+    ]}};},
     purchasePackage:async pkg=>{
       assert([policy.MONTHLY_PRODUCT,policy.YEARLY_PRODUCT].includes(pkg.product.identifier));
       if(purchaseMode==='cancel')throw{userCancelled:true};
+      if(purchaseMode==='pending')throw{code:'20'};
       if(purchaseMode==='error')throw Error('fixture purchase error');
       lastBought=pkg.product.identifier;bought++;
       active=purchaseMode!=='no-entitlement';return{customerInfo:customer()};
     },
     restorePurchases:async()=>customer(),
   };
-  const billing=load('purchases',{'./policy':policy,'react-native':{Platform:{OS:'ios'}},'expo-constants':{__esModule:true,default:{executionEnvironment:'standalone'},ExecutionEnvironment:{StoreClient:'go'}},'react-native-purchases':{__esModule:true,default:rc,LOG_LEVEL:{ERROR:0}}},{
+  const billing=load('purchases',{'./policy':policy,'react-native':{Platform:{OS:'ios'}},'expo-constants':{__esModule:true,default:{executionEnvironment:'standalone'},ExecutionEnvironment:{StoreClient:'go'}},'react-native-purchases':{__esModule:true,default:rc,LOG_LEVEL:{ERROR:0},PURCHASES_ERROR_CODE:{PAYMENT_PENDING_ERROR:'20'}}},{
     process:{env:{EXPO_PUBLIC_REVENUECAT_IOS_API_KEY:'appl_fixturepublicsdkkey'}},
   });
   await billing.startPurchases();assert.equal(billing.billingSnapshot().status,'loading');
@@ -117,13 +119,14 @@ async function main(){
   yearlyIntro=null;yearlyAvailable=false;await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
   yearlyAvailable=true;purchaseMode='cancel';
   assert.equal((await billing.purchasePlan('yearly')).cancelled,true);assert.equal(billing.billingSnapshot().active,false);
+  purchaseMode='pending';const pending=await billing.purchasePlan('monthly');assert.equal(pending.pending,true);assert.equal(billing.billingSnapshot().active,false);
   purchaseMode='error';await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='purchase-failed');
   purchaseMode='no-entitlement';assert.equal((await billing.purchasePlan('yearly')).active,false);
   await assert.rejects(()=>billing.purchasePlan('yearly_sale'),e=>e.code==='product-unavailable');
   purchaseMode='ok';
   active=false;listener(customer());assert.equal(billing.billingSnapshot().active,false);
   period='P1M';let attempts=0;
-  rc.logIn=async()=>{if(++attempts===1)throw Error('fixture identity failure');};
+  rc.logIn=async uid=>{if(++attempts===1)throw Error('fixture identity failure');sdkUid=uid;};
   await billing.linkPurchases('next-owner');
   active=true;listener(customer());
   assert.equal(billing.billingSnapshot().active,false,'Failed identity changes must ignore old SDK events');
@@ -131,6 +134,55 @@ async function main(){
   active=false;await billing.linkPurchases('next-owner');
   assert.equal(attempts,2,'A failed identity change must be retried, not treated as linked');
   assert.equal(billing.billingSnapshot().owner,'next-owner');
+  active=true;await billing.linkPurchases('next-owner');
+  customerFails=true;await billing.linkPurchases('next-owner');
+  assert.equal(billing.billingSnapshot().active,true,'Transient network failure must not erase verified access');
+  customerFails=false;offeringFails=true;await billing.linkPurchases('next-owner');
+  assert.equal(billing.billingSnapshot().active,true,'A catalogue failure must not revoke SDK-reported active access');
+  active=false;await billing.linkPurchases('next-owner');
+  assert.equal(billing.billingSnapshot().active,false,'SDK-confirmed expiry must revoke access even when the catalogue is offline');
+  active=true;sdkUid='cached-owner';rc.logIn=async()=>{throw Error('offline login must not run for the already-linked owner');};
+  const restarted=load('purchases',{'./policy':policy,'react-native':{Platform:{OS:'ios'}},'expo-constants':{__esModule:true,default:{executionEnvironment:'standalone'},ExecutionEnvironment:{StoreClient:'go'}},'react-native-purchases':{__esModule:true,default:rc,LOG_LEVEL:{ERROR:0},PURCHASES_ERROR_CODE:{PAYMENT_PENDING_ERROR:'20'}}},{
+    process:{env:{EXPO_PUBLIC_REVENUECAT_IOS_API_KEY:'appl_fixturepublicsdkkey'}},
+  });
+  await restarted.linkPurchases('cached-owner');
+  assert.equal(restarted.billingSnapshot().active,true,'An offline restart must honor the current owner’s SDK-cached verified entitlement');
+  for(const store of ['TEST_STORE','UNKNOWN_STORE']){
+    entitlementStore=store;await restarted.linkPurchases('cached-owner');
+    assert.equal(restarted.billingSnapshot().active,false,`${store} receipts must not grant App Store access`);
+  }
+  entitlementStore='APP_STORE';await restarted.linkPurchases('cached-owner');
+  assert.equal(restarted.billingSnapshot().active,true);
+  offeringFails=false;
   console.log('PASS: monthly/yearly product routing, independent availability, exact Saudi totals/periods, no trials, cancellation/failure, verified entitlements, restore and account isolation.');
+
+  let releaseAuth,onAccount,onAppState,foregroundRemoved=false;
+  const readyAuth=new Promise(resolve=>{releaseAuth=resolve;});
+  const account={currentUser:{uid:'resolved-owner'},app:{options:{projectId:'fixture-project'}}};
+  const linked=[];
+  let owned={status:'ready',active:true,owner:null};
+  const integration=load('integrations',{
+    '@firebase/auth':{onAuthStateChanged:(_account,fn)=>{onAccount=fn;return()=>{};}},
+    'react-native':{AppState:{currentState:'active',addEventListener:(_event,fn)=>{onAppState=fn;return{remove:()=>{foregroundRemoved=true;}};}}},
+    '../auth/firebase.ios':{getAccountAuth:()=>readyAuth},
+    './purchases':{
+      billingSnapshot:()=>owned,startPurchases:async()=>{},subscribeBilling:()=>()=>{},
+      linkPurchases:async uid=>{linked.push(uid);owned={status:'ready',active:false,owner:uid};},
+      purchasePlan:async()=>({ok:true,active:false}),restorePurchases:async()=>({ok:true,active:false}),
+    },
+    './cloud':{},'./reminders':{},'./policy':policy,'./widget':{},
+  },{process:{env:{}}});
+  const coordinator=integration.createIntegrations(()=>{});
+  assert.equal(coordinator.snapshot().billing.active,false,'Unresolved auth must mask a previous guest entitlement');
+  const checkout=coordinator.handle({type:'purchase',sku:'pro_monthly'});
+  onAppState('inactive');onAppState('active');await Promise.resolve();
+  assert.equal(linked.length,0,'Neither checkout nor foreground may choose an owner before auth resolves');
+  releaseAuth(account);await Promise.resolve();await Promise.resolve();onAccount();await checkout;
+  assert(linked.length>0&&linked.every(uid=>uid==='resolved-owner'),'Cold-start checkout must use the resolved identity');
+  const beforeResume=linked.length;
+  onAppState('inactive');onAppState('active');await Promise.resolve();
+  assert.equal(linked.length,beforeResume+1,'Returning to the app must refresh SDK access for the current owner');
+  coordinator.stop();assert(foregroundRemoved,'The foreground listener must be released');
+  console.log('PASS: cold-start billing waits for account resolution, masks stale guest access and refreshes on foreground.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

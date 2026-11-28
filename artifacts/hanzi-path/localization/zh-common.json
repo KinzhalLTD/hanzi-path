@@ -1,4 +1,6 @@
 {
+  "Purchase is awaiting Apple approval. Pro will unlock only after the purchase is confirmed. Do not buy again while it is pending.":"购买正在等待 Apple 批准，确认后才会解锁 Pro。等待期间请勿重复购买。",
+  "Could not open Apple subscriptions. Manage them in iPhone Settings → your name → Subscriptions.":"无法打开 Apple 订阅页面，请在 iPhone 设置 → 你的姓名 → 订阅中管理。",
   "Play example":"朗读例句","Slow":"慢速","Play example slowly":"慢速朗读例句","Stop example":"停止朗读","Playing example…":"正在朗读例句…","Loading price…":"正在加载价格…","Price unavailable":"价格暂不可用",
   "Prices appear after Apple’s store connects. Open the signed iOS app and refresh the store. Checkout stays disabled until a verified price is available.":"连接 Apple 商店后会显示价格。请打开已签名的 iOS 应用并刷新商店，获得已验证的价格前付款保持禁用。",
   "Help":"帮助","Search the FAQ":"搜索常见问题","Subscription":"订阅","Manage subscription":"管理订阅","Data and privacy":"数据与隐私","Manage data: copy, restore, partial reset":"管理数据：复制、恢复、部分重置",

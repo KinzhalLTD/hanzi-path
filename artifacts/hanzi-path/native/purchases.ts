@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import Purchases, { LOG_LEVEL, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { IntegrationIssue, MONTHLY_PRODUCT, YEARLY_PRODUCT } from './policy';
 
 export type ProPlan = 'monthly' | 'yearly';
@@ -34,7 +34,11 @@ function applyCustomer(info: CustomerInfo) {
   // Honor existing verified Pro entitlements, including legacy subscriptions.
   // Both approved terms grant the same entitlement; never infer access from SKU.
   customerKnown = true;
-  publish({ active: info.entitlements.active.pro?.isActive === true });
+  const pro = info.entitlements.active.pro;
+  // Test Store inventory can share a RevenueCat project/customer with real apps.
+  // A demo receipt must never become App Store access via that shared identity.
+  const verifiedStore = !!pro?.store && pro.store !== 'TEST_STORE' && pro.store !== 'UNKNOWN_STORE';
+  publish({ active: pro?.isActive === true && verifiedStore });
 }
 async function prices() {
   if (!customerKnown) throw new IntegrationIssue('store-unavailable');
@@ -98,7 +102,11 @@ export async function linkPurchases(uid: string | null) {
       customerKnown = false;
       publish({ status: 'loading', active: false, price: undefined, plans: undefined });
       try {
-        if (uid) await Purchases.logIn(uid);
+        // Reopening offline as the already-linked owner must not require a new
+        // network login before the SDK can return its cached CustomerInfo.
+        if (uid) {
+          if (await Purchases.getAppUserID() !== uid) await Purchases.logIn(uid);
+        }
         else if (!await Purchases.isAnonymous()) await Purchases.logOut();
         state = { ...state, owner: uid };
         linkedOwner = uid;
@@ -108,6 +116,8 @@ export async function linkPurchases(uid: string | null) {
         return;
       }
     }
+    // getCustomerInfo uses RevenueCat's supported native cache. Never persist a
+    // home-grown active flag or turn a catalogue/network failure into revocation.
     try { applyCustomer(await Purchases.getCustomerInfo()); await prices(); }
     catch (error) { publish({ status: 'unavailable', reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' }); }
   });
@@ -127,6 +137,9 @@ export async function purchasePlan(plan: ProPlan) {
       return { ok: true, active: state.active };
     } catch (error) {
       if (error && typeof error === 'object' && 'userCancelled' in error && error.userCancelled) return { ok: false, cancelled: true };
+      if (error && typeof error === 'object' && 'code' in error && error.code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) {
+        return { ok: false, pending: true, active: state.active };
+      }
       throw new IntegrationIssue('purchase-failed');
     }
   });

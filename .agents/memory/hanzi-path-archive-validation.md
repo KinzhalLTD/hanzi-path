@@ -3,17 +3,17 @@ name: Uploaded Hanzi Path release boundary
 description: Full compatible native/source integration is approved; builds, provider deployment and publishing remain separate.
 ---
 
-The publisher initially chose **“Validate ZIP separately”**, then **“Merge and preserve current settings”**, and subsequently **“Complete integration”** when asked about the folder's native integrations. Compatible native/source integration into the running app is authorized. Preserve the compact Profile menu, saved learning progress, secure Apple/Google sign-in, existing RevenueCat configuration, approved monthly commercial terms and rewarded-only ad policy. Keep original archives unchanged.
+The publisher initially chose **“Validate ZIP separately”**, then **“Merge and preserve current settings”**, and subsequently **“Complete integration”** when asked about the folder's native integrations. Compatible native/source integration into the running app is authorized. Preserve the compact Profile menu, saved learning progress, secure Apple/Google sign-in, existing RevenueCat configuration, publisher-approved commercial terms and rewarded-only ad policy. Keep original archives unchanged.
 
 **Why:** The archive includes yearly subscriptions, interstitial ads and different native handlers/legal hosting. The owner approved merging updates, not overriding existing app settings with those archive defaults.
 
 **How to apply:** Integrate compatible native features through the secure wrapper, not just the compiled HTML. Track web-module parity separately from native-service readiness; HTML inclusion does not prove a working OS/backend integration. Preserve datasets and saved lesson identity; do not blindly copy demo auth/deletion/ad handlers. Native builds/device testing, provider deployments, live ads, new billing tiers and publishing still need separate approval.
 
-The owner's existing monthly Pro terms constrain the full native integration; the archive's annual packages and broader billing defaults are not implicit approval.
+The owner's explicit Pro approvals constrain the full native integration; the archive's packages and broader billing defaults are not implicit approval. The later explicit yearly approval is documented in [Pro terms](hanzi-path-pro-terms.md) and supersedes the earlier monthly-only boundary.
 
-**Why:** The owner approved the existing setup and specific monthly benefits/pricing before expanding the merge to complete native integration.
+**Why:** The owner first approved monthly benefits/pricing and later explicitly approved yearly pricing; neither approval authorizes unrelated archive billing defaults.
 
-**How to apply:** Preserve the prepared provider configuration, sell only the approved monthly product and honor existing verified access. Do not mutate remote products or claim device purchase verification from browser/service fixtures.
+**How to apply:** Preserve the prepared provider configuration, sell only explicitly approved terms and honor existing verified access. Do not remove the approved yearly option because an older task says monthly-only. Do not mutate remote products or claim device purchase verification from browser/service fixtures.
 
 The publisher-confirmed App Store Connect/TestFlight record is authoritative for the promoted app's identity; product-ID prefixes need not match the bundle prefix.
 

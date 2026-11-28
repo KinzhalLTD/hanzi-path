@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Apple from 'expo-apple-authentication';
 import { onAuthStateChanged, signOut, type User } from '@firebase/auth';
@@ -139,6 +139,13 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
           </Pressable>
           <Pressable testID="delete-account" accessibilityRole="button" disabled={!!busy} onPress={confirmDelete} style={styles.outline}>
             <Text style={[styles.buttonLabel, { color: theme === 'dark' ? '#ffaaa4' : '#922b23' }]}>{t('Delete account', 'احذف الحساب')}</Text>
+          </Pressable>
+          <Pressable testID="manage-subscriptions" accessibilityRole="link" disabled={!!busy}
+            onPress={() => { void Linking.openURL('https://apps.apple.com/account/subscriptions').catch(() => {
+              setFeedback({type:'error',message:t('Could not open Apple subscriptions. Manage them in iPhone Settings → your name → Subscriptions.',
+                'تعذّر فتح اشتراكات Apple. أدرها من إعدادات الآيفون ← اسمك ← الاشتراكات.')});
+            }); }} style={[styles.outline,{borderColor:colors.gold}]}>
+            <Text style={[styles.buttonLabel,{color:colors.gold}]}>{t('Manage Apple subscriptions','إدارة اشتراكات Apple')}</Text>
           </Pressable>
         </>}
         {busy && <ActivityIndicator color={colors.gold} accessibilityLabel={t('Please wait', 'يُرجى الانتظار')} />}

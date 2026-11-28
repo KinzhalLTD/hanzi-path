@@ -1,4 +1,5 @@
 import { onAuthStateChanged, type Auth } from '@firebase/auth';
+import { AppState } from 'react-native';
 import { getAccountAuth } from '../auth/firebase.ios';
 import { billingSnapshot, linkPurchases, purchasePlan, restorePurchases, startPurchases, subscribeBilling, type Billing } from './purchases';
 import { callTeam, pushTeamSummary, readCloud, readTeam, writeCloud } from './cloud';
@@ -10,13 +11,16 @@ const cloudReady = process.env.EXPO_PUBLIC_HANZI_CLOUD_ENABLED === 'true';
 type Snapshot = { signedIn: boolean; epoch: number; cloudReady: boolean; billing: Billing; team: { name: string; active: boolean } | null };
 export function createIntegrations(push: (snapshot: Snapshot) => void) {
   let auth: Auth | undefined, epoch = 0, live = true, stopAuth: (() => void) | undefined;
+  let accountResolved = false;
+  let resolveAccount: () => void = () => {};
+  const accountReady = new Promise<void>(resolve => { resolveAccount = resolve; });
   let team: Snapshot['team'] = null;
   let cloudBusy = false;
   let prepared: { state: Record<string, unknown> | null; version: string | null; uid: string; epoch: number } | undefined;
   const snapshot = (): Snapshot => {
     const billing = billingSnapshot(), uid = auth?.currentUser?.uid ?? null;
     return { signedIn: !!uid, epoch, cloudReady,
-      billing: billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason }
+      billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason }
         : { status: 'loading', active: false }, team };
   };
   const send = () => { if (live) push(snapshot()); };
@@ -42,26 +46,44 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
     if (!live) return;
     auth = account;
     stopAuth = onAuthStateChanged(account, () => {
+      accountResolved = true; resolveAccount();
       epoch++; prepared = undefined; team = null; send();
       void linkPurchases(account.currentUser?.uid ?? null).then(send);
       if (cloudReady && account.currentUser) void refreshTeam();
     });
-  }).catch(() => { if (live) void linkPurchases(null).then(send); });
+  }).catch(() => {
+    if (!live) return;
+    accountResolved = true; resolveAccount();
+    void linkPurchases(null).then(send);
+  });
+  let appState = AppState.currentState;
+  const foreground = AppState.addEventListener('change', next => {
+    const resumed = next === 'active' && appState !== 'active'; appState = next;
+    if (resumed && live && accountResolved) {
+      // Let the SDK refresh its own receipt/cache policy, never a local Pro flag.
+      void linkPurchases(auth?.currentUser?.uid ?? null).then(send);
+    }
+  });
 
   return {
     snapshot,
-    stop: () => { live = false; stopAuth?.(); stopBilling(); prepared = undefined; },
+    stop: () => { live = false; resolveAccount(); foreground.remove(); stopAuth?.(); stopBilling(); prepared = undefined; },
     async handle(message: Record<string, unknown>): Promise<Record<string, unknown>> {
       const original = epoch;
       const type = message.type;
       if (type === 'integrations:status') return { ok: true, snapshot: snapshot() };
       if (type === 'purchase' || type === 'restore' || type === 'store:refresh') {
         if (type === 'purchase' && message.sku !== undefined && message.sku !== 'pro_monthly' && message.sku !== 'pro_yearly') throw new IntegrationIssue('product-unavailable');
+        // Resolve Firebase's persisted identity before linking an anonymous
+        // receipt or starting checkout. Cold-start timing must not pick an owner.
+        await accountReady;
+        if (!live) throw new IntegrationIssue('store-unavailable');
+        const billingEpoch = epoch;
         await linkPurchases(auth?.currentUser?.uid ?? null);
-        if (epoch !== original) throw new IntegrationIssue('account-changed');
+        if (epoch !== billingEpoch) throw new IntegrationIssue('account-changed');
         const result = type === 'purchase'
           ? await purchasePlan(message.sku === 'pro_yearly' ? 'yearly' : 'monthly') : type === 'restore' ? await restorePurchases() : { ok: true };
-        if (epoch !== original) throw new IntegrationIssue('account-changed');
+        if (epoch !== billingEpoch) throw new IntegrationIssue('account-changed');
         send(); return { ...result, snapshot: snapshot() };
       }
       if (type === 'notify:status') return { ok: true, ...await reminderStatus() };

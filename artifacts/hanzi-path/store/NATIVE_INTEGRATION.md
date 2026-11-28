@@ -25,6 +25,9 @@ archive's demo auth, purchase or sync handlers.
 - Existing monthly product: `space.kinzhal.hanzipath.pro.monthly`.
 - Yearly product: `space.kinzhal.hanzipath.pro.yearly`.
 - Entitlement: `pro`; only the **current offering's** approved monthly/yearly products are sold.
+- RevenueCat Test Store/unknown-store entitlements cannot grant App Store access,
+  even for an otherwise shared customer identity. Real Apple sandbox receipts
+  remain supported for signed-device testing; they are not Test Store demos.
 - Configured Saudi totals must be SAR 37.45 monthly or SAR 337.05 yearly. Other storefronts use
   Apple's localized price; no hardcoded checkout price or browser success.
 - The existing public iOS SDK key is configured and has Apple's `appl_` format;
@@ -32,7 +35,17 @@ archive's demo auth, purchase or sync handlers.
 - The existing annual product is now exposed; no sale/lifetime products, trial, paid coins, tracking or forced ads.
   Existing verified legacy Pro entitlements remain honored.
 - Pro unlocks HSK 2–6 lessons and advanced grammar. HSK 1/core games stay free.
-  Existing offline access remains unchanged if the store catalogue is unavailable.
+  An unavailable catalogue never grants access. SDK-supported cached active
+  CustomerInfo retains verified access offline; local/imported Pro flags do not.
+  An already-linked account skips an unnecessary network login on offline restart.
+  Transient failures preserve verified access; SDK-confirmed inactivity removes it.
+  Cold-start checkout waits for persisted account resolution; returning to the
+  foreground refreshes access through the SDK for that resolved owner.
+- Apple approval-pending responses grant nothing and block repeat checkout in
+  that open sheet. Cancellation/failure never award Pro; approval is received
+  through the SDK listener. Restore and subscription management do not require
+  Firebase sign-in. Account deletion explains that Apple subscriptions are
+  separate and includes an Apple management link.
 - Removed the archive's Pro coin multiplier/free spending; review size up to 20
   stays a free setting. Save meaning, level paths and reward acknowledgement remain.
 
@@ -72,7 +85,7 @@ Deleting app data/account never cancels an Apple subscription.
 
 - Keep the confirmed main bundle ID and the existing Apple/Firebase OAuth bindings.
 - Use the existing public iOS RevenueCat key; never ship the supplied `test_` key.
-  Validate the monthly product's period, price and absence of introductory offers.
+  Validate both approved products' periods, Saudi totals and absence of introductory offers.
 - Register/provision widget bundle `app.replit.hanzipath.widgets` and App Group
   `group.app.replit.hanzipath`; retain Sign in with Apple on the main target.
 - Pick an iOS build number higher than the actual highest App Store Connect build.
