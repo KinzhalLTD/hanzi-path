@@ -168,3 +168,17 @@ mtime_ms = 1795735478160
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/41ebe295-83d1-42bb-9220-399b2f3d09a3/06cd2e90-ddca-4f68-a6d3-6831643c294d"
 storage_version_token = "1795735538953751"
 content_type = "image/png"
+
+[[outputs]]
+id = "pDyFDAYx86g6JcGNSuMpi"
+uri = "file://.local/validation/hanzi-path-20261128/phase-1-report.html"
+type = "html"
+title = "Hanzi Path — Phase 1 validation report"
+description = "Full command outputs, isolated-copy changes, integrity checks, remaining owner items and dependency-audit findings. No device build or publishing performed."
+logical_id = "69cbbbee-6620-412f-9dee-cbeaa99272de"
+content_hash = "sha256:664074c37b2b717d058768b0fcda333a65681da58e5ae8bb9e811ddff3cbe2fa"
+size = 26067
+mtime_ms = 1795873406712
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/69cbbbee-6620-412f-9dee-cbeaa99272de/c0660628-c17b-4431-b11e-e5a5a5cd0b83"
+storage_version_token = "1795873450493148"
+content_type = "text/html"
