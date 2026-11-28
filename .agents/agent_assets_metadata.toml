@@ -182,3 +182,17 @@ mtime_ms = 1795873406712
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/69cbbbee-6620-412f-9dee-cbeaa99272de/c0660628-c17b-4431-b11e-e5a5a5cd0b83"
 storage_version_token = "1795873450493148"
 content_type = "text/html"
+
+[[outputs]]
+id = "E9b0WLyRoSuh4XA-N5zf3"
+uri = "file://.local/validation/hanzi-path-20261128/revenuecat/SETUP.md"
+type = "text"
+title = "Updated Hanzi Path RevenueCat setup"
+description = "Corrected to project projed43ef3e, with verified iOS product links and the remaining Apple configuration steps. English and Arabic."
+logical_id = "ddff6fa4-b8ad-415d-ba52-3b978955d0ae"
+content_hash = "sha256:0e20f4b2bd55219a686736784eed58957e70eb98d3650d02726cabe94e19e5c8"
+size = 9953
+mtime_ms = 1795890797272
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ddff6fa4-b8ad-415d-ba52-3b978955d0ae/8ba71550-6ef4-4254-bd18-0c18e9fec68f"
+storage_version_token = "1795890815552924"
+content_type = "text/markdown"
