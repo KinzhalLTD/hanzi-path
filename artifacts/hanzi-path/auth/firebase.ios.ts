@@ -12,6 +12,7 @@ import * as Crypto from 'expo-crypto';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 import { keychain } from './keychain';
+import { cleanupCloudAccount } from '../native/cloud';
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_HANZI_FIREBASE_API_KEY?.trim(),
@@ -117,9 +118,11 @@ export async function deleteAccount(user: User) {
     const { credential, authorizationCode } = await appleCredential();
     if (!authorizationCode) throw new AccountIssue('provider');
     await reauthenticateWithCredential(user, credential);
+    await cleanupCloudAccount(user, firebaseConfig.projectId);
     await revokeApple(user, authorizationCode);
   } else if (providers.has('google.com')) {
     await reauthenticateWithCredential(user, await googleCredential());
+    await cleanupCloudAccount(user, firebaseConfig.projectId);
   } else {
     throw new AccountIssue('unsupported');
   }

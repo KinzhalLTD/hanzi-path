@@ -12,7 +12,7 @@ The **Your account → Open account** card is at the top of both **Home** and **
 
 The account sheet now shows safe English/Arabic error references rather than provider tokens or raw error descriptions:
 
-- `AUTH_CONFIGURATION`: inspect the enabled provider in the existing Firebase project, allowed client API configuration, and Google iOS client binding and return URL for `space.kinzhal.hanzipath`.
+- `AUTH_CONFIGURATION`: inspect the enabled provider in the existing Firebase project, allowed client API configuration, and Google iOS client binding and return URL for the publisher-confirmed `app.replit.hanzipath`.
 - `PROVIDER_CREDENTIAL`: retry once; verify the Apple capability and Firebase Apple configuration or Google client binding if it persists.
 - `NETWORK`: retry with connectivity; offline study is unaffected.
 - `ORIGINAL_PROVIDER` or `SAME_ACCOUNT`: use the original provider or the same account for reauthentication; do not create a replacement account.
@@ -22,7 +22,7 @@ Use disposable accounts on the signed candidate to verify both methods, restart/
 
 ## Publisher setup
 
-1. Confirm the Firebase project that holds Hanzi Path’s accounts. In that project, register the iOS app with `space.kinzhal.hanzipath`. In Apple Developer, enable **Sign in with Apple** on that same App ID. If another Apple App ID already handles Hanzi Path accounts, verify the grouping or transfer requirements with your Apple team before rollout. Test that returning accounts get the same Firebase user IDs.
+1. Confirm the Firebase project that holds Hanzi Path’s accounts. Verify its existing iOS app and Google iOS client are bound to the publisher-confirmed `app.replit.hanzipath`; do not create a new Firebase project or change existing users. In Apple Developer, enable **Sign in with Apple** on that same App ID. If another Apple App ID already handles Hanzi Path accounts, verify the grouping or transfer requirements with your Apple team before rollout. Test that returning accounts get the same Firebase user IDs. Existing provider credentials were preserved during the ZIP merge; their remote bundle bindings were not changed or independently verified.
 2. In Firebase Authentication, enable the **Apple** and **Google** providers. Follow Firebase’s [iOS Apple configuration](https://firebase.google.com/docs/auth/ios/apple) to configure the Apple credentials needed for token revocation. Configure relay support if the project sends email to Apple relay addresses. Enter Apple private keys only in the approved Apple/Firebase console, never in the app bundle or chat.
 3. In the corresponding Google Cloud project, configure the consent screen and use an **iOS OAuth client** registered for this bundle ID. Enable eligible test users before a restricted test. Confirm that the Firebase Google provider accepts the iOS client. The Expo config plugin registers the reversed client ID as an iOS URL scheme. The callback uses `com.googleusercontent.apps.<client-prefix>:/oauth2redirect`. Do not use a Web client secret in the mobile app.
 4. Set the following **client configuration** values in the project’s build environment. `EXPO_PUBLIC_` values are embedded in the app; never put service-account JSON, an Apple signing key, or a Google OAuth client secret in them.

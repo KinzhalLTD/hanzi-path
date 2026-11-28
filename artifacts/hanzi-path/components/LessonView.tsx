@@ -12,6 +12,10 @@ import AccountSheet from './AccountSheet';
 import { StudyProgress, type Progress } from './StudyProgress';
 import { canOfferRewardedAds, openAdPrivacyOptions, prepareRewardedAd, showRewardedAd } from './rewardedAds';
 import { label, palette, type Appearance, type Language, type LessonViewProps } from './hanzi-ui';
+import { createIntegrations } from '../native/integrations';
+import { IntegrationIssue } from '../native/policy';
+import { clearReminders } from '../native/reminders';
+import { clearWidget } from '../native/widget';
 
 const bundle = require('../public/hanzi-path.html') as number;
 // The library's exported all-platform intersection collapses to never on RN 0.88.
@@ -23,6 +27,7 @@ const externalLinks = new Set([
   'https://wa.me/966547245934',
   'mailto:it@kinbss.org',
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  'https://apps.apple.com/account/subscriptions',
 ]);
 const speakLanguages = new Set(['zh-CN', 'ar', 'ar-SA', 'en', 'en-US']);
 const accountEnabled = Platform.OS === 'ios' && process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true';
@@ -35,6 +40,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   const textScale = Math.min(2, Math.max(1, fontScale || 1));
   const writeQueue = useRef(Promise.resolve());
   const saveWarning = useRef(false);
+  const integrations = useRef<ReturnType<typeof createIntegrations> | null>(null);
   const [loaded, setLoaded] = useState<BundleState>();
   const [progress, setProgress] = useState<Progress>();
   const [account, setAccount] = useState<{ lang: Language; theme: Appearance }>();
@@ -51,7 +57,17 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         if (!asset.localUri?.startsWith('file://')) throw new Error('No bundled lesson file');
         const saved: unknown = raw ? JSON.parse(raw) : null;
         if (saved !== null && (typeof saved !== 'object' || Array.isArray(saved))) throw new Error('Invalid saved state');
-        if (live) setLoaded({ uri: asset.localUri, saved: JSON.stringify(saved) });
+        if (saved && ['__proto__', 'constructor', 'prototype'].some(key => Object.prototype.hasOwnProperty.call(saved, key))) throw new Error('Invalid saved field');
+        if (saved && 'hpCurriculum' in saved && !['legacy-v1', 'release-2026-11'].includes(String(saved.hpCurriculum))) throw new Error('Invalid saved curriculum');
+        if (raw && saved && !('hpCurriculum' in saved)) {
+          const backupKey = `${storageKey}:before-release-merge`;
+          if (await AsyncStorage.getItem(backupKey) === null) await AsyncStorage.setItem(backupKey, raw);
+        }
+        if (live) {
+          const restoredLang = saved && 'lang' in saved ? saved.lang : null;
+          if (restoredLang === 'en' || restoredLang === 'ar' || restoredLang === 'zh') onLanguage(restoredLang);
+          setLoaded({ uri: asset.localUri, saved: JSON.stringify(saved) });
+        }
       } catch {
         if (live) setFailed(true);
       }
@@ -62,6 +78,15 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   useEffect(() => {
     if (ready) web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); true;`);
   }, [textScale, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const service = createIntegrations(snapshot => {
+      web.current?.injectJavaScript(`window.__fromNative&&window.__fromNative(${JSON.stringify({ type: 'hp:integrations', ...snapshot })});true;`);
+    });
+    integrations.current = service;
+    return () => { service.stop(); if (integrations.current === service) integrations.current = null; };
+  }, [ready]);
 
   function reply(id: unknown, value: object) {
     if (typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)) return;
@@ -91,8 +116,15 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         const serialized = JSON.stringify(state);
         if (serialized.length > maxStateSize) { reply(id, { ok: false }); return; }
         const stateLang = (state as Record<string, unknown>).lang;
-        if (stateLang === 'ar' || stateLang === 'en') onLanguage(stateLang);
-        const write = writeQueue.current.then(() => AsyncStorage.setItem(storageKey, serialized));
+        if (stateLang === 'ar' || stateLang === 'en' || stateLang === 'zh') onLanguage(stateLang);
+        const write = writeQueue.current.then(async () => {
+          if (message.resetNative === true) {
+            await clearReminders();
+            await clearWidget();
+          }
+          await AsyncStorage.setItem(storageKey, serialized);
+          if (message.clearBackup === true) await AsyncStorage.removeItem(`${storageKey}:before-release-merge`);
+        });
         writeQueue.current = write.then(() => {
           saveWarning.current = false;
           reply(id, { ok: true });
@@ -108,14 +140,14 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       case 'progress': {
         const n = (key: string) => typeof message[key] === 'number' && Number.isFinite(message[key]) ? Math.max(0, Math.trunc(Number(message[key]))) : 0;
         setProgress({
-          lang: message.lang === 'ar' ? 'ar' : 'en', theme: message.theme === 'light' ? 'light' : 'dark',
+          lang: message.lang === 'ar' ? 'ar' : message.lang === 'zh' ? 'zh' : 'en', theme: message.theme === 'light' ? 'light' : 'dark',
           goal: n('goal'), todayXP: n('todayXP'), xp: n('xp'), streak: n('streak'), learned: n('learned'),
         });
         return;
       }
       case 'account': {
         if (ready) setAccount({
-          lang: message.lang === 'ar' ? 'ar' : 'en',
+          lang: message.lang === 'ar' ? 'ar' : message.lang === 'zh' ? 'zh' : 'en',
           theme: message.theme === 'light' ? 'light' : 'dark',
         });
         return;
@@ -130,8 +162,39 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         return;
       }
       case 'theme': if (message.theme === 'light' || message.theme === 'dark') onTheme(message.theme); return;
+      case 'integrations:status':
+      case 'store:refresh':
+      case 'purchase':
+      case 'restore':
+      case 'notify:status':
+      case 'notify:permission':
+      case 'notify:configure':
+      case 'notify:schedule':
+      case 'widget':
+      case 'cloud:inspect':
+      case 'cloud:backup':
+      case 'cloud:restore':
+      case 'org:call':
+      case 'org:push': {
+        const automatic = ['notify:schedule', 'widget', 'org:push'].includes(type);
+        if (!ready || (!automatic && (typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)))) return;
+        const service = integrations.current;
+        if (!service) { reply(id, { ok: false, error: 'integration-starting' }); return; }
+        void service.handle(message).then(result => reply(id, result), error => {
+          reply(id, { ok: false, error: error instanceof IntegrationIssue ? error.code : 'integration-unavailable' });
+        });
+        return;
+      }
+      case 'device:settings': {
+        if (ready && typeof id === 'string') void Linking.openSettings().then(() => reply(id, { ok: true }), () => reply(id, { ok: false, error: 'settings-unavailable' }));
+        return;
+      }
       case 'haptic':
-        void (message.kind === 'error' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error) : Haptics.selectionAsync()).catch(() => {});
+        void (message.kind === 'error' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+          : message.kind === 'success' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+            : message.kind === 'medium' ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+              : message.kind === 'light' ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+                : Haptics.selectionAsync()).catch(() => {});
         return;
       case 'openUrl': {
         if (typeof message.url === 'string' && externalLinks.has(message.url)) {
@@ -146,7 +209,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         const language = typeof message.lang === 'string' && speakLanguages.has(message.lang) ? message.lang : 'zh-CN';
         const rate = typeof message.rate === 'number' ? Math.max(0.35, Math.min(1.4, message.rate)) : 0.8;
         const request = ++speechRequest.current;
-        void playSpeech(text, language, rate, () => request === speechRequest.current, result => reply(id, result));
+        void Speech.stop().then(() => playSpeech(text, language, rate, message.voice === 'p', () => request === speechRequest.current, result => reply(id, result))).catch(() => reply(id, { ok: false, unavailable: true }));
         return;
       }
       case 'share': {
@@ -194,11 +257,13 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   </View>;
 }
 
-async function playSpeech(text: string, language: string, rate: number, isCurrent: () => boolean, done: (result: object) => void) {
+async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void) {
   try {
-    const voice = language === 'zh-CN'
-      ? (await Speech.getAvailableVoicesAsync()).find(item => /^(?:zh[-_]?(?:CN|Hans|TW)|cmn(?:-|$))/i.test(item.language))
-      : undefined;
+    const voices = language === 'zh-CN'
+      ? (await Speech.getAvailableVoicesAsync()).filter(item => /^(?:zh[-_]?(?:CN|Hans|TW)|cmn(?:-|$))/i.test(item.language))
+        .sort((a, b) => Number(/enhanced|premium/i.test(b.quality)) - Number(/enhanced|premium/i.test(a.quality)))
+      : [];
+    const voice = partner && voices.length > 1 ? voices[1] : voices[0];
     if (!isCurrent()) { done({ ok: false }); return; }
     if (language === 'zh-CN' && !voice) { done({ ok: false, unavailable: true }); return; }
     Speech.speak(text, {

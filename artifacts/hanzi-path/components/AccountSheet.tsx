@@ -23,6 +23,6 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
   </Modal>;
 }
 const styles = StyleSheet.create({
-  page:{flex:1},content:{padding:24,gap:20},title:{fontSize:26,fontWeight:'700'},
-  copy:{fontSize:16,lineHeight:25},close:{minHeight:48,borderWidth:1,borderRadius:12,padding:12,alignItems:'center'},
+  page:{flex:1},content:{paddingHorizontal:20,paddingVertical:16,gap:12},title:{fontSize:24,fontWeight:'700'},
+  copy:{fontSize:15,lineHeight:22},close:{minHeight:46,justifyContent:'center',borderWidth:1,borderRadius:12,padding:10,alignItems:'center'},
 });

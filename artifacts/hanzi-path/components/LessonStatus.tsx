@@ -18,8 +18,8 @@ export function LoadError({ lang, retry }: { lang: Language; retry: () => void }
 }
 
 const styles = StyleSheet.create({
-  center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 32, backgroundColor: palette.dark.background },
+  center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24, backgroundColor: palette.dark.background },
   note: { textAlign: 'center', color: palette.dark.foreground, fontSize: 16 },
-  action: { backgroundColor: palette.dark.gold, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 24 },
+  action: { backgroundColor: palette.dark.gold, borderRadius: 14, minHeight: 46, justifyContent: 'center', paddingVertical: 10, paddingHorizontal: 22 },
   actionText: { color: palette.light.foreground, fontWeight: '700', fontSize: 15 },
 });

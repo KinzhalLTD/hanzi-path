@@ -38,7 +38,7 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
       }, error => {
         if (live) {
           setState('failed');
-          const issue = accountError(error, ar);
+          const issue = accountError(error, ar, lang === 'zh');
           if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
         }
       });
@@ -72,7 +72,7 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
         if (task === 'delete') setFeedback({ type: 'error', message: t('Deletion cancelled. Your account was not deleted.', 'أُلغي الحذف. لم يُحذف حسابك.') });
         return;
       }
-      const issue = accountError(error, ar);
+      const issue = accountError(error, ar, lang === 'zh');
       if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
     } finally {
       running.current = false;
@@ -83,7 +83,8 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
   function confirmDelete() {
     Alert.alert(
       t('Delete your account?', 'هل تريد حذف حسابك؟'),
-      t('This permanently deletes your Hanzi Path account. You’ll be asked to verify your identity. Your local study progress will stay on this device.', 'سيُحذف حسابك في مسار هانزي نهائيًا. سيُطلب منك التحقق من هويتك. سيبقى تقدمك الدراسي محفوظًا على هذا الجهاز.'),
+      t('This permanently deletes your app account, its cloud backup and shared organisation seat. You’ll verify your identity first. Your local study progress stays on this device. Apple subscriptions are NOT cancelled: manage them in iPhone Settings → your name → Subscriptions. A shared account or seat may also affect access in other Kinzhal apps.',
+        'يُحذف حساب التطبيق ونسخته السحابية ومقعد الجهة المشترك نهائيًا بعد التحقق من هويتك. يبقى تقدمك المحلي على الجهاز. لا تُلغى اشتراكات Apple: أدرها من إعدادات الآيفون ← اسمك ← الاشتراكات. قد يتأثر الوصول في تطبيقات Kinzhal الأخرى إذا كان الحساب أو المقعد مشتركًا.'),
       [
         { text: t('Cancel', 'إلغاء'), style: 'cancel' },
         { text: t('Delete account', 'احذف الحساب'), style: 'destructive', onPress: () => { void run('delete'); } },
@@ -152,16 +153,16 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 24, gap: 16 },
-  title: { fontSize: 30, fontWeight: '800' },
-  copy: { fontSize: 16, lineHeight: 24 },
-  actions: { gap: 14 },
-  apple: { width: '100%', height: 52 },
-  google: { minHeight: 52, backgroundColor: '#fff', borderColor: '#747775', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 12 },
+  content: { paddingHorizontal: 20, paddingVertical: 16, gap: 12 },
+  title: { fontSize: 26, fontWeight: '800' },
+  copy: { fontSize: 15, lineHeight: 22 },
+  actions: { gap: 10 },
+  apple: { width: '100%', height: 48 },
+  google: { minHeight: 48, backgroundColor: '#fff', borderColor: '#747775', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 12 },
   googleText: { color: '#1f1f1f', flexShrink: 1 },
   reverse: { flexDirection: 'row-reverse' },
   mark: { width: 20, height: 20 },
-  profile: { borderRadius: 18, padding: 16, gap: 6 },
-  outline: { minHeight: 48, padding: 12, borderWidth: 1, borderColor: 'transparent', borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  profile: { borderRadius: 14, padding: 12, gap: 4 },
+  outline: { minHeight: 46, paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1, borderColor: 'transparent', borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   buttonLabel: { fontSize: 16, fontWeight: '600' },
 });

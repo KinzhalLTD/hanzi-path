@@ -1,0 +1,35 @@
+{
+  "archive": "hanzi-path_(1)_1795892948392.zip",
+  "entry": "hanzi-path/hp/dist/hanzi-path.html",
+  "oldSourceSha256": "fc1426d9f7d7d6e711f0cb9ee602af214390e5d95c2f88ca3fe311218f79caed",
+  "importedSourceSha256": "fbaef887f2adc7e0300375713dd7202c6eff41c2f737c0ac3d7d6c25d0438330",
+  "legacyWordIdRanges": [
+    [
+      1,
+      154
+    ],
+    [
+      155,
+      301
+    ],
+    [
+      302,
+      599
+    ],
+    [
+      600,
+      1197
+    ],
+    [
+      1198,
+      2495
+    ],
+    [
+      2496,
+      4995
+    ]
+  ],
+  "legacyWordsPreserved": 4995,
+  "newVocabularyCount": 5196,
+  "reclassifiedExistingWords": 511
+}

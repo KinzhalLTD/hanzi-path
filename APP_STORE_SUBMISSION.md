@@ -1,8 +1,112 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
-**Status: blocked — do not submit.** The publisher confirmed this is a first release and selected `kinzhal.space` for legal hosting. The prepared URLs `/hanzi-path/privacy.html` and `/hanzi-path/terms.html` both returned HTTP 404 when checked. The publisher also confirmed Apple and Google providers are enabled in the existing Firebase project and supplied the client configuration. Sign-in still needs verification in a signed iOS build with accounts enabled. No TestFlight build or App Store Connect record was verified. Nothing was submitted, published, or changed in an Apple or Firebase account.
+## Example audio and store-price visibility
+
+Vocabulary introductions, dictionary examples and sentence feedback now have
+visible normal/slow Mandarin playback controls. They use device text-to-speech,
+require no microphone permission, respect the sound preference, support stopping
+and navigation cancellation, and explain missing voices or playback failures in
+English, Arabic and Simplified Chinese. No remote generation service was added.
+
+Subscription amounts use the actual Apple/RevenueCat product price. If the SDK
+supplies only a numeric amount and currency, the interface formats those actual
+values for display. Correctly-perioded store prices remain visible when a price
+safeguard blocks checkout; this does not enable a purchase or change entitlement
+verification. Loading/unavailable prices now have explicit labels instead of
+unexplained dashes. Browser preview cannot fetch native Apple catalogue prices;
+store/device verification and all previous release gates remain required.
+
+## Simplified Chinese interface
+
+Added **简体中文** as a third interface choice in onboarding and Settings,
+alongside English and Arabic. Chinese uses left-to-right layout. The selected
+language is preserved with saved progress, portable/cloud restore, native account
+and progress dialogs, and widget summaries. No progress or billing terms change.
+The core interface includes 517 translated keys plus Chinese learning controls,
+reward messages, Pro billing disclosures, help and bundled legal explanations.
+
+This is **interface localization**, not a replacement of the curriculum:
+existing English/Arabic word meanings, explanations, quizzes and other study
+content retain their original data. Chinese passages and pinyin remain available
+on the culture cards. No live translation service or generative feature was added.
+
+The iOS localization declaration includes `zh-Hans`. A new signed build is
+required for existing TestFlight users; native-device localization and widget
+rendering still require verification. Bundled Chinese legal explanations do not
+publish or verify the external privacy/terms URLs. Existing release gates remain.
+
+## Monthly and yearly Pro selection
+
+Approved totals: **SAR 37.45/month** or **SAR 337.05/year**, with the annual
+amount charged once in full. Both unlock the same HSK 2–6 and advanced grammar;
+HSK 1, core games and saved progress remain unchanged. The compact EN/AR plan
+cards show live localized Apple prices, explicit billing periods and the
+annual saving only when both current-offering prices support that calculation.
+The default remains monthly; choosing annual sends the annual SKU to the native
+checkout. Restore and cancellation handling cover either term.
+
+Native safeguards independently validate product identity, P1M/P1Y duration,
+absence of unapproved introductory offers and the exact approved Saudi totals.
+An unavailable/misconfigured yearly product does not disable valid monthly sales.
+Neither browser previews nor fixture receipts grant production access.
+
+Read-only RevenueCat inspection confirmed the existing yearly product is linked
+to `$rc_annual` in the current offering. No remote products, prices or credentials
+were changed. Confirm **SAR 337.05** in App Store Connect for the yearly product
+and verify annual sandbox purchase/restore in the next signed build. No build,
+purchase, deployment or store submission was performed. Publish the revised
+legal copy at the existing terms URL before submission; other release gates remain.
+
+## Chinese culture reading
+
+All 91 culture cards, including the expanded science, symbolism and legends
+chapters, now show an authored Chinese passage and tone-marked pinyin below the
+existing English/Arabic translation. The headphones button requests Mandarin
+(`zh-CN`) for that passage; the title speaker remains separate. Press again to
+stop; changing cards, leaving the reader or starting its quiz also stops speech.
+Sound preferences remain respected, and unavailable voices produce an
+English/Arabic message rather than substituting an English narration.
+
+The passages are bundled offline content, not generated translations or a new
+service. No permissions, tracking, purchases, progress identifiers or quiz
+rewards were added or changed. EN/AR source and browser checks cover every card,
+Mandarin request payloads, playback controls, narrow layouts and enlarged text.
+These checks use speech fixtures: they do not prove audible pronunciation on
+iPhone. Confirm playback with an available Mandarin device voice in the next
+signed candidate. This change was not built, published or submitted to Apple;
+all existing release gates remain.
+
+## Compact interface refresh
+
+Shared compact spacing now covers onboarding, Home, learning/library views,
+games, Profile/settings, lessons/results and Pro/connected-learning dialogs.
+Native account, progress and loading views also use tighter spacing. Content,
+purchase disclosures, RTL support and safe-area padding remain intact.
+Layout checks covered 13 main destinations at 320/390/768/1280px in EN/AR,
+including 200% text sizing; account/Pro discoverability and lesson/reward
+regressions passed. These are browser/source checks, not native-device evidence.
+Recapture store screenshots from the next signed compact candidate. Existing
+TestFlight installations require a new native build for the native style changes.
+All previously documented server, legal-hosting and signed-device gates remain.
+
+## Native integration update — 29 November 2026
+
+See [native feature status and activation steps](artifacts/hanzi-path/store/NATIVE_INTEGRATION.md).
+Monthly Pro purchase/restore, explicit local reminders, the real iOS widget and
+protected manual cloud/team clients are implemented. Cloud/team services remain
+disabled until their staged Firebase rules/function are deployed and verified.
+No signed build, provider deployment or store submission was performed.
+The EN/AR listing and legal copies now describe this integrated release; they
+must not be submitted while the advertised cloud/team services remain disabled.
+The sections below retain earlier evidence; this update supersedes their
+historical statements that paid plans/cloud/widget integrations are not written.
+
+**Status: blocked — do not submit.** The publisher selected `kinzhal.space` for legal hosting. The prepared URLs `/hanzi-path/privacy.html` and `/hanzi-path/terms.html` both returned HTTP 404 at the last external check. The publisher confirmed the existing Firebase project, Apple/Google providers, and the App Store Connect bundle `app.replit.hanzipath`, and reported using TestFlight. The source identity is aligned, but remote OAuth bindings, signed sign-in/deletion, purchase continuity, and device behavior still need verification. No signed build or Apple record was independently inspected. Nothing was submitted, published, or changed in an Apple or Firebase account.
 
 Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/README.md) and the [signed release evidence checklist](artifacts/hanzi-path/store/RELEASE_EVIDENCE.md). `npm run check:store` is the local package check. `npm run check:store:live` checks the public links without login and fails if either legal page is missing or differs from the candidate.
+
+The [approved ZIP merge report](artifacts/hanzi-path/store/RELEASE_MERGE.md)
+records the imported updates, preservation checks and remaining release limits.
 
 ## App Store Connect record
 
@@ -10,11 +114,11 @@ Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/REA
 |---|---|
 | Seller / copyright owner | Kinzhal LTD Co. |
 | Copyright | 2026 Kinzhal LTD Co. |
-| iOS bundle ID | `space.kinzhal.hanzipath` (reverse-domain form of the publisher’s `https://kinzhal.space/`; confirm availability in the publisher’s Apple account) |
+| iOS bundle ID | `app.replit.hanzipath` — confirmed by the publisher from App Store Connect; source and listing aligned during the approved ZIP merge. Existing `space.kinzhal.hanzipath.*` product identifiers are intentionally unchanged. |
 | Version / build | `1.0.0` / `1` |
 | Categories | Education; Games (secondary if available with this record configuration) |
 | Localizations | English (U.S.), Arabic; right-to-left in the app |
-| Pricing for this candidate | Free. No subscriptions, in-app purchases, ads, or external checkout |
+| Pricing for integrated release | HSK 1/core games free; optional monthly Pro for HSK 2–6/advanced grammar. Saudi configuration SAR 37.45, actual localized Apple price at checkout. No annual/trial/paid coins/external checkout. Existing rewarded-only QA setup unchanged. |
 | Support URL | https://wa.me/966547245934 |
 | Marketing URL | https://wa.me/966547245934 |
 | Support email | it@kinbss.org |
@@ -26,7 +130,8 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 
 ## What is in the candidate
 
-- The supplied HTML remains unchanged. The Expo app packages a separate, locally generated offline edition: guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
+- Original attachments remain unchanged. The app-owned HTML source has been updated only to remove the old generated tutor/chat, answer-explanation and mock-interview functionality, including hidden routes, native request calls, entry points and unused styles. These features are removed, not simply hidden. The Expo app still packages guided vocabulary, grammar, character tracing, study tools, culture, mini-games, XP, streaks and earned rewards.
+- `npm run check:store` now also enforces the no-AI feature guard. Normal vocabulary about artificial intelligence, game tutorials, computer opponents, pronunciation playback and scripted conversations are not generative features and remain intact. English/Arabic release notes were updated.
 - The required HTML source is packaged under `artifacts/hanzi-path/source/`. The remote iOS export no longer depends on chat attachments. `pnpm --filter @workspace/hanzi-path run check:portable-source` checks generation without an `attached_assets` directory.
 - The playable edition opens without registration. Home offers direct access to the next lesson, due vocabulary review, and handwriting practice, with real daily XP progress. The native layer provides device speech playback, haptics, a localized study-progress sheet and local persistence; the profile includes a confirmation to delete local data.
 - Lesson completion and earned rewards are saved before the results appear. Results show first-try accuracy, stars, coins, XP, and the next lesson. Listening exercises offer a written alternative. Lantern Riddles shows a real personal best and an achievable replay target.
@@ -34,6 +139,48 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 - The managed candidate serves no ads. A separately built signed iOS QA adapter can test optional rewarded ads after mini-game wins using only the Google test unit. Do not advertise or enable live ads without the [AdMob consent, disclosure, and device checks](artifacts/hanzi-path/ADMOB_SETUP.md).
 - The app shows the bilingual Privacy Policy and Terms without a network request. `npm run check:store` generates matching standalone pages at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html`. The owner of the existing host must approve the text and publish those files at the configured paths, or approve replacement HTTPS URLs before updating the app and listing.
 - The attachment had demo web flows and calls intended for a separate native app. StoreKit, voice recording, ads, AI tutor, cloud sync, push notifications, and team services are not included in this candidate. If an existing released edition has paying or signed-in users, **do not replace it with this build** until accounts, stored progress, entitlements and service continuity are confirmed.
+
+### Uploaded release boundary / حدود الإصدار المرفوع
+
+The publisher subsequently approved **“Merge and preserve current settings.”**
+The latest ZIP's course/UI asset is now the running app's build input: 5,196
+vocabulary entries (201 added), with search, bookmarks, exercise options,
+answer review and progress-code transfer. No generative implementations were
+introduced. The original archives and all embedded course datasets remain intact.
+`source/release-manifest.json` records the imported asset's provenance.
+
+The existing Expo Router/native wrapper was retained, not replaced by the ZIP's
+older auth, deletion, analytics and advertising handlers. The compact Profile menu,
+current Apple/Google account sheet, privacy/legal handling, optional rewarded-only
+QA adapter, and current offline content access are preserved. Browser and native
+save keys are unchanged. Returning learners keep the exact original word IDs in
+each completed lesson, despite 511 HSK reclassifications. A pre-merge progress
+backup is retained; confirmed full local-data deletion clears it as well.
+Progress-code import and full/partial resets wait for storage acknowledgement
+before reporting success. If Clipboard API access is denied, export shows a
+selectable code instead of a disappearing toast. Help and FAQ describe the
+actual current free/offline access, planned monthly Pro, and manual progress
+transfer; the archive's annual plan, fake restore success and automatic cloud-sync
+claims are not exposed.
+
+RevenueCat project `projed43ef3e`, iOS app `app12f5b57402` and its public-key
+configuration were not modified. The separate release's native purchase module
+was **not** substituted for this candidate's informational Pro card. The approved
+plan remains monthly SAR 37.45, HSK 2–6 plus advanced grammar, with HSK 1 and core
+games free; enabling paid access remains a separate pending task. Annual plans,
+trials, extra purchases and interstitials from the archive were not enabled.
+The last catalog verification found all six Apple products `not_found`; source
+alignment does not resolve that external store setup or prove purchase readiness.
+
+No cloud function, provider credential, production service, native build or
+published application was changed. Verify Firebase/Google's remote iOS bindings
+against `app.replit.hanzipath` before the next signed build.
+
+دُمجت تحديثات محتوى وواجهة ZIP في التطبيق الحالي بعد موافقة الناشر، مع إضافة
+201 مدخل مفردات والحفاظ على مسار الدروس والتقدم المحفوظ والقائمة المدمجة.
+حُوفظ على تسجيل Apple وGoogle وإعدادات RevenueCat وخيار الإعلانات الاختيارية
+بمكافأة فقط. لم تُفعّل الخطط السنوية أو الإعلانات البينية أو ميزات توليدية.
+لم تُنشر نسخة جديدة، ولا يزال تفعيل المشتريات وفحص النسخة الموقّعة مطلوبين.
 
 ## Compliance and review checks
 

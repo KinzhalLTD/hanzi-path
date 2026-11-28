@@ -1,0 +1,10 @@
+.hp-pro-plans { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-block:12px; }
+.hp-pro-plan { display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:14px 10px; min-height:44px; min-width:0; text-align:start; color:var(--text); background:var(--hp-tile); border:1px solid var(--hp-muted); border-radius:16px; cursor:pointer; }
+.hp-pro-plan[aria-checked="true"] { border:2px solid var(--hp-accent); padding:13px 9px; box-shadow:0 0 0 1px var(--hp-accent); }
+.hp-pro-plan .hp-pro-amount { display:block; max-width:100%; min-width:0; font-size:clamp(1.15rem,5vw,1.65rem); overflow-wrap:anywhere; white-space:normal; font-weight:800; color:var(--text); -webkit-text-fill-color:currentColor; unicode-bidi:isolate; }
+.hp-pro-plan .hp-pro-amount[data-price-state="missing"] { font-size:.85rem; line-height:1.5; }
+.hp-pro-plan-term { font-size:.8rem; line-height:1.5; }
+.hp-pro-saving { font-size:.78rem; font-weight:700; }
+.hp-pro-plan:focus-visible { outline:3px solid var(--hp-jade); outline-offset:3px; }
+.hp-pro-plan:disabled { cursor:wait; opacity:.7; }
+@media(max-width:340px) { .hp-pro-plans { gap:7px; } }

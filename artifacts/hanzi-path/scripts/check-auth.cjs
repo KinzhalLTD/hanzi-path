@@ -17,7 +17,7 @@ const env = {
   EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID: '123-fixture.apps.googleusercontent.com',
 };
 
-function load({ settings = env, revokeOk = true, appleCancelled = false, googleState = 'request-state', googleResult, appleState, executionEnvironment = 'standalone' } = {}) {
+function load({ settings = env, revokeOk = true, cleanupOk = true, appleCancelled = false, googleState = 'request-state', googleResult, appleState, executionEnvironment = 'standalone' } = {}) {
   const events = [];
   const auth = {};
   const modules = {
@@ -63,6 +63,10 @@ function load({ settings = env, revokeOk = true, appleCancelled = false, googleS
     'expo-constants': { __esModule: true, default: { executionEnvironment }, ExecutionEnvironment: { StoreClient: 'storeClient' } },
     'expo-secure-store': { isAvailableAsync: async () => true },
     './keychain': { keychain: {} },
+    '../native/cloud': { cleanupCloudAccount: async () => {
+      events.push('cloud-cleanup');
+      if(!cleanupOk)throw Object.assign(new Error('Fixture cleanup failure'),{code:'cloud-cleanup'});
+    } },
   };
   const exports = {};
   runInNewContext(js, {
@@ -97,11 +101,11 @@ const user = (...providers) => ({
 
   const apple = load();
   await apple.api.deleteAccount(user('google.com', 'apple.com'));
-  assert.deepEqual(apple.events, ['reauthenticate', 'revoke', 'delete']);
+  assert.deepEqual(apple.events, ['reauthenticate', 'cloud-cleanup', 'revoke', 'delete']);
 
   const google = load();
   await google.api.deleteAccount(user('google.com'));
-  assert.deepEqual(google.events, ['google-exchange', 'reauthenticate', 'delete']);
+  assert.deepEqual(google.events, ['google-exchange', 'reauthenticate', 'cloud-cleanup', 'delete']);
 
   const cancellation = load({ appleCancelled: true });
   await assert.rejects(cancellation.api.deleteAccount(user('apple.com')), { code: 'ERR_REQUEST_CANCELED' });
@@ -126,7 +130,10 @@ const user = (...providers) => ({
   const errorModule = {};
   runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname, '../auth/account-errors.ts'), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText, { exports: errorModule });
+  }).outputText, { exports: errorModule, require: name => {
+    assert.equal(name, '../localization/zh-common.json');
+    return { default: require('../localization/zh-common.json') };
+  } });
   for (const ar of [false,true]) {
     assert.equal(errorModule.accountError({ code: 'cancelled' }, ar), undefined);
     assert.equal(errorModule.accountError({ code: 'auth/invalid-api-key' }, ar).reference, 'AUTH_CONFIGURATION');
@@ -138,6 +145,9 @@ const user = (...providers) => ({
 
   const failedRevocation = load({ revokeOk: false });
   await assert.rejects(failedRevocation.api.deleteAccount(user('apple.com')), { code: 'apple-revoke' });
-  assert.deepEqual(failedRevocation.events, ['reauthenticate', 'revoke']);
+  assert.deepEqual(failedRevocation.events, ['reauthenticate', 'cloud-cleanup', 'revoke']);
+  const failedCleanup=load({cleanupOk:false});
+  await assert.rejects(failedCleanup.api.deleteAccount(user('apple.com')),{code:'cloud-cleanup'});
+  assert.deepEqual(failedCleanup.events,['reauthenticate','cloud-cleanup']);
   console.log('PASS: build flag/Expo Go gates, both providers, cancellation, Apple/Google state rejection, OAuth configuration feedback, bilingual safe errors, deletion order and failed revocation (fixtures).');
 })().catch(error => { console.error(error); process.exitCode = 1; });

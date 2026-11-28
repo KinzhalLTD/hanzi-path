@@ -23,15 +23,15 @@ module.exports = function installStudyFlow(replace,replaceSection) {
     ["<span class=\"ltr\">${esc(meaning(w,n))}", "<span lang=\"en\" dir=\"ltr\" class=\"ltr\">${esc(meaning(w,n))}"],
     ["save(); if(before<S.goal&&S.todayXP>=S.goal)", "save(); if(hpHoldWrites) return; if(before<S.goal&&S.todayXP>=S.goal)"],
     ["S.coins+=m; save(); SFX.coin(); return m;", "S.coins+=m; save(); if(!hpHoldWrites) SFX.coin(); return m;"],
-    ["    $('#onew',m).onclick=()=>{ SFX.tap(); go('home'); };", `    $('#onew',m).onclick=()=>{ SFX.tap(); go('lesson',{l:1,i:0}); };
+    ["    $('#onew',m).onclick=()=>{ SFX.tap(); onbAccount(m,'home'); };", `    $('#onew',m).onclick=()=>{ SFX.tap(); go('lesson',{l:1,i:0}); };
     $('#oknow',m).insertAdjacentHTML('afterend',\`<button class="btn ghost block" id="hp-onboard-home">\${hpText('Explore Home','استكشف الرئيسية')}</button>\`);
     $('#hp-onboard-home',m).onclick=()=>go('home');`],
-    ["const head=()=>`<div class=\"qhead\"><button class=\"icon-btn\" id=\"qx\" aria-label=\"${t('close')}\">✕</button><div class=\"bar grow\"><i style=\"width:${((introI+i)/total()*100).toFixed(1)}%\"></i></div>${streak>=3?`<span class=\"chip\">🔥 ${streak}</span>`:''}</div>`;",
+    ["const head=()=>`<div class=\"qhead\"><button class=\"icon-btn\" id=\"qx\" aria-label=\"${t('close')}\">✕</button><div class=\"bar grow\"><i style=\"width:${((introI+i)/total()*100).toFixed(1)}%\"></i></div>${streak>=3?`<span class=\"chip\">🔥 ${streak}</span>`:''}${quizHeadBtns(curW())}</div>`;",
       `let finished=false;
-  const head=()=>hpLessonHeader(introI,steps,i,questions.length,streak);
+  const head=()=>hpLessonHeader(introI,steps,i,questions.length,streak).replace('</header>',quizHeadBtns(curW())+'</header>');
   const step=()=>hpStudyStep(m,{word:introI<steps?intro[introI]:null, question:introI>=steps?questions[i]:null, skipIntro:()=>{introI=steps; ask();}});`],
-    ["const bindX=()=>{ $('#qx',m).onclick=()=>{ $$('.feedback').forEach(f=>f.remove()); back(); }; };",
-      "const bindX=()=>{ step(); $('#qx',m).onclick=()=>{ stopVoice(); $$('.feedback').forEach(f=>f.remove()); back(); }; };"],
+    ["const bindX=()=>{ $('#qx',m).onclick=()=>{ (introI+i)>0?quizLeave(quit,introI+i,total()):quit(); };",
+      "const bindX=()=>{ step(); $('#qx',m).onclick=()=>{ stopVoice(); (introI+i)>0?quizLeave(quit,introI+i,total()):quit(); };"],
     ["function ask(){ answered=false;", "function ask(){ if(finished||!m.isConnected) return; answered=false;"],
     ["$('#ck',m).onclick=()=>{ if(sel===null) return; answered=true;", "$('#ck',m).onclick=()=>{ if(answered||sel===null) return; answered=true;"],
     ["function verdict(ok,w,q,extra=''){ answered=true;", "function verdict(ok,w,q,extra=''){ if(finished||!m.isConnected||$('.feedback')) return; answered=true;"],
@@ -69,9 +69,11 @@ module.exports = function installStudyFlow(replace,replaceSection) {
     ['<div class="result rise"><div class="bao-dance">${bao(acc===100?', '<div class="result rise hp-outcome"><div class="bao-dance">${bao(acc===100?'],
     ['<div class="kv"><div><span class="sub">${t(\'earned\')}</span><b style="color:var(--gold2)">+${xp}</b></div><div><span class="sub">${t(\'accuracy\')}</span><b>${acc}%</b></div><div><span class="sub">${t(\'combo\')}</span><b>🔥${best}</b></div></div>\n      <div class="row" style="justify-content:center;font:800 22px Inter">${coinHTML} +${c}</div>',
       '${hpStars(firstOK,orig,Math.ceil(orig*.75))}\n      ${hpRewardTiles([[hpText("XP earned","نقاط الخبرة المكتسبة"),xp],[t("coins"),c],[hpText("First-try accuracy","دقة المحاولة الأولى"),orig?Math.round(firstOK/orig*100):0,"%"]])}\n      <p class="hp-reward-detail">${hpLessonRewardDetail(fast,acc===100,c)}</p>\n      ${hpGoalCard()}'],
-    ['      ${factCardHTML(whyFact())}<button class="btn block" id="dn">${t(\'next\')}</button></div>`;\n    bindFact(m); $(\'#dn\',m).onclick=async()=>{ onDone&&onDone(); await interstitial(); render(); };',
+    ['      ${factCardHTML(whyFact())}<button class="btn block" id="dn">${t(\'next\')}</button></div>`;\n    bindFact(m); quizReview(m,log); $(\'#dn\',m).onclick=async()=>{ onDone&&onDone(); await interstitial(); render(); };',
       `      \${factCardHTML(whyFact())}</div>\`;
+    bindFact(m);
     hpLessonResultNavigation(m,destination,back);
+    quizReview(m,log);
     hpReadingOrder(m);
     hpFocusHeading($('.result h1',m));
     });`],

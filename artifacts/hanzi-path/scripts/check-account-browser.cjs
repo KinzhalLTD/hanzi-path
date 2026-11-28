@@ -59,8 +59,9 @@ async function pairedCards(app) {
       assert(await app.locator('#hp-pro-title').evaluate(el=>el.parentElement.textContent.includes(
         document.documentElement.lang==='ar'?'مسار هانزي':'The Hanzi Path')));
       assert(await app.locator('#hp-pro-availability').evaluate(el=>el.textContent.includes(
-        document.documentElement.lang==='ar'?'الشراء غير متاح':'Purchases are not available')));
-      assert.equal(await app.locator('.hp-pro-amount').textContent(),'37.45');
+        document.documentElement.lang==='ar'?'تطبيق iOS الموقّع':'signed iOS app')));
+      assert.equal(await app.locator('.hp-pro-amount').textContent(),'—');
+      assert(await app.locator('#hp-buy-monthly').isDisabled());
       assert.equal(await app.locator('.hp-pro-comparison tbody tr').count(),5);
       assert.equal(await app.locator('.hp-pro-comparison thead th').count(),3);
       assert.equal(await app.locator('.hp-pro-mascot svg').count(),1);

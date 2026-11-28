@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { copy, urls, legalPage } = require('./legal.cjs');
 const installStudyFlow = require('./install-study-flow.cjs');
+const installCultureReading = require('./install-culture-reading.cjs');
+const installChinese = require('./install-chinese.cjs');
 
 const root = path.resolve(__dirname, '..');
 // Required build input lives with the app. Expo Launch need not include chat uploads.
@@ -23,15 +25,25 @@ function prepare() {
   };
   html = html.replace(/^<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com"[^\n]+\n<script>[^\n]+<\/script>\n/m, '');
   if (html.includes('fonts.googleapis.com')) throw new Error('Remove network-loaded fonts from the offline bundle.');
-  replace('<head><meta charset=utf8>', `<head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="${csp}"><title>Hanzi Path</title>`);
-  replace('\n<title>Hanzi Path</title>', `
+  // The imported publisher release is an HTML fragment; package a full offline
+  // document rather than relying on WebView/browser implied head/body parsing.
+  replace('<title>Hanzi Path</title>', `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="${csp}"><title>Hanzi Path</title>`);
+  replace('<meta name="claude:viewport-fit-sides" content="cover">','');
+  replace('<div id="app">','</head><body><div id="app">');
+  html += '\n</body></html>';
+  replace('<title>Hanzi Path</title>', `<title>Hanzi Path</title>
 <style>
-.banner,#tutb,#teamb,#notifset,[data-act="pro"],[data-act="bell"],#acct,
+.banner,#teamb,#notifset,[data-act="pro"],[data-act="bell"],#acct,
 .screen:has(#pv):has(#rz) :is(#rs,#pp,.card:has(> .row #cp)),.card:has(> #fn),
 #mic,#cmic,#rmi,#exm,#tim,#tsay,[data-say],[data-mz],[data-x="say"],.screen:has(#rz)>.statgrid>div:nth-child(3){display:none!important}
 .hanzi-legal h1{font-size:24px}.hanzi-legal h2{font-size:16px;margin-top:16px}.hanzi-legal a{color:var(--gold2)}
 ${fs.readFileSync(path.join(__dirname, 'study-design.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'study-flow.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'native-integrations.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'culture-reading.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'example-audio.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'compact-ui.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'pro-plans.css'), 'utf8')}
 </style>`);
   // Access to offline material is independent of any paid entitlement.
   for (const [from, to] of [
@@ -39,9 +51,18 @@ ${fs.readFileSync(path.join(__dirname, 'study-flow.css'), 'utf8')}
     ["Say a word to the mic and I\\'ll score you 🎤", "Tap a word to hear its pronunciation"],
     ["انطق كلمة أمام الميكروفون وسأعطيك درجة 🎤", "اضغط على كلمة للاستماع إلى نطقها"],
     ["let S=Object.assign({},DEFAULT);", "const hpFreshState=()=>JSON.parse(hpDefaults); const hpDefaults=JSON.stringify(DEFAULT); let S=hpFreshState();"],
-    ['const unitFree=(l,i)=>S.pro||l===1||i<FREE_SAMPLE_UNITS;', 'const unitFree=()=>true;'],
+    ["const DEFAULT={lang:null,", "const DEFAULT={hpCurriculum:'release-2026-11',lang:null,"],
+    ["try{const j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j) S=Object.assign(S,j);}catch(e){}", `let hpBrowserLoadFailed=false;
+if(!window.ReactNativeWebView) try{
+  const raw=localStorage.getItem(KEY), j=raw?JSON.parse(raw):null;
+  if(j){
+    if(!j.hpCurriculum && !localStorage.getItem(KEY+':before-release-merge')) localStorage.setItem(KEY+':before-release-merge',raw);
+    S=Object.assign(S,hpMigrateCourseState(j));
+  }
+}catch(e){hpBrowserLoadFailed=true;}`],
+    ['const unitFree=(l,i)=>S.pro||l===1||i<FREE_SAMPLE_UNITS;', 'const unitFree=l=>l===1||hpContentAccess();'],
     ['const tkFree=(d,i)=>S.pro||i===0;', 'const tkFree=()=>true;'],
-    ['const grFree=p=>S.pro||p.l===1||grLv(p.l).indexOf(p)<3;', 'const grFree=()=>true;'],
+    ['const grFree=p=>S.pro||p.l===1||grLv(p.l).indexOf(p)<3;', 'const grFree=p=>p.l===1||hpContentAccess();'],
     ["const writeFree=c=>S.pro||FREE_WRITE.has(c)||(typeof STORIES!=='undefined'&&STORIES.some(s=>s[0]===c));", 'const writeFree=()=>true;'],
     ['const codeFree=i=>S.pro||i<CODE_FREE;', 'const codeFree=()=>true;'],
     ['const secFree=(ti)=>S.pro||ti===0;', 'const secFree=()=>true;'],
@@ -66,14 +87,40 @@ ${fs.readFileSync(path.join(__dirname, 'study-flow.css'), 'utf8')}
     ["if(!wk){ const out=[]; try{ (new Function('console',src))({log:(...a)=>out.push(a.map(String).join(' '))}); res({out}); }catch(err){ res({out,err:err.name,msg:err.message}); } return; }", "if(!wk){ res({out:[],err:'Unavailable',msg:isAr()?'يتعذر تشغيل محرر الشيفرة على هذا الجهاز.':'The code runner is not available on this device.'}); return; }"],
     ['<nav>${TABS.map(([k,h])=>`<button class="tab" data-k="${k}"><b>${h}</b>${t(k)}</button>`).join(\'\')}</nav>', '<nav aria-label="${hpText(\'Main navigation\',\'التنقل الرئيسي\')}">${TABS.map(([k])=>`<button class="tab" data-k="${k}">${hpIcon(k)}<span>${t(k)}</span></button>`).join(\'\')}</nav>'],
   ]) replace(from, to);
+  replaceSection('const unitsOf=l=>','const HSK_N=',"const unitsOf=l=>hpCourseUnits(l,byLevel[l]||[],byId,S);\n");
+  replaceSection("    $('#dgo',el).onclick=","    $$('[data-rz]',el)","    $('#dgo',el).onclick=()=>hpRestoreProgressCode(el);\n");
+  replace("function fxResetLevel(L){ (byLevel[L]||[]).forEach", "function fxResetLevel(L){ unitsOf(L).flat().forEach");
+  replace("R.find(r=>r[0]===b.dataset.rz)[2](); save(); b.disabled=true; b.textContent='✔'; toast(ar?'تم المسح':'Reset done');",
+    "void hpResetProgressPart(R.find(r=>r[0]===b.dataset.rz)[2],b);");
+  replace("$('#ry',el).onclick=()=>{ fxResetLevel(L); save(); closeSheet(); render(); toast(ar?'أُعيد المستوى':'Level reset'); };",
+    "$('#ry',el).onclick=()=>hpResetProgressPart(()=>fxResetLevel(L),$('#ry',el),()=>{closeSheet();render();});");
+  replace('Copy the code and keep it, then paste it on another phone to restore your progress. PRO does not travel with the code; use Restore purchases.',
+    'Keep a copy of your current code first. Restoring a code replaces study progress on this device. Account access and paid purchases are not transferred by a code.');
+  replace('انسخ الرمز واحفظه، ثم ألصقه في هاتف آخر لاستعادة تقدّمك. الاشتراك لا ينتقل بالرمز؛ استخدم «استعادة المشتريات».',
+    'احفظ نسخة من رمزك الحالي أولًا. استعادة رمز تستبدل تقدّم الدراسة على هذا الجهاز. لا ينقل الرمز الحساب أو المشتريات المدفوعة.');
   installStudyFlow(replace,replaceSection);
+  html = installCultureReading(html);
+  replace('<button class="btn ghost sm grow" id="exs">🔊 ${t(\'listenAgain\')}</button>', '${exPlay(w.ex.zh)}');
+  replace('const m=S.pro?Math.round(n*1.5):n;','const m=n;'); // Approved Pro changes content access, not the economy.
+  replace('function spend(n){ if(S.pro) return true;','function spend(n){');
+  // Hint prices and review settings are not benefits of the approved Pro plan.
+  html=html.replace(/\$\{S\.pro\?'':`(· \$\{coinHTML\} \d+)`\}/g,'$1');
+  replace('${S.pro?\'\':` · <span class="num">5</span> ${coinHTML}`}',' · <span class="num">5</span> ${coinHTML}');
+  replace('const fxRevN=()=>Math.min(+S.rn||(S.pro?20:10),S.pro?20:10);','const fxRevN=()=>Math.min(+S.rn||10,20);');
+  replace("[15,'15'+(S.pro?'':' 🔒')],[20,'20'+(S.pro?'':' 🔒')]","[15,'15'],[20,'20']");
+  replace("if(+v>10&&!S.pro){ paywall('review'); return false; } ","");
+  replace("function save(){\n  if (hpHoldWrites)", "function save(){\n  if(hpBrowserLoadFailed || hpReplacingProgress) return false;\n  if (hpHoldWrites)");
   html = html.replaceAll("${S.pro?'':`<button class=\"btn red block\" id=\"dbl\">▶ ${t('doubleIt')}</button>`}", '');
   html = html.replace(/function track\(ev,props=\{\}\)\{[^\n]+\}/, 'function track(){}');
   html = html.replace(/function interstitial\(\)\{[^\n]+\}/, 'function interstitial(){return Promise.resolve();}');
   html = html.replace(/const LEGAL=\{[^\n]+\};/, () => `const LEGAL=${JSON.stringify(urls)};`);
-  const adapters = ['release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
-  replace('render();</script>', `${adapters.join('\n')}\nrender();</script>`);
+  const adapters = ['course-compatibility.js','release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js','progress-transfer.js','help-runtime.js','native-integrations.js','culture-reading-extra.js','culture-reading.js','example-audio.js','chinese-ui.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){
+    document.getElementById('app').innerHTML='<main class="screen"><h1>Saved progress could not be loaded · تعذّر تحميل التقدم المحفوظ</h1><p>Your save has not been overwritten. Free storage and reload. · لم تُستبدل بياناتك المحفوظة. وفّر مساحة تخزين ثم أعد التحميل.</p><button class="btn" id="hp-retry-load">Retry · إعادة المحاولة</button></main>';
+    document.getElementById('hp-retry-load').onclick=()=>location.reload();
+  }else render();</script>`);
   html = html.replace('/* HANZI_LEGAL_COPY */ null', () => JSON.stringify(copy).replaceAll('<', '\\u003c'));
+  html = installChinese(html);
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });
   for (const which of ['privacy', 'terms']) writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));
   writeIfChanged(output, html);

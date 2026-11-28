@@ -1,25 +1,25 @@
 ---
 name: Uploaded Hanzi Path release boundary
-description: Keep the separately validated uploaded release distinct from the running app and its commercial settings.
+description: Full compatible native/source integration is approved; builds, provider deployment and publishing remain separate.
 ---
 
-The publisher explicitly chose **“Validate ZIP separately”** for the uploaded complete Hanzi Path release. Validation is Phase 1 only; stop and report before device testing or publishing. Its instructions say the content, design, prices and features are final, and prohibit editing course content, packaged web content and recordings.
+The publisher initially chose **“Validate ZIP separately”**, then **“Merge and preserve current settings”**, and subsequently **“Complete integration”** when asked about the folder's native integrations. Compatible native/source integration into the running app is authorized. Preserve the compact Profile menu, saved learning progress, secure Apple/Google sign-in, existing RevenueCat configuration, approved monthly commercial terms and rewarded-only ad policy. Keep original archives unchanged.
 
-**Why:** The archive differs from the running app: it includes yearly subscriptions, interstitial ads and different legal hosting. Permission to validate it is not permission to replace the running app or change its approved commercial settings.
+**Why:** The archive includes yearly subscriptions, interstitial ads and different native handlers/legal hosting. The owner approved merging updates, not overriding existing app settings with those archive defaults.
 
-**How to apply:** Ask before promoting the archive into the existing app. Do not apply older monthly-only/rewarded-only defaults to the separate release without confirmation, or infer that its settings supersede the live app's settings. Keep original archives available and compare protected-content hashes before delivering validation work.
+**How to apply:** Integrate compatible native features through the secure wrapper, not just the compiled HTML. Track web-module parity separately from native-service readiness; HTML inclusion does not prove a working OS/backend integration. Preserve datasets and saved lesson identity; do not blindly copy demo auth/deletion/ad handlers. Native builds/device testing, provider deployments, live ads, new billing tiers and publishing still need separate approval.
 
-The owner subsequently approved preparing the existing RevenueCat project and wiring the **separate uploaded release's native purchase configuration**. This approval does not authorize replacing the running app, device testing, native builds or publishing.
+The owner's existing monthly Pro terms constrain the full native integration; the archive's annual packages and broader billing defaults are not implicit approval.
 
-**Why:** The owner explicitly selected the existing RevenueCat project after being told that the running app would remain unchanged.
+**Why:** The owner approved the existing setup and specific monthly benefits/pricing before expanding the merge to complete native integration.
 
-**How to apply:** Keep billing preparation in the isolated release and retain the original content/price boundaries. Still require the owner's next-phase authorization before promotion, native/device verification or submission.
+**How to apply:** Preserve the prepared provider configuration, sell only the approved monthly product and honor existing verified access. Do not mutate remote products or claim device purchase verification from browser/service fixtures.
 
-The owner confirmed that the existing App Store Connect/TestFlight app uses `app.replit.hanzipath` and explicitly approved aligning **only the separate uploaded release** with that identity. Preserve all original `space.kinzhal.hanzipath.*` purchase identifiers and prices.
+The publisher-confirmed App Store Connect/TestFlight record is authoritative for the promoted app's identity; product-ID prefixes need not match the bundle prefix.
 
 **Why:** The existing Apple record, not the publisher's website domain, determines the shipping bundle ID. Renaming product IDs alongside a bundle alignment was not authorized.
 
-**How to apply:** Keep bundle identity separate from product-ID prefixes. Do not propagate this isolated-copy approval into the running app, new signed builds or publishing. Recheck the remote sign-in registrations rather than guessing replacement OAuth client IDs.
+**How to apply:** Keep bundle identity separate from product IDs and the marketing domain. Preserve configured financial links; source alignment is not approval to build/publish. Recheck remote sign-in registrations rather than guessing replacement OAuth client IDs.
 
 RevenueCat can retain historical entitlement and package links after an app record disappears from the active app/product lists.
 

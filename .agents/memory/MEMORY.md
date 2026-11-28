@@ -1,4 +1,6 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
-- [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve existing replay economics and require a single saved outcome before presenting completion.
-- [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Approved monthly SAR 37.45 for HSK 2–6 and advanced grammar; HSK 1 and core games stay free, with saves preserved.
-- [Uploaded release boundary](hanzi-path-archive-validation.md) — Isolated validation and approved billing/bundle alignment only; no main-app replacement, device tests or publishing.
+- [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve saved lesson meaning, replay economics and acknowledged outcomes; course markers never prove paid access.
+- [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Approved monthly SAR 37.45 and yearly SAR 337.05; same Pro benefits, free HSK 1/core games and preserved saves.
+- [Uploaded release boundary](hanzi-path-archive-validation.md) — Full compatible native/source integration approved; preserve settings and obtain separate build, provider-deployment and publishing approval.
+- [No generative features](hanzi-path-no-ai.md) — Remove AI-powered features and hidden implementations, not educational vocabulary or ordinary game logic.
+- [Interface languages](hanzi-path-localization.md) — Hanzi Path offers English, Arabic and Simplified Chinese menus while preserving original educational translations.

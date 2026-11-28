@@ -1,6 +1,23 @@
 # Hanzi Path iOS release evidence
 
-**Decision: blocked.** Workspace: Expo/React Native with a bundled WKWebView course. Configured identity: `space.kinzhal.hanzipath`; configured version `1.0.0` / build `1`. These are source settings, not signed-build evidence. Do not substitute the browser preview, unsigned iOS source, Android, or Expo Go for TestFlight.
+## 29 November 2026 — native source integration
+
+The compatible native features are now wired into the running project; see
+[implementation and activation checklist](NATIVE_INTEGRATION.md). This supersedes
+earlier source-only integration statements, not the release-blocked decision.
+
+Passed: `check:store` (including service/org fixtures), TypeScript, direct Node
+Expo configuration, iOS JavaScript export, source portability, EN/AR study and
+transfer browser regressions, and the native-interface bridge fixtures. The
+managed preview was restarted and visually inspected without a runtime error.
+No live Firebase account/transaction or signed device was used by those fixtures.
+
+Both public legal URLs were rechecked and still return **HTTP 404**.
+Firebase services remain staged and cloud/team activation stays off. Actual
+StoreKit receipts, shared-account cleanup, notification delivery, widget signing/
+layout and the compiled privacy manifest remain native/server release gates.
+
+**Decision: blocked.** Workspace: Expo/React Native with a bundled WKWebView course. Configured identity: `app.replit.hanzipath`; configured version `1.0.0` / build `1`. The owner confirmed this App Store Connect bundle ID. These are source settings, not signed-build evidence. Do not substitute the browser preview, unsigned iOS source, Android, or Expo Go for TestFlight.
 
 ## Verified without publisher access
 
@@ -8,7 +25,7 @@
 |---|---|---|
 | Public Privacy Policy and Terms URLs | Publisher selected `kinzhal.space` and confirmed Netlify with Git. Both prepared URLs, `https://kinzhal.space/hanzi-path/privacy.html` and `https://kinzhal.space/hanzi-path/terms.html`, returned HTTP 404 at the last check. Bilingual files and Netlify/Git publishing guidance are ready. | Blocked until text approval and publication. |
 | Support and marketing | The configured WhatsApp link reached its public contact route with HTTP 200. Delivery and monitoring of WhatsApp and email were not tested. | Publisher to confirm the reviewer support channel. |
-| Bundle ID and first release | Publisher confirmed this is the first release. Source and listing agree on `space.kinzhal.hanzipath`. A prior public lookup returned no matches; the publisher confirmation, not the lookup, establishes first-release intent. | Confirm the new App Store Connect record and Apple team before signing. |
+| Bundle ID and release identity | Source and listing agree on the publisher-confirmed `app.replit.hanzipath`. No Apple record, signing certificate, or existing TestFlight build was inspected during the merge. | Confirm the Apple team, existing TestFlight build number, Firebase iOS registration and Google client binding before signing; increment the next build number above the existing one. |
 | Firebase | The publisher confirmed Apple and Google are enabled and supplied the four client settings. Local fixtures cover both provider branches, cancellation and deletion ordering. | Not verified: the exact account project/app binding on signed iOS, returning UID, Apple revocation and downstream account closure. |
 | Store checks | `npm run check:store` validates local metadata, icon, privacy configuration, embedded legal text and packaged script syntax. `npm run check:store:live` checks anonymous public HTTPS and the exact bilingual content. | These do not validate disclosure, rights, signing or Apple approval. |
 | Generated iOS project | An isolated unsigned Expo prebuild verified the configured identity and version/build, Sign in with Apple entitlement, Google return scheme with fixture-only configuration, privacy manifest and absence of an AdMob identifier. | Real signing, provider configuration and the merged SDK privacy report still require the archive. |

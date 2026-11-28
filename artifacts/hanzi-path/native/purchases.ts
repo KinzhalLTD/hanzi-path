@@ -1,0 +1,145 @@
+import { Platform } from 'react-native';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
+import Purchases, { LOG_LEVEL, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import { IntegrationIssue, MONTHLY_PRODUCT, YEARLY_PRODUCT } from './policy';
+
+export type ProPlan = 'monthly' | 'yearly';
+type StorePlan = { status: 'ready' | 'unavailable'; price?: string; amount?: number; currency?: string; reason?: string };
+export type Billing = { status: 'loading' | 'ready' | 'unavailable'; active: boolean; price?: string; reason?: string; plans?: Record<ProPlan, StorePlan> };
+type OwnedBilling = Billing & { owner: string | null };
+let state: OwnedBilling = { status: 'loading', active: false, owner: null };
+const listeners = new Set<(value: OwnedBilling) => void>();
+let configured = false, start: Promise<void> | undefined;
+const packages: Partial<Record<ProPlan, PurchasesPackage>> = {};
+// Approved Saudi totals, used only as checkout safeguards. Display prices always
+// come from the current Apple offering, not these configuration values.
+const terms = {
+  monthly: { product: MONTHLY_PRODUCT, period: 'P1M', halalas: 3745 },
+  yearly: { product: YEARLY_PRODUCT, period: 'P1Y', halalas: 33705 },
+} as const;
+let customerKnown = false;
+let linkedOwner: string | null | undefined;
+let identityReady = false;
+let queue: Promise<unknown> = Promise.resolve();
+function serial<T>(task: () => Promise<T>) {
+  const next = queue.then(task);
+  queue = next.catch(() => {});
+  return next;
+}
+function publish(patch: Partial<OwnedBilling>) {
+  state = { ...state, ...patch };
+  for (const listener of listeners) listener(state);
+}
+function applyCustomer(info: CustomerInfo) {
+  // Honor existing verified Pro entitlements, including legacy subscriptions.
+  // Both approved terms grant the same entitlement; never infer access from SKU.
+  customerKnown = true;
+  publish({ active: info.entitlements.active.pro?.isActive === true });
+}
+async function prices() {
+  if (!customerKnown) throw new IntegrationIssue('store-unavailable');
+  delete packages.monthly; delete packages.yearly;
+  const offering = (await Purchases.getOfferings()).current;
+  const plans = {} as Record<ProPlan, StorePlan>;
+  for (const key of ['monthly', 'yearly'] as const) {
+    const term = terms[key];
+    const pkg = offering?.availablePackages.find(p => p.product.identifier === term.product);
+    const reason = !pkg || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+      : pkg.product.introPrice ? 'trial-configuration'
+      : pkg.product.currencyCode === 'SAR' && Math.round(pkg.product.price * 100) !== term.halalas ? 'price-configuration'
+      : undefined;
+    // A checkout safeguard must not erase a real, correctly-perioded store price.
+    // The package is still withheld, so showing that price never permits purchase.
+    const display = pkg?.product.subscriptionPeriod === term.period
+      ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
+    if (!pkg || reason) plans[key] = { ...display, status: 'unavailable', reason: reason ?? 'product-unavailable' };
+    else {
+      plans[key] = { status: 'ready', price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode };
+      packages[key] = pkg;
+    }
+  }
+  const ready = Object.values(plans).some(plan => plan.status === 'ready');
+  publish({ status: ready ? 'ready' : 'unavailable', plans, price: plans.monthly.price,
+    reason: ready ? undefined : plans.monthly.reason });
+}
+export function subscribeBilling(listener: (value: OwnedBilling) => void) {
+  listeners.add(listener); listener(state);
+  return () => { listeners.delete(listener); };
+}
+export function billingSnapshot() { return state; }
+export function startPurchases() {
+  start ??= (async () => {
+    const key = process.env.EXPO_PUBLIC_REVENUECAT_IOS_API_KEY?.trim() ?? '';
+    if (Platform.OS !== 'ios' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient) {
+      publish({ status: 'unavailable', active: false, reason: 'signed-ios-required' }); return;
+    }
+    if (!/^appl_[a-z0-9]{10,}$/i.test(key)) {
+      publish({ status: 'unavailable', active: false, reason: 'purchase-configuration' }); return;
+    }
+    try {
+      Purchases.setLogLevel(LOG_LEVEL.ERROR);
+      Purchases.configure({ apiKey: key });
+      configured = true;
+      Purchases.addCustomerInfoUpdateListener(info => { if (identityReady) applyCustomer(info); });
+      // The SDK can remember a DIFFERENT identified customer from a previous
+      // session. Wait for Firebase (or an explicit guest) before reading access.
+    } catch (error) {
+      publish({ status: 'unavailable', reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' });
+    }
+  })();
+  return start;
+}
+export async function linkPurchases(uid: string | null) {
+  await startPurchases();
+  if (!configured) return;
+  return serial(async () => {
+    if (linkedOwner !== uid || !identityReady) {
+      identityReady = false;
+      customerKnown = false;
+      publish({ status: 'loading', active: false, price: undefined, plans: undefined });
+      try {
+        if (uid) await Purchases.logIn(uid);
+        else if (!await Purchases.isAnonymous()) await Purchases.logOut();
+        state = { ...state, owner: uid };
+        linkedOwner = uid;
+        identityReady = true;
+      } catch {
+        publish({ owner: uid, status: 'unavailable', active: false, reason: 'purchase-identity' });
+        return;
+      }
+    }
+    try { applyCustomer(await Purchases.getCustomerInfo()); await prices(); }
+    catch (error) { publish({ status: 'unavailable', reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' }); }
+  });
+}
+export async function purchasePlan(plan: ProPlan) {
+  if (plan !== 'monthly' && plan !== 'yearly') throw new IntegrationIssue('product-unavailable');
+  await startPurchases();
+  return serial(async () => {
+    if (!configured) throw new IntegrationIssue(state.reason ?? 'store-unavailable');
+    if (!identityReady) throw new IntegrationIssue('purchase-identity');
+    if (state.active) return { ok: true, active: true, alreadyActive: true };
+    await prices();
+    const pkg = packages[plan];
+    if (!pkg) throw new IntegrationIssue(state.plans?.[plan].reason ?? 'product-unavailable');
+    try {
+      applyCustomer((await Purchases.purchasePackage(pkg)).customerInfo);
+      return { ok: true, active: state.active };
+    } catch (error) {
+      if (error && typeof error === 'object' && 'userCancelled' in error && error.userCancelled) return { ok: false, cancelled: true };
+      throw new IntegrationIssue('purchase-failed');
+    }
+  });
+}
+export const monthlyPurchase = () => purchasePlan('monthly');
+export async function restorePurchases() {
+  await startPurchases();
+  return serial(async () => {
+    if (!configured) throw new IntegrationIssue(state.reason ?? 'store-unavailable');
+    if (!identityReady) throw new IntegrationIssue('purchase-identity');
+    try {
+      applyCustomer(await Purchases.restorePurchases());
+      return { ok: true, active: state.active };
+    } catch { throw new IntegrationIssue('restore-failed'); }
+  });
+}

@@ -1,7 +1,8 @@
+import chineseCopy from '../localization/zh-common.json';
 // Only expose reviewed identifiers, never raw OAuth errors, URLs or tokens.
-export function accountError(error: unknown, arabic: boolean): { message: string; reference: string } | undefined {
+export function accountError(error: unknown, arabic: boolean, chinese = false): { message: string; reference: string } | undefined {
   const code = error && typeof error === 'object' && 'code' in error ? error.code : null;
-  const t = (en: string, ar: string) => arabic ? ar : en;
+  const t = (en: string, ar: string) => arabic ? ar : chinese ? chineseCopy[en as keyof typeof chineseCopy] ?? en : en;
   if (code === 'cancelled' || code === 'ERR_REQUEST_CANCELED') return;
   if (code === 'auth/network-request-failed' || code === 'ERR_NETWORK_REQUEST_FAILED') return {
     reference: 'NETWORK',
@@ -38,6 +39,11 @@ export function accountError(error: unknown, arabic: boolean): { message: string
   if (code === 'apple-revoke') return {
     reference: 'APPLE_REVOCATION',
     message: t('Apple access could not be revoked. Account deletion was stopped. Retry or contact support.', 'تعذّر إلغاء وصول Apple، لذلك أُوقف حذف الحساب. حاول مجددًا أو تواصل مع الدعم.'),
+  };
+  if (code === 'cloud-cleanup') return {
+    reference: 'CLOUD_DELETION',
+    message: t('Cloud data or team membership could not be removed, so account deletion stopped. Check your connection and retry, or contact support. Your account has not been deleted.',
+      'تعذّر حذف البيانات السحابية أو عضوية الفريق، لذلك أُوقف حذف الحساب. تحقّق من الاتصال وحاول مجددًا أو تواصل مع الدعم. لم يُحذف حسابك.'),
   };
   if (code === 'unsupported') return {
     reference: 'ACCOUNT_PROVIDER',

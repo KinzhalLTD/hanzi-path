@@ -1,0 +1,84 @@
+/* Compact pass: loaded last. Tightens rhythm and surfaces only; never hides,
+   clips, scales or fixes heights. Touch targets stay >= 44px. */
+#app .screen { gap: 12px; padding-block: 10px calc(96px + env(safe-area-inset-bottom,0px)); }
+#app .card { padding: 13px; }
+#app .paper { padding: 14px; }
+#app .btn { min-height: 46px; padding-inline: 16px; border-radius: 13px; }
+#app .row { gap: 10px; }
+#app .topbar { gap: 8px; }
+#app .stat { padding: 9px; border-radius: 14px; }
+#app .lang { gap: 8px; }
+#app h1 { margin-block: 0 4px; }
+#app :is(h2,h3) { margin-block: 0 4px; }
+#app .sub { line-height: 1.4; }
+#app .tabbar { padding-bottom: calc(6px + env(safe-area-inset-bottom,0px)); }
+#app .tabbar .tab { min-height: 48px; padding: 3px 0; gap: 2px; }
+
+/* Home */
+#app > .hp-home { gap: 12px; padding-block-start: 8px; }
+.hp-dashboard, .hp-dashboard-progress, .hp-practice { gap: 9px; }
+.hp-dashboard .hero.ph { padding: 14px; border-radius: 20px; }
+.hp-dashboard .hero.ph h1 { font-size: clamp(1.45rem, 5.4vw, 2.2rem); }
+.hp-hero-caption { margin-block-end: 6px; font-size: .86rem; }
+.hp-dashboard .hero.ph > .hp-next-lesson { padding: 11px; gap: 7px !important; border-radius: 14px; }
+.hp-next-lesson #cont { min-height: 46px; }
+.hp-dashboard .card.goal { padding: 11px; gap: 8px; border-radius: 15px; }
+.hp-goal-icon, .hp-shortcut-icon { width: 32px; height: 32px; }
+.hp-rank-next { padding-top: 6px; }
+.hp-quick-cards { gap: 8px; }
+.hp-account-card { padding: 10px; gap: 8px; border-radius: 15px; }
+.hp-account-card h2 { margin-block-end: 2px; }
+.hp-account-card p { line-height: 1.4; }
+.hp-practice-grid { gap: 6px; }
+.hp-shortcut { min-height: 52px; padding: 6px 10px; border-radius: 12px; }
+
+/* Onboarding */
+/* The imported language chooser sets these two values inline. Scope the
+   overrides here instead of changing the preserved source template. */
+.hp-onboarding .hero.ph { min-height: 200px !important; padding: 16px; }
+.hp-onboarding .hero.ph h1 { font-size: clamp(1.5rem, 6vw, 1.85rem) !important; }
+.hp-onboarding .lang button { min-height: 50px; padding: 10px 12px; }
+
+/* Games / library / lists */
+.hp-games .gcard .meta { padding: 9px 10px; gap: 3px; }
+.hp-games .gcard .meta .plays { margin-top: 3px; }
+#app .gcard { border-radius: 16px; }
+
+/* Profile tools */
+.hp-profile-tools { gap: 8px; }
+.hp-menu-shortcuts { gap: 6px; }
+.hp-menu-shortcuts .hp-menu-tile { min-height: 64px; padding: 7px 5px; gap: 3px; border-radius: 13px; }
+.hp-profile-tools .hp-menu-row { padding-block: 7px; min-height: 46px; }
+.hp-native-tools { margin-block: 10px; }
+.hp-native-grid { gap: 6px; }
+.hp-native-grid .btn { min-height: 46px; }
+
+/* Sheets (Pro, connected learning, settings) */
+.sheet > div { padding-block-start: 14px; }
+.sheet > .hp-pro-sheet { gap: 11px; }
+.hp-pro-story { padding: 12px; gap: 10px; border-radius: 16px; }
+.hp-pro-story .hp-pro-eyebrow { margin-block-end: 4px; }
+.hp-pro-story #hp-pro-title { margin-block-end: 5px; }
+.hp-pro-hero-copy > p:last-child { line-height: 1.5; }
+.hp-pro-mascot { width: 64px; height: 64px; }
+.hp-pro-comparison caption { padding: 8px 10px; }
+.hp-pro-comparison th, .hp-pro-comparison td { padding: 7px 6px; }
+.hp-pro-price { padding: 11px 12px; gap: 8px; border-radius: 14px; }
+.hp-pro-footer { gap: 8px; }
+.hp-pro-footer p { line-height: 1.5; }
+
+/* Lesson steps and results */
+.hp-study-step, .hp-riddle-round { gap: clamp(8px, 2vw, 12px); }
+.hp-study-step .tzg { width: min(42vw, 168px); }
+.hp-study-step .opt, .hp-riddle-round .opt { min-height: 46px; }
+.hp-study-step :is(.opts,.pairs) { gap: 7px; }
+.hp-riddle-round .lanternbox { min-height: 150px; }
+.hp-outcome { gap: 8px; padding-top: 2px; }
+.hp-outcome .bao-dance svg { width: 56px; height: 56px; }
+.hp-outcome .bigseal { width: 54px; height: 54px; font-size: 1.7rem; }
+.hp-saving { padding: 20px 10px; }
+
+@media (min-width: 740px) {
+  .hp-dashboard .hero.ph { padding: 18px; }
+  .hp-dashboard-progress .card.goal { padding: 13px; }
+}

@@ -9,17 +9,11 @@ Treat a Hanzi Path HTML upload as source for an offline candidate, not as proof 
 
 **How to apply:** Confirm the publisher’s existing App Store record and bundle ID, and preserve paying users’ entitlements, accounts and progress before replacing any live edition. Keep legal text accessible offline, but verify that the App Store policy URL resolves publicly for the version being submitted.
 
-The publisher corrected the iOS app’s identity to use the reverse-domain form of `kinzhal.space`, not the support email domain.
-
-**Why:** The publisher explicitly designated `kinzhal.space` as the source for the bundle ID.
-
-**How to apply:** Use that domain for Hanzi Path’s iOS identity. Keep the separately supplied support contact unchanged.
-
 The publisher confirmed “This is the first release,” selected `kinzhal.space` for the legal pages, and said the website uses “netlify and git.”
 
 **Why:** These are explicit publisher confirmations, not conclusions from a public App Store lookup or domain availability.
 
-**How to apply:** Prepare legal files for the existing Netlify-connected website repository without presuming hosting access, the repository's publish directory or publication. Prior-app upgrade continuity is not applicable to this first release; still verify the new Apple record and the existing Firebase project's account/data behavior before launch.
+**How to apply:** Prepare legal files for the existing Netlify-connected website repository without presuming hosting access, its publish directory or publication. A first public release still has a real TestFlight upgrade path: preserve those accounts and saves, and verify the existing Apple/Firebase records before launch.
 
 Use the publisher’s existing Firebase Authentication project for Apple and Google sign-in. Do not provision a separate account store as a default.
 

@@ -8,7 +8,7 @@
     "scheme": "hanzi-path",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "space.kinzhal.hanzipath",
+      "bundleIdentifier": "app.replit.hanzipath",
       "usesAppleSignIn": true,
       "buildNumber": "1",
       "supportsTablet": false,
@@ -16,7 +16,8 @@
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleLocalizations": [
           "en",
-          "ar"
+          "ar",
+          "zh-Hans"
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -25,25 +26,47 @@
         "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": [
           {
-            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypePurchaseHistory",
             "NSPrivacyCollectedDataTypeLinked": true,
             "NSPrivacyCollectedDataTypeTracking": false,
             "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeGameplayContent",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
           },
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeUserID",
             "NSPrivacyCollectedDataTypeLinked": true,
             "NSPrivacyCollectedDataTypeTracking": false,
-            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
           },
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeName",
             "NSPrivacyCollectedDataTypeLinked": true,
             "NSPrivacyCollectedDataTypeTracking": false,
-            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
           }
         ],
         "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1", "1C8F.1"]
+          },
           {
             "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
             "NSPrivacyAccessedAPITypeReasons": [
@@ -69,10 +92,28 @@
         }
       ],
       "expo-apple-authentication",
-      ["expo-secure-store", { "faceIDPermission": false, "configureAndroidBackup": false }],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false,
+          "configureAndroidBackup": false
+        }
+      ],
       "./auth/withGoogleRedirect.cjs",
       "expo-asset",
-      "expo-web-browser"
+      "expo-web-browser",
+      ["expo-notifications", { "enableBackgroundRemoteNotifications": false }],
+      ["expo-widgets", {
+        "bundleIdentifier": "app.replit.hanzipath.widgets",
+        "groupIdentifier": "group.app.replit.hanzipath",
+        "enablePushNotifications": false,
+        "widgets": [{
+          "name": "HanziDaily",
+          "displayName": "Hanzi Path · مسار هانزي",
+          "description": "Your daily word and study streak · كلمتك اليومية وسلسلة تعلّمك",
+          "supportedFamilies": ["systemSmall", "systemMedium"]
+        }]
+      }]
     ],
     "experiments": {
       "typedRoutes": true,

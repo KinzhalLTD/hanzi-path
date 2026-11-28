@@ -40,13 +40,13 @@ export function StudyProgress({ value, close }: { value: Progress; close: () => 
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, padding: 24, gap: 12 },
-  title: { fontSize: 30, fontWeight: '800', marginBottom: 10 },
-  card: { borderRadius: 22, padding: 20, gap: 10 },
+  page: { flex: 1, paddingHorizontal: 20, paddingVertical: 16, gap: 8 },
+  title: { fontSize: 26, fontWeight: '800', marginBottom: 4 },
+  card: { borderRadius: 16, padding: 14, gap: 8 },
   label: { fontSize: 16, fontWeight: '600' },
-  number: { fontSize: 37, fontWeight: '800' },
+  number: { fontSize: 30, fontWeight: '800' },
   track: { height: 9, borderRadius: 5, overflow: 'hidden', backgroundColor: 'rgba(150,120,85,0.22)' },
-  row: { minHeight: 56, borderRadius: 15, padding: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  count: { fontSize: 21, fontWeight: '800' },
-  done: { marginTop: 8, borderRadius: 15, borderWidth: 1, padding: 14, alignItems: 'center' },
+  row: { minHeight: 48, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  count: { fontSize: 19, fontWeight: '800' },
+  done: { marginTop: 4, minHeight: 46, justifyContent: 'center', borderRadius: 12, borderWidth: 1, padding: 11, alignItems: 'center' },
 });
