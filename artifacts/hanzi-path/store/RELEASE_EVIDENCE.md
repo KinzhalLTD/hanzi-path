@@ -1,8 +1,46 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — RevenueCat CocoaPods repair
+
+Latest captured iOS workflow `01a22743-8a04-719b-954d-9a3bfbbd4adb`
+reached iOS dependency installation, then failed because SDK 12.0.0 requested
+`PurchasesHybridCommon (= 21.0.0)`. Xcode build, signing/export and submission
+were skipped. This supersedes the earlier prebuild configuration failure below.
+
+RevenueCat's official migration guidance says to keep Expo on CocoaPods rather
+than its experimental SPM path. The official npm package is now exactly pinned
+to `react-native-purchases 11.1.0`; only that package and its two matching
+`20.15.0` JavaScript dependencies changed in the lockfile. Published official
+CocoaPods Specs were inspected for `PurchasesHybridCommon 20.15.0` and its exact
+`RevenueCat 5.103.2` dependency. This verifies publication, not a completed
+remote CocoaPods installation. No podspec was patched and no native project
+or dependency-source override was created.
+
+Verification:
+- Regression check reproduced the incompatible 12.0.0 pin before repair, and
+  passed afterward as part of `npm run check:store`.
+- Clean forced/frozen pnpm installation passed. An initial offline install
+  needed uncached official packages; normal online installation completed.
+- App TypeScript and existing monthly/yearly, restore, pending/cancelled purchase,
+  entitlement-source and owner-isolation fixtures passed.
+- iOS and Android JavaScript exports passed; generated outputs stay excluded.
+- pnpm audit and Security Center dependency audit: zero high/critical; the same
+  pre-existing moderate `minimatch` advisory remains in Expo fingerprint tooling.
+- Expo Doctor: 19/20; remaining check recommends newer SDK 58 minor/patch
+  releases. Unrelated versions and validation exclusions were not changed.
+- Canonical package inputs were backed up outside the publishing payload;
+  byte-for-byte restore verification passed.
+
+Bundle `app.replit.hanzipath`, current auth settings, RevenueCat project,
+products, approved prices, entitlement policy and saved progress were preserved.
+The reported Firebase registration mismatch has not been confirmed resolved.
+**New remote native build, signed purchase receipts and provider sign-in:
+NOT RUN.** After provider alignment, refresh the published checkpoint before
+starting a new Expo Launch iOS attempt. Existing store release gates still apply.
+
 ## 29 November 2026 — Expo Launch configuration repair
 
-Latest captured iOS workflow `01a22496-e5e7-7343-af8c-d492ba5d2bb4` failed in
+Earlier captured iOS workflow `01a22496-e5e7-7343-af8c-d492ba5d2bb4` failed in
 prebuild at `auth/withGoogleRedirect.cjs`, before Xcode compilation, signing or
 App Store submission. It reported an unavailable/invalid
 `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID`.

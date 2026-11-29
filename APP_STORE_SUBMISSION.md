@@ -1,5 +1,34 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
+## Expo Launch iOS dependency repair — 29 November 2026
+
+The latest captured native attempt passed prebuild but failed during CocoaPods
+installation: RevenueCat React Native SDK 12 required
+`PurchasesHybridCommon (= 21.0.0)`, which is not published as a CocoaPod.
+RevenueCat's [official migration guide](https://www.revenuecat.com/docs/sdk-guides/react-native-cocoapods-to-spm-migration#expo-apps)
+recommends keeping Expo apps on CocoaPods; its SPM integration remains preview.
+
+Pinned the official `react-native-purchases` package to **11.1.0**, with its
+matching **20.15.0** dependencies, and updated the lockfile. Its native podspec
+uses published `PurchasesHybridCommon 20.15.0` → `RevenueCat 5.103.2` specs.
+The store check now rejects accidental reintroduction of the unsupported SDK
+12/CocoaPods combination. No purchase logic, product IDs, prices, entitlements,
+account settings, saved progress or app bundle ID changed.
+
+Local verification passed: clean frozen installation, TypeScript, `check:store`
+(including both plans, restore and account-isolation fixtures), and iOS/Android
+JavaScript exports. Both dependency audits found **zero high/critical** and one
+unchanged moderate advisory in Expo fingerprint tooling (`minimatch`).
+Expo Doctor passed 19/20 checks; its remaining check recommends newer SDK 58
+minor/patch versions. Those unrelated updates were not applied or hidden.
+
+**Not a signed native build or approval claim.** The publisher's reported
+Firebase bundle mismatch is still unconfirmed: Firebase and Google's iOS OAuth
+client must match `app.replit.hanzipath`. After resolving that, refresh the
+published source checkpoint before a fresh Expo Launch iOS run. Compilation,
+signing, native purchase receipts, provider sign-in and existing legal/privacy
+release gates still need their own evidence.
+
 ## Example audio and store-price visibility
 
 Vocabulary introductions, dictionary examples and sentence feedback now have

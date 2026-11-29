@@ -33,6 +33,12 @@ Keep the four public Firebase/Google mobile-client settings explicitly available
 
 **How to apply:** Validate build-visible public inputs without logging values, retain private provider credentials as Secrets, and refresh the published checkpoint before a new Expo Launch run. Do not disable authentication or weaken its configuration guard to make a build pass.
 
+Keep this managed Expo app on RevenueCat's CocoaPods-compatible release line until Expo Launch and the app's required Expo libraries support a production SPM migration.
+
+**Why:** Meeting React Native/Expo peer versions alone did not make the SPM-only RevenueCat release compatible with Launch's CocoaPods installation. Upstream guidance explicitly keeps Expo on CocoaPods while SPM is preview.
+
+**How to apply:** Check the native dependency distribution and published podspecs before future RevenueCat upgrades. Preserve the existing account, product and entitlement configuration; do not replace it or introduce an experimental native build migration merely to resolve installation.
+
 Use only optional rewarded ads in Hanzi Path. The other supplied AdMob placements are not approved for use.
 
 **Why:** The publisher chose rewarded ads only.

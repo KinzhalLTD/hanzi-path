@@ -7,6 +7,18 @@ const { urls } = require('./legal.cjs');
 const { expo } = require('../app.json');
 const listing = require('../store/listing.json');
 const root = path.resolve(__dirname, '..');
+// Expo Launch installs iOS dependencies with CocoaPods. RevenueCat 12 drops
+// CocoaPods support; do not reintroduce it without a supported SPM migration.
+const appPackage = require('../package.json');
+const purchasesRoot = path.join(root, 'node_modules/react-native-purchases');
+const purchasesPackage = JSON.parse(fs.readFileSync(path.join(purchasesRoot, 'package.json'), 'utf8'));
+assert.equal(appPackage.dependencies['react-native-purchases'], '11.1.0',
+  'Keep the verified CocoaPods-compatible RevenueCat pin; SDK 12 requires SPM');
+assert.equal(purchasesPackage.version, appPackage.dependencies['react-native-purchases'],
+  'Installed RevenueCat must match the pinned manifest and lockfile');
+assert.match(fs.readFileSync(path.join(purchasesRoot, 'RNPurchases.podspec'), 'utf8'),
+  /spec\.dependency\s+"PurchasesHybridCommon",\s*'20\.15\.0'/,
+  'RevenueCat must use its published CocoaPods dependency, not the SPM-only 21.x line');
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-release-merge.cjs')],{stdio:'inherit'});
 require('./check-no-ai.cjs').check();
 
