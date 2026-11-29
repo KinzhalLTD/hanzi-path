@@ -21,11 +21,17 @@ Use the publisher’s existing Firebase Authentication project for Apple and Goo
 
 **How to apply:** Verify the owner’s project and Apple App ID grouping before rollout. Treat legacy cloud data cleanup as a separate release check; preserve offline study data when signing out or deleting the account.
 
-The publisher reported a Firebase iOS registration using `space.kinzhal.hanzipath`, while previously confirming `app.replit.hanzipath` in App Store Connect.
+The publisher's initial Firebase iOS registration used `space.kinzhal.hanzipath`, whereas the confirmed App Store record uses `app.replit.hanzipath`. A matching Firebase iOS registration was subsequently verified from the publisher's client configuration within the same existing project; the legacy registration was not removed.
 
 **Why:** Matching configuration formats and project numbers do not establish that the selected Firebase app or Google iOS OAuth client belongs to the intended App Store bundle.
 
 **How to apply:** Inspect/select an existing matching iOS registration, or add one inside the same Firebase project; preserve the legacy registration and account store. This report is not permission to change the App Store identity. Verify the provider-console bundle binding before declaring native sign-in ready.
+
+Prefer extracting public Firebase client settings from the publisher's matching mobile-client plist over repeated manual entry when saved values fail validation.
+
+**Why:** Several submitted values failed format checks despite successful form saves; the supplied plist established the bundle binding and provided internally consistent client values.
+
+**How to apply:** Parse only public client fields, verify bundle/project/client/reverse-scheme agreement, never print key values, and never accept Admin SDK or private signing credentials through this file path. A valid plist still does not prove signed-device authentication.
 
 Keep the four public Firebase/Google mobile-client settings explicitly available as shared app environment variables for Expo Launch, not merely present as workspace Secrets.
 

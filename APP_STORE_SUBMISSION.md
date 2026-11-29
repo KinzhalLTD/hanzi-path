@@ -22,12 +22,18 @@ unchanged moderate advisory in Expo fingerprint tooling (`minimatch`).
 Expo Doctor passed 19/20 checks; its remaining check recommends newer SDK 58
 minor/patch versions. Those unrelated updates were not applied or hidden.
 
-**Not a signed native build or approval claim.** The publisher's reported
-Firebase bundle mismatch is still unconfirmed: Firebase and Google's iOS OAuth
-client must match `app.replit.hanzipath`. After resolving that, refresh the
-published source checkpoint before a fresh Expo Launch iOS run. Compilation,
-signing, native purchase receipts, provider sign-in and existing legal/privacy
-release gates still need their own evidence.
+**Firebase client alignment verified from the uploaded configuration.** Its
+bundle is `app.replit.hanzipath`, it belongs to the existing Firebase project,
+and its Google client, project number and reverse URL scheme agree. The three
+public client settings were applied directly, read back successfully and
+confirmed in the workspace process without printing their values. The actual
+Google Info.plist plugin passes and generates the matching redirect scheme.
+
+**Not a signed native build or approval claim.** Refresh the published source
+checkpoint before a fresh Expo Launch iOS run. Compilation, signing, native
+purchase receipts, provider sign-in and existing legal/privacy release gates
+still need their own evidence. Existing TestFlight binaries do not receive
+these build-time configuration changes automatically.
 
 ## Example audio and store-price visibility
 

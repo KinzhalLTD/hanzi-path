@@ -1,5 +1,30 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — matching Firebase iOS configuration applied
+
+The publisher supplied the Firebase mobile-client plist for
+`app.replit.hanzipath`. It was parsed without logging key values. Its bundle
+matches the native app, its project is unchanged, its iOS app ID is distinct
+from the legacy registration, and the Google client/project-number/reverse
+scheme checks pass. No private provider credential was requested or processed.
+
+Applied the public Google client ID, Firebase app ID and Firebase client API key
+directly to shared app settings. Public setting readback and the workspace
+process both match the supplied file; the existing project ID and enabled auth
+flag were preserved. The actual Google Info.plist plugin passes with the saved
+settings and adds the matching redirect scheme without duplication.
+
+Fresh iOS JavaScript export passed with the applied configuration. A binary
+content check confirmed all four current client values are present in the
+generated iOS bundle, without printing them. The mobile workflow restarted
+successfully and served its preview bundles without startup errors.
+
+This supersedes the unresolved Firebase alignment noted below and the invalid
+manual configuration entries. No account migration, Firebase project change,
+App Store bundle change or RevenueCat product change was performed.
+**Native provider login, signed rebuild and store submission remain NOT RUN.**
+Refresh the published checkpoint before starting a fresh Expo Launch iOS run.
+
 ## 29 November 2026 — RevenueCat CocoaPods repair
 
 Latest captured iOS workflow `01a22743-8a04-719b-954d-9a3bfbbd4adb`
@@ -33,7 +58,8 @@ Verification:
 
 Bundle `app.replit.hanzipath`, current auth settings, RevenueCat project,
 products, approved prices, entitlement policy and saved progress were preserved.
-The reported Firebase registration mismatch has not been confirmed resolved.
+At that checkpoint, the Firebase registration mismatch was not confirmed
+resolved; the later client-configuration verification above supersedes it.
 **New remote native build, signed purchase receipts and provider sign-in:
 NOT RUN.** After provider alignment, refresh the published checkpoint before
 starting a new Expo Launch iOS attempt. Existing store release gates still apply.
