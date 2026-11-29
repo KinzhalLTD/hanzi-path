@@ -1,5 +1,24 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — Expo Launch configuration repair
+
+Latest captured iOS workflow `01a22496-e5e7-7343-af8c-d492ba5d2bb4` failed in
+prebuild at `auth/withGoogleRedirect.cjs`, before Xcode compilation, signing or
+App Store submission. It reported an unavailable/invalid
+`EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID`.
+
+The publisher supplied all four Firebase/Google client settings as shared public
+app variables. The exact failing Info.plist plugin now passes when evaluated
+with those settings. Google client format, Firebase project/app/client-key
+formats and matching OAuth/Firebase project numbers also pass. No values were
+logged. Existing Firebase accounts, bundle ID, auth guard and native features
+were not replaced or disabled.
+
+The published source/settings checkpoint must be refreshed before a fresh
+Expo Launch iOS attempt. **Remote rebuild and signed-device sign-in: NOT RUN.**
+This repairs the observed configuration prerequisite, not proof of Apple
+approval, provider-console bindings or a successful native archive.
+
 ## 29 November 2026 — paid Pro on Home
 
 **Source feature implemented; release remains blocked.** Later publisher approval

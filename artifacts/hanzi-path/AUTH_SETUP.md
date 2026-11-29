@@ -6,6 +6,21 @@ The publisher has confirmed both providers are enabled and supplied the four cli
 
 ## Debugging the signed build
 
+The 29 November Expo Launch failure stopped in the Google Info.plist plugin:
+the remote build could not read a valid `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID`.
+The four client settings were available to the workspace as Secrets, which did
+not establish that the captured native build received them. The publisher has
+now supplied the four distinct values as shared public app environment settings.
+The exact failing plugin passes with those settings, and basic Firebase field
+formats and the OAuth/Firebase project-number alignment pass without logging
+values. This is local configuration evidence, not a successful remote build.
+
+Refresh the published source/settings checkpoint, wait for that update to
+succeed, then start a fresh Expo Launch iOS run. Do not disable sign-in, remove
+the validation guard, change the bundle ID or create another Firebase project
+to bypass this failure. These are public client settings embedded in the app;
+private provider credentials remain outside the client configuration.
+
 The November 27 investigation found the four client settings present but the sign-in enable flag missing. An already-built binary cannot pick up a new `EXPO_PUBLIC_` flag: refresh the published source/build settings and create a new iOS build through Expo Launch. The browser and Expo Go remain guest-only by design.
 
 The **Your account → Open account** card is at the top of both **Home** and **Me**, immediately after the header. It names Apple and Google and stays visible even when sign-in is unsupported or disabled. On signed, configured iOS it opens the native account sheet. Browser and other unsupported previews explain that sign-in requires the enabled iOS build; they do not simulate provider authentication. An older installed binary needs an updated build to display this change. The `check:account-browser` regression verifies that the entry is in the first viewport without scrolling, in both languages.

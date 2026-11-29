@@ -21,6 +21,18 @@ Use the publisher’s existing Firebase Authentication project for Apple and Goo
 
 **How to apply:** Verify the owner’s project and Apple App ID grouping before rollout. Treat legacy cloud data cleanup as a separate release check; preserve offline study data when signing out or deleting the account.
 
+The publisher reported a Firebase iOS registration using `space.kinzhal.hanzipath`, while previously confirming `app.replit.hanzipath` in App Store Connect.
+
+**Why:** Matching configuration formats and project numbers do not establish that the selected Firebase app or Google iOS OAuth client belongs to the intended App Store bundle.
+
+**How to apply:** Inspect/select an existing matching iOS registration, or add one inside the same Firebase project; preserve the legacy registration and account store. This report is not permission to change the App Store identity. Verify the provider-console bundle binding before declaring native sign-in ready.
+
+Keep the four public Firebase/Google mobile-client settings explicitly available as shared app environment variables for Expo Launch, not merely present as workspace Secrets.
+
+**Why:** A captured iOS prebuild could not read the Google client setting although Secret-backed workspace validation passed. The publisher supplied shared public values, and validation against those settings passed; a remote retry was still required.
+
+**How to apply:** Validate build-visible public inputs without logging values, retain private provider credentials as Secrets, and refresh the published checkpoint before a new Expo Launch run. Do not disable authentication or weaken its configuration guard to make a build pass.
+
 Use only optional rewarded ads in Hanzi Path. The other supplied AdMob placements are not approved for use.
 
 **Why:** The publisher chose rewarded ads only.
