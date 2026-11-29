@@ -1,5 +1,44 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — bounded deep review of the TestFlight startup abort
+
+The supplied iPhone report identifies version 1.0.0 build 4 and an approximately
+0.46-second startup SIGABRT on `com.meta.react.turbomodulemanager.queue`, through
+`ObjCTurboModule::performVoidMethodInvocation`. It includes neither the enriched
+exception name/reason nor a JavaScript stack. This wrapper can also forward a
+fatal JavaScript exception; it does not identify a provider or billing SDK as
+the cause. Source inspection, not an invented symbolication, guided the review.
+
+Found and fixed independently reproducible billing-controller defects:
+
+1. SDK import/native event-listener setup occurred before the startup catch.
+   Replaced eager runtime import with a guarded dynamic import after platform,
+   Expo Go and public-key validation. Type-only imports remain erased.
+2. The real SDK declares asynchronous `setLogLevel()`, while old controller code
+   did not await it and old fixtures mocked it as a synchronous no-op.
+   Awaited it so rejected setup stays in the initialization catch.
+3. Added a native `isConfigured()` acknowledgement before setting the controller's
+   configured flag; listener/setup failures also leave that flag false.
+
+`check-billing-startup.cjs` executes the real transpiled controller with controlled
+SDK failure injection. SDK-import failure escaped the old module's evaluation.
+After repair, import rejection, logging rejection/delay, native configuration
+false/rejection, listener failure, unsupported platforms, invalid/test keys and
+concurrent startup are covered. No failure grants Pro or reads a customer's
+entitlements before native/account readiness. This check runs inside check:store.
+
+TypeScript and the full store checks passed, including the existing owner,
+monthly/yearly, restore, cancellation/pending and save-preservation fixtures.
+iOS and Android JavaScript exports passed. Package resolutions and native
+capabilities are unchanged, so there was no install/audit cycle or speculative
+SDK upgrade. The prior 19/20 Expo diagnostic result still has 12 version
+recommendations, not established hard incompatibilities; no exclusions hide them.
+
+**Not verified:** a signed build containing this repair, real native StoreKit
+initialization, or elimination of the specific uploaded device crash.
+JavaScript catches do not contain asynchronous Objective-C native exceptions.
+No account, provider, purchase or local-study data was modified by diagnostics.
+
 ## 29 November 2026 — remove divergent client environment configuration
 
 Captured iOS run `01a22761-4318-78b8-934d-89b08e8d0c21` failed at the

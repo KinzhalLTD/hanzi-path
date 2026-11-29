@@ -79,7 +79,7 @@ async function main(){
   let entitlementStore='APP_STORE';
   const customer=()=>({entitlements:{active:active?{pro:{isActive:true,store:entitlementStore}}:{}}});
   const rc={
-    setLogLevel:()=>{},configure:()=>{},addCustomerInfoUpdateListener:fn=>{listener=fn;},
+    setLogLevel:async()=>{},configure:()=>{},isConfigured:async()=>true,addCustomerInfoUpdateListener:fn=>{listener=fn;},
     getCustomerInfo:async()=>{if(customerFails)throw Error('fixture offline');return customer();},getAppUserID:async()=>sdkUid,isAnonymous:async()=>true,logIn:async uid=>{sdkUid=uid;},logOut:async()=>{},
     getOfferings:async()=>{if(offeringFails)throw Error('fixture catalogue offline');return{current:{availablePackages:[
       ...(yearlyAvailable?[{product:{identifier:policy.YEARLY_PRODUCT,subscriptionPeriod:yearlyPeriod,currencyCode:'SAR',price:yearlyPrice,priceString:`SAR ${yearlyPrice}`,introPrice:yearlyIntro}}]:[]),

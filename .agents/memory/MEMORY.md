@@ -1,4 +1,5 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
+- [Native startup test fidelity](hanzi-path-startup-tests.md) — Use real async SDK contracts in failure fixtures; source passes do not prove an unidentified device crash fixed.
 - [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve saved lesson meaning, replay economics and acknowledged outcomes; course markers never prove paid access.
 - [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Approved monthly SAR 37.45 and yearly SAR 337.05; same Pro benefits, free HSK 1/core games and preserved saves.
 - [Uploaded release boundary](hanzi-path-archive-validation.md) — Full compatible native/source integration approved; preserve settings and obtain separate build, provider-deployment and publishing approval.

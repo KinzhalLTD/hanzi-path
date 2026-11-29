@@ -1,5 +1,36 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
+## Native billing startup containment — 29 November 2026
+
+Deep review of the early TestFlight abort identified two reproducible controller
+failure paths, not a confirmed attribution of the uploaded native crash:
+
+- `react-native-purchases` was imported while the game module graph loaded,
+  before `startPurchases()` could catch import/initialization failures.
+- `setLogLevel()` returns a Promise, but the controller did not await it.
+  Asynchronous setup rejection could escape its synchronous try/catch.
+
+The native SDK now loads inside the guarded, signed-iOS/valid-key startup path.
+Its logging setup is awaited, and native `isConfigured()` must acknowledge
+initialization before the controller is marked configured. Import/setup/native
+acknowledgement/listener failures explicitly leave billing unavailable without
+granting Pro or throwing through game initialization. SDK, provider configuration,
+bundle identity, approved prices/products and saved-study formats are unchanged.
+
+Added failure-injection regression checks to `npm run check:store`. The SDK-import
+failure case failed against the original controller and passed after repair.
+TypeScript, the full store checks and iOS/Android JavaScript exports passed.
+Existing fixtures still verify account-first entitlement reads, restore,
+monthly/yearly routing, pending/cancelled payments, and all 4,995 saved word IDs.
+No SDK/dependency upgrade, provider operation or native build was performed.
+
+**Evidence boundary:** the uploaded build-4 report records a startup SIGABRT in
+React Native's void native-module invocation wrapper, but omits the exception
+reason/module and JavaScript stack. Local tests establish these controller fixes,
+not that they eliminate that exact device crash. An Objective-C exception thrown
+asynchronously on a native queue cannot be caught by JavaScript try/catch.
+The signed candidate must still be checked on iPhone before release.
+
 ## Unified Firebase build/runtime configuration — 29 November 2026
 
 The next captured iOS failure again reported an invalid Google client environment

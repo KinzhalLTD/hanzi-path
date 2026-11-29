@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import type PurchasesSDK from 'react-native-purchases';
+import type { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
 import { IntegrationIssue, MONTHLY_PRODUCT, YEARLY_PRODUCT } from './policy';
 
 export type ProPlan = 'monthly' | 'yearly';
@@ -10,6 +11,8 @@ type OwnedBilling = Billing & { owner: string | null };
 let state: OwnedBilling = { status: 'loading', active: false, owner: null };
 const listeners = new Set<(value: OwnedBilling) => void>();
 let configured = false, start: Promise<void> | undefined;
+let Purchases: typeof PurchasesSDK;
+let paymentPendingCode: string | number | undefined;
 const packages: Partial<Record<ProPlan, PurchasesPackage>> = {};
 // Approved Saudi totals, used only as checkout safeguards. Display prices always
 // come from the current Apple offering, not these configuration values.
@@ -81,14 +84,26 @@ export function startPurchases() {
       publish({ status: 'unavailable', active: false, reason: 'purchase-configuration' }); return;
     }
     try {
-      Purchases.setLogLevel(LOG_LEVEL.ERROR);
+      // The SDK registers native event listeners during import. Keep that work
+      // out of the game's eager module graph and inside this failure boundary.
+      // Preview/unsupported builds must not load it, even in mock API mode.
+      const sdk = await import('react-native-purchases');
+      Purchases = sdk.default;
+      paymentPendingCode = sdk.PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR;
+      // This API returns a Promise. A synchronous try/catch cannot contain a
+      // rejected promise unless it is awaited.
+      await Purchases.setLogLevel(sdk.LOG_LEVEL.ERROR);
       Purchases.configure({ apiKey: key });
-      configured = true;
+      // configure() queues native work and returns void. Do not advertise a
+      // configured controller until the native SDK acknowledges initialization.
+      if (!await Purchases.isConfigured()) throw new IntegrationIssue('purchase-configuration');
       Purchases.addCustomerInfoUpdateListener(info => { if (identityReady) applyCustomer(info); });
+      configured = true;
       // The SDK can remember a DIFFERENT identified customer from a previous
       // session. Wait for Firebase (or an explicit guest) before reading access.
     } catch (error) {
-      publish({ status: 'unavailable', reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' });
+      configured = false;
+      publish({ status: 'unavailable', active: false, reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' });
     }
   })();
   return start;
@@ -137,7 +152,7 @@ export async function purchasePlan(plan: ProPlan) {
       return { ok: true, active: state.active };
     } catch (error) {
       if (error && typeof error === 'object' && 'userCancelled' in error && error.userCancelled) return { ok: false, cancelled: true };
-      if (error && typeof error === 'object' && 'code' in error && error.code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) {
+      if (error && typeof error === 'object' && 'code' in error && error.code === paymentPendingCode) {
         return { ok: false, pending: true, active: state.active };
       }
       throw new IntegrationIssue('purchase-failed');

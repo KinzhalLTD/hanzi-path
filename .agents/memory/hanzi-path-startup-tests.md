@@ -1,0 +1,21 @@
+---
+name: Native startup test fidelity
+description: Why native billing startup fixtures must honor asynchronous SDK contracts and why passing source tests do not prove a device crash is resolved.
+---
+
+Keep startup fixtures faithful to the real SDK's asynchronous contracts. Exercise
+rejected and delayed setup, module-load failure, and native initialization
+acknowledgement, not only successful purchases.
+
+**Why:** Earlier broad billing fixtures used a synchronous no-op for an API that
+actually returned a Promise. They passed while a rejected setup Promise could
+escape the controller's catch. The iPhone crash report lacked the underlying
+exception reason, so the independent controller defects could not honestly be
+declared the proven cause of that crash.
+
+**How to apply:** Inspect installed API declarations when changing initialization,
+keep failure injection in the normal release checks, and preserve account-first
+entitlement reads. Distinguish JavaScript containment tests and exports from
+actual signed-device startup; a generic React Native bridge abort is not proof
+that a specific provider or SDK caused it. Do not upgrade unrelated native
+dependencies or claim the device crash fixed merely because fixtures pass.
