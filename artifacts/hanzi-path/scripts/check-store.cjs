@@ -7,6 +7,9 @@ const { urls } = require('./legal.cjs');
 const { expo } = require('../app.json');
 const listing = require('../store/listing.json');
 const root = path.resolve(__dirname, '..');
+for (const script of ['check-auth-config.cjs', 'check-auth.cjs']) {
+  require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, script)], { stdio: 'inherit' });
+}
 // Expo Launch installs iOS dependencies with CocoaPods. RevenueCat 12 drops
 // CocoaPods support; do not reintroduce it without a supported SPM migration.
 const appPackage = require('../package.json');

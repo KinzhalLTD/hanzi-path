@@ -1,5 +1,32 @@
 # Hanzi Path / مسار هانزي — App Store submission
 
+## Unified Firebase build/runtime configuration — 29 November 2026
+
+The next captured iOS failure again reported an invalid Google client environment
+value in prebuild, although the current settings matched the validated client
+file. The retained logs do not expose the remote value or archive, so an exact
+snapshot/serialization cause cannot be established.
+
+The matching public Firebase iOS plist now ships as a project configuration
+asset. The config plugin validates it, registers its Google redirect and exposes
+only the required public fields through Expo metadata. The runtime reads that
+same identity instead of independent client environment values. Private provider
+credentials are not bundled; auth's enable switch, guest/Expo Go restrictions,
+account storage, account deletion and both paid Pro terms are unchanged.
+
+Added the verified official MIT-licensed `@expo/plist 0.10.2` build parser,
+matching the version already used by Expo. Clean frozen install, TypeScript,
+configuration/auth/store tests and iOS/Android JavaScript exports passed,
+including deliberately invalid legacy client environment values. Dependency
+audits still show zero high/critical findings and one pre-existing moderate
+Expo fingerprint tooling advisory. No unrelated Expo upgrade was performed.
+
+This is a source/configuration repair, not native-build evidence. Republish the
+updated project so Expo Launch receives the new source asset and plugin, then
+start a fresh iOS run. Old published checkpoints/sessions still contain the old
+environment-based plugin. Signed-device login, purchases, archive privacy and
+the existing submission gates remain unverified.
+
 ## Expo Launch iOS dependency repair — 29 November 2026
 
 The latest captured native attempt passed prebuild but failed during CocoaPods

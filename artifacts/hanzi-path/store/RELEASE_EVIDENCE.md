@@ -1,5 +1,43 @@
 # Hanzi Path iOS release evidence
 
+## 29 November 2026 — remove divergent client environment configuration
+
+Captured iOS run `01a22761-4318-78b8-934d-89b08e8d0c21` failed at the
+Google-client format check in prebuild. All four public client variable names
+were exported by dotenv; later native, signing and submission stages were
+skipped. Current saved values still match the validated plist and pass format
+checks. The tool does not expose the remote values or archive, so the precise
+snapshot/handoff cause is unknown.
+
+The publisher's validated public iOS plist is now a mobile-project asset.
+The existing plugin checks its bundle, Firebase fields, common project numbers
+and reverse Google scheme, then sets `extra.hanziAuth` for Expo Constants.
+Both native URL registration and runtime Firebase/Google configuration consume
+this same source. Client environment variables cannot silently select a different
+runtime identity. The auth enable flag, Expo Go restrictions, provider flow,
+nonces/PKCE, account names/persistence, deletion safeguards and billing remain.
+
+The official `@expo/plist 0.10.2` parser was verified in npm (MIT, Expo repository)
+and exactly pinned as a build dependency; its existing transitive version and
+unrelated resolutions were retained. Clean frozen install and TypeScript passed.
+Auth tests exercised the actual Expo public configuration plus fixtures covering
+invalid legacy client variables, matching runtime initialization, existing deep
+links/extra metadata, disabled auth, malformed/private configurations and
+bundle/project/scheme rejection. Store checks passed. iOS and Android JavaScript
+exports passed with deliberately invalid legacy client variables. Dependency
+audits found zero high/critical and the unchanged moderate minimatch advisory.
+After restart, the real iOS preview manifest returned a launch asset and the
+correct bundle, Google client and Firebase fields through Expo metadata.
+The browser preview also loaded its three-language onboarding without errors.
+This manifest/browser check does not exercise native provider dialogs.
+The prior Expo Doctor patch/minor recommendations remain, not hidden or repaired
+by this change.
+
+Canonical package/auth inputs were restore-verified outside publishing payloads.
+The new source must be republished before a fresh Expo Launch iOS run.
+**Native prebuild/compilation, signed provider login, real receipts and submission
+after this source repair: NOT RUN.** No local native project was generated.
+
 ## 29 November 2026 — matching Firebase iOS configuration applied
 
 The publisher supplied the Firebase mobile-client plist for

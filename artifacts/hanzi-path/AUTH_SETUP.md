@@ -6,14 +6,24 @@ The publisher has confirmed both providers are enabled and supplied the four cli
 
 ## Debugging the signed build
 
-The 29 November Expo Launch failure stopped in the Google Info.plist plugin:
-the remote build could not read a valid `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID`.
-The four client settings were available to the workspace as Secrets, which did
-not establish that the captured native build received them. The publisher has
-now supplied the four distinct values as shared public app environment settings.
-The exact failing plugin passes with those settings, and basic Firebase field
-formats and the OAuth/Firebase project-number alignment pass without logging
-values. This is local configuration evidence, not a successful remote build.
+Repeated 29 November Expo Launch runs stopped in the Google Info.plist plugin
+because the remote client environment value was invalid, even though the
+current workspace settings matched the publisher's valid Firebase file. The
+exact remote value and source archive were not exposed by the retained logs.
+
+The canonical client configuration is now `auth/GoogleService-Info.plist`,
+copied from the publisher's matching iOS registration in the existing project.
+It contains public mobile-client identifiers, not Admin SDK or signing secrets.
+The config plugin validates the bundle, required fields, project numbers and
+reverse client scheme, then publishes only the needed fields in
+`extra.hanziAuth`. Both the native Google redirect and Firebase runtime use that
+same validated identity. Legacy client environment variables are no longer a
+second source of truth. The sign-in enable flag and Expo Go restrictions remain.
+
+`pnpm run check:auth` verifies the real Expo public-config path and fixtures
+with invalid legacy client variables, plus rejection of wrong bundles/projects,
+invalid fields and private credential material. These are local configuration
+checks, not evidence of successful signed-device provider login.
 
 Refresh the published source/settings checkpoint, wait for that update to
 succeed, then start a fresh Expo Launch iOS run. Do not disable sign-in, remove
@@ -40,15 +50,20 @@ Use disposable accounts on the signed candidate to verify both methods, restart/
 1. Confirm the Firebase project that holds Hanzi Path’s accounts. Verify its existing iOS app and Google iOS client are bound to the publisher-confirmed `app.replit.hanzipath`; do not create a new Firebase project or change existing users. In Apple Developer, enable **Sign in with Apple** on that same App ID. If another Apple App ID already handles Hanzi Path accounts, verify the grouping or transfer requirements with your Apple team before rollout. Test that returning accounts get the same Firebase user IDs. Existing provider credentials were preserved during the ZIP merge; their remote bundle bindings were not changed or independently verified.
 2. In Firebase Authentication, enable the **Apple** and **Google** providers. Follow Firebase’s [iOS Apple configuration](https://firebase.google.com/docs/auth/ios/apple) to configure the Apple credentials needed for token revocation. Configure relay support if the project sends email to Apple relay addresses. Enter Apple private keys only in the approved Apple/Firebase console, never in the app bundle or chat.
 3. In the corresponding Google Cloud project, configure the consent screen and use an **iOS OAuth client** registered for this bundle ID. Enable eligible test users before a restricted test. Confirm that the Firebase Google provider accepts the iOS client. The Expo config plugin registers the reversed client ID as an iOS URL scheme. The callback uses `com.googleusercontent.apps.<client-prefix>:/oauth2redirect`. Do not use a Web client secret in the mobile app.
-4. Set the following **client configuration** values in the project’s build environment. `EXPO_PUBLIC_` values are embedded in the app; never put service-account JSON, an Apple signing key, or a Google OAuth client secret in them.
-
-| Variable | Value |
-|---|---|
-| `EXPO_PUBLIC_HANZI_FIREBASE_PROJECT_ID` | Project ID from the existing Firebase project settings |
-| `EXPO_PUBLIC_HANZI_FIREBASE_APP_ID` | App ID from an app’s Firebase client configuration in that same project |
-| `EXPO_PUBLIC_HANZI_FIREBASE_API_KEY` | Public Firebase client API key from the same project’s Firebase SDK config; allow the Authentication APIs for this client |
-| `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID` | Google Cloud’s iOS client ID ending in `.apps.googleusercontent.com`, not the reversed scheme |
-| `EXPO_PUBLIC_HANZI_AUTH_ENABLED` | Leave unset until the other values are ready. Set to `true` for the signed iOS test build. |
+4. Download `GoogleService-Info.plist` from the matching iOS app in the **existing**
+   Firebase project and replace `auth/GoogleService-Info.plist`. Never substitute
+   an Admin SDK JSON, Apple signing key or Google client secret. Check the bundle
+   and existing project before replacing it: a format-valid file from a different
+   Firebase project would not preserve the account store. Firebase's client API
+   key is embedded in the app; allow the necessary Firebase Authentication APIs
+   and verify appropriate API restrictions in Google Cloud.
+5. Keep `EXPO_PUBLIC_HANZI_AUTH_ENABLED=true` for the signed iOS test build.
+   Unsetting it or setting it to another value disables sign-in and the added
+   Google scheme. The four historical `EXPO_PUBLIC_HANZI_FIREBASE_*` /
+   `EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID` fields are retained for compatibility
+   but no longer configure this client. Updating those fields alone does not
+   rotate the bundled client: replace the public plist, verify, republish and
+   create a new signed binary.
 
 ## Deletion and release gate
 

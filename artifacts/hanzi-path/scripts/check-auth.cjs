@@ -16,12 +16,21 @@ const env = {
   EXPO_PUBLIC_HANZI_FIREBASE_PROJECT_ID: 'fixture',
   EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID: '123-fixture.apps.googleusercontent.com',
 };
+const fixtureClient = {
+  bundleId: 'app.replit.hanzipath',
+  firebase: { apiKey: 'fixture', projectId: 'fixture', appId: 'fixture' },
+  googleIosClientId: '123-fixture.apps.googleusercontent.com',
+};
 
-function load({ settings = env, revokeOk = true, cleanupOk = true, appleCancelled = false, googleState = 'request-state', googleResult, appleState, executionEnvironment = 'standalone' } = {}) {
+function load({ settings = env, clientConfig = fixtureClient, revokeOk = true, cleanupOk = true, appleCancelled = false, googleState = 'request-state', googleResult, appleState, executionEnvironment = 'standalone' } = {}) {
   const events = [];
   const auth = {};
   const modules = {
-    '@firebase/app': { getApps: () => [], initializeApp: () => ({}) },
+    '@firebase/app': { getApps: () => [], initializeApp: (config, name) => {
+      assert.deepEqual(JSON.parse(JSON.stringify(config)), fixtureClient.firebase);
+      assert.equal(name, 'hanzi-path-account');
+      return {};
+    } },
     '@firebase/auth': {
       initializeAuth: () => auth, getReactNativePersistence: () => ({}),
       GoogleAuthProvider: { credential: idToken => ({ idToken }) },
@@ -60,7 +69,10 @@ function load({ settings = env, revokeOk = true, cleanupOk = true, appleCancelle
         return 'hashed-nonce';
       },
     },
-    'expo-constants': { __esModule: true, default: { executionEnvironment }, ExecutionEnvironment: { StoreClient: 'storeClient' } },
+    'expo-constants': { __esModule: true, default: {
+      executionEnvironment,
+      expoConfig: { ios: { bundleIdentifier: 'app.replit.hanzipath' }, extra: { hanziAuth: clientConfig } },
+    }, ExecutionEnvironment: { StoreClient: 'storeClient' } },
     'expo-secure-store': { isAvailableAsync: async () => true },
     './keychain': { keychain: {} },
     '../native/cloud': { cleanupCloudAccount: async () => {
@@ -93,6 +105,11 @@ const user = (...providers) => ({
   await assert.rejects(off.api.getAccountAuth(), { code: 'unavailable' });
   assert.equal(load({ settings: { ...env, EXPO_PUBLIC_HANZI_AUTH_ENABLED: undefined } }).api.authAvailable, false);
   assert.equal(load({ executionEnvironment: 'storeClient' }).api.authAvailable, false);
+  assert.equal(load({ clientConfig: null }).api.authAvailable, false);
+  assert.equal(load({ clientConfig: { ...fixtureClient, bundleId: 'wrong.bundle.app' } }).api.authAvailable, false);
+  assert.equal(load({ settings: { EXPO_PUBLIC_HANZI_AUTH_ENABLED: 'true',
+    EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID: 'invalid-stale-environment-value' } }).api.authAvailable, true,
+    'Runtime must use the same bundled identity as the native redirect, not stale client environment variables');
 
   const signedIn = load();
   assert.equal((await signedIn.api.signInWithProvider('apple')).idToken, 'apple-identity');

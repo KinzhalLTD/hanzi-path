@@ -14,13 +14,24 @@ import * as SecureStore from 'expo-secure-store';
 import { keychain } from './keychain';
 import { cleanupCloudAccount } from '../native/cloud';
 
+// Populated by the static app's config plugin from the validated public client
+// plist. Do not use a second environment-driven identity at runtime: it could
+// differ from the client whose native redirect scheme was built into the app.
+const publicClient = Constants.expoConfig?.extra?.hanziAuth as {
+  bundleId?: string;
+  firebase?: { apiKey?: string; projectId?: string; appId?: string };
+  googleIosClientId?: string;
+} | undefined;
+const text = (value: unknown) => typeof value === 'string' ? value.trim() : '';
 const firebaseConfig = {
-  apiKey: process.env.EXPO_PUBLIC_HANZI_FIREBASE_API_KEY?.trim(),
-  projectId: process.env.EXPO_PUBLIC_HANZI_FIREBASE_PROJECT_ID?.trim(),
-  appId: process.env.EXPO_PUBLIC_HANZI_FIREBASE_APP_ID?.trim(),
+  apiKey: text(publicClient?.firebase?.apiKey),
+  projectId: text(publicClient?.firebase?.projectId),
+  appId: text(publicClient?.firebase?.appId),
 };
-const googleClient = process.env.EXPO_PUBLIC_HANZI_GOOGLE_IOS_CLIENT_ID?.trim() ?? '';
+const googleClient = text(publicClient?.googleIosClientId);
 export const authAvailable = process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true'
+  && !!publicClient?.bundleId
+  && publicClient.bundleId === Constants.expoConfig?.ios?.bundleIdentifier
   && Object.values(firebaseConfig).every(Boolean)
   && /^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(googleClient)
   && Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;

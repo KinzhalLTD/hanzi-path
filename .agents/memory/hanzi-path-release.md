@@ -33,11 +33,11 @@ Prefer extracting public Firebase client settings from the publisher's matching 
 
 **How to apply:** Parse only public client fields, verify bundle/project/client/reverse-scheme agreement, never print key values, and never accept Admin SDK or private signing credentials through this file path. A valid plist still does not prove signed-device authentication.
 
-Keep the four public Firebase/Google mobile-client settings explicitly available as shared app environment variables for Expo Launch, not merely present as workspace Secrets.
+Use the bundled, verified Firebase mobile-client configuration as the single identity source for native Google redirects and runtime Firebase/Google initialization. Keep the auth enable flag separate.
 
-**Why:** A captured iOS prebuild could not read the Google client setting although Secret-backed workspace validation passed. The publisher supplied shared public values, and validation against those settings passed; a remote retry was still required.
+**Why:** Repeated native builds received invalid client environment data even after workspace/public settings were validated. A bundled source removes that handoff dependency and prevents native redirects and runtime account initialization from selecting different clients.
 
-**How to apply:** Validate build-visible public inputs without logging values, retain private provider credentials as Secrets, and refresh the published checkpoint before a new Expo Launch run. Do not disable authentication or weaken its configuration guard to make a build pass.
+**How to apply:** Replace only the matching public client configuration within the same existing project, validate bundle/project/scheme agreement without logging values, and rebuild from a fresh published checkpoint. Legacy client environment fields are not authoritative. Never bundle private provider credentials or disable sign-in to bypass validation.
 
 Keep this managed Expo app on RevenueCat's CocoaPods-compatible release line until Expo Launch and the app's required Expo libraries support a production SPM migration.
 
