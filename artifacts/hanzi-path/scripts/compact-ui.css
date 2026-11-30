@@ -1,23 +1,23 @@
 /* Compact pass: loaded last. Tightens rhythm and surfaces only; never hides,
    clips, scales or fixes heights. Touch targets stay >= 44px. */
-#app .screen { gap: 12px; padding-block: 10px calc(96px + env(safe-area-inset-bottom,0px)); }
+#app .screen { gap:var(--hp-space-md); padding-block: 10px calc(96px + env(safe-area-inset-bottom,0px)); }
 #app .card { padding: 13px; }
 #app .paper { padding: 14px; }
-#app .btn { min-height: 46px; padding-inline: 16px; border-radius: 13px; }
-#app .row { gap: 10px; }
+#app .btn { min-height:var(--hp-control-height); padding-inline:var(--hp-space-lg); border-radius:var(--hp-radius-control); }
+#app .row { gap:var(--hp-space-row); }
 #app .topbar { gap: 8px; }
-#app .stat { padding: 9px; border-radius: 14px; }
+#app .stat { padding: 9px; border-radius:var(--hp-radius-inset); }
 #app .lang { gap: 8px; }
 #app h1 { margin-block: 0 4px; }
 #app :is(h2,h3) { margin-block: 0 4px; }
 #app .sub { line-height: 1.4; }
 #app .tabbar { padding-bottom: calc(6px + env(safe-area-inset-bottom,0px)); }
-#app .tabbar .tab { min-height: 48px; padding: 3px 0; gap: 2px; }
+#app .tabbar .tab { min-height:var(--hp-nav-height); padding: 3px 0; gap: 2px; }
 
 /* Home */
 #app > .hp-home { gap: 12px; padding-block-start: 8px; }
 .hp-dashboard, .hp-dashboard-progress, .hp-practice { gap: 9px; }
-.hp-dashboard .hero.ph { padding: 14px; border-radius: 20px; }
+.hp-dashboard .hero.ph { padding: 14px; border-radius:var(--hp-radius-hero); }
 .hp-dashboard .hero.ph h1 { font-size: clamp(1.45rem, 5.4vw, 2.2rem); }
 .hp-hero-caption { margin-block-end: 6px; font-size: .86rem; }
 .hp-dashboard .hero.ph > .hp-next-lesson { padding: 11px; gap: 7px !important; border-radius: 14px; }
@@ -42,7 +42,7 @@
 /* Games / library / lists */
 .hp-games .gcard .meta { padding: 9px 10px; gap: 3px; }
 .hp-games .gcard .meta .plays { margin-top: 3px; }
-#app .gcard { border-radius: 16px; }
+#app .gcard { border-radius:var(--hp-radius-card); }
 
 /* Profile tools */
 .hp-profile-tools { gap: 8px; }

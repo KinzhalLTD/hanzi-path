@@ -16,6 +16,19 @@
 
 ## Arabic-path icon and promotion maintenance
 
+- The Arabic path now shares the app's compact spacing, button/card/hero
+  geometry, gold primary-button fill, jade progress/selection and standard
+  outline-icon sizing/weight. Error colours derive from the existing app
+  palette, including light mode; no separate hard-coded Arabic palette remains.
+  Arabic teaching fonts, vowel-mark line spacing, lesson layout and Pro access
+  are deliberately unchanged. Keyboard focus stays inside rounded list edges.
+  Visual/source review covered phone (390px), tablet (768px) and desktop
+  (1024px) renderer fixtures in dark/light themes and EN/AR/zh-Hans.
+  Scoped heuristic scores (1–5, not user-study results): clarity 4,
+  efficiency 4, state coverage 4, feedback 4, error prevention 4,
+  consistency 5, accessibility 4, RTL/localization 4, interface wording 4,
+  reward presentation 4. Native accessibility and curriculum language approval
+  remain separate release checks, not claims made by this styling pass.
 - Removed the obsolete Kinzhal Pass cross-app promotion and its legacy purchase
   handlers from the generated app. Normal monthly/yearly Pro subscriptions,
   verified access, prices and existing progress are unchanged; Arabic learning

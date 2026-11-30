@@ -3,9 +3,9 @@
   pointer-events: auto;
 }
 .hp-course-tabs [aria-current="page"] {
-  color: var(--gold2, #e0bd68);
-  background: rgba(197, 155, 74, .14);
-  border-radius: 12px;
+  color: var(--hp-jade);
+  background: var(--hp-jade-bg);
+  border-radius: var(--hp-radius-control);
 }
 .hp-course-font-license {
   min-height: 44px;
@@ -14,7 +14,7 @@
   white-space: normal;
 }
 /* Phase-1 Arabic course views. Scoped to .hp-course-*; no legacy overrides. */
-.hp-course-page { display:flex; flex-direction:column; gap:12px; min-width:0; color:var(--text); }
+.hp-course-page { display:flex; flex-direction:column; gap:var(--hp-space-md); min-width:0; color:var(--text); }
 .hp-course-head { display:flex; flex-direction:column; gap:2px; }
 .hp-course-eyebrow { margin:0; font-size:.74rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--hp-accent); }
 .hp-course-title { margin:0; font-size:clamp(1.35rem,5vw,1.9rem); line-height:1.25; overflow-wrap:anywhere; }
@@ -36,8 +36,8 @@
 .hp-course-btn-primary, .hp-course-apple { font-weight:800; }
 .hp-course-auth { flex-direction:column; }
 .hp-course-auth > .hp-course-btn { flex:none; width:100%; }
-.hp-course-list { list-style:none; margin:0; padding:0; border-radius:16px; border:1px solid var(--hp-muted); background:var(--hp-tile); overflow:hidden; }
-.hp-course-list li + li { border-top:1px solid var(--hp-muted); }
+.hp-course-list { list-style:none; margin:0; padding:0; border-radius:var(--hp-radius-card); border:1px solid var(--line); background:var(--hp-tile); overflow:hidden; }
+.hp-course-list li + li { border-top:1px solid var(--line); }
 .hp-course-row { display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:8px 14px; background:none; border:0; color:inherit; font:inherit; text-align:start; cursor:pointer; }
 .hp-course-row-text { display:flex; flex-direction:column; flex:1; min-width:0; }
 .hp-course-row-title { font-weight:700; overflow-wrap:anywhere; }

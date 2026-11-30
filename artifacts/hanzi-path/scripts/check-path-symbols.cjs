@@ -43,3 +43,22 @@ for (language of ['ar', 'en', 'zh']) {
 }
 console.log('PASS: obsolete cross-app Pass offer and purchase handlers removed; monthly/yearly Pro entry preserved.');
 console.log('PASS: Arabic first-five/free and verified-Pro access unchanged; multilingual decorative vector markup is safe.');
+const arabicCss=fs.readFileSync(path.join(__dirname,'arabic.css'),'utf8');
+const sharedCss=fs.readFileSync(path.join(__dirname,'study-design.css'),'utf8');
+const compactCss=fs.readFileSync(path.join(__dirname,'compact-ui.css'),'utf8');
+assert.doesNotMatch(arabicCss, /#[0-9a-f]{3,8}\b|rgba?\(/i,
+  'Arabic colours must follow shared semantic/theme values, not a separate palette');
+for(const token of ['--hp-space-md','--hp-radius-control','--hp-radius-card','--hp-radius-hero','--hp-control-height','--hp-icon-size','--hp-icon-stroke']){
+  assert(sharedCss.includes(token+':'),`${token} must be owned by the shared theme`);
+  assert(arabicCss.includes(`var(${token})`),`Arabic must consume ${token}`);
+}
+for(const token of ['--hp-space-md','--hp-radius-control','--hp-radius-card','--hp-radius-hero','--hp-control-height']){
+  assert(compactCss.includes(`var(${token})`),`Existing app must consume ${token} too`);
+}
+const definitions=new Set([...html.matchAll(/(--[\w-]+)\s*:/g)].map(m=>m[1]));
+for(const ref of arabicCss.matchAll(/var\((--[\w-]+)/g))assert(definitions.has(ref[1]),`Undefined Arabic theme value: ${ref[1]}`);
+assert.match(arabicCss,/font-family:"Noto Naskh Arabic",serif;[^}]*line-height:1\.9/);
+assert.match(arabicCss,/\[dir="rtl"\] \.hp-ar-ic-dir/);
+assert.match(arabicCss,/@media \(prefers-reduced-motion:reduce\)/);
+assert.match(arabicCss,/\.hp-ar-list \.hp-ar-row:focus-visible \{ outline-offset:-3px;/);
+console.log('PASS: shared Arabic/app colour, spacing, corner, control and icon values; readable Arabic, RTL and reduced motion preserved.');

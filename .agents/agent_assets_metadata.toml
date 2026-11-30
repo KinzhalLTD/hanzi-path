@@ -252,3 +252,17 @@ mtime_ms = 1796079096383
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/5563dd18-377b-4fd1-b6f6-2f48b0d09232/b7f3f808-314f-4ecb-b01a-d5b1b86d9f22"
 storage_version_token = "1796079270417619"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "IQYQ9ZUR54_n6hB3vYBw2"
+uri = "file://generated-artifacts/path-symbols/aligned-home-390.jpg"
+type = "image"
+title = "Arabic path — aligned with the app theme"
+description = "Updated actual-renderer browser preview: shared gold buttons, jade selections, compact spacing and consistent icons. Not a signed-device or store screenshot."
+logical_id = "ba6eeca7-dfee-45b8-b3fe-6e62131a24d8"
+content_hash = "sha256:c4153c191079e59b195ada3f1f8c910bfb6307068623d7c7e687a91d062267a1"
+size = 32837
+mtime_ms = 1796080286074
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ba6eeca7-dfee-45b8-b3fe-6e62131a24d8/0e7f5414-1e12-4c1e-b668-918428ad6d4b"
+storage_version_token = "1796080372507527"
+content_type = "image/jpeg"

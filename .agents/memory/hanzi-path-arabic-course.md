@@ -26,6 +26,15 @@ become completely free while removing the cross-app Pass.
 **How to apply:** Remove the obsolete offer/branding, not the existing verified
 Pro access or monthly/yearly subscriptions. Keep the Chinese course unchanged.
 
+The Arabic path should look like the same app, not a separate visual brand.
+
+**Why:** The owner approved standardizing the remaining colours, spacing,
+corners and icon treatment against the general app rather than redesigning it.
+
+**How to apply:** Reuse the app's shared theme and compact control conventions.
+Retain Arabic-specific teaching typography, vowel-mark spacing and RTL behavior
+where readability requires them.
+
 Guest study must stay offline. The brief requests an eight-second network budget,
 Google sign-in hidden for Chinese-interface users and Apple sign-in retained.
 Do not add generative features. Teaching content requires Arabic and Chinese

@@ -8,6 +8,25 @@
   --hp-tile: #211916;
   --hp-muted: #c4b2a6;
   --hp-dock: #241d19;
+  /* Shared compact rhythm. Arabic may enlarge teaching glyphs, not controls. */
+  --hp-space-sm: 8px;
+  --hp-space-row: 10px;
+  --hp-space-md: 12px;
+  --hp-space-lg: 16px;
+  --hp-radius-control: 13px;
+  --hp-radius-inset: 14px;
+  --hp-radius-card: 16px;
+  --hp-radius-hero: 20px;
+  --hp-control-height: 46px;
+  --hp-touch-target: 44px;
+  --hp-nav-height: 48px;
+  --hp-icon-size: 21px;
+  --hp-icon-small: 16px;
+  --hp-icon-stroke: 1.7;
+  --hp-danger: color-mix(in srgb, var(--bad) 85%, var(--text));
+  --hp-danger-bg: var(--bad-soft);
+  --hp-primary-fill: linear-gradient(180deg,var(--gold-fill2),var(--gold-fill) 45%,var(--gold3));
+  --hp-primary-ink: #2a1a07;
 }
 :root[data-theme="light"] {
   --hp-accent: #704208;
@@ -19,7 +38,7 @@
   --hp-muted: #665548;
   --hp-dock: #fff9ee;
 }
-.hp-icon { width: 21px; height: 21px; flex: none; vertical-align: middle; }
+.hp-icon { width:var(--hp-icon-size); height:var(--hp-icon-size); stroke-width:var(--hp-icon-stroke); flex:none; vertical-align:middle; }
 .hp-quick-cards {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px; margin-block:0 4px; min-width:0;
