@@ -1,13 +1,38 @@
-> **Unreleased Arabic-course foundation — release hold (1 December 2026).**
-> The working tree now contains Phase 1 of a Modern Standard Arabic course for
-> Chinese speakers. Existing saves still default to Chinese study, but a new
-> user choosing 中文 enters a clearly labelled foundation without Arabic lessons.
-> **Do not submit this Phase-1 onboarding as a finished Arabic course.** The
-> Chinese-course reviewer draft below predates this foundation; use English or
-> Arabic for that original Chinese-study path during internal testing.
-> No Arabic-course store claims, new products or final screenshots were added.
-> See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_1.md` for exact checks, remaining
-> SDK-timeout limitations and the stop-before-Phase-2 boundary.
+> **Unreleased Arabic core course — release hold (1 December 2026).**
+> Phase 2 adds real Modern Standard Arabic learning for Chinese speakers:
+> 28 letters, ten phonics topics, 300 vowelled words in 30 units, and 20 grammar
+> points. Existing saves still default to Chinese study; Arabic progress is
+> separate. A new user choosing 中文 can now study the core Arabic lessons.
+> **Do not submit this course before Arabic and Chinese native-speaker review
+> and signed-iPhone verification.** Machine validation is not language review.
+> The reviewer CSV is `artifacts/hanzi-path/docs/review/arabic_course.csv`;
+> every approval starts PENDING. Existing Chinese-course metadata below has not
+> been replaced with unreviewed Arabic marketing claims.
+> No new products, prices, final screenshots, recorded voices, native archives
+> or publishing operations were created. Device TTS needs an installed Arabic
+> voice; unavailable voices show a written alternative instead of fake playback.
+> See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_2.md` and the earlier Phase-1
+> report for checks, remaining SDK-timeout limitations and release boundaries.
+
+## Arabic core course — internal review only
+
+- Alphabet, phonics and A1 units 1–5 are free. Units 6–30 and grammar reuse the
+  existing verified Pro/team entitlement. Imported `pro` flags, paid-unit
+  completion markers and course selection never grant access.
+- The monthly/yearly SKUs, SAR 37.45 / SAR 337.05 prices, bundle identifier,
+  version/build settings, privacy permissions and Chinese source stay unchanged.
+- No handwriting images, pointer coordinates or voice recordings are retained.
+  Only learning results and outline coverage enter the normal saved-progress
+  path. No microphone, tracking permission, AI service or new purchase was added.
+- Complete/trace rewards use acknowledged storage; a failed save does not award
+  progress. Retry is idempotent; leaving an unsaved result requires confirmation.
+- Core English/Arabic feature summary for a **future reviewed listing**, not live
+  metadata: “Trace Arabic letters, study vowelled vocabulary and practise with
+  separate saved progress.” / “تتبّع الحروف العربية، وادرس مفردات مشكولة،
+  وتدرّب مع حفظ تقدّم مستقل.”
+- Stop here before recorded-audio production, Saudi culture expansion or final
+  App Store rollout. The previously reported iPhone startup crash still needs
+  validation against a signed candidate; a local JavaScript export is not proof.
 
 # Hanzi Path / مسار هانزي — App Store submission
 

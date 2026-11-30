@@ -12,13 +12,14 @@ async function main(){
   assert.notEqual(hpNewArabicProgress().srs,hpNewArabicProgress().srs);
   const arabic=hpNormalizeCourseState({...migrated,course:'ar'});
   arabic.courseProgress.ar.xp=75;
-  arabic.courseProgress.ar.srs['fixture-ar-word']={due:123};
+  arabic.courseProgress.ar.srs['fixture-ar-word']={b:1,d:123};
   const switched=hpNormalizeCourseState({...arabic,course:'zh'});
   assert.equal(switched.xp,320);assert.equal(switched.srs[4994].due,100);
   assert.equal(switched.courseProgress.ar.xp,75);
   const portable='HP1:'+Buffer.from(JSON.stringify(switched)).toString('base64');
   const restored=hpDecodeProgressCode(portable);
   assert.equal(restored.courseProgress.ar.xp,75);assert.equal(restored.xp,320);
+  assert.deepEqual(restored.courseProgress.ar.srs['fixture-ar-word'],{b:1,d:123});
   for(const invalid of [{course:'other'},{courseProgress:[]},
     {courseProgress:{ar:{xp:-1}}},{courseProgress:{ar:{pro:true}}},
     {courseProgress:{ar:{user:{uid:'fixture-not-an-owner'}}}}]){

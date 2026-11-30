@@ -259,13 +259,16 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
 
 async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void) {
   try {
+    const arabic = /^ar(?:[-_]|$)/i.test(language);
     const voices = language === 'zh-CN'
       ? (await Speech.getAvailableVoicesAsync()).filter(item => /^(?:zh[-_]?(?:CN|Hans|TW)|cmn(?:-|$))/i.test(item.language))
         .sort((a, b) => Number(/enhanced|premium/i.test(b.quality)) - Number(/enhanced|premium/i.test(a.quality)))
-      : [];
+      : arabic ? (await Speech.getAvailableVoicesAsync()).filter(item => /^ar(?:[-_]|$)/i.test(item.language))
+        .sort((a, b) => Number(/^ar[-_]SA$/i.test(b.language)) - Number(/^ar[-_]SA$/i.test(a.language))
+          || Number(/enhanced|premium/i.test(b.quality)) - Number(/enhanced|premium/i.test(a.quality))) : [];
     const voice = partner && voices.length > 1 ? voices[1] : voices[0];
     if (!isCurrent()) { done({ ok: false }); return; }
-    if (language === 'zh-CN' && !voice) { done({ ok: false, unavailable: true }); return; }
+    if ((language === 'zh-CN' || arabic) && !voice) { done({ ok: false, unavailable: true }); return; }
     Speech.speak(text, {
       language: voice?.language ?? language, voice: voice?.identifier, rate,
       onDone: () => done({ ok: true }), onStopped: () => done({ ok: false }),

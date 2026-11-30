@@ -60,7 +60,7 @@ function hpReceiveIntegrations(value){
   // No account identifier, auth token or customer object enters the HTML.
   hpUpdateAccountCards();
   hpUpdateProDetails();
-  if(changed&&['home','me','level','grammar'].includes(route.name)&&!$('.sheet')) render();
+  if(changed&&['home','me','level','grammar','arhome','arunit','argrammar','arpoint'].includes(route.name)&&!$('.sheet')) render();
 }
 let hpSelectedProPlan='monthly';
 // Publisher-approved display references, never catalogue data or checkout input.

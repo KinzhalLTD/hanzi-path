@@ -24,6 +24,8 @@ assert.match(fs.readFileSync(path.join(purchasesRoot, 'RNPurchases.podspec'), 'u
   'RevenueCat must use its published CocoaPods dependency, not the SPM-only 21.x line');
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-release-merge.cjs')],{stdio:'inherit'});
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-course-foundation.cjs')],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-arabic.cjs')],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-arabic-speech.cjs')],{stdio:'inherit'});
 require('./check-no-ai.cjs').check();
 
 assert.equal(expo.ios.bundleIdentifier, listing.bundleId, 'Bundle IDs must agree');

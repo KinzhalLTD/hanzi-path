@@ -210,3 +210,31 @@ mtime_ms = 1796073738858
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/8a6558b2-4cea-45ca-ba5b-291921cba0d2/74f6899d-9040-44b6-8734-9934b77d750d"
 storage_version_token = "1796073740988003"
 content_type = "text/html"
+
+[[outputs]]
+id = "u_EsRtRtPQGR_weO5A7eO"
+uri = "file://artifacts/hanzi-path/ARABIC_COURSE_PHASE_2.md"
+type = "text"
+title = "Arabic core course — implementation and verification report"
+description = "What was built, exact test output, preserved Chinese course and subscription settings, and required review before release."
+logical_id = "e87b23ea-6fe4-4d61-85a6-962058445899"
+content_hash = "sha256:f45f71a15540260104bbdb213ca9b65d3891d95e55302c380677a155e0efe634"
+size = 16602
+mtime_ms = 1796078450420
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/e87b23ea-6fe4-4d61-85a6-962058445899/7698ba2f-fc63-49ad-839f-be9cfa8d9f04"
+storage_version_token = "1796078498501883"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "d-BiJf3rXUUY0o8xz9Oey"
+uri = "file://artifacts/hanzi-path/docs/review/arabic_course.csv"
+type = "table"
+title = "Arabic and Chinese reviewer worksheet"
+description = "4,338 curriculum fields, all pending independent Arabic and Chinese native-speaker review."
+logical_id = "6e0bbf17-4a65-442f-aa95-aabe9fd79b5d"
+content_hash = "sha256:05f4606113c1a9d241b9158036f993e59c81c48021d4aeaeab5c32d960dfce9f"
+size = 212861
+mtime_ms = 1796077880721
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/6e0bbf17-4a65-442f-aa95-aabe9fd79b5d/99347858-12f9-4cd6-ac4b-d4dcb41efc42"
+storage_version_token = "1796078499796298"
+content_type = "text/csv"

@@ -3,7 +3,7 @@
 function hpNewArabicProgress() {
   return { xp:0, coins:0, todayXP:0, streak:0, lessons:0, goal:50,
     lastActive:null, day:null, srs:{}, units:{}, letters:{}, grammar:{},
-    certificates:[], achievements:{}, quests:{} };
+    certificates:[], achievements:{}, quests:{}, wrong:{} };
 }
 function hpNormalizeCourseState(value) {
   const course=value.course===undefined?'zh':value.course;
@@ -19,8 +19,13 @@ function hpNormalizeCourseState(value) {
   if(Object.keys(ar).some(k=>!allowed.includes(k))) throw new Error('Unknown Arabic progress field');
   for(const key of ['xp','coins','todayXP','streak','lessons','goal'])
     if(!Number.isSafeInteger(ar[key])||ar[key]<0) throw new Error('Invalid Arabic progress amount');
-  for(const key of ['srs','units','letters','grammar','achievements','quests'])
+  for(const key of ['srs','units','letters','grammar','achievements','quests','wrong'])
     if(!plain(ar[key])) throw new Error('Invalid Arabic progress collection');
+  for(const value of Object.values(ar.srs))
+    if(!plain(value)||!Number.isInteger(value.b)||value.b<0||value.b>7
+      ||!Number.isFinite(value.d)||value.d<0)throw new Error('Invalid Arabic review record');
+  for(const value of Object.values(ar.wrong))
+    if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid Arabic mistake count');
   if(!Array.isArray(ar.certificates)||ar.certificates.some(k=>typeof k!=='string'||k.length>100))
     throw new Error('Invalid Arabic certificates');
   for(const key of ['day','lastActive'])

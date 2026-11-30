@@ -1,0 +1,10 @@
+{
+  "content/ar/letters.tsv": "c56fea425984da5bd390698139421751bb8a82fdb40122c49ee41de46eb9e9c8",
+  "content/ar/words_a1.tsv": "3b65636c8d96548caaee6bb563c52d961f29ee4955551ee3fda7381a0541c99c",
+  "content/ar/grammar_a1.tsv": "b901ff905b8b92b1a29c5fe39fdf3447acfe016dc4ac1dac9fe16c9b33cd0b7d",
+  "content/ar/phonics.tsv": "7d66c579cfbd0a0e4ffe63543246e844decb08e5e4b476e7c826c2c3fd21a8bc",
+  "content/ar/units.tsv": "bf76971306be0a8a8671a411e38163568f50025ea8ece30b053e35f5be1a53e3",
+  "content/ar_ids.json": "ad52cc1da65f991f4e33285b07ff283e38ecaac81b8261b0ed5751abb674ac06",
+  "content/ar/validation/TSCharacters.txt": "9ff46a7d30e5765375eb13d33f2b03a34d298913caf2b120380679f33ae1642d",
+  "scripts/ar_build.py": "5897d5a39a9c899ff276a9cb4aeab1a360be7f7663fb38b4186bbe546c85794a"
+}

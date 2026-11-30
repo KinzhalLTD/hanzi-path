@@ -1,5 +1,5 @@
-// Phase 1: course selection and isolated progress only. No Arabic curriculum,
-// fabricated completed lessons, new products or entitlement grants.
+// Shared course selection and isolated progress. Never infer paid access from
+// progress, fabricate completion or introduce a separate Arabic product.
 function isZh(){return S.lang==='zh';}
 function tx(ar,en,zh){
   if(arguments.length<3&&ar&&typeof ar==='object')return hpLegacyCultureText(ar,en);
@@ -61,14 +61,14 @@ function hpBindCourseView(m){
   });
 }
 function hpCoursePro(opener){
-  // Do not sell unreleased Arabic lessons. Existing Pro purchases/restore and
-  // all Chinese benefits remain available through the original paywall.
+  // Never market unreviewed Arabic content as a completed public release.
+  // Existing verified Pro is reused; no Arabic-only subscription is created.
   if(S.course!=='ar')return hpOpenProInfo(opener);
   sheet(`<h2>${tx('حول Pro','About Pro','关于 Pro')}</h2><p>${tx(
-    'محتوى العربية لم يُضَف بعد. لا تشترك من أجل دروس لم تتوفر. تبقى خطتك الحالية ومزايا الصينية كما هي.',
-    'Arabic lessons are not installed yet. Do not subscribe for unavailable lessons. Your existing plan and Chinese benefits are unchanged.',
-    '阿拉伯语教学内容尚未加入，请勿为尚未提供的课程订阅。现有订阅与中文课程权益保持不变。')}</p>
-    <button class="btn block" id="hp-course-pro-current">${tx('عرض خطة الصينية الحالية','View the existing Chinese plan','查看现有中文课程订阅')}</button>
+    'الحروف وأول خمس وحدات مجانية. يفتح Pro الحالي الموثّق بقية الوحدات والقواعد. محتوى العربية قيد المراجعة اللغوية قبل النشر؛ لا تشترك من أجل محتوى غير معتمد. خطتك ومزايا الصينية لم تتغير.',
+    'The alphabet and first five units are free. Existing verified Pro unlocks the remaining units and grammar. Arabic content awaits language review before release; do not subscribe solely for unreviewed content. Your plan and Chinese benefits are unchanged.',
+    '字母和前五个单元免费。现有且经过验证的 Pro 可解锁其余单元和语法。阿拉伯语内容仍待母语审校后发布，请勿仅为未审校内容订阅。现有订阅和中文权益不变。')}</p>
+    <button class="btn block" id="hp-course-pro-current">${tx('عرض اشتراك Pro الحالي','View existing Pro subscription','查看现有 Pro 订阅')}</button>
     <button class="btn ghost block" id="hp-course-pro-close">${t('close')}</button>`,s=>{
       $('#hp-course-pro-current',s).onclick=()=>{closeSheet();hpOpenProInfo(opener);};
       $('#hp-course-pro-close',s).onclick=closeSheet;
@@ -109,18 +109,20 @@ render=function(){
   }
   const mapping={home:'arhome',me:'arme',review:'arreview',help:'arhelp'};
   if(mapping[route.name])route={...route,name:mapping[route.name]};
-  if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings'].includes(route.name))
+  if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings',
+    'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound'].includes(route.name))
     route={name:'arhome'};
   applyLang();applyTheme();
   const app=$('#app');app.replaceChildren();
-  const m=document.createElement('main');m.className='screen hp-course-shell';
+  const m=document.createElement('main');m.className='screen hp-course-shell'+(route.name==='arlesson'?' hp-course-quiz':'');
   m.lang=isZh()?'zh-Hans':S.lang;m.dir=isAr()?'rtl':'ltr';
   app.appendChild(m);
   const header=document.createElement('header');header.className='hp-course-top';
   header.innerHTML=`<span class="hp-course-brand">HANZI PATH</span><span>${hpCourseTitle()}</span>`;
-  m.appendChild(header);
+  if(route.name!=='arlesson')m.appendChild(header);
   const body=document.createElement('div');m.appendChild(body);
   (SCREENS[route.name]||SCREENS.arhome)(body,route.arg);
+  if(route.name==='arlesson')return;
   const nav=document.createElement('nav');nav.className='tabbar hp-course-tabs';
   nav.setAttribute('aria-label',tx('التنقل','Navigation','导航'));
   nav.innerHTML=[['arhome',tx('الرئيسية','Home','首页')],['arreview',tx('المراجعة','Review','复习')],

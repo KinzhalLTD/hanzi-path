@@ -11,8 +11,8 @@ products, prices and application identity.
 **Why:** The owner explicitly required adding the new course without changing the
 existing Chinese course, and stopping to report after each requested phase.
 
-**How to apply:** Deliver the course-choice/localization foundation first and stop
-before Arabic content, voice recording or final store rollout. Default existing
+**How to apply:** Deliver the requested phase and stop before the next one.
+Default existing
 saves to learning Chinese, including saves already using Chinese interface text.
 Keep course selection distinct from interface language and isolate each course's
 learning progress. Do not equate a selected course or imported state with Pro.
@@ -20,9 +20,18 @@ The existing verified entitlement is shared, not a new subscription.
 
 Guest study must stay offline. The brief requests an eight-second network budget,
 Google sign-in hidden for Chinese-interface users and Apple sign-in retained.
-Do not add generative features. Arabic teaching content and recordings belong
-to later phases, require the requested language review, and must not be presented
-as already reviewed or recorded.
+Do not add generative features. Teaching content requires Arabic and Chinese
+native-speaker review and must not be presented as already reviewed or recorded.
+
+The owner chose “Finish core Arabic lessons first” instead of the subsequently
+uploaded Saudi culture expansion.
+
+**Why:** The owner explicitly prioritized the original brief's core lessons
+before culture. Approval for core lessons is not approval for recording or
+publishing.
+
+**How to apply:** Finish the core lesson phase first; keep culture, recorded
+audio production, provider changes and final store rollout outside that phase.
 
 Adapt this phased addition to the existing app rather than recreating the
 different repository layout named in the uploaded brief.
