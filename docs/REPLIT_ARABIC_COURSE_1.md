@@ -1,0 +1,76 @@
+# Replit order 1 – Arabic course for Chinese speakers (course choice, Chinese interface, alphabet + A1, voice, tests)
+
+Paste into Replit Agent. Then, after Phase 4 is reported, paste order 2 (`docs/REPLIT_ARABIC_COURSE_2.md`).
+
+```
+GOAL
+Add a second course to Hanzi Path: Chinese speakers learning Arabic (Modern Standard Arabic, فصحى), with a Simplified Chinese interface for that course. Keep the existing Chinese course for Arabic and English speakers exactly as it is: its screens, data, word ids, progress and prices must not change.
+
+CONTEXT
+1. This is a single-file HTML app bundled in an Expo app (mobile/). Source is hp/src/*.js. Never edit hp/dist/ or mobile/ios/ by hand.
+2. Read CLAUDE.md, mobile/AGENTS.md and scripts/build_hp.py before changing anything. They hold the project rules, the module order and the data placeholders.
+3. Build: bash scripts/build.sh (must print "build OK"), then: cd mobile && npm run sync-web
+4. State lives in S (DEFAULT in hp/src/core.js). The interface language is S.lang ('ar' or 'en'). Screens are SCREENS.<route>, opened with go(route, params).
+5. Large data must be emitted by build_hp.py as <script type="application/json" id="d-..."> blocks and read with __lazy. Never put large data in JS literals.
+6. The app has no AI features. That is the owner's decision: do not add any (no chatbots, no generated explanations, no AI tutors).
+
+PHASE 1 – COURSE CHOICE AND CHINESE INTERFACE (stop and report after this phase)
+1. Add S.course: 'zh' (learn Chinese, the default for all existing users) or 'ar' (learn Arabic). Existing saved progress must load with S.course='zh' and nothing else changed.
+2. Onboarding (screens.js onboard → onbAccount): the first screen gets three language buttons: العربية / English / 中文. Choosing 中文 sets S.lang='zh' and S.course='ar'. Choosing Arabic or English keeps today's flow.
+3. Add isZh() and a helper tx(ar,en,zh) in core.js. Wherever the code uses isAr()?a:b, S.lang='zh' must fall back to English, never to empty text or an error.
+4. In Simplified Chinese (zh-Hans), translate every screen the Arabic course uses: onboarding, account step, tab bar, top bar, Arabic course screens, quiz screens, paywall, Me, settings, help/FAQ, privacy/terms links, certificates and notifications.
+5. Me → Settings: add "Course" (学中文 / 学阿拉伯语) and "Interface language" (العربية / English / 中文). Switching keeps each course's progress separately.
+6. Font: bundle Noto Naskh Arabic (SIL OFL) as @font-face, the same way build_hp.py embeds IBM Plex Sans Arabic. Use it for Arabic learning text (words, sentences, letters) at 1.3× the normal size, with line-height 1.9 so harakat are never clipped. Chinese UI text uses system fonts: "PingFang SC","Noto Sans SC",sans-serif.
+7. Mainland China: Google services (Google sign-in, Firebase, AdMob, GA4) may be blocked there. Every network call must time out within 8 seconds and fail silently. Guest mode and all lessons must work fully offline. Hide the Google sign-in button when S.lang==='zh' and keep Sign in with Apple.
+
+PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
+1. Content files (new): content/ar/letters.tsv, content/ar/words_a1.tsv, content/ar/grammar_a1.tsv. Put each file's format in a header comment line.
+   - letters.tsv: letter | name in Arabic | pinyin-style hint | isolated | initial | medial | final | sound explained in Chinese | example word fully vowelled | Chinese meaning
+   - words_a1.tsv: id | unit | Arabic fully vowelled (every letter has its haraka) | Arabic without vowels | transliteration | Chinese meaning | part of speech | gender | plural (vowelled) | root (3 letters) | example sentence vowelled | sentence in Chinese
+   - grammar_a1.tsv: key | title zh | pattern | explanation zh | 3 examples (Arabic vowelled | Chinese) | common mistake (wrong | right)
+2. Scope for this phase:
+   - Alphabet module: 28 letters, the 4 letter forms, short vowels (fatha, kasra, damma), sukun, shadda, tanwin, long vowels, sun and moon letters, taa marbuta, hamza basics.
+   - Level A1: 300 words in 30 units of 10 (greetings, numbers, family, food, home, time, city, work, travel, shopping…).
+   - 20 grammar points (pronouns, nominal sentence, idafa, adjective agreement, definite article, present and past verb basics, negation, questions, numbers 1–10).
+3. Keep the content in the TSV files, written for Chinese learners. It must be checked by a native Arabic speaker and a native Chinese speaker before release, so add scripts/ar_review_export.py that writes docs/review/arabic_course.csv for them.
+4. New validation script scripts/ar_build.py. It must print "errors 0" and fail if: an Arabic word or sentence lacks harakat, an id repeats, a field is empty, or a Chinese field has Traditional characters. Ids go in content/ar_ids.json and must never be renumbered (progress is stored by id).
+5. New module hp/src/arabic.js (add it to the module order in build_hp.py; data block d-ar via a new placeholder __AR__). Routes:
+   - arhome: path map of the alphabet + A1 units, streak, review due.
+   - arletters and arletter: a letter card showing the four forms, audio, example word, and a tracing pad (finger traces over the grey letter; pass when 70% of the outline is covered).
+   - arunit and arlesson: word intro cards (Arabic vowelled, transliteration toggle, Chinese meaning, root, plural, audio), then exercises.
+   - argrammar and arpoint: grammar points with examples you can hear.
+6. Exercises: reuse the existing quiz engine (runQuiz in learn.js) and spaced-repetition boxes, with these kinds:
+   - Arabic → Chinese meaning
+   - Chinese → Arabic word
+   - listen and choose
+   - choose the missing haraka
+   - letter form (initial/medial/final)
+   - build the sentence (tap words right to left)
+   Arabic text is always dir="rtl"; Chinese text dir="ltr"; mixed chips dir="auto".
+7. Free plan: alphabet + first 5 A1 units. PRO (the existing entitlement "pro", same products and prices) unlocks everything. PRO must still come only from the native {type:'pro'} message.
+
+PHASE 3 – ARABIC VOICE (stop and report after this phase)
+1. Extend scripts/voice_corpus.py so it also collects every Arabic word, letter name and sentence, tagged lang 'ar' (Google Chirp 3 HD Arabic voice, language ar-XA), and send the vowelled text so pronunciation is right.
+2. say(text,{lang:'ar'}) in voice.js plays the bundled clip if present, otherwise the best installed Arabic system voice (prefer ar-SA). Slow speed must work.
+3. Do not run the recording yourself. The owner runs bash scripts/voice_cloudshell.sh in Google Cloud Shell.
+
+PHASE 4 – TESTS, STORE, REPORT
+1. New test scripts/test_arabic.py on mobile/assets/web/hanzi-path.html, using Playwright at 390x844. It must cover: onboarding in 中文 → guest → arhome → one letter → one lesson → one quiz. Check: no console errors, no horizontal scroll, Arabic text not clipped, every visible string in Chinese, and the progress survives a reload. Must print errors [].
+2. Run and fix until all pass:
+   - python3 scripts/regress.py hp/dist/hanzi-path.html /tmp/r.png
+   - scripts/test_learn.py, test_flex.py, test_iap.py, test_ads.py, test_theme.py (see CLAUDE.md for their arguments)
+   - python3 scripts/audit_theme.py mobile/assets/web/hanzi-path.html /tmp/t (must print hard {'dark': 0, 'light': 0})
+   - cd mobile && npm run check:store && npx expo export --platform ios
+3. Update CLAUDE.md with the new course, its files, routes, scripts and tests.
+
+GUARDRAILS
+- Commit (checkpoint) before each phase.
+- Do not rebuild the app from scratch, change framework, or delete files without asking me.
+- Do not change content/word_ids.json, content/sector_ids.json, existing grammar keys, prices, product ids, the bundle id or app.json versions.
+- Do not edit mobile/src/voicePacks.js or the voice packs by hand.
+- No secrets in code; use Replit Secrets.
+- No AI features.
+
+REPORT BACK AFTER EACH PHASE
+Files created and changed, the test output verbatim, anything skipped and why, and the steps I must do myself.
+```
