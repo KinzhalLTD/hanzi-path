@@ -35,6 +35,9 @@ def check_word(w, prev_word_end_vowel):
         if c in 'اى' or c == 'آ': continue                                          # alif / alif maqsura (long ā)
         if c == 'و' and DAMMA in pm: continue                                        # long ū
         if c == 'ي' and KASRA in pm: continue                                        # long ī
+        if c == 'ل' and n + 1 < len(letters) and w[letters[n + 1]] in SUN and SHADDA in marks_after(w, letters[n + 1])[0] \
+                and (prev == 'ا' or (prev == 'ل' and n == 1)):                       # al- (also after وَ/فَ/بِ/كَ, or لِلْـ) before a sun letter
+            continue
         if c == 'ل' and n == 1 and prev == 'ا' and n + 1 < len(letters):             # al- before a sun letter
             nxt = w[letters[n + 1]]
             if nxt in SUN and SHADDA in marks_after(w, letters[n + 1])[0]: continue
