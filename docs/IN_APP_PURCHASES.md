@@ -39,7 +39,7 @@ Set the Saudi price and let Apple fill the other countries automatically.
 
 ### 3c. Arabic course subscriptions (separate from the Chinese course)
 Owner decision (Dec 2026): the Arabic course is sold separately, at the same prices, with no bundle. Buying one course never unlocks the other.
-The Kinzhal Pass and team licences unlock both courses.
+Team licences unlock both courses. (There is no Kinzhal Pass – removed by the owner, Dec 2026.)
 
 Create a **second subscription group**: reference name `Hanzi Path Arabic Pro`.
 Group display name – Chinese (Simplified): **阿拉伯语课程 PRO** · English: **Arabic Course Pro** · Arabic: **مسار العربية برو**.
@@ -99,7 +99,6 @@ Give these to **RevenueCat only** (step 5). **Never send the .p8 to anyone else 
 4. **Product catalog → Products → + New**: add the 6 product IDs from step 3.
 5. **Entitlements → + New**: identifier **`pro`** (Chinese course) → attach **pro.monthly, pro.yearly and pro.yearly.sale** (the yearly button buys pro.yearly.sale, so it must be attached; not the coins; there is no lifetime plan).
    **+ New** again: identifier **`pro_ar`** (Arabic course) → attach **ar.monthly, ar.yearly, ar.yearly.sale**.
-   The **`kinzhal_pass`** entitlement unlocks both courses in the app (no need to attach the pass to `pro_ar`).
 6. (Optional) **Offerings → default** (Chinese course: Monthly, Annual) and a second offering **`arabic`** (Arabic course: Monthly, Annual) – lets you change the paywalls later without an app update.
 7. **API keys** → copy the **App Store public SDK key** (`appl_…`) → **send it to Claude**. It is public and safe to ship.
 

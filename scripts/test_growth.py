@@ -1,4 +1,4 @@
-"""Growth test (both apps): funnel events, paywall variant b, White Friday sale (strike price, no trial, sale sku), Kinzhal Pass card, cross-promo gating."""
+"""Growth test (both apps): funnel events, paywall variant b, White Friday sale (strike price, no trial, sale sku), no Kinzhal Pass card (removed), cross-promo gating."""
 import asyncio, sys, json
 from playwright.async_api import async_playwright
 APP, H, O = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -27,13 +27,12 @@ async def main():
             if not any(w in sb for w in want): errs.append(f'{L}: no sale banner: {sb!r}')
             if not await pg.locator('.sheet s.was').count(): errs.append(f'{L}: no struck price')
             if not await pg.locator('.sheet .perday').count(): errs.append(f'{L}: variant b per-day missing')
-            if not await pg.locator('#pass').count(): errs.append(f'{L}: no pass card')
+            if await pg.locator('#pass').count(): errs.append(f'{L}: Kinzhal Pass card still shown (removed)')
             if await pg.evaluate("saleSku('pro_yearly')") != 'pro_yearly_sale': errs.append(f'{L}: sale sku')
             await pg.screenshot(path=f'{O}/{APP}_{L}_paywall.png', full_page=False)
             ov = await pg.evaluate("document.querySelector('.sheet .rise').scrollWidth>document.querySelector('.sheet .rise').clientWidth+1")
             if ov: errs.append(f'{L}: paywall overflow')
-            await pg.evaluate("void buyPass()"); await pg.wait_for_timeout(1300)
-            if not await pg.evaluate("S.pro"): errs.append(f'{L}: pass purchase (demo) did not unlock')
+            if await pg.evaluate("typeof buyPass!=='undefined'"): errs.append(f'{L}: buyPass still defined')
             await pg.evaluate("S.pro=false;S.adCount=4;S.promoAt=0"); 
             if await pg.evaluate("promoDue()"): errs.append(f'{L}: promo shown without app ids')
             await pg.evaluate("APP_IDS.hp='1';APP_IDS.cp='2'")

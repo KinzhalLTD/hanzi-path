@@ -1,4 +1,4 @@
-# Growth: analytics, paywall test, seasonal sales, Kinzhal Pass, cross-promotion
+# Growth: analytics, paywall test, seasonal sales, cross-promotion
 
 `growth.js` is shared by Hanzi Path (`hp/src/`) and Cipher Path (`cp/src/`); keep both copies identical.
 
@@ -33,18 +33,10 @@ App Store Connect → the app → Subscriptions → the PRO group → add subscr
 `space.kinzhal.hanzipath.pro.yearly.sale` / `space.kinzhal.cipherpath.pro.yearly.sale`, 1 year, suggested 40 % off the yearly price: Cipher Path ≈252.72 SAR
 (of 421.20), no free trial; in RevenueCat attach it to entitlement `pro`.
 
-Suggested SAR price points: monthly ≈37.45 (USD 9.99 base), Hanzi Path: yearly 421.20 regular with a standing offer at 337 (`STANDING_OFFER`, product `pro_yearly_sale`, no seasonal windows); Cipher Path: monthly 46.80, yearly 573.90 regular with a standing offer at 421.20 (`STANDING_OFFER`); no seasonal windows in either app, Kinzhal Pass 239.99/yr.
+Suggested SAR price points: monthly ≈37.45 (USD 9.99 base), Hanzi Path: yearly 421.20 regular with a standing offer at 337 (`STANDING_OFFER`, product `pro_yearly_sale`, no seasonal windows); Cipher Path: monthly 46.80, yearly 573.90 regular with a standing offer at 421.20 (`STANDING_OFFER`); no seasonal windows in either app. No Kinzhal Pass.
 
-## 4. Kinzhal Pass – one subscription, both apps (owner step: RevenueCat + 2 products)
-1. Put both apps in **one** RevenueCat project (add the second app to the first app's project).
-2. RevenueCat → Entitlements → New `kinzhal_pass`.
-3. App Store Connect, in each app: a new subscription group "Kinzhal Pass" with
-   `space.kinzhal.hanzipath.pass.yearly` / `space.kinzhal.cipherpath.pass.yearly` (1 year, 239.99 SAR).
-   Attach both products to `kinzhal_pass` in RevenueCat.
-4. Done: the apps already identify learners with the same Firebase uid (shared project), and `isPro()` accepts `pro`
-   or `kinzhal_pass`. A pass bought in one app unlocks the other after signing in with the same Apple/Google account;
-   the app asks guests to sign in right after buying.
-The pass card appears on the paywall only when its product price loaded (or in the web demo).
+## 4. Kinzhal Pass – removed (owner decision, Dec 2026)
+Each app, and in Hanzi Path each course, is sold on its own subscription. There is no cross-app pass: no `kinzhal_pass` entitlement and no `*.pass.yearly` products. If they were already created, remove them from sale in App Store Connect and delete the entitlement in RevenueCat.
 
 ## 5. Cross-promotion (owner step: Apple IDs)
 Free users sometimes see the sister app instead of an interstitial (every 5th break point, at most once per 3 days,
