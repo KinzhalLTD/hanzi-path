@@ -125,9 +125,10 @@ render=function(){
   if(route.name==='arlesson')return;
   const nav=document.createElement('nav');nav.className='tabbar hp-course-tabs';
   nav.setAttribute('aria-label',tx('التنقل','Navigation','导航'));
-  nav.innerHTML=[['arhome',tx('الرئيسية','Home','首页')],['arreview',tx('المراجعة','Review','复习')],
-    ['arme',tx('أنا','Me','我的')],['courseSettings',tx('الإعدادات','Settings','设置')]]
-    .map(([name,label])=>`<button class="tab" data-course-route="${name}" ${route.name===name?'aria-current="page"':''}>${label}</button>`).join('');
+  const hpIc=typeof window.hpArIcon==='function'?window.hpArIcon:()=>'';
+  nav.innerHTML=[['arhome',tx('الرئيسية','Home','首页'),'home'],['arreview',tx('المراجعة','Review','复习'),'review'],
+    ['arme',tx('أنا','Me','我的'),'me'],['courseSettings',tx('الإعدادات','Settings','设置'),'settings']]
+    .map(([name,label,ic])=>`<button class="tab" data-course-route="${name}" ${route.name===name?'aria-current="page"':''}>${hpIc(ic,'hp-course-tab-ic')}<span>${label}</span></button>`).join('');
   app.appendChild(nav);
   $$('[data-course-route]',nav).forEach(b=>b.onclick=()=>go(b.dataset.courseRoute));
 };

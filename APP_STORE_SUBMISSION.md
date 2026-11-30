@@ -14,6 +14,24 @@
 > See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_2.md` and the earlier Phase-1
 > report for checks, remaining SDK-timeout limitations and release boundaries.
 
+## Arabic-path icon and promotion maintenance
+
+- Removed the obsolete Kinzhal Pass cross-app promotion and its legacy purchase
+  handlers from the generated app. Normal monthly/yearly Pro subscriptions,
+  verified access, prices and existing progress are unchanged; Arabic learning
+  has **not** become completely free.
+- Added original, offline SVG icons for Arabic-course navigation, alphabet,
+  phonics, units, grammar, audio speed, completion, locks and rewards. These are
+  not Canva assets: the Canva connection was declined.
+- Kept English, Arabic and Simplified Chinese labels, Arabic shaping, selective
+  RTL arrow mirroring and reduced-motion support. No new permissions, SDKs,
+  products, data collection or tracking were introduced.
+- `npm run check:store` includes promotion-removal and icon/access regressions.
+  Actual-renderer visual fixtures were inspected at 390, 768 and 1024 pixels
+  across both themes and three interface languages. This is browser evidence,
+  not native VoiceOver or signed-device verification; the release hold above
+  remains in force.
+
 ## Arabic core course — internal review only
 
 - Alphabet, phonics and A1 units 1–5 are free. Units 6–30 and grammar reuse the

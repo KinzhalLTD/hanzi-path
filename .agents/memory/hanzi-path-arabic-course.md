@@ -18,6 +18,14 @@ Keep course selection distinct from interface language and isolate each course's
 learning progress. Do not equate a selected course or imported state with Pro.
 The existing verified entitlement is shared, not a new subscription.
 
+Removing Kinzhal Pass must not make the Arabic course completely free.
+
+**Why:** The owner answered “No” when asked whether Arabic learning should
+become completely free while removing the cross-app Pass.
+
+**How to apply:** Remove the obsolete offer/branding, not the existing verified
+Pro access or monthly/yearly subscriptions. Keep the Chinese course unchanged.
+
 Guest study must stay offline. The brief requests an eight-second network budget,
 Google sign-in hidden for Chinese-interface users and Apple sign-in retained.
 Do not add generative features. Teaching content requires Arabic and Chinese

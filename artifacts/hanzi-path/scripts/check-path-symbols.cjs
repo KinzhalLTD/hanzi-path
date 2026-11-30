@@ -1,0 +1,45 @@
+/* UI-only regression: retiring a promotion must never unlock paid lessons. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { prepare } = require('./prepare-hanzi.cjs');
+const html = fs.readFileSync(prepare(), 'utf8');
+assert.doesNotMatch(html, /Kinzhal Pass|باقة كينجال|function (?:passOn|passCard|buyPass)\s*\(/);
+assert.doesNotMatch(html, /\b(?:passOn|passCard|buyPass)\s*\(/, 'No dangling legacy purchase handlers');
+assert.match(html, /function hpOpenProInfo\(/, 'Existing Pro sheet must remain');
+const model = require('./arabic-model.js');
+assert.equal(model.hpArUnitAllowed({ index: 5 }, false), true);
+assert.equal(model.hpArUnitAllowed({ index: 6 }, false), false);
+assert.equal(model.hpArUnitAllowed({ index: 30 }, true), true);
+let language = 'zh';
+const context = {
+  window: {},
+  esc: value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'),
+  tx: (ar, en, zh) => language === 'ar' ? ar : language === 'zh' ? zh : en,
+};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, 'arabic-views.js'), 'utf8'), context);
+assert.equal(typeof context.window.hpArIcon, 'function');
+for (const name of ['home','alphabet','phonics','units','grammar','review','me','settings','speaker','slow','back','forward','check','lock','star','seal']) {
+  const svg=context.window.hpArIcon(name);
+  assert.match(svg, /^<svg /);
+  assert.match(svg, /aria-hidden="true"/);
+  assert.match(svg, /focusable="false"/);
+}
+assert.equal(context.window.hpArIcon('constructor'), '');
+assert.equal(context.window.hpArIcon('__proto__'), '');
+assert.equal(context.window.hpArIcon('unknown'), '');
+assert.doesNotMatch(context.window.hpArIcon('home','" onload="alert(1)'), /onload=/);
+for (language of ['ar', 'en', 'zh']) {
+  const view = context.window.hpArView('letters', { letters: [], topics: [] });
+  assert.doesNotMatch(view, /undefined|NaN/);
+  for (const svg of view.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
+    assert.match(svg[0], /aria-hidden="true"/);
+    assert.match(svg[0], /focusable="false"/);
+    assert.match(svg[0], /viewBox="0 0 24 24"/);
+    assert.doesNotMatch(svg[0], /<(?:script|image|use)\b|\bon\w+=|https?:/);
+  }
+}
+console.log('PASS: obsolete cross-app Pass offer and purchase handlers removed; monthly/yearly Pro entry preserved.');
+console.log('PASS: Arabic first-five/free and verified-Pro access unchanged; multilingual decorative vector markup is safe.');

@@ -5,26 +5,51 @@
   var T = function (ar, en, zh) { return tx(ar, en, zh); };
   var num = function (v) { var n = Number(v); return isFinite(n) ? n : 0; };
   var pct = function (a, b) { b = num(b); return b > 0 ? Math.max(0, Math.min(100, Math.round(num(a) / b * 100))) : 0; };
+  var IC = {
+    home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-4.5a2 2 0 0 1 4 0V19"/>',
+    alphabet:'<path d="M18 6c0 6-3 10-8 10H5"/><circle cx="13" cy="20" r="1.2" fill="currentColor" stroke="none"/><path d="M6 6v4"/>',
+    phonics:'<path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 11v2"/>',
+    units:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
+    grammar:'<path d="M5 5h14v14H5z"/><path d="M9 9h6M9 12h6M9 15h3"/>',
+    review:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l3 2"/>',
+    me:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    settings:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    speaker:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    slow:'<path d="M3 9.5h3L10 6v12l-4-3.5H3z" fill="currentColor"/><circle cx="17" cy="12" r="4.5"/><path d="M17 9.5V12l1.6 1.2"/>',
+    back:'<path d="M14.5 6 8.5 12l6 6"/>',
+    forward:'<path d="M9.5 6l6 6-6 6"/>',
+    check:'<path d="M6.5 12.5 10.5 16.5 17.5 8"/>',
+    lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.2v2.2"/>',
+    star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+    seal:'<path d="M12 2.8l2.2 2 3-.3.7 2.9 2.6 1.6-1.2 2.7 1.2 2.7-2.6 1.6-.7 2.9-3-.3-2.2 2-2.2-2-3 .3-.7-2.9-2.6-1.6 1.2-2.7-1.2-2.7 2.6-1.6.7-2.9 3 .3z"/><path d="M8.5 12.2 11 14.6l4.5-5"/>'
+  };
+  var DIR = { back:1, forward:1 };
+  function icon(name, cls) {
+    if (!Object.prototype.hasOwnProperty.call(IC, name)) return '';
+    var g = IC[name];
+    return '<svg class="hp-ar-ic hp-ar-ic-' + name + (DIR[name] ? ' hp-ar-ic-dir' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + g + '</svg>';
+  }
+  window.hpArIcon = function (name, cls) { return icon(String(name || ''), cls ? String(cls).replace(/[^\w\- ]/g, '') : ''); };
 
   function ar(text, cls) { return '<span class="hp-ar-learning ' + (cls || '') + '" dir="rtl" lang="ar">' + E(text) + '</span>'; }
   function zh(text, cls) { return '<span class="' + (cls || '') + '" dir="ltr" lang="zh-Hans">' + E(text) + '</span>'; }
   function audio(text, label) {
     if (!text) return '';
     return '<div class="hp-ar-audio-row">' +
-      '<button type="button" class="hp-ar-btn hp-ar-audio" data-ar-audio="' + E(text) + '" data-ar-rate="0.8"><span class="hp-ar-speaker" aria-hidden="true"></span>' + E(label || T('استمع', 'Listen', '播放')) + '</button>' +
-      '<button type="button" class="hp-ar-btn hp-ar-audio hp-ar-audio-slow" data-ar-audio="' + E(text) + '" data-ar-rate="0.55"><span class="hp-ar-speaker" aria-hidden="true"></span>' + E(T('ببطء', 'Slow', '慢速')) + '</button></div>';
+      '<button type="button" class="hp-ar-btn hp-ar-audio" data-ar-audio="' + E(text) + '" data-ar-rate="0.8"><span class="hp-ar-speaker" aria-hidden="true">' + icon('speaker') + '</span>' + E(label || T('استمع', 'Listen', '播放')) + '</button>' +
+      '<button type="button" class="hp-ar-btn hp-ar-audio hp-ar-audio-slow" data-ar-audio="' + E(text) + '" data-ar-rate="0.55"><span class="hp-ar-speaker" aria-hidden="true">' + icon('slow') + '</span>' + E(T('ببطء', 'Slow', '慢速')) + '</button></div>';
   }
   function back(route, id) {
-    return '<button type="button" class="hp-ar-back" data-ar-route="' + route + '"' + (id ? ' data-ar-id="' + E(id) + '"' : '') + '><span class="hp-ar-chev hp-ar-chev-back" aria-hidden="true"></span>' + E(T('رجوع', 'Back', '返回')) + '</button>';
+    return '<button type="button" class="hp-ar-back" data-ar-route="' + route + '"' + (id ? ' data-ar-id="' + E(id) + '"' : '') + '><span class="hp-ar-chev hp-ar-chev-back" aria-hidden="true">' + icon('back') + '</span>' + E(T('رجوع', 'Back', '返回')) + '</button>';
   }
-  function head(eyebrow, title, sub, backRoute) {
+  function head(eyebrow, title, sub, backRoute, kindIc) {
     return '<header class="hp-ar-head">' + (backRoute ? back(backRoute) : '') +
-      '<p class="hp-ar-eyebrow">' + E(eyebrow) + '</p><h1 class="hp-ar-title" dir="auto">' + E(title) + '</h1>' +
+      '<p class="hp-ar-eyebrow">' + (kindIc ? icon(kindIc, 'hp-ar-eb-ic') : '') + E(eyebrow) + '</p><h1 class="hp-ar-title" dir="auto">' + E(title) + '</h1>' +
       (sub ? '<p class="hp-ar-sub"' + (/^\d+\s*\/\s*\d+$/.test(sub) ? ' dir="ltr"' : '') + '>' + E(sub) + '</p>' : '') + '</header>';
   }
   function stars(n, max) {
     var s = ''; max = max || 3;
-    for (var i = 0; i < max; i++) s += '<span class="hp-ar-star' + (i < num(n) ? ' is-on' : '') + '" aria-hidden="true"></span>';
+    for (var i = 0; i < max; i++) s += '<span class="hp-ar-star' + (i < num(n) ? ' is-on' : '') + '" aria-hidden="true">' + icon('star') + '</span>';
     return '<span class="hp-ar-stars" role="img" aria-label="' + E(num(n) + '/' + max) + '">' + s + '</span>';
   }
   function bar(val, max, label) {
@@ -35,12 +60,12 @@
     return '<li><button type="button" class="hp-ar-row' + (state ? ' is-' + state : '') + '" data-ar-route="' + route + '" data-ar-id="' + E(id) + '">' +
       '<span class="hp-ar-row-lead">' + lead + '</span><span class="hp-ar-row-text"><span class="hp-ar-row-title">' + title + '</span>' +
       (sub ? '<span class="hp-ar-row-sub">' + sub + '</span>' : '') + '</span>' +
-      (state === 'done' ? '<span class="hp-ar-tick" aria-label="' + E(T('مكتمل', 'Done', '已完成')) + '"></span>' : state === 'locked' ? '<span class="hp-ar-lock" aria-label="' + E(T('مقفل', 'Locked', '已锁定')) + '"></span>' : '<span class="hp-ar-chev" aria-hidden="true"></span>') +
+      (state === 'done' ? '<span class="hp-ar-tick" aria-label="' + E(T('مكتمل', 'Done', '已完成')) + '" role="img">' + icon('check') + '</span>' : state === 'locked' ? '<span class="hp-ar-lock" aria-label="' + E(T('مقفل', 'Locked', '已锁定')) + '" role="img">' + icon('lock') + '</span>' : '<span class="hp-ar-chev" aria-hidden="true">' + icon('forward') + '</span>') +
       '</button></li>';
   }
-  function empty(msg) { return '<div class="hp-ar-empty"><span class="hp-ar-seal" aria-hidden="true"></span><p>' + E(msg) + '</p></div>'; }
+  function empty(msg) { return '<div class="hp-ar-empty"><span class="hp-ar-seal" aria-hidden="true">' + icon('seal') + '</span><p>' + E(msg) + '</p></div>'; }
   function locked(title) {
-    return '<section class="hp-ar-locked"><span class="hp-ar-lock hp-ar-lock-big" aria-hidden="true"></span><h2>' + E(title || T('محتوى Pro', 'Pro content', 'Pro 内容')) + '</h2>' +
+    return '<section class="hp-ar-locked"><span class="hp-ar-lock hp-ar-lock-big" aria-hidden="true">' + icon('lock') + '</span><h2>' + E(title || T('محتوى Pro', 'Pro content', 'Pro 内容')) + '</h2>' +
       '<p>' + E(T('افتح هذا الدرس مع Pro.', 'Unlock this lesson with Pro.', '升级 Pro 即可解锁本课。')) + '</p>' +
       '<button type="button" class="hp-ar-btn hp-ar-primary" data-ar-action="pro">' + E(T('عرض Pro', 'See Pro', '查看 Pro')) + '</button></section>';
   }
@@ -48,7 +73,7 @@
     if (!list || !list.length) return '';
     return '<ul class="hp-ar-examples">' + list.map(function (x) {
       return '<li>' + ar(x.ar, 'hp-ar-ex-ar') + zh(x.zh, 'hp-ar-ex-zh') +
-        '<button type="button" class="hp-ar-icon-btn" data-ar-audio="' + E(x.ar) + '" data-ar-rate="0.8" aria-label="' + E(T('استمع', 'Listen', '播放')) + '"><span class="hp-ar-speaker" aria-hidden="true"></span></button></li>';
+        '<button type="button" class="hp-ar-icon-btn" data-ar-audio="' + E(x.ar) + '" data-ar-rate="0.8" aria-label="' + E(T('استمع', 'Listen', '播放')) + '"><span class="hp-ar-speaker" aria-hidden="true">' + icon('speaker') + '</span></button></li>';
     }).join('') + '</ul>';
   }
   function wrap(kind, inner) { return '<div class="hp-ar-page hp-ar-' + kind + '">' + inner + '</div>'; }
@@ -66,18 +91,18 @@
       [T('نقاط الخبرة', 'XP', '经验'), p.xp], [T('عملات', 'Coins', '金币'), p.coins], [T('أيام التعلّم', 'Learning days', '学习天数'), p.streak], [T('للمراجعة', 'Due', '待复习'), p.due]
     ].map(function (s) { return '<div><dt>' + E(s[0]) + '</dt><dd>' + E(num(s[1])) + '</dd></div>'; }).join('') + '</dl>';
     h += '<nav class="hp-ar-shortcuts" aria-label="' + E(T('أقسام', 'Sections', '板块')) + '">' + [
-      ['arletters', T('الحروف', 'Letters', '字母'), T('أنجزت ' + num(p.lettersDone), num(p.lettersDone) + ' done', '已学 ' + num(p.lettersDone)), 'ب'],
-      ['argrammar', T('القواعد', 'Grammar', '语法'), '', 'نحو'],
-      ['arphonics', T('الأصوات', 'Sounds', '发音'), '', 'صوت'],
-      ['arreview', T('المراجعة', 'Review', '复习'), T(num(p.due) + ' مستحقة', num(p.due) + ' due', num(p.due) + ' 个待复习'), 'راجع']
+      ['arletters', T('الحروف', 'Letters', '字母'), T('أنجزت ' + num(p.lettersDone), num(p.lettersDone) + ' done', '已学 ' + num(p.lettersDone)), 'ب', 'alphabet'],
+      ['argrammar', T('القواعد', 'Grammar', '语法'), '', 'نحو', 'grammar'],
+      ['arphonics', T('الأصوات', 'Sounds', '发音'), '', 'صوت', 'phonics'],
+      ['arreview', T('المراجعة', 'Review', '复习'), T(num(p.due) + ' مستحقة', num(p.due) + ' due', num(p.due) + ' 个待复习'), 'راجع', 'review']
     ].map(function (s) {
-      return '<button type="button" class="hp-ar-shortcut" data-ar-route="' + s[0] + '"><span class="hp-ar-shortcut-glyph" dir="rtl" lang="ar" aria-hidden="true">' + E(s[3]) + '</span><b>' + E(s[1]) + '</b>' + (s[2] ? '<small>' + E(s[2]) + '</small>' : '') + '</button>';
+      return '<button type="button" class="hp-ar-shortcut" data-ar-route="' + s[0] + '"><span class="hp-ar-shortcut-glyph" dir="rtl" lang="ar" aria-hidden="true">' + E(s[3]) + '</span><span class="hp-ar-shortcut-ic" aria-hidden="true">' + icon(s[4]) + '</span><b>' + E(s[1]) + '</b>' + (s[2] ? '<small>' + E(s[2]) + '</small>' : '') + '</button>';
     }).join('') + '</nav>';
-    h += '<section class="hp-ar-section"><div class="hp-ar-section-head"><h2>' + E(T('الوحدات', 'Units', '单元')) + '</h2><span class="hp-ar-num">' + E(num(p.unitsDone) + ' / ' + units.length) + '</span></div>';
+    h += '<section class="hp-ar-section"><div class="hp-ar-section-head"><h2>' + icon('units', 'hp-ar-h-ic') + E(T('الوحدات', 'Units', '单元')) + '</h2><span class="hp-ar-num">' + E(num(p.unitsDone) + ' / ' + units.length) + '</span></div>';
     h += units.length ? '<ol class="hp-ar-path">' + units.map(function (u) {
       var st = u.locked ? 'locked' : u.done ? 'done' : u.id === m.nextUnit ? 'next' : '';
       return '<li class="hp-ar-node' + (st ? ' is-' + st : '') + '"><button type="button" data-ar-route="arunit" data-ar-id="' + E(u.id) + '"' + (st === 'next' ? ' aria-current="step"' : '') + '>' +
-        '<span class="hp-ar-node-dot"><span class="hp-ar-num">' + E(num(u.index)) + '</span></span><span class="hp-ar-node-text">' + zh(u.titleZh, 'hp-ar-node-title') +
+        '<span class="hp-ar-node-dot">' + (st === 'done' ? icon('check', 'hp-ar-node-ic') : st === 'locked' ? icon('lock', 'hp-ar-node-ic') : '') + '<span class="hp-ar-num">' + E(num(u.index)) + '</span></span><span class="hp-ar-node-text">' + zh(u.titleZh, 'hp-ar-node-title') +
         (u.locked ? '<small>' + E(T('Pro', 'Pro', 'Pro')) + '</small>' : stars(u.stars)) + '</span></button></li>';
     }).join('') + '</ol>' : empty(T('لا توجد وحدات بعد.', 'No units yet.', '暂无单元。'));
     h += '</section><p class="hp-ar-review-note" role="note"><span aria-hidden="true"></span>' + E(T('محتوى الدروس قيد المراجعة اللغوية.', 'Lesson content is pending language review.', '课程内容正在进行语言审校。')) + '</p>';
@@ -87,13 +112,13 @@
   V.letters = function (m) {
     var L = m.letters || [], tp = m.topics || [];
     var done = L.filter(function (l) { return l.done; }).length;
-    var h = head(T('الأبجدية', 'Alphabet', '阿拉伯字母'), T('الحروف', 'Letters', '字母'), T(done + ' / ' + L.length, done + ' / ' + L.length + ' learned', '已学 ' + done + ' / ' + L.length), 'arhome');
+    var h = head(T('الأبجدية', 'Alphabet', '阿拉伯字母'), T('الحروف', 'Letters', '字母'), T(done + ' / ' + L.length, done + ' / ' + L.length + ' learned', '已学 ' + done + ' / ' + L.length), 'arhome', 'alphabet');
     h += L.length ? '<ul class="hp-ar-letter-grid">' + L.map(function (l) {
       return '<li><button type="button" class="hp-ar-letter-tile' + (l.done ? ' is-done' : '') + '" data-ar-route="arletter" data-ar-id="' + E(l.id) + '" aria-label="' + E(l.name) + '">' +
         '<span class="hp-ar-letter-glyph" dir="rtl" lang="ar">' + E(l.isolated || l.letter) + '</span><span class="hp-ar-letter-name" dir="auto">' + E(l.name) + '</span></button></li>';
     }).join('') + '</ul>' : empty(T('لا توجد حروف.', 'No letters.', '暂无字母。'));
     if (tp.length) h += '<section class="hp-ar-section"><h2>' + E(T('الأصوات', 'Sounds', '发音专题')) + '</h2><ul class="hp-ar-list">' + tp.map(function (t) {
-      return row('arsound', t.id, '<span class="hp-ar-dot" aria-hidden="true"></span>', zh(t.titleZh), '', t.done ? 'done' : '');
+      return row('arsound', t.id, '<span class="hp-ar-dot" aria-hidden="true">' + icon('phonics') + '</span>', zh(t.titleZh), '', t.done ? 'done' : '');
     }).join('') + '</ul></section>';
     return wrap('letters', h);
   };
@@ -118,7 +143,7 @@
 
   V.unit = function (m) {
     var u = m.unit || {}, W = m.words || [];
-    var h = head(T('الوحدة ' + num(u.index), 'Unit ' + num(u.index), '第 ' + num(u.index) + ' 单元'), u.titleZh, '', 'arhome');
+    var h = head(T('الوحدة ' + num(u.index), 'Unit ' + num(u.index), '第 ' + num(u.index) + ' 单元'), u.titleZh, '', 'arhome', 'units');
     if (m.locked) return wrap('unit', h + locked());
     h += W.length ? '<ul class="hp-ar-list">' + W.map(function (w, i) {
       return row('arreview', w.id, '<span class="hp-ar-num hp-ar-idx">' + (i + 1) + '</span>', ar(w.ar, 'hp-ar-row-ar'), zh(w.zh) + (w.translit ? ' <span class="hp-ar-translit" dir="ltr">' + E(w.translit) + '</span>' : ''), '');
@@ -143,7 +168,7 @@
 
   V.grammar = function (m) {
     var P = m.points || [];
-    var h = head(T('النحو', 'Grammar', '语法'), T('القواعد', 'Grammar points', '语法要点'), '', 'arhome');
+    var h = head(T('النحو', 'Grammar', '语法'), T('القواعد', 'Grammar points', '语法要点'), '', 'arhome', 'grammar');
     h += P.length ? '<ul class="hp-ar-list">' + P.map(function (p, i) {
       return row('arpoint', p.key, '<span class="hp-ar-num hp-ar-idx">' + (i + 1) + '</span>', zh(p.titleZh), p.explanationZh ? zh(p.explanationZh, 'hp-ar-clamp') : '', p.locked ? 'locked' : p.done ? 'done' : '');
     }).join('') + '</ul>' : empty(T('لا توجد قواعد بعد.', 'No grammar points yet.', '暂无语法要点。'));
@@ -152,7 +177,7 @@
 
   V.point = function (m) {
     var p = m.point || {};
-    var h = head(T('قاعدة', 'Grammar point', '语法要点'), p.titleZh, '', 'argrammar');
+    var h = head(T('قاعدة', 'Grammar point', '语法要点'), p.titleZh, '', 'argrammar', 'grammar');
     if (m.locked) return wrap('point', h + locked());
     if (p.pattern) h += '<section class="hp-ar-hero"><p class="hp-ar-eyebrow">' + E(T('النمط', 'Pattern', '句型')) + '</p>' + ar(p.pattern, 'hp-ar-big') + '</section>';
     if (p.explanationZh) h += '<p class="hp-ar-explain" dir="ltr" lang="zh-Hans">' + E(p.explanationZh) + '</p>';
@@ -166,7 +191,7 @@
 
   V.phonics = function (m) {
     var tp = m.topics || [];
-    var h = head(T('الأصوات', 'Phonics', '发音'), T('الأصوات العربية', 'Arabic sounds', '阿拉伯语发音'), '', 'arhome');
+    var h = head(T('الأصوات', 'Phonics', '发音'), T('الأصوات العربية', 'Arabic sounds', '阿拉伯语发音'), '', 'arhome', 'phonics');
     h += tp.length ? '<ul class="hp-ar-list">' + tp.map(function (t, i) {
       return row('arsound', t.id, '<span class="hp-ar-num hp-ar-idx">' + (i + 1) + '</span>', zh(t.titleZh), '', t.done ? 'done' : '');
     }).join('') + '</ul>' : empty(T('لا توجد مواضيع.', 'No topics yet.', '暂无专题。'));
@@ -175,7 +200,7 @@
 
   V.sound = function (m) {
     var t = m.topic || {};
-    var h = head(T('صوت', 'Sound', '发音'), t.titleZh, '', 'arphonics');
+    var h = head(T('صوت', 'Sound', '发音'), t.titleZh, '', 'arphonics', 'phonics');
     if (t.titleAr) h += '<section class="hp-ar-hero">' + ar(t.titleAr, 'hp-ar-big') + audio(t.titleAr) + '</section>';
     if (t.explanationZh) h += '<p class="hp-ar-explain" dir="ltr" lang="zh-Hans">' + E(t.explanationZh) + '</p>';
     h += examples(t.examples);
@@ -185,17 +210,17 @@
 
   V.review = function (m) {
     var W = m.words || [], due = num((m.progress || {}).due);
-    var h = head(T('المراجعة', 'Review', '复习'), T('كلمات للمراجعة', 'Words to review', '待复习词汇'), T(due + ' مستحقة اليوم', due + ' due today', '今日待复习 ' + due), 'arhome');
+    var h = head(T('المراجعة', 'Review', '复习'), T('كلمات للمراجعة', 'Words to review', '待复习词汇'), T(due + ' مستحقة اليوم', due + ' due today', '今日待复习 ' + due), 'arhome', 'review');
     h += W.length ? '<ul class="hp-ar-list">' + W.map(function (w) {
       return '<li><div class="hp-ar-row hp-ar-row-static">' + ar(w.ar, 'hp-ar-row-ar') + '<span class="hp-ar-row-text">' + zh(w.zh, 'hp-ar-row-title') + (w.translit ? '<span class="hp-ar-translit" dir="ltr">' + E(w.translit) + '</span>' : '') + '</span>' +
-        '<button type="button" class="hp-ar-icon-btn" data-ar-audio="' + E(w.ar) + '" data-ar-rate="0.8" aria-label="' + E(T('استمع', 'Listen', '播放')) + '"><span class="hp-ar-speaker" aria-hidden="true"></span></button></div></li>';
+        '<button type="button" class="hp-ar-icon-btn" data-ar-audio="' + E(w.ar) + '" data-ar-rate="0.8" aria-label="' + E(T('استمع', 'Listen', '播放')) + '"><span class="hp-ar-speaker" aria-hidden="true">' + icon('speaker') + '</span></button></div></li>';
     }).join('') + '</ul>' : empty(T('لا شيء للمراجعة الآن.', 'Nothing to review right now.', '目前没有需要复习的内容。'));
     return wrap('review', h);
   };
 
   V.result = function (m) {
     var saved = !!m.saved, failed = !!m.failed;
-    var h = '<section class="hp-ar-result-hero' + (saved ? ' is-saved' : '') + '"><span class="hp-ar-result-seal" aria-hidden="true"></span>' + stars(m.stars) +
+    var h = '<section class="hp-ar-result-hero' + (saved ? ' is-saved' : '') + '"><span class="hp-ar-result-seal" aria-hidden="true">' + icon('seal') + '</span>' + stars(m.stars) +
       '<h1 class="hp-ar-title">' + E(num(m.stars) >= 3 ? T('ممتاز', 'Excellent', '太棒了') : num(m.stars) >= 1 ? T('أحسنت', 'Well done', '做得好') : T('حاول مجددًا', 'Try again', '再试一次')) + '</h1>' +
       '<p class="hp-ar-sub">' + E(T('الدقة', 'Accuracy', '正确率')) + ' <b class="hp-ar-num">' + E(Math.round(num(m.accuracy) <= 1 ? num(m.accuracy) * 100 : num(m.accuracy)) + '%') + '</b></p>' +
       (m.newBest ? '<p class="hp-ar-badge">' + E(T('أفضل نتيجة جديدة', 'New best', '新纪录')) + (m.improvement ? ' +' + E(num(m.improvement)) + '%' : '') + '</p>' : '') +

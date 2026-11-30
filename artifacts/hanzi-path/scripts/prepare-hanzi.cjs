@@ -32,6 +32,15 @@ function prepare() {
   replace('<meta name="claude:viewport-fit-sides" content="cover">','');
   replace('<div id="app">','</head><body><div id="app">');
   html += '\n</body></html>';
+  // Retire the obsolete cross-app offer, including its browser demo purchase
+  // path. The verified Hanzi Path monthly/yearly Pro flow is independent.
+  // Keep the imported source immutable and fail closed if its anchors change.
+  replaceSection('/* ---------- Kinzhal Pass: both apps, one subscription',
+    '/* ---------- cross-promotion:', '');
+  replace('growth: sale banner, Kinzhal Pass, cross-promo',
+    'growth: sale banner, cross-promo');
+  replace('Kinzhal Pass (one subscription for both apps) and cross-promotion',
+    'cross-promotion');
   replace('<title>Hanzi Path</title>', `<title>Hanzi Path</title>
 <style>
 .banner,#teamb,#notifset,[data-act="pro"],[data-act="bell"],#acct,

@@ -238,3 +238,17 @@ mtime_ms = 1796077880721
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/6e0bbf17-4a65-442f-aa95-aabe9fd79b5d/99347858-12f9-4cd6-ac4b-d4dcb41efc42"
 storage_version_token = "1796078499796298"
 content_type = "text/csv"
+
+[[outputs]]
+id = "FLxo1kHh33IAdjlNyvDuV"
+uri = "file://generated-artifacts/path-symbols/home-390.jpg"
+type = "image"
+title = "Arabic learning path — updated icons"
+description = "Actual-renderer browser preview of the new original SVG icons in the Chinese interface. Created without Canva; not an App Store screenshot."
+logical_id = "5563dd18-377b-4fd1-b6f6-2f48b0d09232"
+content_hash = "sha256:1abf37fb304976f4e4a84da79b5f3b75a4357a001619f367fdd57e221ebb1166"
+size = 33600
+mtime_ms = 1796079096383
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/5563dd18-377b-4fd1-b6f6-2f48b0d09232/b7f3f808-314f-4ecb-b01a-d5b1b86d9f22"
+storage_version_token = "1796079270417619"
+content_type = "image/jpeg"
