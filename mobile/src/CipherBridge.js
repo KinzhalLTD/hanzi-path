@@ -43,7 +43,7 @@ export default function CipherBridge({ uri, onReady }) {
     if (store.current.org) push({ type: 'org', org: store.current.org });
     if (store.current.ads) push(store.current.ads);
   };
-  // PRO = App Store purchase (RevenueCat: pro or kinzhal_pass) OR an active seat in a company/class licence
+  // PRO = App Store purchase (RevenueCat entitlement pro) OR an active seat in a company/class licence
   // (org_members/{uid}, written only by the org Cloud Function – App Store guideline 3.1.3(c) enterprise services).
   const setPro = () => {
     const s = store.current; if (s.rc === null && !(s.org && s.org.active)) return;   // wait for the App Store answer unless a seat already grants PRO
