@@ -29,7 +29,8 @@ PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
    - words_a1.tsv: id | unit | Arabic fully vowelled (every letter has its haraka) | Arabic without vowels | transliteration | Chinese meaning | part of speech | gender | plural (vowelled) | root (3 letters) | example sentence vowelled | sentence in Chinese
    - grammar_a1.tsv: key | title zh | pattern | explanation zh | 3 examples (Arabic vowelled | Chinese) | common mistake (wrong | right)
 2. Scope for this phase:
-   - Alphabet module: 28 letters, the 4 letter forms, short vowels (fatha, kasra, damma), sukun, shadda, tanwin, long vowels, sun and moon letters, taa marbuta, hamza basics.
+   - Alphabet module: 28 letters, the 4 letter forms, long vowels, sun and moon letters, taa marbuta, hamza basics.
+   - Vowel-marks lesson (route arharakat, right after the alphabet): fatha ـَ, damma ـُ, kasra ـِ, sukun ـْ, shadda ـّ, tanwin kasr ـٍ, tanwin damm ـٌ, tanwin fath ـً. For each: Chinese name (开口符, 合口符, 齐齿符, 静符, 叠音符, 鼻音符), where it is written, the sound, the mark on ب (بَ بُ بِ بْ بَّ بٍ بٌ بًا) with audio, and 2 example words with audio. A grid of all eight on ب, a note that tanwin means "a/one" and disappears after الْ (كِتَابٌ / الْكِتَابُ), pause reading (-un/-in silent, -an read ā), and a 6-question quiz.
    - Level A1: 300 words in 30 units of 10 (greetings, numbers, family, food, home, time, city, work, travel, shopping…).
    - 20 grammar points (pronouns, nominal sentence, idafa, adjective agreement, definite article, present and past verb basics, negation, questions, numbers 1–10).
 3. Keep the content in the TSV files, written for Chinese learners. It must be checked by a native Arabic speaker and a native Chinese speaker before release, so add scripts/ar_review_export.py that writes docs/review/arabic_course.csv for them.
