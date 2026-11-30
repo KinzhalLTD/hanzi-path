@@ -196,3 +196,17 @@ mtime_ms = 1795892100545
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ddff6fa4-b8ad-415d-ba52-3b978955d0ae/1cedb59a-d6e1-47fc-af9e-b5187c3b62e9"
 storage_version_token = "1795892161619049"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "oMWvKOVdABCoknD9fuVb-"
+uri = "file://generated-artifacts/arabic-course-foundation/report.html"
+type = "html"
+title = "Hanzi Path — Phase 1 implementation and test report"
+description = "Changed files, exact test output, browser results, SDK timeout limitation and required manual steps."
+logical_id = "8a6558b2-4cea-45ca-ba5b-291921cba0d2"
+content_hash = "sha256:c3affdaf7fbe7398b5e4b8ce90e1ea48a9c5ff73ef12694c68d3e323d760ecd5"
+size = 31392
+mtime_ms = 1796073738858
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/8a6558b2-4cea-45ca-ba5b-291921cba0d2/74f6899d-9040-44b6-8734-9934b77d750d"
+storage_version_token = "1796073740988003"
+content_type = "text/html"

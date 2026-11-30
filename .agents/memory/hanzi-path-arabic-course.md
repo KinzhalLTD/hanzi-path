@@ -23,3 +23,13 @@ Google sign-in hidden for Chinese-interface users and Apple sign-in retained.
 Do not add generative features. Arabic teaching content and recordings belong
 to later phases, require the requested language review, and must not be presented
 as already reviewed or recorded.
+
+Adapt this phased addition to the existing app rather than recreating the
+different repository layout named in the uploaded brief.
+
+**Why:** The owner explicitly chose “Adapt current app” when the referenced
+source layout was absent.
+
+**How to apply:** Extend the existing build and native integration boundaries;
+do not replace the application or import an unrelated framework to match the
+brief's illustrative paths.

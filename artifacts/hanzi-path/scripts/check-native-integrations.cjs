@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 function load(name,mocks={},extras={}){
   const code=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../native',name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
   const module={exports:{}};
-  vm.runInNewContext(code,{module,exports:module.exports,require:name=>{if(name in mocks)return mocks[name];throw Error('Unexpected import '+name);},console,setTimeout,clearTimeout,AbortController,Date,URL,process:{env:{}},...extras});
+  vm.runInNewContext(code,{module,exports:module.exports,require:name=>{if(name in mocks)return mocks[name];if(name==='../scripts/course-state')return require('./course-state');if(name==='./network')return load('network');throw Error('Unexpected import '+name);},console,setTimeout,clearTimeout,AbortController,Date,URL,process:{env:{}},...extras});
   return module.exports;
 }
 const policy=load('policy');

@@ -120,11 +120,11 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
             style={styles.apple}
             onPress={() => { void run('apple'); }}
           />
-          <Pressable testID="sign-in-google" accessibilityRole="button" disabled={!!busy}
+          {lang !== 'zh' && <Pressable testID="sign-in-google" accessibilityRole="button" disabled={!!busy}
             onPress={() => { void run('google'); }} style={[styles.google, ar && styles.reverse]}>
             <Image source={googleMark} style={styles.mark} accessible={false} />
             <Text style={[styles.buttonLabel, styles.googleText]}>{t('Sign in with Google', 'تسجيل الدخول باستخدام Google')}</Text>
-          </Pressable>
+          </Pressable>}
         </View>}
         {state === 'ready' && user && <>
           <View style={[styles.profile, { backgroundColor: colors.surface }]}>

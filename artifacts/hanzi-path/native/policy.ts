@@ -1,4 +1,5 @@
 // Pure boundaries shared by native integrations and their offline regression tests.
+import { hpNormalizeCourseState } from '../scripts/course-state';
 export const MONTHLY_PRODUCT = 'space.kinzhal.hanzipath.pro.monthly';
 export const YEARLY_PRODUCT = 'space.kinzhal.hanzipath.pro.yearly';
 export const CLOUD_LIMIT = 750_000; // Below Firestore's 1 MiB document limit, including UTF-8.
@@ -33,7 +34,7 @@ export function progressForCloud(input: unknown): Record<string, unknown> {
   for (const key of privateFields) delete state[key];
   // The older standalone release did not write a curriculum marker.
   state.hpCurriculum ??= 'release-2026-11';
-  return state;
+  return hpNormalizeCourseState(state);
 }
 export type ReminderItem = {
   id: string; title: string; body: string; repeat?: 'daily'; hour?: number; minute?: number; at?: string;

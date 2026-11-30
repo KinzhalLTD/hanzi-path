@@ -1,3 +1,4 @@
+import { networkRequest, checkNetworkSignal } from './network';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { User } from '@firebase/auth';
 import { IntegrationIssue, progressForCloud, teamSummary } from './policy';
@@ -25,21 +26,23 @@ function base(owner: Owner) {
   return `https://firestore.googleapis.com/v1/projects/${owner.projectId}/databases/(default)/documents`;
 }
 async function request(owner: Owner, url: string, method = 'GET', body?: unknown): Promise<Document | null> {
-  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20_000);
   try {
+    return await networkRequest(async signal => {
     const token = await owner.user.getIdToken();
+    checkNetworkSignal(signal);
     const response = await fetch(url, {
-      method, signal: controller.signal,
+      method, signal,
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     if (response.status === 404 && (method === 'GET' || method === 'DELETE')) return null;
     if (!response.ok) throw new IntegrationIssue(response.status === 409 || response.status === 412 ? 'cloud-conflict' : response.status === 403 ? 'cloud-permission' : 'cloud-unavailable');
     return method === 'DELETE' ? null : await response.json();
+    });
   } catch (error) {
     if (error instanceof IntegrationIssue) throw error;
     throw new IntegrationIssue('cloud-unavailable');
-  } finally { clearTimeout(timer); }
+  }
 }
 let usageQueue: Promise<unknown> = Promise.resolve();
 async function markUsed(uid: string) {
@@ -84,21 +87,24 @@ export async function callTeam(owner: Owner, action: unknown, payload: unknown) 
   const code = typeof data.code === 'string' ? data.code.trim().toUpperCase() : '';
   if (action === 'join' && !/^[A-Z0-9]{6,10}$/.test(code)) throw new IntegrationIssue('team-code');
   await markUsed(owner.user.uid);
-  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20_000);
   try {
+    return await networkRequest(async signal => {
+    const token = await owner.user.getIdToken();
+    checkNetworkSignal(signal);
     const response = await fetch(`https://us-central1-${owner.projectId}.cloudfunctions.net/org`, {
-      method: 'POST', signal: controller.signal,
-      headers: { Authorization: `Bearer ${await owner.user.getIdToken()}`, 'Content-Type': 'application/json' },
+      method: 'POST', signal,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, app: 'hp', ...(action === 'join' ? { code } : {}) }),
     });
     if (!response.ok) throw new IntegrationIssue('team-unavailable');
     const result = await response.json();
     if (!result || result.ok !== true) throw new IntegrationIssue(['code', 'full', 'expired', 'signin'].includes(result?.error) ? `team-${result.error}` : 'team-unavailable');
-    return { ok: true, team: await readTeam(owner) };
+    return result;
+    }).then(async () => ({ ok: true, team: await readTeam(owner) }));
   } catch (error) {
     if (error instanceof IntegrationIssue) throw error;
     throw new IntegrationIssue('team-unavailable');
-  } finally { clearTimeout(timer); }
+  }
 }
 export async function pushTeamSummary(owner: Owner, input: unknown) {
   const team = await readTeam(owner);

@@ -1,3 +1,4 @@
+import { networkRequest, checkNetworkSignal } from '../native/network';
 import { getApps, initializeApp } from '@firebase/app';
 import {
   deleteUser, GoogleAuthProvider, initializeAuth, OAuthProvider,
@@ -106,21 +107,18 @@ export async function signInWithProvider(provider: 'apple' | 'google') {
 async function revokeApple(user: User, code: string) {
   const key = firebaseConfig.apiKey;
   if (!key) throw new AccountIssue('unavailable');
-  const idToken = await user.getIdToken(true);
   // Mirrors Firebase's iOS Auth revokeToken(withAuthorizationCode:) request.
   // This is a native Apple code; it does not have a web OAuth redirectUri.
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20_000);
-  try {
+  await networkRequest(async signal => {
+    const idToken = await user.getIdToken(true);
+    checkNetworkSignal(signal);
     const response = await fetch(`https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key=${encodeURIComponent(key)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ providerId: 'apple.com', tokenType: '3', token: code, idToken, ...(user.tenantId ? { tenantId: user.tenantId } : {}) }),
-      signal: controller.signal,
+      signal,
     });
     if (!response.ok) throw new AccountIssue('apple-revoke');
-  } finally {
-    clearTimeout(timer);
-  }
+  });
 }
 
 export async function deleteAccount(user: User) {

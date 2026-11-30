@@ -63,7 +63,7 @@ function hpOpenProgress() {
 }
 function hpOpenAccount(opener) {
     if (RN) return hpBridge('account', {lang:S.lang==='zh'?'zh':isAr()?'ar':'en', theme:S.theme==='light'?'light':'dark'});
-    sheet(`<h2 id="hp-account-title" tabindex="-1">${hpText('Apple and Google sign-in','تسجيل الدخول باستخدام Apple وGoogle')}</h2>
+    sheet(`<h2 id="hp-account-title" tabindex="-1">${S.lang==='zh'?'Apple 登录':hpText('Apple and Google sign-in','تسجيل الدخول باستخدام Apple وGoogle')}</h2>
       <p>${hpText('Sign-in is available in the enabled, signed iOS app. It is not supported in this browser preview or Expo Go. You can keep studying as a guest; progress stays on this device.','يتوفر تسجيل الدخول في نسخة iOS الموقّعة والمفعّل فيها تسجيل الدخول، وليس في معاينة المتصفح أو Expo Go. يمكنك مواصلة الدراسة كضيف؛ يبقى تقدمك محفوظًا على هذا الجهاز.')}</p>
       <button id="hp-account-close" class="btn block">${t('close')}</button>`, panel => {
         panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true');

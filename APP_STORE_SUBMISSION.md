@@ -1,3 +1,14 @@
+> **Unreleased Arabic-course foundation — release hold (1 December 2026).**
+> The working tree now contains Phase 1 of a Modern Standard Arabic course for
+> Chinese speakers. Existing saves still default to Chinese study, but a new
+> user choosing 中文 enters a clearly labelled foundation without Arabic lessons.
+> **Do not submit this Phase-1 onboarding as a finished Arabic course.** The
+> Chinese-course reviewer draft below predates this foundation; use English or
+> Arabic for that original Chinese-study path during internal testing.
+> No Arabic-course store claims, new products or final screenshots were added.
+> See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_1.md` for exact checks, remaining
+> SDK-timeout limitations and the stop-before-Phase-2 boundary.
+
 # Hanzi Path / مسار هانزي — App Store submission
 
 ## Native billing startup containment — 29 November 2026

@@ -8,7 +8,9 @@ function hpMigrateCourseState(value,missingCurriculum='legacy-v1') {
   const state = {...value};
   if (!state.hpCurriculum) state.hpCurriculum = missingCurriculum;
   if (!['legacy-v1','release-2026-11'].includes(state.hpCurriculum)) throw new Error('Unknown saved curriculum');
-  return state;
+  if(typeof hpNormalizeCourseState==='function')return hpNormalizeCourseState(state);
+  if(typeof module!=='undefined'&&module.exports)return require('./course-state').hpNormalizeCourseState(state);
+  throw new Error('Course state support is unavailable');
 }
 function hpCourseUnits(level,latestWords,byId,state) {
   let words = latestWords;

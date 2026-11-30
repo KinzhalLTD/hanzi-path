@@ -82,7 +82,10 @@ function load({ settings = env, clientConfig = fixtureClient, revokeOk = true, c
   };
   const exports = {};
   runInNewContext(js, {
-    exports, require: id => { assert(id in modules); return modules[id]; }, process: { env: settings },
+    exports, require: id => {
+      if(id==='../native/network')return {networkRequest:run=>run(new AbortController().signal),checkNetworkSignal:signal=>assert(!signal.aborted)};
+      assert(id in modules); return modules[id];
+    }, process: { env: settings },
     fetch: async (url, request) => {
       assert.equal(url, 'https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key=fixture');
       assert.deepEqual(JSON.parse(request.body), { providerId: 'apple.com', tokenType: '3', token: 'apple-code', idToken: 'firebase-id' });

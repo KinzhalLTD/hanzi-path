@@ -44,6 +44,13 @@ ${fs.readFileSync(path.join(__dirname, 'culture-reading.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'example-audio.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'compact-ui.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'pro-plans.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'course-choice.css'), 'utf8')}
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
+.hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
+html[data-course="ar"][lang="zh-Hans"] .hp-course-shell{font-family:"PingFang SC","Noto Sans SC",sans-serif}
+.hp-course-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--gold2);padding:6px 0 16px;font-size:.8rem}
+.hp-course-brand{letter-spacing:.1em;font-weight:800}.hp-course-tabs{display:flex;justify-content:space-around;gap:4px}
+.hp-course-tabs .tab{flex:1;min-height:48px;white-space:normal}
 </style>`);
   // Access to offline material is independent of any paid entitlement.
   for (const [from, to] of [
@@ -51,7 +58,7 @@ ${fs.readFileSync(path.join(__dirname, 'pro-plans.css'), 'utf8')}
     ["Say a word to the mic and I\\'ll score you 🎤", "Tap a word to hear its pronunciation"],
     ["انطق كلمة أمام الميكروفون وسأعطيك درجة 🎤", "اضغط على كلمة للاستماع إلى نطقها"],
     ["let S=Object.assign({},DEFAULT);", "const hpFreshState=()=>JSON.parse(hpDefaults); const hpDefaults=JSON.stringify(DEFAULT); let S=hpFreshState();"],
-    ["const DEFAULT={lang:null,", "const DEFAULT={hpCurriculum:'release-2026-11',lang:null,"],
+    ["const DEFAULT={lang:null,", "const DEFAULT={hpCurriculum:'release-2026-11',course:'zh',courseProgress:{ar:hpNewArabicProgress()},lang:null,"],
     ["try{const j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j) S=Object.assign(S,j);}catch(e){}", `let hpBrowserLoadFailed=false;
 if(!window.ReactNativeWebView) try{
   const raw=localStorage.getItem(KEY), j=raw?JSON.parse(raw):null;
@@ -114,13 +121,18 @@ if(!window.ReactNativeWebView) try{
   html = html.replace(/function track\(ev,props=\{\}\)\{[^\n]+\}/, 'function track(){}');
   html = html.replace(/function interstitial\(\)\{[^\n]+\}/, 'function interstitial(){return Promise.resolve();}');
   html = html.replace(/const LEGAL=\{[^\n]+\};/, () => `const LEGAL=${JSON.stringify(urls)};`);
-  const adapters = ['course-compatibility.js','release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js','progress-transfer.js','help-runtime.js','native-integrations.js','culture-reading-extra.js','culture-reading.js','example-audio.js','chinese-ui.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  const adapters = ['course-state.js','course-compatibility.js','release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js','progress-transfer.js','help-runtime.js','native-integrations.js','culture-reading-extra.js','culture-reading.js','example-audio.js','chinese-ui.js','course-views.js','course-choice.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  adapters.push(`const hpArabicFontLicense=${JSON.stringify(fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic-OFL.txt'),'utf8')).replaceAll('<','\\u003c')};`);
   replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){
     document.getElementById('app').innerHTML='<main class="screen"><h1>Saved progress could not be loaded · تعذّر تحميل التقدم المحفوظ</h1><p>Your save has not been overwritten. Free storage and reload. · لم تُستبدل بياناتك المحفوظة. وفّر مساحة تخزين ثم أعد التحميل.</p><button class="btn" id="hp-retry-load">Retry · إعادة المحاولة</button></main>';
     document.getElementById('hp-retry-load').onclick=()=>location.reload();
   }else render();</script>`);
   html = html.replace('/* HANZI_LEGAL_COPY */ null', () => JSON.stringify(copy).replaceAll('<', '\\u003c'));
   html = installChinese(html);
+  // The imported culture tab already owns tx(object, field). Keep that exact
+  // behavior through a compatibility delegate while adding tx(ar,en,zh).
+  replace("const tx=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;",
+    "const hpLegacyCultureText=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;");
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });
   for (const which of ['privacy', 'terms']) writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));
   writeIfChanged(output, html);
