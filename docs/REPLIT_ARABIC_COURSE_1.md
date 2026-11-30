@@ -20,7 +20,7 @@ PHASE 1 – COURSE CHOICE AND CHINESE INTERFACE (stop and report after this phas
 3. Add isZh() and a helper tx(ar,en,zh) in core.js. Wherever the code uses isAr()?a:b, S.lang='zh' must fall back to English, never to empty text or an error.
 4. In Simplified Chinese (zh-Hans), translate every screen the Arabic course uses: onboarding, account step, tab bar, top bar, Arabic course screens, quiz screens, paywall, Me, settings, help/FAQ, privacy/terms links, certificates and notifications.
 5. Me → Settings: add "Course" (学中文 / 学阿拉伯语) and "Interface language" (العربية / English / 中文). Switching keeps each course's progress separately.
-6. Font: bundle Noto Naskh Arabic (SIL OFL) as @font-face, the same way build_hp.py embeds IBM Plex Sans Arabic. Use it for Arabic learning text (words, sentences, letters) at 1.3× the normal size, with line-height 1.9 so harakat are never clipped. Chinese UI text uses system fonts: "PingFang SC","Noto Sans SC",sans-serif.
+6. Fonts: bundle Noto Naskh Arabic (print style) and Aref Ruqaa (everyday handwriting style), both SIL OFL, as @font-face with only the Arabic range, the same way build_hp.py embeds IBM Plex Sans Arabic. Never rely on Google Fonts or system fonts for Arabic learning text. Use it for Arabic learning text (words, sentences, letters) at 1.3× the normal size, with line-height 1.9 so harakat are never clipped. Chinese UI text uses system fonts: "PingFang SC","Noto Sans SC",sans-serif.
 7. Mainland China: Google services (Google sign-in, Firebase, AdMob, GA4) may be blocked there. Every network call must time out within 8 seconds and fail silently. Guest mode and all lessons must work fully offline. Hide the Google sign-in button when S.lang==='zh' and keep Sign in with Apple.
 
 PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
@@ -36,7 +36,7 @@ PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
 4. New validation script scripts/ar_build.py. It must print "errors 0" and fail if: an Arabic word or sentence lacks harakat, an id repeats, a field is empty, or a Chinese field has Traditional characters. Ids go in content/ar_ids.json and must never be renumbered (progress is stored by id).
 5. New module hp/src/arabic.js (add it to the module order in build_hp.py; data block d-ar via a new placeholder __AR__). Routes:
    - arhome: path map of the alphabet + A1 units, streak, review due.
-   - arletters and arletter: a letter card showing the four forms, audio, example word, and a tracing pad (finger traces over the grey letter; pass when 70% of the outline is covered).
+   - arletters and arletter: a letter card showing the four forms, audio, example word, and a writing pad: the learner traces over the grey glyph drawn on a canvas with the bundled font (wait for document.fonts.load before drawing), with a baseline guide; pass when 70% of the outline is covered. Two switches: style 誊写体 Naskh / 手写体 Ruqʿah, and target 字母 (the letter) / 单词 (the example word, scaled to fit). Under the pad, show the example word in both fonts with a one-line note on where each style is used.
    - arunit and arlesson: word intro cards (Arabic vowelled, transliteration toggle, Chinese meaning, root, plural, audio), then exercises.
    - argrammar and arpoint: grammar points with examples you can hear.
 6. Exercises: reuse the existing quiz engine (runQuiz in learn.js) and spaced-repetition boxes, with these kinds:
