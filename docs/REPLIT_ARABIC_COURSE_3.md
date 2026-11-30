@@ -33,8 +33,9 @@ CONTENT RULES (apply to every phase)
    - A popular saying that is not authentically attributed (e.g. «اُطْلُبُوا الْعِلْمَ وَلَوْ فِي الصِّينِ») is labelled "popular saying" (流行说法), never as a hadith.
 5. Quotes from classical poetry and prose (all pre-1929, public domain): at most 2 lines per card, vowelled, with a Chinese translation.
 6. Images:
-   - Original SVG illustrations drawn in code in one consistent style: flat shapes, a Sadu-pattern border, Najdi mud-brick and palm motifs, desert palette.
-   - Optionally photos from Wikimedia Commons with a CC0/CC BY/CC BY-SA licence, credited on an About/Credits screen (author, licence, link). No generated images, and no photos of identifiable private people.
+   - Icons: the owner's Canva icon set (Dec 2026) in art/ar_icons/ – one 512 px PNG per icon, cut from the Canva sheet (Canva media id MAHcbWpqtXU): calendar (crescent + lantern), classics (open book), saudi (dallah + cup), history (Najdi fort + palm), people (tent), legends (eye), proverbs (scroll), kitchen (pot), camel, mancala, siga, riddles (question lantern), letters (letter tiles), dialogue (speech bubbles), speak (microphone), place (target). Use them for chapter covers, game tiles, Learn-screen doors and card headers; convert to WebP and keep each under 40 KB.
+   - Other illustrations: SVG drawn in code in the same palette (Sadu-pattern borders, Najdi mud-brick and palm motifs).
+   - Optionally photos from Wikimedia Commons with a CC0/CC BY/CC BY-SA licence, credited on an About/Credits screen (author, licence, link). No other generated images, and no photos of identifiable private people.
    - Colours only through theme tokens in styles.css. Add tokens --sadu-red, --sadu-black, --najd-clay, --palm, --sand, each with a dark and a light value.
 7. Fonts: Noto Naskh Arabic for Arabic text, Aref Ruqaa for handwritten-style headings, Reem Kufi (SIL OFL) for chapter titles. Embed the Arabic range only.
 8. Content lives in content/ar_culture/*.tsv. Each file gets a header line describing its format:
