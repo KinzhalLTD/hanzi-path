@@ -25,14 +25,8 @@ App Store Connect → your app → **Monetization**.
 
 ### 3a. Subscriptions (Monetization → Subscriptions)
 Create a **subscription group**: reference name `Hanzi Path Pro`.
-Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي باث برو** · Chinese (Simplified): **汉字之路 PRO** (needed once the Arabic course for Chinese speakers ships).
-The same products unlock both courses (Chinese course and the Arabic course). Add a **Chinese (Simplified)** localization to each subscription:
-| Product | Display name (zh-Hans) | Description (zh-Hans, ≤ 55 characters) |
-|---|---|---|
-| Pro Monthly | 汉字之路 PRO 月度 | 解锁全部阿拉伯语和中文课程，无广告 |
-| Pro Yearly | 汉字之路 PRO 年度 | 解锁全部阿拉伯语和中文课程，无广告 |
-| Pro Yearly Offer | 汉字之路 PRO 年度（优惠） | 年度订阅首发优惠价，解锁全部课程 |
-Prices for China and other countries are converted automatically from the base price; check the China mainland price in **Subscription Prices** and only sell there once the ICP filing number is entered.
+Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي باث برو** · Chinese (Simplified): **汉字之路 PRO**.
+This group is the **Chinese course** only. The Arabic course for Chinese speakers has its own group (3c).
 
 | Reference name | Product ID | Duration | Price (Saudi Arabia) |
 |---|---|---|---|
@@ -42,6 +36,30 @@ Prices for China and other countries are converted automatically from the base p
 
 On **Pro Yearly → Subscription Prices → Introductory Offers → +**: all countries · type **Free** · duration **1 week**.
 Set the Saudi price and let Apple fill the other countries automatically.
+
+### 3c. Arabic course subscriptions (separate from the Chinese course)
+Owner decision (Dec 2026): the Arabic course is sold separately, at the same prices, with no bundle. Buying one course never unlocks the other.
+The Kinzhal Pass and team licences unlock both courses.
+
+Create a **second subscription group**: reference name `Hanzi Path Arabic Pro`.
+Group display name – Chinese (Simplified): **阿拉伯语课程 PRO** · English: **Arabic Course Pro** · Arabic: **مسار العربية برو**.
+
+| Reference name | Product ID | Duration | Price |
+|---|---|---|---|
+| Arabic Pro Monthly | `space.kinzhal.hanzipath.ar.monthly` | 1 month | same as Pro Monthly (USD 9.99 base ≈ SAR 37.45) |
+| Arabic Pro Yearly | `space.kinzhal.hanzipath.ar.yearly` | 1 year | same as Pro Yearly (regular SAR 421.20 ≈ USD 112.49) |
+| Arabic Pro Yearly Offer | `space.kinzhal.hanzipath.ar.yearly.sale` | 1 year | same standing offer (SAR 337 ≈ USD 89.99); the Arabic yearly button buys this |
+
+Localizations (each product → **Localization**):
+
+| Product | Chinese (Simplified) name | Chinese description (≤ 55 characters) | English name |
+|---|---|---|---|
+| Arabic Pro Monthly | 阿拉伯语课程 PRO 月度 | 解锁全部阿拉伯语课程 A1–B1、文化和游戏，无广告 | Arabic Course Pro – Monthly |
+| Arabic Pro Yearly | 阿拉伯语课程 PRO 年度 | 解锁全部阿拉伯语课程 A1–B1、文化和游戏，无广告 | Arabic Course Pro – Yearly |
+| Arabic Pro Yearly Offer | 阿拉伯语课程 PRO 年度（优惠） | 年度首发优惠价，解锁全部阿拉伯语课程 | Arabic Course Pro – Yearly offer |
+
+Use the same introductory offer (if any) as the Chinese yearly product. Two groups mean a learner can hold both subscriptions at once.
+Prices for China and other countries are converted automatically from the base price; check the China mainland price and only sell there once the ICP filing number is entered.
 
 ### 3b. Lifetime and coins (Monetization → In-App Purchases)
 | Type | Reference name | Product ID | Price (SAR) |
@@ -79,8 +97,10 @@ Give these to **RevenueCat only** (step 5). **Never send the .p8 to anyone else 
 3. Copy the **App Store Server Notifications URL** RevenueCat shows → App Store Connect → your app →
    **App Information → App Store Server Notifications** → paste it for **Production** and **Sandbox** (Version 2).
 4. **Product catalog → Products → + New**: add the 6 product IDs from step 3.
-5. **Entitlements → + New**: identifier **`pro`** → attach **pro.monthly, pro.yearly** (not the coins; there is no lifetime plan).
-6. (Optional) **Offerings → default** with packages Monthly, Annual, Lifetime – lets you change the paywall later without an app update.
+5. **Entitlements → + New**: identifier **`pro`** (Chinese course) → attach **pro.monthly, pro.yearly and pro.yearly.sale** (the yearly button buys pro.yearly.sale, so it must be attached; not the coins; there is no lifetime plan).
+   **+ New** again: identifier **`pro_ar`** (Arabic course) → attach **ar.monthly, ar.yearly, ar.yearly.sale**.
+   The **`kinzhal_pass`** entitlement unlocks both courses in the app (no need to attach the pass to `pro_ar`).
+6. (Optional) **Offerings → default** (Chinese course: Monthly, Annual) and a second offering **`arabic`** (Arabic course: Monthly, Annual) – lets you change the paywalls later without an app update.
 7. **API keys** → copy the **App Store public SDK key** (`appl_…`) → **send it to Claude**. It is public and safe to ship.
 
 ## 6. Packages (Claude adds these to the Expo project)

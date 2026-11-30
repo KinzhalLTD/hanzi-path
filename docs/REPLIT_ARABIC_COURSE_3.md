@@ -137,7 +137,7 @@ PHASE 13 – POLISH, REVIEW, TESTS (stop and report)
    - a full-screen "story mode" for legends and classics (swipe pages, read-along highlight with audio);
    - check both dark and light themes with python3 scripts/audit_theme.py → hard {'dark': 0, 'light': 0}.
 2. Add the new content to global search and to bookmarks (☆ on every card, recipe, proverb and game).
-3. Free plan: the first chapter of each section (传说, 人物, 历史, 沙特文化, 经典), 3 recipes, 2 games, all calendar cards. Everything else needs PRO (existing entitlement "pro"; PRO only from the native {type:'pro'} message).
+3. Free plan: the first chapter of each section (传说, 人物, 历史, 沙特文化, 经典), 3 recipes, 2 games, all calendar cards. Everything else needs the Arabic-course PRO (S.proAr, entitlement pro_ar, separate from the Chinese course; only from the native {type:'pro', active, ar} message).
 4. Review export: extend scripts/ar_review_export.py to write docs/review/arabic_culture.csv (every card, proverb, recipe and riddle with its source) for a native Arabic reviewer, a native Chinese reviewer and a Saudi culture reviewer.
 5. New test scripts/test_ar_culture.py on mobile/assets/web/hanzi-path.html at 390x844. It must:
    - open every chapter and one card per chapter, pass one quiz, open one recipe with a timer, and the calendar;
