@@ -1,0 +1,67 @@
+/* Arabic-only brand treatment. Never recolour Chinese screens or success/error
+   semantics: keep shared geometry, readable teaching text and gold rewards. */
+:root[data-course="ar"] {
+  --hp-ar-brand: var(--red);
+  --hp-ar-brand-deep: var(--red-deep);
+  --hp-ar-brand-foreground: var(--hp-danger);
+  --hp-ar-brand-soft: color-mix(in srgb, var(--red) 14%, var(--hp-tile));
+  --hp-ar-brand-ink: var(--gold-fill2);
+  --hp-primary-fill: linear-gradient(180deg, var(--hp-ar-brand), var(--hp-ar-brand-deep));
+  --hp-primary-ink: var(--hp-ar-brand-ink);
+}
+:root[data-course="ar"][data-theme="light"] {
+  --hp-ar-brand-foreground: var(--red);
+}
+:root[data-course="ar"] .hp-ar-primary {
+  border-color: var(--gold-fill);
+}
+:root[data-course="ar"] .hp-course-btn:not(.hp-course-apple) {
+  background: var(--hp-primary-fill);
+  color: var(--hp-primary-ink);
+}
+:root[data-course="ar"] .hp-course-seg-row button[aria-pressed="true"] {
+  border-color: var(--hp-ar-brand-foreground);
+  background: var(--hp-ar-brand-soft);
+  box-shadow: 0 0 0 1px var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-home-hero {
+  background: radial-gradient(ellipse at 90% 0%, color-mix(in srgb,var(--red) 30%,transparent), transparent 65%), var(--hp-tile);
+  border-color: color-mix(in srgb,var(--hp-ar-brand-foreground) 40%,var(--line));
+}
+:root[data-course="ar"] .hp-ar-shortcut-ic {
+  background: var(--hp-ar-brand-deep);
+  color: var(--hp-ar-brand-ink);
+}
+:root[data-course="ar"] .hp-ar-h-ic,
+:root[data-course="ar"] .hp-ar-eb-ic,
+:root[data-course="ar"] .hp-ar-audio:not(.hp-ar-audio-slow) {
+  color: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] #app .hp-course-tabs .tab[aria-current="page"] {
+  background: var(--hp-ar-brand);
+  color: var(--hp-ar-brand-ink);
+}
+:root[data-course="ar"] .hp-ar-node.is-next .hp-ar-node-dot {
+  border-color: var(--hp-ar-brand-foreground);
+  background: var(--hp-ar-brand-soft);
+}
+:root[data-course="ar"] .hp-ar-node.is-next button {
+  outline-color: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-bar i {
+  background: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-quiz-head progress::-webkit-progress-value {
+  background: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-quiz-head progress::-moz-progress-bar {
+  background: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-quiz-head progress {
+  accent-color: var(--hp-ar-brand-foreground);
+}
+:root[data-course="ar"] .hp-ar-option:is([aria-pressed="true"],.is-selected,.sel):not(.is-correct,.good,.ok,.is-wrong,.bad) {
+  border-color: var(--hp-ar-brand-foreground);
+  background: var(--hp-ar-brand-soft);
+  box-shadow: 0 0 0 1px var(--hp-ar-brand-foreground);
+}

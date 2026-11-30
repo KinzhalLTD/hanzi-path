@@ -56,6 +56,7 @@ ${fs.readFileSync(path.join(__dirname, 'compact-ui.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'pro-plans.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'course-choice.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-red.css'), 'utf8')}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
 .hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
 html[data-course="ar"][lang="zh-Hans"] .hp-course-shell{font-family:"PingFang SC","Noto Sans SC",sans-serif}

@@ -266,3 +266,17 @@ mtime_ms = 1796080286074
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/ba6eeca7-dfee-45b8-b3fe-6e62131a24d8/0e7f5414-1e12-4c1e-b668-918428ad6d4b"
 storage_version_token = "1796080372507527"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "JwjDT0YrL79ULLhLEliV2"
+uri = "file://generated-artifacts/path-symbols/red-home-390.jpg"
+type = "image"
+title = "Arabic path — red and gold"
+description = "Actual-renderer browser preview of the Arabic-only red styling. Chinese styling and green success states are unchanged; not an App Store screenshot."
+logical_id = "f85ea8b2-3b28-4934-88f9-ee9883cbf8b4"
+content_hash = "sha256:54a936312781f4e588c3591e6999073c71f7087b07d0724e94c0f2ad6fb1fade"
+size = 34125
+mtime_ms = 1796081009934
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/f85ea8b2-3b28-4934-88f9-ee9883cbf8b4/5dce299c-179f-4ca8-bcf0-712aedc1fbf2"
+storage_version_token = "1796081118617425"
+content_type = "image/jpeg"

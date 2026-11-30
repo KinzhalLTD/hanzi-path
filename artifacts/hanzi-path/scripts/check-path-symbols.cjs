@@ -62,3 +62,32 @@ assert.match(arabicCss,/\[dir="rtl"\] \.hp-ar-ic-dir/);
 assert.match(arabicCss,/@media \(prefers-reduced-motion:reduce\)/);
 assert.match(arabicCss,/\.hp-ar-list \.hp-ar-row:focus-visible \{ outline-offset:-3px;/);
 console.log('PASS: shared Arabic/app colour, spacing, corner, control and icon values; readable Arabic, RTL and reduced motion preserved.');
+const redCss=fs.readFileSync(path.join(__dirname,'arabic-red.css'),'utf8');
+const redRules=redCss.replace(/\/\*[\s\S]*?\*\//g,'');
+for(const match of redRules.matchAll(/([^{}]+)\{/g)){
+  // Commas within :is/:not belong to a selector, not to a new rule.
+  for(const selector of match[1].split(/,(?![^()]*\))/)){
+    assert(selector.trim().startsWith(':root[data-course="ar"]'),
+      `Red theme must not leak into Chinese: ${selector}`);
+  }
+}
+assert(html.includes(redCss),'The Arabic-only theme must be packaged offline');
+assert.match(redCss,/--hp-ar-brand:\s*var\(--red\)/);
+assert.match(redCss,/:not\(\.is-correct,\.good,\.ok,\.is-wrong,\.bad\)/);
+assert.doesNotMatch(redCss,/--hp-jade(?:-fill|-bg)?\s*:|\.is-done\b/,
+  'Brand red must not replace green success/mastery states');
+assert.doesNotMatch(redCss,/#[0-9a-f]{3,8}\b|rgba?\(/i);
+// Resolve the actual existing palette, rather than inventing fixture colours.
+const original=fs.readFileSync(path.join(__dirname,'../source/hanzi-path.html'),'utf8');
+function colour(name){
+  const m=original.match(new RegExp('--'+name+':\\s*#([0-9a-f]{6})\\b','i'));
+  assert(m,`Missing shared colour ${name}`);return m[1];
+}
+function luminance(hex){
+  const c=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255)
+    .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return c.reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+}
+const ink=luminance(colour('gold-fill2')),red=luminance(colour('red'));
+assert((Math.max(ink,red)+.05)/(Math.min(ink,red)+.05)>=4.5,'Gold button/nav labels need AA contrast on brand red');
+console.log('PASS: red/gold theme confined to Arabic; semantic success states and shared palette preserved; primary text contrast >=4.5:1.');

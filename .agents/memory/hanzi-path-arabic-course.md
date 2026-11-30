@@ -30,8 +30,11 @@ The Arabic path should look like the same app, not a separate visual brand.
 
 **Why:** The owner approved standardizing the remaining colours, spacing,
 corners and icon treatment against the general app rather than redesigning it.
+The owner then requested red styling and explicitly chose “Arabic path only.”
 
 **How to apply:** Reuse the app's shared theme and compact control conventions.
+Apply the app's red-and-gold treatment to Arabic learning only; do not recolour
+the Chinese path. Keep success/mastery states distinct from brand red.
 Retain Arabic-specific teaching typography, vowel-mark spacing and RTL behavior
 where readability requires them.
 

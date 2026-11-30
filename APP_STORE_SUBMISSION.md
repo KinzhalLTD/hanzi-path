@@ -16,9 +16,13 @@
 
 ## Arabic-path icon and promotion maintenance
 
-- The Arabic path now shares the app's compact spacing, button/card/hero
-  geometry, gold primary-button fill, jade progress/selection and standard
-  outline-icon sizing/weight. Error colours derive from the existing app
+- The Arabic path shares the app's compact spacing, button/card/hero geometry
+  and standard outline-icon sizing/weight. At the owner's request, Arabic-only
+  actions, current navigation, progress and icon accents now use the app's
+  red-and-gold palette in both themes. Chinese styling is unchanged. Green
+  remains reserved for correct/completed learning states; gold rewards and
+  readable teaching text remain intact. Gold-on-red primary labels meet
+  4.5:1 contrast, with a regression check. Error colours derive from the existing app
   palette, including light mode; no separate hard-coded Arabic palette remains.
   Arabic teaching fonts, vowel-mark line spacing, lesson layout and Pro access
   are deliberately unchanged. Keyboard focus stays inside rounded list edges.
