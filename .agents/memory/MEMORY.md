@@ -5,3 +5,4 @@
 - [Uploaded release boundary](hanzi-path-archive-validation.md) — Full compatible native/source integration approved; preserve settings and obtain separate build, provider-deployment and publishing approval.
 - [No generative features](hanzi-path-no-ai.md) — Remove AI-powered features and hidden implementations, not educational vocabulary or ordinary game logic.
 - [Interface languages](hanzi-path-localization.md) — Hanzi Path offers English, Arabic and Simplified Chinese menus while preserving original educational translations.
+- [Arabic course boundaries](hanzi-path-arabic-course.md) — Add MSA for Chinese speakers in separate phases; preserve the original course and default all legacy saves to Chinese study.
