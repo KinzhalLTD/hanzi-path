@@ -1,7 +1,9 @@
 """Record studio Arabic clips (Google Chirp 3 HD, ar-XA) for the Arabic-course preview.
 Runs in Google Cloud Shell with the Python standard library and gcloud (see scripts/ar_voice_preview.sh).
 
-  input   content/voice/ar_preview_lines.json   (fully vowelled Arabic lines used by the preview)
+  input   content/voice/ar_preview_lines.json   [{k: clip key, t: fully vowelled text, ipa: {word: IPA}}]; 'full:' keys are read
+                                                with every ending (kitābun), the rest as natural speech. IPA overrides go to Chirp as
+                                                custom pronunciations (lone syllables, tanwin endings, the dagger alif in هٰذَا).
   output  ~/ar-voice-audition.zip               (every Arabic Chirp 3 HD voice reads one sentence + a listening page)
           content/voice/ar_preview.json         {"voices": {"m": name, "f": name}, "clips": {"m": {text: base64 mp3}, "f": {...}}}
 
@@ -17,7 +19,9 @@ FEMALE_PREF = ['Kore', 'Aoede', 'Leda', 'Sulafat', 'Despina', 'Zephyr', 'Gacrux'
 def token():
     return subprocess.check_output(['gcloud', 'auth', 'print-access-token'], text=True).strip()
 
-def call(project, method, path, body=None):
+class PronError(Exception): pass
+
+def call(project, method, path, body=None, soft=False):
     for attempt in range(4):
         req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                      headers={'Authorization': 'Bearer ' + token(), 'x-goog-user-project': project, 'Content-Type': 'application/json'})
@@ -26,12 +30,22 @@ def call(project, method, path, body=None):
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors='replace')[:300]
             if e.code in (429, 500, 503) and attempt < 3: time.sleep(2 + attempt * 3); continue
+            if soft and e.code == 400: raise PronError(msg)
             sys.exit(f'Text-to-Speech error {e.code}: {msg}')
 
-def synth(project, text, voice, rate):
-    body = {'input': {'text': text}, 'voice': {'languageCode': 'ar-XA', 'name': voice},
+PRON_OK = [True]
+def synth(project, text, voice, rate, ipa=None):
+    inp = {'text': text}
+    if ipa and PRON_OK[0]:
+        inp['customPronunciations'] = {'pronunciations': [{'phrase': w, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for w, v in ipa.items()]}
+    body = {'input': inp, 'voice': {'languageCode': 'ar-XA', 'name': voice},
             'audioConfig': {'audioEncoding': 'MP3', 'sampleRateHertz': 24000, 'speakingRate': rate}}
-    return base64.b64decode(call(project, 'POST', '/text:synthesize', body)['audioContent'])
+    try:
+        return base64.b64decode(call(project, 'POST', '/text:synthesize', body, soft=bool(ipa))['audioContent'])
+    except PronError as e:
+        PRON_OK[0] = False
+        print('   ! custom pronunciations refused for Arabic, recording without them:', str(e)[:160])
+        return synth(project, text, voice, rate)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--project', required=True); ap.add_argument('--male'); ap.add_argument('--female')
@@ -70,10 +84,11 @@ def main():
     lines = json.load(open(os.path.join(ROOT, 'content/voice/ar_preview_lines.json'), encoding='utf-8'))
     clips = {'m': {}, 'f': {}}
     for key, voice in (('m', male), ('f', female)):
-        for i, t in enumerate(lines):
-            clips[key][t] = base64.b64encode(synth(a.project, t, voice, a.rate)).decode()
+        for i, e in enumerate(lines):
+            e = e if isinstance(e, dict) else {'k': e, 't': e}
+            clips[key][e['k']] = base64.b64encode(synth(a.project, e['t'], voice, a.rate, e.get('ipa'))).decode()
             if i % 12 == 0: print(f'   {key} {i + 1}/{len(lines)}')
-    res = {'voices': {'m': male, 'f': female}, 'rate': a.rate, 'clips': clips}
+    res = {'voices': {'m': male, 'f': female}, 'rate': a.rate, 'custom_pronunciations': PRON_OK[0], 'clips': clips}
     json.dump(res, open(os.path.join(ROOT, 'content/voice/ar_preview.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'== Recorded {len(lines)} lines x 2 voices into content/voice/ar_preview.json')
 

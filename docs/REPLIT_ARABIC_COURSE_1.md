@@ -53,7 +53,13 @@ PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
 PHASE 3 – ARABIC VOICE (stop and report after this phase)
 1. Extend scripts/voice_corpus.py so it also collects every Arabic word, letter name and sentence, tagged lang 'ar' (Google Chirp 3 HD Arabic voice, language ar-XA), and send the vowelled text so pronunciation is right.
 2. say(text,{lang:'ar'}) in voice.js plays the bundled clip if present, otherwise the best installed Arabic system voice (prefer ar-SA). Slow speed must work.
-3. Do not run the recording yourself. The owner runs bash scripts/voice_cloudshell.sh in Google Cloud Shell.
+3. Pronunciation rules (copy them from scripts/ar_voice_preview.py and the preview):
+   - Spoken text = display text with " / " turned into "، ", tatweel (ـ) removed and marks in Unicode NFC order. Use the same normalised text as the clip key everywhere, or clips will not be found.
+   - Keep two readings where they differ: the normal reading (pausal: كِتَابٌ → kitāb at the end of a sentence) and the full reading used by the vowel-marks lesson (كِتَابٌ → kitābun), stored under the key "full:<text>".
+   - Send Chirp 3 HD custom pronunciations (IPA) for lone syllables (بَ ba, بُ bu, بِ bi, بْ ʔab, بَّ ʔab.ba, بٍ bin, بٌ bun, بًا ban), for tanwin endings in the full reading, and for words with the dagger alif (هٰذَا haːðaː, هٰذِهِ haːðihi). Fall back to plain text if the API refuses them.
+   - Device voices read a lone بْ or بَّ as a letter name: speak أَبْ and أَبَّ instead.
+   - Run python3 -I scripts/ar_harakat_check.py on every content file (errors 0): it finds letters without vowel marks, two vowels on one letter, shadda without a vowel, tanwin in the middle of a word, الْ without sukun before a moon letter, Persian ی/ک, and tatweel in spoken text.
+4. Do not run the recording yourself. The owner runs bash scripts/voice_cloudshell.sh in Google Cloud Shell.
 
 PHASE 4 – TESTS, STORE, REPORT
 1. New test scripts/test_arabic.py on mobile/assets/web/hanzi-path.html, using Playwright at 390x844. It must cover: onboarding in 中文 → guest → arhome → one letter → one lesson → one quiz. Check: no console errors, no horizontal scroll, Arabic text not clipped, every visible string in Chinese, and the progress survives a reload. Must print errors [].
