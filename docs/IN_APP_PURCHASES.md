@@ -25,7 +25,14 @@ App Store Connect → your app → **Monetization**.
 
 ### 3a. Subscriptions (Monetization → Subscriptions)
 Create a **subscription group**: reference name `Hanzi Path Pro`.
-Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي باث برو**.
+Group display name – English: **Hanzi Path Pro** · Arabic: **هانزي باث برو** · Chinese (Simplified): **汉字之路 PRO** (needed once the Arabic course for Chinese speakers ships).
+The same products unlock both courses (Chinese course and the Arabic course). Add a **Chinese (Simplified)** localization to each subscription:
+| Product | Display name (zh-Hans) | Description (zh-Hans, ≤ 55 characters) |
+|---|---|---|
+| Pro Monthly | 汉字之路 PRO 月度 | 解锁全部阿拉伯语和中文课程，无广告 |
+| Pro Yearly | 汉字之路 PRO 年度 | 解锁全部阿拉伯语和中文课程，无广告 |
+| Pro Yearly Offer | 汉字之路 PRO 年度（优惠） | 年度订阅首发优惠价，解锁全部课程 |
+Prices for China and other countries are converted automatically from the base price; check the China mainland price in **Subscription Prices** and only sell there once the ICP filing number is entered.
 
 | Reference name | Product ID | Duration | Price (Saudi Arabia) |
 |---|---|---|---|
