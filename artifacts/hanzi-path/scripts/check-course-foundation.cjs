@@ -62,6 +62,36 @@ async function main(){
   assert.match(read('course-choice.css'),/\.hp-course-font-license\s*\{\s*min-height:\s*44px/);
   console.log('PASS navigation regression: course tabbar overrides inherited pointer blocking; profile opens the real account entry; font-license target is 44px.');
 
+  // The optional account stage must retain the chosen Chinese destination and
+  // must not mutate study data, authenticate a demo user or grant Pro.
+  const runtime=read('release-runtime.js');
+  vm.runInContext(runtime.slice(runtime.indexOf('onbAccount='),runtime.indexOf('const hpExternal')),ctx);
+  const calls=[];
+  ctx.route={name:'home'};
+  ctx.hpArabicCourseMarkup=views.window.hpArabicCourseMarkup;
+  ctx.hpOpenAccount=button=>calls.push(['account',button]);
+  ctx.hpShowLegal=key=>calls.push(['legal',key]);
+  ctx.go=(to,arg)=>calls.push(['go',to,arg]);
+  for(const lang of ['en','ar','zh'])for(const destination of ['lesson','placement','home']){
+    ctx.S=hpNormalizeCourseState({...migrated,lang,course:'zh'});
+    const before=JSON.stringify(ctx.S),arg=destination==='lesson'?{l:1,i:0}:undefined;
+    const controls=['account','home','privacy','terms'].map(action=>({dataset:{hpAction:action}}));
+    ctx.$=selector=>controls.find(b=>selector.includes(`"${b.dataset.hpAction}"`));
+    ctx.$$=selector=>selector==='[data-hp-action]'?controls:[];
+    const panel={innerHTML:''};
+    ctx.onbAccount(panel,destination,arg);
+    assert(panel.innerHTML.includes('data-hp-course-view="account"'));
+    controls[0].onclick();assert.equal(calls.at(-1)[0],'account');
+    controls[2].onclick();assert.deepEqual(calls.at(-1),['legal','privacy']);
+    controls[3].onclick();assert.deepEqual(calls.at(-1),['legal','terms']);
+    controls[1].onclick();assert.deepEqual(calls.at(-1),['go',destination,arg]);
+    assert.equal(JSON.stringify(ctx.S),before);
+  }
+  const installer=read('install-study-flow.cjs');
+  assert(installer.includes("onbAccount(m,'lesson',{l:1,i:0})"));
+  assert(installer.includes("onbAccount(m,'home')"));
+  console.log('PASS Chinese account stage: real account entry and legal actions; optional continuation to lesson, placement and Home in EN/AR/ZH; no progress or entitlement mutation.');
+
   const ts=require('typescript');
   const networkSource=ts.transpileModule(read('../native/network.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   let expire, delay, clears=0;

@@ -14,6 +14,23 @@
 > See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_2.md` and the earlier Phase-1
 > report for checks, remaining SDK-timeout limitations and release boundaries.
 
+## Shared optional account entry
+
+- Chinese onboarding now offers the existing native account service before the
+  first lesson, placement test or Home exploration, matching the Arabic path's
+  optional account entry. Learners can continue offline without signing in.
+  Account management, Apple/Google availability and deletion remain handled by
+  the existing native service; no demo accounts or new identity store were added.
+- Continuing preserves the selected destination, both courses' progress and
+  existing subscription entitlements. Privacy and terms remain available from
+  the account step. English, Arabic and Simplified Chinese labels are included.
+- Browser preview explains that provider authentication needs a signed,
+  enabled iOS build; it never claims a successful preview login or automatic
+  cloud synchronization. Browser interaction checks passed for English first
+  lesson entry, Arabic-interface placement entry, account-dialog dismissal,
+  bundled legal pages, existing profile access and reload without a repeated
+  account gate. Signed-device sign-in verification remains required.
+
 ## Arabic-path icon and promotion maintenance
 
 - The Arabic path shares the app's compact spacing, button/card/hero geometry

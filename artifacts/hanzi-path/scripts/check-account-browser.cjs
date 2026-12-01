@@ -46,6 +46,7 @@ async function pairedCards(app) {
       const app = target.startsWith('file:') ? page : page.frameLocator('iframe');
       await app.locator(`[data-l="${lang}"]`).click();
       await app.locator('#onew').click();
+      await app.locator('[data-hp-action="home"]').click();
       await app.locator('#qx').click();
       await app.locator('.tab[data-k="home"]').click();
       await visibleWithoutScrolling(app);

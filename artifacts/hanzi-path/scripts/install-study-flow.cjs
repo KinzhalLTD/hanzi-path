@@ -23,9 +23,9 @@ module.exports = function installStudyFlow(replace,replaceSection) {
     ["<span class=\"ltr\">${esc(meaning(w,n))}", "<span lang=\"en\" dir=\"ltr\" class=\"ltr\">${esc(meaning(w,n))}"],
     ["save(); if(before<S.goal&&S.todayXP>=S.goal)", "save(); if(hpHoldWrites) return; if(before<S.goal&&S.todayXP>=S.goal)"],
     ["S.coins+=m; save(); SFX.coin(); return m;", "S.coins+=m; save(); if(!hpHoldWrites) SFX.coin(); return m;"],
-    ["    $('#onew',m).onclick=()=>{ SFX.tap(); onbAccount(m,'home'); };", `    $('#onew',m).onclick=()=>{ SFX.tap(); go('lesson',{l:1,i:0}); };
+    ["    $('#onew',m).onclick=()=>{ SFX.tap(); onbAccount(m,'home'); };", `    $('#onew',m).onclick=()=>{ SFX.tap(); onbAccount(m,'lesson',{l:1,i:0}); };
     $('#oknow',m).insertAdjacentHTML('afterend',\`<button class="btn ghost block" id="hp-onboard-home">\${hpText('Explore Home','استكشف الرئيسية')}</button>\`);
-    $('#hp-onboard-home',m).onclick=()=>go('home');`],
+    $('#hp-onboard-home',m).onclick=()=>onbAccount(m,'home');`],
     ["const head=()=>`<div class=\"qhead\"><button class=\"icon-btn\" id=\"qx\" aria-label=\"${t('close')}\">✕</button><div class=\"bar grow\"><i style=\"width:${((introI+i)/total()*100).toFixed(1)}%\"></i></div>${streak>=3?`<span class=\"chip\">🔥 ${streak}</span>`:''}${quizHeadBtns(curW())}</div>`;",
       `let finished=false;
   const head=()=>hpLessonHeader(introI,steps,i,questions.length,streak).replace('</header>',quizHeadBtns(curW())+'</header>');

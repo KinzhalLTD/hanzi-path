@@ -28,6 +28,7 @@ fs.mkdirSync(results, { recursive: true });
       await page.goto(target);
       await page.locator(`[data-l="${lang}"]`).click();
       await page.locator('#onew').click();
+      await page.locator('[data-hp-action="home"]').click();
       await page.locator('#qx').click();
       await page.locator('.tab[data-k="me"]').click();
       await page.evaluate(() => document.fonts.ready);

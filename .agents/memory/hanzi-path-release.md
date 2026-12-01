@@ -21,6 +21,15 @@ Use the publisher’s existing Firebase Authentication project for Apple and Goo
 
 **How to apply:** Verify the owner’s project and Apple App ID grouping before rollout. Treat legacy cloud data cleanup as a separate release check; preserve offline study data when signing out or deleting the account.
 
+Both learning paths must offer the same optional account entry, not only Arabic.
+
+**Why:** The owner requested “Apply login logic in chinese learning path too.”
+
+**How to apply:** Reuse the existing native account service for Chinese entry,
+retain offline guest study and keep learning progress and verified Pro separate
+from interface login choices. Never revive the uploaded export's demo login to
+match a screenshot or treat a preview explanation as real provider sign-in.
+
 The publisher's initial Firebase iOS registration used `space.kinzhal.hanzipath`, whereas the confirmed App Store record uses `app.replit.hanzipath`. A matching Firebase iOS registration was subsequently verified from the publisher's client configuration within the same existing project; the legacy registration was not removed.
 
 **Why:** Matching configuration formats and project numbers do not establish that the selected Firebase app or Google iOS OAuth client belongs to the intended App Store bundle.

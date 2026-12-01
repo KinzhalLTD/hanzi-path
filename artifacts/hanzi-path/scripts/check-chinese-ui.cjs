@@ -14,10 +14,14 @@ const { prepare } = require('./prepare-hanzi.cjs');
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(prepare()).href);
-    await page.locator('[data-l="zh"]').click();
+    // 中文 onboarding starts Arabic study. This test covers Chinese study with
+    // Chinese menus, so keep course and interface language independent.
+    await page.locator('[data-l="en"]').click();
+    assert.equal(await page.evaluate(() => hpChooseCourse({lang:'zh',course:'zh'})),true);
     assert.equal(await page.evaluate(() => S.lang), 'zh');
     assert.equal(await page.evaluate(() => t('plAsk')), '你以前学过中文吗？');
     await page.locator('#onew').click();
+    await page.locator('[data-hp-action="home"]').click();
     if (await page.locator('#guest').count()) await page.locator('#guest').click();
     await page.evaluate(() => {
       S.xp = 125; S.coins = 83;

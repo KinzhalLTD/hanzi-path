@@ -15,6 +15,7 @@ async function begin(page, lang) {
   await page.locator(`.lang [data-l="${lang}"]`).click();
   assert.equal(await page.locator('#onew').evaluate(button=>button===document.activeElement),true);
   await page.locator('#onew').click();
+  await page.locator('[data-hp-action="home"]').click();
   assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
   await page.locator('.hp-step-meter progress').waitFor();
   assert(await page.locator('#sp').getAttribute('aria-label'));

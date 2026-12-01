@@ -35,9 +35,19 @@ window.__hanziRollback = async () => {
     toast(hpText('Deletion could not finish. Free storage and try again.','تعذّر إكمال الحذف. وفّر مساحة تخزين ثم حاول مجددًا.'));
   }
 };
-// Keep the existing optional native account entry. Do not reintroduce the
-// archive's unsupported auth:apple/auth:google bridge or a mandatory sign-in step.
-onbAccount=(m,to)=>go(to);
+// Both courses use the same optional native account entry. Never resurrect
+// the export's demo sign-in or unsupported auth:apple/auth:google messages.
+// Credentials and signed-in state remain native; continuing does not sign out
+// an existing user or award progress/Pro. Cloud transfer stays explicit.
+onbAccount=(m,to,arg)=>{
+  m.innerHTML=hpArabicCourseMarkup('account');
+  hpBindCourseView(m);
+  const account=$('[data-hp-action="account"]',m);
+  account.textContent=tx('تسجيل الدخول أو إدارة الحساب','Sign in or manage account','登录或管理账户');
+  const next=$('[data-hp-action="home"]',m);
+  next.textContent=tx('متابعة التعلّم (الحساب اختياري)','Continue learning (account optional)','继续学习（账户可选）');
+  next.onclick=()=>go(to,arg);
+};
 
 const hpExternal = openUrl;
 function hpShowLegal(key) {
