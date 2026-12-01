@@ -57,6 +57,7 @@ ${fs.readFileSync(path.join(__dirname, 'pro-plans.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'course-choice.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-red.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'chinese-polish.css'), 'utf8')}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
 .hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
 html[data-course="ar"][lang="zh-Hans"] .hp-course-shell{font-family:"PingFang SC","Noto Sans SC",sans-serif}
@@ -133,7 +134,7 @@ if(!window.ReactNativeWebView) try{
   html = html.replace(/function track\(ev,props=\{\}\)\{[^\n]+\}/, 'function track(){}');
   html = html.replace(/function interstitial\(\)\{[^\n]+\}/, 'function interstitial(){return Promise.resolve();}');
   html = html.replace(/const LEGAL=\{[^\n]+\};/, () => `const LEGAL=${JSON.stringify(urls)};`);
-  const adapters = ['course-state.js','course-compatibility.js','release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js','progress-transfer.js','help-runtime.js','native-integrations.js','culture-reading-extra.js','culture-reading.js','example-audio.js','chinese-ui.js','course-views.js','course-choice.js','arabic-model.js','arabic-views.js','arabic-tracing.js','arabic-runtime.js','arabic-quiz.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  const adapters = ['course-state.js','course-compatibility.js','release-runtime.js', 'study-design.js', 'rewarded-ad.js', 'study-flow.js','progress-transfer.js','help-runtime.js','native-integrations.js','culture-reading-extra.js','culture-reading.js','example-audio.js','chinese-ui.js','course-views.js','course-choice.js','arabic-model.js','arabic-views.js','arabic-tracing.js','arabic-runtime.js','arabic-quiz.js','chinese-polish.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
   adapters.push(`const hpArabicFontLicense=${JSON.stringify(fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic-OFL.txt'),'utf8')).replaceAll('<','\\u003c')};`);
   replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){
     document.getElementById('app').innerHTML='<main class="screen"><h1>Saved progress could not be loaded · تعذّر تحميل التقدم المحفوظ</h1><p>Your save has not been overwritten. Free storage and reload. · لم تُستبدل بياناتك المحفوظة. وفّر مساحة تخزين ثم أعد التحميل.</p><button class="btn" id="hp-retry-load">Retry · إعادة المحاولة</button></main>';

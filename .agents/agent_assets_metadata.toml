@@ -280,3 +280,17 @@ mtime_ms = 1796081009934
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/f85ea8b2-3b28-4934-88f9-ee9883cbf8b4/5dce299c-179f-4ca8-bcf0-712aedc1fbf2"
 storage_version_token = "1796081118617425"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "V1drdDNYWDYCGKPbzXRsB"
+uri = "file://generated-artifacts/chinese-layout/Updated-home-en-dark-390.jpg"
+type = "image"
+title = "Chinese path — refreshed Home"
+description = "Actual-renderer browser capture of the updated layout. Gold/jade Chinese identity retained; not an App Store promotional screenshot."
+logical_id = "e87827d9-e2c0-40af-ae9f-9fff6c717a91"
+content_hash = "sha256:2f54d90d61a91104e5c71af2bb1556506227ef8b82babf7f3f2b48500506a652"
+size = 48665
+mtime_ms = 1796088668809
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/e87827d9-e2c0-40af-ae9f-9fff6c717a91/b54e7952-91c1-45f4-9430-e50faad5143c"
+storage_version_token = "1796088921969785"
+content_type = "image/jpeg"

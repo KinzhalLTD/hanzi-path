@@ -1,0 +1,171 @@
+/* Chinese course polish: ink + gold + jade. Scoped to :root[data-course="zh"]. CSS only; DOM order untouched. */
+:root[data-course="zh"] {
+  --zh-ink-line: color-mix(in srgb, var(--hp-accent) 22%, var(--line));
+  --zh-card: color-mix(in srgb, var(--hp-tile) 94%, var(--hp-accent));
+  --zh-lift: 0 10px 22px -18px color-mix(in srgb, #000 70%, transparent);
+  --zh-ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* Shared card language for routed Chinese screens */
+:root[data-course="zh"] main.hp-zh-screen .card {
+  border: 1px solid var(--zh-ink-line);
+  border-radius: var(--hp-radius-card);
+  background: var(--zh-card);
+  box-shadow: var(--zh-lift);
+}
+:root[data-course="zh"] main.hp-zh-screen :is(.card, .gcard, .hp-shortcut, .hp-menu-tile) {
+  transition: transform 160ms var(--zh-ease), border-color 160ms, background-color 160ms;
+}
+:root[data-course="zh"] main.hp-zh-screen :is(button.card, .gcard, .hp-shortcut, .hp-menu-tile):active { transform: translateY(1px); }
+@media (hover:hover) {
+  :root[data-course="zh"] main.hp-zh-screen :is(button.card, .gcard, .hp-shortcut):hover {
+    transform: translateY(-2px); border-color: var(--hp-jade-fill);
+  }
+}
+:root[data-course="zh"] main.hp-zh-screen :is(h2,h3) { letter-spacing: -.01em; text-wrap: balance; }
+:root[data-course="zh"][dir="rtl"] main.hp-zh-screen :is(h2,h3) { letter-spacing: normal; }
+
+/* Home: quieter Account/Pro strip (still in first viewport) */
+:root[data-course="zh"] .hp-home .hp-quick-cards { gap: 6px; margin-block: 0; }
+:root[data-course="zh"] .hp-home .hp-account-card {
+  flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 12px; padding-inline: 12px 6px;
+  border-radius: 14px; border-color: var(--zh-ink-line); background: var(--hp-tile);
+}
+:root[data-course="zh"] .hp-home .hp-account-card > div { flex: 1 1 6rem; }
+:root[data-course="zh"] .hp-home .hp-account-card h2 { font-size: .86rem; margin: 0; color: var(--text); }
+:root[data-course="zh"] .hp-home .hp-account-card p { font-size: .72rem; }
+:root[data-course="zh"] .hp-home .hp-account-card .btn {
+  width: auto; flex: 0 1 auto; min-height: 44px; padding-inline: 12px;
+  background: transparent; color: var(--hp-jade); border: 1px solid var(--hp-jade-fill);
+  box-shadow: none; font-size: .8rem;
+}
+:root[data-course="zh"] .hp-home .hp-pro-card h2 { color: var(--hp-accent); }
+:root[data-course="zh"] .hp-home .hp-pro-card .btn { color: var(--hp-accent); border-color: color-mix(in srgb, var(--hp-accent) 60%, transparent); }
+
+/* Seasonal + mock exam banners: slim ribbon cards */
+:root[data-course="zh"] main.hp-home .fbanner {
+  min-height: 44px; padding: 8px 12px; border-radius: 14px;
+  border: 1px dashed var(--zh-ink-line); background: transparent; box-shadow: none;
+}
+:root[data-course="zh"] .hp-home .fbanner .sub { font-size: .76rem; }
+
+/* Hero: the lesson is the single loud thing */
+:root[data-course="zh"] .hp-home .hp-dashboard .hero.ph {
+  border-color: color-mix(in srgb, var(--hp-accent) 40%, transparent);
+  box-shadow: 0 22px 40px -30px #000, inset 0 0 0 1px color-mix(in srgb, #fff 6%, transparent);
+}
+:root[data-course="zh"] .hp-home .hp-dashboard .hero.ph .eyebrow { letter-spacing: .14em; font-size: .7rem; }
+:root[data-course="zh"][dir="rtl"] .hp-home .hp-dashboard .hero.ph .eyebrow { letter-spacing: normal; }
+:root[data-course="zh"] .hp-home .hero.ph > .hp-next-lesson {
+  border-inline-start: 4px solid #92642a;
+  transition: transform 180ms var(--zh-ease);
+}
+:root[data-course="zh"] .hp-home .hp-next-lesson #cont {
+  transition: transform 140ms var(--zh-ease), background-color 140ms;
+}
+:root[data-course="zh"] .hp-home .hp-next-lesson #cont .hp-icon { transition: transform 160ms var(--zh-ease); }
+@media (hover:hover) {
+  :root[data-course="zh"] .hp-home .hp-next-lesson #cont:hover { background: #1d3f33; }
+  :root[data-course="zh"] .hp-home .hp-next-lesson #cont:hover .hp-icon { transform: translateX(3px); }
+  :root[data-course="zh"][dir="rtl"] .hp-home .hp-next-lesson #cont:hover .hp-icon { transform: scaleX(-1) translateX(3px); }
+}
+:root[data-course="zh"] .hp-home .hp-next-lesson #cont:active { transform: scale(.985); }
+
+/* Goal + stats as one quieter ledger */
+:root[data-course="zh"] .hp-home .hp-dashboard .card.goal { box-shadow: none; }
+:root[data-course="zh"] .hp-home .hp-goal-header h2 { font-size: .98rem; }
+:root[data-course="zh"] .hp-home .hp-dashboard .stats .stat {
+  border: 1px solid var(--zh-ink-line); padding: 7px 6px; text-align: center;
+}
+:root[data-course="zh"] .hp-home .hp-dashboard .stats .stat span { font-size: .7rem; }
+
+/* Practice tiles: jade icon chip reacts */
+:root[data-course="zh"] .hp-home .hp-practice h2 {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--hp-muted);
+}
+:root[data-course="zh"][dir="rtl"] .hp-home .hp-practice h2 { letter-spacing: normal; font-size: .95rem; }
+:root[data-course="zh"] .hp-home .hp-shortcut { border-color: var(--zh-ink-line); }
+:root[data-course="zh"] .hp-home .hp-shortcut-icon { transition: background-color 160ms, color 160ms; }
+@media (hover:hover) {
+  :root[data-course="zh"] .hp-home .hp-shortcut:hover .hp-shortcut-icon { background: var(--hp-jade-fill); color: var(--hp-tile); }
+}
+:root[data-course="zh"] .hp-home .hp-mascot-tip .bubble { border-radius: 14px; border-color: var(--zh-ink-line); }
+
+/* Profile */
+:root[data-course="zh"] main.hp-zh-me .hp-menu-shortcuts .hp-menu-tile,
+:root[data-course="zh"] main.hp-zh-me .hp-menu-resources { border-color: var(--zh-ink-line); }
+:root[data-course="zh"] main.hp-zh-me .statgrid { gap: 6px; }
+:root[data-course="zh"] main.hp-zh-me .statgrid > div { border: 1px solid var(--zh-ink-line); border-radius: var(--hp-radius-inset); }
+
+/* Games, culture, write hub: responsive card grids where classes allow */
+:root[data-course="zh"] main.hp-zh-screen .gcard {
+  border: 1px solid var(--zh-ink-line); overflow: hidden; box-shadow: var(--zh-lift);
+}
+:root[data-course="zh"] main.hp-zh-screen .paper { border-radius: var(--hp-radius-card); }
+
+/* Level map / dictionary / review / word: clearer row rhythm */
+:root[data-course="zh"] main:is(.hp-zh-level,.hp-zh-dict,.hp-zh-review,.hp-zh-word) .card.row { min-height: 52px; }
+:root[data-course="zh"] main:is(.hp-zh-dict) input { min-height: 46px; border-radius: var(--hp-radius-control); }
+
+/* Real vocabulary rows become readable, consistent cards without changing
+   their delegated search/filter/detail handlers or educational glyph sizes. */
+:root[data-course="zh"] .hp-zh-dict #dl {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  gap: 10px; padding: 0; border: 0; background: transparent;
+}
+:root[data-course="zh"] .hp-zh-dict #dl > li {
+  display: grid; grid-template-columns: minmax(2rem,auto) minmax(0,1fr) auto;
+  align-items: center; gap: 4px 12px; padding: 14px;
+  min-width: 0; min-height: 76px; border: 1px solid var(--zh-ink-line);
+  border-radius: var(--hp-radius-card); background: var(--zh-card);
+}
+:root[data-course="zh"] .hp-zh-dict #dl .han { grid-column: 1; grid-row: 1 / 3; }
+:root[data-course="zh"] .hp-zh-dict #dl .py { grid-column: 2; grid-row: 1; color: var(--hp-accent); }
+:root[data-course="zh"] .hp-zh-dict #dl .lv { grid-column: 3; grid-row: 1; }
+:root[data-course="zh"] .hp-zh-dict #dl > li > span:last-child {
+  grid-column: 2 / 4; grid-row: 2; overflow-wrap: anywhere;
+  font-size: .9rem !important; line-height: 1.5;
+}
+:root[data-course="zh"] .hp-zh-level .jchap {
+  border: 1px solid var(--zh-ink-line); border-radius: var(--hp-radius-hero);
+  background: var(--zh-card); overflow: hidden;
+}
+:root[data-course="zh"] .hp-zh-level .jtxt { min-width: 0; }
+:root[data-course="zh"] .hp-zh-level .jtxt p { overflow-wrap: anywhere; }
+
+@media (min-width: 360px) {
+  :root[data-course="zh"] .hp-home .hp-practice-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  :root[data-course="zh"] .hp-home .hp-shortcut {
+    grid-template-columns: minmax(0,1fr); align-content: start; position: relative;
+    padding: 12px 10px 30px; gap: 9px;
+  }
+  :root[data-course="zh"] .hp-home .hp-shortcut > .hp-icon {
+    position: absolute; inset-inline-end: 10px; bottom: 9px;
+  }
+  :root[data-course="zh"] .hp-home .hp-shortcut-copy b { font-size: .84rem; }
+  :root[data-course="zh"] .hp-home .hp-shortcut-copy small { font-size: .74rem; }
+}
+
+@media (min-width: 740px) {
+  :root[data-course="zh"] #app:has(> main:is(.hp-zh-dict,.hp-zh-level,.hp-zh-games,.hp-zh-culture)) { max-width: 1000px; }
+  :root[data-course="zh"] .hp-home .hp-dashboard { gap: 12px; }
+  :root[data-course="zh"] .hp-home .hp-dashboard .hero.ph { padding: 22px; }
+  :root[data-course="zh"] .hp-zh-level #jr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; }
+}
+
+/* 200% text: let strips wrap into a single column */
+@media (max-width: 420px) {
+  :root[data-course="zh"] .hp-home .hp-account-card .btn { flex-basis: 100%; }
+}
+@media (max-width: 300px) {
+  :root[data-course="zh"] .hp-home .hp-quick-cards { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-course="zh"] main.hp-zh-screen *, :root[data-course="zh"] .hp-home * {
+    transition: none !important;
+  }
+  :root[data-course="zh"] main.hp-zh-screen :is(button.card, .gcard, .hp-shortcut, .hp-menu-tile, #cont, #cont .hp-icon):is(:hover,:active) { transform: none; }
+  :root[data-course="zh"][dir="rtl"] .hp-home .hp-next-lesson #cont:hover .hp-icon { transform: scaleX(-1); }
+}

@@ -14,6 +14,25 @@
 > See `artifacts/hanzi-path/ARABIC_COURSE_PHASE_2.md` and the earlier Phase-1
 > report for checks, remaining SDK-timeout limitations and release boundaries.
 
+## Chinese-path visual coordination
+
+- Chinese Home now prioritizes the next lesson over seasonal discovery,
+  while keeping account and Pro controls visible. Actual controls are moved,
+  not cloned, so their existing handlers remain intact.
+- Coordinated card borders, corners, surfaces and subtle interaction feedback
+  retain the Chinese gold/jade/ink identity. Vocabulary uses readable cards;
+  wider screens gain vocabulary and level-path grids. Profile and supporting
+  learning cards share the same treatment. Arabic-course red styling is separate.
+- Actual-renderer browser checks covered 320/390px phones, 768px tablets and
+  1024px desktop widths, dark/light themes, English/Arabic/Chinese menus, RTL,
+  200% Home text and account discoverability. Source checks verify course
+  scoping, existing renderers/handlers and unmodified progress/entitlements.
+  Canvas comparisons are static DOM/style snapshots, not a second app.
+- Scoped heuristic audit (1–5, not a user study): clarity 5, efficiency 4,
+  state coverage 4, feedback 4, recovery 4, consistency 5, accessibility 4,
+  RTL/localization 4, content 4 and reward presentation 4. Native Dynamic Type,
+  device performance and the existing release holds still require verification.
+
 ## Shared optional account entry
 
 - Chinese onboarding now offers the existing native account service before the
@@ -36,7 +55,7 @@
 - The Arabic path shares the app's compact spacing, button/card/hero geometry
   and standard outline-icon sizing/weight. At the owner's request, Arabic-only
   actions, current navigation, progress and icon accents now use the app's
-  red-and-gold palette in both themes. Chinese styling is unchanged. Green
+  red-and-gold palette in both themes. This red treatment is Arabic-only. Green
   remains reserved for correct/completed learning states; gold rewards and
   readable teaching text remain intact. Gold-on-red primary labels meet
   4.5:1 contrast, with a regression check. Error colours derive from the existing app

@@ -27,6 +27,7 @@ require('node:child_process').execFileSync(process.execPath,[path.join(__dirname
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-arabic.cjs')],{stdio:'inherit'});
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-arabic-speech.cjs')],{stdio:'inherit'});
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-path-symbols.cjs')],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'check-chinese-layout.cjs')],{stdio:'inherit'});
 require('./check-no-ai.cjs').check();
 
 assert.equal(expo.ios.bundleIdentifier, listing.bundleId, 'Bundle IDs must agree');
