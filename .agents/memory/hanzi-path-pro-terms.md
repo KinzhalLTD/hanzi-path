@@ -14,3 +14,15 @@ The publisher explicitly approved showing these Saudi prices as **labelled brows
 **Why:** After confirming the unavailable-price screenshot came from the Replit browser preview, the publisher selected “Show labelled preview prices.”
 
 **How to apply:** Keep references display-only and separate from billing state. Native iPhone checkout still requires actual Apple prices; an unavailable native catalogue must not fall back to browser references or grant access.
+
+The Arabic expansion should have its own subscription, separate from Chinese Pro.
+
+**Why:** The publisher explicitly selected “Separate Arabic subscription” when
+choosing how to integrate the full phased Arabic package.
+
+**How to apply:** This supersedes the earlier shared-Pro design for future Arabic
+access, not the approved Chinese prices or existing paid-customer protections.
+Confirm exact Arabic prices and any advertised regular/sale difference before
+configuring live products. Obtain a verified transition policy before removing
+Arabic access from existing shared-Pro subscribers. Do not infer authorization
+to make purchases, change the app identity or publish.

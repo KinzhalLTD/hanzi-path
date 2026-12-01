@@ -16,7 +16,9 @@ Default existing
 saves to learning Chinese, including saves already using Chinese interface text.
 Keep course selection distinct from interface language and isolate each course's
 learning progress. Do not equate a selected course or imported state with Pro.
-The existing verified entitlement is shared, not a new subscription.
+The owner subsequently approved separate Arabic billing; follow the commercial
+boundaries in [Pro terms](hanzi-path-pro-terms.md), not the earlier shared-access
+assumption. Preserve existing access until its transition is explicitly settled.
 
 Removing Kinzhal Pass must not make the Arabic course completely free.
 
@@ -38,20 +40,23 @@ the Chinese path. Keep success/mastery states distinct from brand red.
 Retain Arabic-specific teaching typography, vowel-mark spacing and RTL behavior
 where readability requires them.
 
-Guest study must stay offline. The brief requests an eight-second network budget,
-Google sign-in hidden for Chinese-interface users and Apple sign-in retained.
+Guest study must stay offline. The expanded brief requests an eight-second
+network budget and both Apple and configured Google entry for Chinese-interface
+users, with an actionable Apple/guest fallback when Google is unavailable.
+This supersedes the earlier instruction to hide Google in the Chinese interface.
 Do not add generative features. Teaching content requires Arabic and Chinese
 native-speaker review and must not be presented as already reviewed or recorded.
 
-The owner chose “Finish core Arabic lessons first” instead of the subsequently
-uploaded Saudi culture expansion.
+The owner approved the full phased Arabic package, including A1–B1 lessons,
+dialogues, speaking practice, culture and six games.
 
-**Why:** The owner explicitly prioritized the original brief's core lessons
-before culture. Approval for core lessons is not approval for recording or
-publishing.
+**Why:** The owner explicitly selected “Full phased Arabic expansion.” This
+supersedes the earlier core-lessons-only sequencing limit.
 
-**How to apply:** Finish the core lesson phase first; keep culture, recorded
-audio production, provider changes and final store rollout outside that phase.
+**How to apply:** Adapt the package in ordered phases while preserving the
+Chinese course and existing progress. Report phase evidence and keep human
+language/culture review, paid recording, provider changes and store rollout
+behind their applicable approvals; broad scope approval is not publishing approval.
 
 Adapt this phased addition to the existing app rather than recreating the
 different repository layout named in the uploaded brief.
