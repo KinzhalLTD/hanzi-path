@@ -40,6 +40,17 @@ the Chinese path. Keep success/mastery states distinct from brand red.
 Retain Arabic-specific teaching typography, vowel-mark spacing and RTL behavior
 where readability requires them.
 
+The uploaded Arabic course preview is the visual reference, not merely a palette
+suggestion.
+
+**Why:** The owner pointed out that the Arabic path still differed from the upload
+after the account/billing foundation was delivered.
+
+**How to apply:** Match its actual screen hierarchy, compact header, shortcut
+doors, lesson cards and parchment teaching surfaces. A red recolour alone does
+not satisfy this request. Preserve working course data and controls; do not
+pretend the preview's unfinished modules are implemented.
+
 Guest study must stay offline. The expanded brief requests an eight-second
 network budget and both Apple and configured Google entry for Chinese-interface
 users, with an actionable Apple/guest fallback when Google is unavailable.

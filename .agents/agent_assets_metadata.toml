@@ -294,3 +294,17 @@ mtime_ms = 1796088668809
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/e87827d9-e2c0-40af-ae9f-9fff6c717a91/b54e7952-91c1-45f4-9430-e50faad5143c"
 storage_version_token = "1796088921969785"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "ktMObrT_aQ8fFuUDR0Crk"
+uri = "file://generated-artifacts/arabic-reference/updated-preview.jpg"
+type = "image"
+title = "Arabic path — updated layout"
+description = "The real Arabic renderer now follows the uploaded reference’s header, hero, colours, icons and lesson cards. Development preview, not an App Store submission screenshot."
+logical_id = "1a3d57ba-d9af-4cdc-9d6a-4ff73f44e3ae"
+content_hash = "sha256:39ae510dacd03b0d91ad35165b3ab8a45e49caeed80a2d44760dd030fa0c910e"
+size = 39977
+mtime_ms = 1796094371110
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/1a3d57ba-d9af-4cdc-9d6a-4ff73f44e3ae/037d544a-9243-492d-b04b-5e06157441b4"
+storage_version_token = "1796094429738458"
+content_type = "image/jpeg"

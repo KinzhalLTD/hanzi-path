@@ -456,4 +456,13 @@ and products are unchanged. Live Arabic checkout remains disabled pending store
 setup, a verified legacy-cohort cutoff, content approval and signed-device checks.
 Do not sell unfinished benefits or treat fixtures as live IAP/OAuth verification.
 
+### Arabic visual reference correction
+
+The current Arabic screens now follow the uploaded preview's compact header,
+red hero, lesson-card path, supplied icons and parchment teaching cards.
+See `artifacts/hanzi-path/store/ARABIC_REFERENCE_ALIGNMENT.md` for coverage and
+explicit differences. This visual change does not complete the A1–B1 expansion,
+activate Arabic checkout, authorize publishing or replace signed-device and
+human content review.
+
 Official references: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [SDK and submission requirements](https://developer.apple.com/news/upcoming-requirements/) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Expo Launch iOS process](https://docs.replit.com/build/mobile-upload-ios).

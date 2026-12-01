@@ -70,7 +70,8 @@ for(const [mode,records] of [['letter',data.letters],['grammar',data.grammar],['
   }
 }
 let language='zh';
-const viewContext={window:{},esc:value=>String(value),tx:(ar,en,zh)=>language==='ar'?ar:language==='zh'?zh:en};
+const viewContext={window:{},esc:value=>String(value),tx:(ar,en,zh)=>language==='ar'?ar:language==='zh'?zh:en,
+  isAr:()=>language==='ar',isZh:()=>language==='zh',hpArData:()=>data};
 vm.createContext(viewContext);vm.runInContext(fs.readFileSync(path.join(__dirname,'arabic-views.js'),'utf8'),viewContext);
 const fixtures={
   home:{progress:{xp:30,coins:12,streak:1,...model.hpArLevel(30)},units:data.units,nextUnit:data.units[0].id},

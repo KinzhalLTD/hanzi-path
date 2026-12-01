@@ -117,7 +117,12 @@ render=function(){
   m.lang=isZh()?'zh-Hans':S.lang;m.dir=isAr()?'rtl':'ltr';
   app.appendChild(m);
   const header=document.createElement('header');header.className='hp-course-top';
-  header.innerHTML=`<span class="hp-course-brand">HANZI PATH</span><span>${hpCourseTitle()}</span>`;
+  const hpHi=typeof window.hpArIcon==='function'?window.hpArIcon:()=>'';
+  let hpP=null;try{hpP=typeof hpArProgress==='function'?hpArProgress():null;}catch(e){hpP=null;}
+  let hpPro=false;try{hpPro=typeof hpArContentAccess==='function'&&hpArContentAccess();}catch(e){hpPro=false;}
+  header.innerHTML=`<span class="hp-course-seal" aria-hidden="true">ع</span>`+
+    (hpP?`<span class="hp-course-chip" title="${tx('أيام التعلّم','Learning days','学习天数')}">${hpHi('review')}<span class="hp-ar-sr">${tx('أيام التعلّم','Learning days','学习天数')}</span><b dir="ltr">${Number(hpP.streak)||0}</b></span><span class="hp-course-chip">${hpHi('star')}<b dir="ltr">${Number(hpP.xp)||0}</b> XP</span>`:'<span class="hp-course-brand">HANZI PATH</span>')+
+    (hpPro?'<span class="hp-course-pro">PRO</span>':'')+`<span class="hp-course-title">${hpCourseTitle()}</span>`;
   if(route.name!=='arlesson')m.appendChild(header);
   const body=document.createElement('div');m.appendChild(body);
   (SCREENS[route.name]||SCREENS.arhome)(body,route.arg);
