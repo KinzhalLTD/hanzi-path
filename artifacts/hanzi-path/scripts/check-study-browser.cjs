@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const { prepare } = require('./prepare-hanzi.cjs');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || './browser-runtime.cjs');
 
 const url = pathToFileURL(prepare()).href;
 const opts = editor => editor.locator('.opt:not([disabled])');
@@ -233,9 +233,12 @@ async function wideLayouts(browser) {
   const executablePath=process.env.CHROMIUM_PATH;
   const browser=await chromium.launch({ executablePath, args:['--no-sandbox'] });
   try {
-    await browserFlow(browser,'en');
-    await browserFlow(browser,'ar');
-    await nativeBridgeFlow(browser);
-    await wideLayouts(browser);
+    const nativeOnly=process.argv.includes('--native-only'),layoutsOnly=process.argv.includes('--layouts-only');
+    if(!nativeOnly&&!layoutsOnly){
+      await browserFlow(browser,'en');
+      await browserFlow(browser,'ar');
+    }
+    if(!layoutsOnly)await nativeBridgeFlow(browser);
+    if(!nativeOnly)await wideLayouts(browser);
   } finally { await browser.close(); }
 })().catch(error=>{ console.error(error);process.exitCode=1; });

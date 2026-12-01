@@ -308,3 +308,17 @@ mtime_ms = 1796094371110
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/1a3d57ba-d9af-4cdc-9d6a-4ff73f44e3ae/037d544a-9243-492d-b04b-5e06157441b4"
 storage_version_token = "1796094429738458"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "hV4T8GI9_Sl1r2NM56xML"
+uri = "file://artifacts/hanzi-path/store/DEBUG_AUDIT.md"
+type = "text"
+title = "Debugging audit and remaining release checks"
+description = "Confirmed defects fixed, regression coverage and the remaining signed-iPhone, service and App Store verification gaps."
+logical_id = "3067989c-9ccf-4140-b99d-1405dd7d1fbe"
+content_hash = "sha256:6617b567967d746c7abf5f0e29a433a5afc04e95b9e3ca31b3b04fd8912ca9b5"
+size = 4485
+mtime_ms = 1796136981949
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/3067989c-9ccf-4140-b99d-1405dd7d1fbe/baebe409-839f-4248-b121-b4f40653b8bb"
+storage_version_token = "1796137187892607"
+content_type = "text/markdown"

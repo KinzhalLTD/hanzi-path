@@ -18,6 +18,7 @@ var hpArTraceController=null,hpArEpoch=0;
 const hpArBeforeGo=go;
 go=function(name,arg){
   if(hpReplacingProgress)return;
+  stopVoice();
   hpArEpoch++;hpArTraceController?.destroy();hpArTraceController=null;
   $$('.hp-ar-feedback').forEach(f=>f.closest('.feedback')?.remove());
   return hpArBeforeGo(name,arg);
@@ -34,6 +35,7 @@ async function hpArSpeak(text,rate=.8,element=$('#app'),source){
   const epoch=hpArEpoch;
   if(!S.sound){hpArUnavailableAudio(element,text);return false;}
   stopVoice();
+  element.querySelector?.('.hp-ar-voice-note')?.remove();
   const voiceGeneration=VOICE.gen;
   const tracking=typeof hpArFollowStart==='function'?hpArFollowStart(text,element,source):null;
   try{
@@ -44,7 +46,9 @@ async function hpArSpeak(text,rate=.8,element=$('#app'),source){
       if(!result?.ok)hpArUnavailableAudio(element,text);
       return !!result?.ok;
     }
-    const voices=window.speechSynthesis?.getVoices().filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)&&v.localService)
+    const installed=await hpWaitForDeviceVoices();
+    if(epoch!==hpArEpoch||voiceGeneration!==VOICE.gen||!element.isConnected||!S.sound){tracking?.finish(false);return false;}
+    const voices=installed.filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)&&v.localService)
       .sort((a,b)=>Number(/^ar-SA$/i.test(b.lang))-Number(/^ar-SA$/i.test(a.lang)));
     if(!voices?.length){tracking?.finish(false);hpArUnavailableAudio(element,text);return false;}
     const utterance=new SpeechSynthesisUtterance(text);utterance.voice=voices[0];utterance.lang=voices[0].lang;utterance.rate=rate;

@@ -1,6 +1,25 @@
-// Device Mandarin speech only: no microphone, uploaded recordings or remote generation.
+// Device speech only: no microphone, uploaded recordings or remote generation.
+// Some browsers populate installed voices asynchronously after the first tap.
+async function hpWaitForDeviceVoices(){
+  const engine=window.speechSynthesis;
+  const read=()=>{try{const voices=engine?.getVoices();return Array.isArray(voices)?voices:[];}catch{return [];}};
+  const available=read();
+  if(available.length||!engine)return available;
+  return new Promise(resolve=>{
+    let finished=false;
+    const finish=voices=>{
+      if(finished)return;finished=true;
+      clearTimeout(timer);engine.removeEventListener?.('voiceschanged',changed);resolve(voices);
+    };
+    const changed=()=>{const voices=read();if(voices.length)finish(voices);};
+    const timer=setTimeout(()=>finish(read()),1200);
+    engine.addEventListener?.('voiceschanged',changed);
+    changed();
+  });
+}
 let hpExampleEpoch = 0, hpExampleButton = null, hpExampleCancelBrowser = null;
 const hpExamplePreviousStop = stopVoice;
+function hpExampleHost(button){return button.closest('.excard,.card,.feedback')||button.parentElement;}
 function hpExampleLabel(button, playing) {
   button.setAttribute('aria-pressed', String(playing));
   const label = playing ? hpText('Stop example', 'إيقاف المثال')
@@ -13,7 +32,7 @@ stopVoice = () => {
   hpExampleEpoch++;
   if (hpExampleButton) {
     hpExampleLabel(hpExampleButton, false);
-    const note = hpExampleButton.closest('.excard,.card,.feedback')?.querySelector('.hp-example-note');
+    const note = hpExampleHost(hpExampleButton)?.querySelector('.hp-example-note');
     if (note) note.textContent = '';
   }
   hpExampleButton = null;
@@ -30,7 +49,7 @@ exPlay = zh => `<span class="explay hp-example-controls">${[false,true].map(slow
 async function hpPlayExample(button) {
   if (hpExampleButton === button) { stopVoice(); return; }
   stopVoice();
-  const host = button.closest('.excard,.card,.feedback') || button.parentElement;
+  const host = hpExampleHost(button);
   let note = $('.hp-example-note',host);
   if (!note) {
     note = document.createElement('p');
@@ -43,17 +62,22 @@ async function hpPlayExample(button) {
   }
   const text = button.dataset.hpExample;
   if (!text) return;
-  const voice = !RN && webVoice('zh-CN','n');
-  if (!RN && !voice) {
-    note.textContent = hpText('No Mandarin voice is available on this device. Add one in your device’s speech settings, then try again.',
-      'لا يتوفر صوت للمندرينية على هذا الجهاز. أضِفه من إعدادات النطق في جهازك ثم حاول مجددًا.');
-    return;
-  }
   const epoch = hpExampleEpoch;
   hpExampleButton = button; hpExampleLabel(button,true);
   note.textContent = hpText('Playing example…','جارٍ تشغيل المثال…');
   const rate = Math.max(.35,Math.min(1.4,(button.dataset.slow==='1'?.5:.8)*vSpeedMul()));
   try {
+    let voice;
+    if(!RN){
+      await hpWaitForDeviceVoices();
+      if(epoch!==hpExampleEpoch||!button.isConnected||!S.sound)return;
+      voice=webVoice('zh-CN','n');
+      if(!voice){
+        note.textContent=hpText('No Mandarin voice is available on this device. Add one in your device’s speech settings, then try again.',
+          'لا يتوفر صوت للمندرينية على هذا الجهاز. أضِفه من إعدادات النطق في جهازك ثم حاول مجددًا.');
+        return;
+      }
+    }
     if (RN) {
       const result = await native('speak',{text,lang:'zh-CN',voice:'n',rate});
       if (!result?.ok || result.unavailable) throw Error('voice-unavailable');

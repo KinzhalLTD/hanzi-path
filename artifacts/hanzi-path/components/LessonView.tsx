@@ -72,7 +72,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         if (live) setFailed(true);
       }
     })();
-    return () => { live = false; speechRequest.current++; void Speech.stop(); };
+    return () => { live = false; speechRequest.current++; void stopSpeech(); };
   }, [attempt]);
 
   useEffect(() => {
@@ -203,7 +203,10 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         return;
       }
       case 'voiceInfo': reply(id, { ok: true, clips: 0 }); return;
-      case 'speakStop': speechRequest.current++; void Speech.stop(); return;
+      case 'speakStop':
+        speechRequest.current++;
+        void stopSpeech().then(ok => reply(id, { ok }));
+        return;
       case 'speak': {
         if (typeof text !== 'string' || text.length > 12_000) { reply(id, { ok: false }); return; }
         const language = typeof message.lang === 'string' && speakLanguages.has(message.lang) ? message.lang : 'zh-CN';
@@ -259,6 +262,17 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
     {progress && <StudyProgress value={progress} close={() => setProgress(undefined)} />}
     {account && <AccountSheet {...account} close={() => setAccount(undefined)} />}
   </View>;
+}
+
+// SDK cancellation can reject during teardown. Always settle the bridge request
+// and never leave an unhandled rejection while the WebView is being removed.
+async function stopSpeech(): Promise<boolean> {
+  try {
+    await Speech.stop();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void, boundary?: (charIndex: number) => void) {

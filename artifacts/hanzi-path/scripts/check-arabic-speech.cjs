@@ -12,6 +12,24 @@ async function fixture(voices,language='ar-SA',current=()=>true){
   return {calls,results,boundaries};
 }
 (async()=>{
+  const stop=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='stopSpeech').getText(ast);
+  const stopContext={Speech:{stop:async()=>{}}};
+  vm.createContext(stopContext);vm.runInContext(ts.transpileModule(stop,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,stopContext);
+  assert.equal(await stopContext.stopSpeech(),true);
+  stopContext.Speech.stop=async()=>{throw Error('device stopping');};
+  assert.equal(await stopContext.stopSpeech(),false,'contain rejected native stop, including unmount');
+  assert.match(text,/stopSpeech\(\)\.then\(ok => reply\(id, \{ ok \}\)\)/,'acknowledge speech-stop bridge requests');
+  const voicesScript=fs.readFileSync(path.join(__dirname,'example-audio.js'),'utf8').split('let hpExampleEpoch')[0];
+  const listeners=new Set();let installed=[];
+  const engine={getVoices:()=>installed,addEventListener:(_,f)=>listeners.add(f),removeEventListener:(_,f)=>listeners.delete(f)};
+  const voiceContext={window:{speechSynthesis:engine},setTimeout,clearTimeout};
+  vm.createContext(voiceContext);vm.runInContext(voicesScript,voiceContext);
+  const loading=voiceContext.hpWaitForDeviceVoices();
+  assert.equal(listeners.size,1);
+  installed=[{lang:'ar-SA',localService:true}];listeners.forEach(f=>f());
+  assert.equal((await loading)[0].lang,'ar-SA');
+  assert.equal(listeners.size,0,'voice-loading listeners are removed');
+  assert.equal((await voiceContext.hpWaitForDeviceVoices()).length,1);
   const sa={identifier:'sa-local',language:'ar-SA',quality:'Default'},eg={identifier:'eg-local',language:'ar-EG',quality:'Enhanced'};
   const selected=await fixture([eg,sa]);
   assert.equal(selected.calls[0].voice,'sa-local');assert.equal(selected.calls[0].rate,.55);assert.equal(selected.results[0].ok,true);
@@ -25,4 +43,5 @@ async function fixture(voices,language='ar-SA',current=()=>true){
   assert.equal((await fixture([eg],'zh-CN')).results[0].unavailable,true);
   console.log('PASS: native Arabic installed-voice selection, Saudi preference, MSA fallback, slow rate, unavailable/error/cancel handling (SDK fixtures).');
   console.log('PASS: existing Mandarin voice selection and missing-Mandarin handling preserved (SDK fixtures).');
+  console.log('PASS: native stop failure containment/acknowledgement and asynchronous browser voice loading/cleanup.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

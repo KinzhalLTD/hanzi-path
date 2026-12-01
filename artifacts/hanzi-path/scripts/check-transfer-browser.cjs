@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const http=require('node:http');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || './browser-runtime.cjs');
 const {prepare}=require('./prepare-hanzi.cjs');
 const html=fs.readFileSync(prepare());
 // Use a stable web origin: Chromium file:// init scripts can see an empty

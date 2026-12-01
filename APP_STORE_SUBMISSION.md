@@ -494,6 +494,14 @@ Official references: [App Review Guidelines](https://developer.apple.com/app-sto
 
 ### Arabic illustrated culture and wisdom enrichment
 
+**Debugging audit:** see `artifacts/hanzi-path/store/DEBUG_AUDIT.md`.
+Fixed hidden-answer listening cancellation, stale playback/unavailable notices,
+deferred browser voice loading and native stop rejection/acknowledgement
+handling. These are source and fixture-verified fixes; they do not certify a
+physical iPhone release or identify the historic crash's underlying exception.
+Course progress, independent subscriptions and the Arabic checkout hold remain
+unchanged.
+
 **Bilingual listening and follow-along:** culture learning text, recipes,
 glossaries and comprehension questions now show Arabic and Simplified Chinese
 together, regardless of the interface language. Arabic and Mandarin each have

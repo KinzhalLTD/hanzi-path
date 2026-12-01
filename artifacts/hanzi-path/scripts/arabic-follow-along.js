@@ -5,7 +5,7 @@ function hpArFollowStart(text,host,source){
   if(!host?.querySelectorAll)return null;
   host.querySelector('.hp-ar-follow-note')?.remove();
   const token='ar-follow-'+(++hpArFollowSequence),words=[],parents=new Set();
-  let active=null,heardBoundary=false;
+  let active=null,heardBoundary=false,finished=false;
   const scope=source?.closest('.hp-arex-tl,.hp-arex-para,.hp-arex-read,li')||host;
   const candidates=[...scope.querySelectorAll('.hp-arex-passage,.hp-arex-tl-ar,.hp-arex-gl-ar,[lang="ar"],.hp-arx-ar')]
     .filter(el=>!el.children.length&&el.textContent.trim()&&text.includes(el.textContent.trim()));
@@ -30,6 +30,7 @@ function hpArFollowStart(text,host,source){
     el.replaceChildren(fragment);parents.add(el);
   }
   function finish(completed){
+    if(finished)return;finished=true;
     const wasCurrent=hpArFollowCurrent?.token===token;
     for(const word of words)if(word.node.isConnected)word.node.replaceWith(document.createTextNode(word.node.textContent));
     parents.forEach(el=>el.normalize());
@@ -42,7 +43,9 @@ function hpArFollowStart(text,host,source){
         '此语音未提供逐词时间信息，请在设备设置中尝试另一种阿拉伯语语音。');
     }
   }
-  const controller={token,finish,boundary(index){
+  const controller={token,finish,isAttached(){
+    return host.isConnected&&(!source||source.isConnected)&&(!words.length||words.some(w=>w.node.isConnected));
+  },boundary(index){
     if(hpArFollowCurrent!==controller||!Number.isInteger(index)||index<0||index>=text.length)return;
     heardBoundary=true;
     const word=words.find(w=>index>=w.start&&index<w.end)||words.find(w=>w.start>=index);
@@ -67,6 +70,8 @@ window.__fromNative=message=>{
   return hpArFollowPreviousNative(message);
 };
 new MutationObserver(()=>{
-  if(hpArFollowCurrent&&!document.querySelector('.hp-ar-follow-word'))stopVoice();
+  // Listening questions deliberately hide their Arabic answer: zero spans is
+  // valid, not evidence of navigation. Only cancel a detached playback scope.
+  if(hpArFollowCurrent&&!hpArFollowCurrent.isAttached())stopVoice();
 }).observe(document.body,{childList:true,subtree:true});
 window.addEventListener('pagehide',()=>stopVoice());

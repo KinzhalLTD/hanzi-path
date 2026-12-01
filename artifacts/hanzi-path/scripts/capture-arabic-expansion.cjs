@@ -92,6 +92,7 @@ async function run(){
       webVoice=()=>voices[1];
       const check=(value,message)=>{if(!value)throw Error(message);};
       document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      await Promise.resolve();
       let u=window.fixtureUtterance;
       check(u.lang==='ar-SA'&&u.text===c.read,'Arabic listening payload');
       check(!document.querySelector('.is-speaking'),'Do not invent word timing before a boundary');
@@ -101,6 +102,7 @@ async function run(){
       u.onboundary({name:'word',charIndex:offset});
       check(document.querySelector('.is-speaking')?.textContent===paragraph.match(/\S+/)[0],'UTF-16 paragraph offset');
       document.querySelector('.hp-arex-read [data-hp-example]').click();
+      await Promise.resolve();
       check(!document.querySelector('.hp-ar-follow-word'),'Chinese playback clears Arabic tracking');
       u=window.fixtureUtterance;
       check(u.lang==='zh-CN'&&u.text===c.readzh,'Chinese listening payload');
@@ -120,14 +122,17 @@ async function run(){
       check([...document.querySelectorAll('.hp-arex-passage')].map(p=>p.textContent).join('\n\n')===c.read,'Tracking preserves vowel marks and whitespace');
       delete window.ReactNativeWebView;
       document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      await Promise.resolve();
       window.fixtureUtterance.onend();
       check(!!document.querySelector('.hp-ar-follow-note'),'Explain voices without word timing');
       document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      await Promise.resolve();
       check(!document.querySelector('.hp-ar-follow-note'),'Clear an obsolete voice warning');
       document.querySelector('[data-ar-stop]').click();
       check(!document.querySelector('.hp-ar-follow-word'),'Stop control clears tracking');
       const glossary=document.querySelector('.hp-arex-terms');
       glossary.querySelector('[data-ar-audio]').click();
+      await Promise.resolve();
       window.fixtureUtterance.onboundary({name:'word',charIndex:0});
       check(glossary.contains(document.querySelector('.is-speaking')),'Highlight the clicked term, not a duplicate elsewhere');
       stopVoice();
