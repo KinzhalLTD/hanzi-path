@@ -60,6 +60,10 @@ ${fs.readFileSync(path.join(__dirname, 'arabic-red.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-reference.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-tabs.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-games.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-compact.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-pro.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-uploaded.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-expanded.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'chinese-polish.css'), 'utf8')}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
 .hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
@@ -142,7 +146,14 @@ if(!window.ReactNativeWebView) try{
   const arIcons = Object.fromEntries(fs.readdirSync(path.join(root,'assets/arabic-reference')).filter(n=>/^[a-z]+\.png$/.test(n)).map(n => [n.slice(0,-4), 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/arabic-reference', n)).toString('base64')]));
   for(const [alias,key] of Object.entries({eye:'legends',tent:'people',fort:'history',dallah:'saudi',book:'classics',pot:'kitchen',moon:'calendar',quote:'proverbs'}))arIcons[alias]=arIcons[key];
   adapters.unshift(`window.hpArAssets=Object.freeze(${JSON.stringify(arIcons)});`);
-  adapters.push(...['arabic-extras-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js']
+  const photoMetadata=require('./load-arabic-expansion.cjs')().photos;
+  const arPhotos=Object.fromEntries(Object.keys(photoMetadata).map(key=>{
+    const bytes=fs.readFileSync(path.join(root,'assets/arabic-photos',key+'.webp'));
+    if(bytes.length>120000||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Invalid or oversized Arabic photo: '+key);
+    return [key,'data:image/webp;base64,'+bytes.toString('base64')];
+  }));
+  adapters.unshift(`window.hpArPhotoAssets=Object.freeze(${JSON.stringify(arPhotos)});`);
+  adapters.push(...['arabic-extras-model.js','arabic-expansion-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-pro-view.js']
     .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
   adapters.push(`const hpArabicFontLicense=${JSON.stringify(fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic-OFL.txt'),'utf8')).replaceAll('<','\\u003c')};`);
   replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){

@@ -57,6 +57,18 @@ async function rewardChecks(){
   assert.equal(ctx.S.courseProgress.ar.xp,30,'Repeats cannot farm rewards');
   assert.equal(ctx.S.xp,777);assert.equal(ctx.S.coins,19,'Chinese economics untouched');
   assert(ctx.S.courseProgress.ar.quests['extra:mancala'].done);
+  const ack=ctx.hpReplaceProgress;
+  ctx.hpReplaceProgress=async()=>{throw new Error('Storage bridge rejection fixture');};
+  await ctx.hpArXFinish(m,'mancala',1,'replay');
+  assert(m.innerHTML.includes('Could not save. Retry.'),'Rejected writes must show retry, not strand the result');
+  assert.equal(ctx.S.courseProgress.ar.xp,30);
+  ctx.hpReplaceProgress=ack;
+  write=buttons['#arx-result-retry'].onclick();approve(true);await write;
+  assert.equal(ctx.S.courseProgress.ar.xp,30,'Retrying a rejected write cannot farm a reward');
+  ctx.SFX.win=()=>{throw new Error('Unavailable audio fixture');};
+  write=ctx.hpArXFinish(m,'mancala',1,'replay');approve(true);await write;
+  assert(m.innerHTML.includes('Play again'),'Acknowledged results must remain usable if an effect fails');
+  assert.equal(buttons['[role="status"]'].textContent,'Progress saved. Effects unavailable.');
   console.log('PASS real game result/save bindings: failed save, retry, replay protection and Chinese progress isolation.');
 }
 rewardChecks().catch(e=>{console.error(e);process.exitCode=1;});

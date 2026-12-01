@@ -1,0 +1,26 @@
+{
+  "coffee":{
+    "author":"Bluehillies","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","source":"https://commons.wikimedia.org/wiki/File:Arabic_dallah_(coffee_pot).jpg","width":469,"height":700,
+    "caption":{"ar":"دَلَّة قهوة عربية؛ صورة توضيحية لأدوات الضيافة.","en":"An Arabic dallah coffee pot, illustrating hospitality utensils.","zh":"阿拉伯咖啡壶，用于说明待客器具。"},
+    "alt":{"ar":"دلة قهوة عربية ذات مقبض وفوهة طويلة","en":"An Arabic coffee pot with a handle and long spout","zh":"带把手和长壶嘴的阿拉伯咖啡壶"},
+    "changes":"Resized and compressed to WebP; display crop may apply."
+  },
+  "palms":{
+    "author":"Kfh911","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Palm_dates.jpg","width":880,"height":496,
+    "caption":{"ar":"نخيل تمر في السعودية؛ لا تنسب الصورة إلى واحة محددة.","en":"Date palms in Saudi Arabia; no particular oasis is asserted.","zh":"沙特阿拉伯的椰枣树；不特指某一绿洲。"},
+    "alt":{"ar":"نخيل تمر في مشهد زراعي بالسعودية","en":"Date palms in an agricultural scene in Saudi Arabia","zh":"沙特阿拉伯农业景观中的椰枣树"},
+    "changes":"Resized and compressed to WebP; display crop may apply. This photo remains available under CC BY-SA 4.0."
+  },
+  "weaving":{
+    "author":"Ashley Columbus","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","source":"https://commons.wikimedia.org/wiki/File:Majlis_in_Sadu_style.jpg","width":880,"height":445,
+    "caption":{"ar":"أثاث مجلس بطراز السدو في الإمارات العربية المتحدة، وليس في السعودية.","en":"Sadu-style majlis furniture in the United Arab Emirates, not Saudi Arabia.","zh":"阿拉伯联合酋长国的萨杜风格会客家具，不是在沙特拍摄。"},
+    "alt":{"ar":"مقاعد مجلس مزينة بنقوش على طراز السدو في الإمارات","en":"Majlis seating decorated with Sadu-style patterns in the UAE","zh":"阿联酋以萨杜风格纹样装饰的会客座椅"},
+    "changes":"Resized and compressed to WebP; display crop may apply."
+  },
+  "diriyah":{
+    "author":"Matti&Keti","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","source":"https://commons.wikimedia.org/wiki/File:Diriyah6.jpg","width":700,"height":700,
+    "caption":{"ar":"مبانٍ معاد بناؤها في الدرعية؛ ليست كل الأجزاء الظاهرة نسيجًا أصليًا لم يرمم.","en":"Reconstructed buildings in Diriyah; not all visible fabric is untouched original material.","zh":"德拉伊耶的重建建筑；并非所有可见部分都是未经修复的原貌。"},
+    "alt":{"ar":"مبانٍ معاد بناؤها بأسلوب تراثي في الدرعية","en":"Reconstructed heritage-style buildings in Diriyah","zh":"德拉伊耶以传统风格重建的建筑"},
+    "changes":"Resized and compressed to WebP; display crop may apply."
+  }
+}

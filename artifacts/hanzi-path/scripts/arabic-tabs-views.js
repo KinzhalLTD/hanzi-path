@@ -63,7 +63,9 @@
   /* ---------- Dictionary ---------- */
   var FILTERS = function (c) {
     c = c || {};
-    return [['all', T('الكل', 'All', '全部'), c.all], ['A1', 'A1', c.A1], ['culture', T('الثقافة', 'Culture', '文化'), c.culture]];
+    return [['all', T('الكل', 'All', '全部'), c.all], ['A1', 'A1', c.A1],
+      ...(c.A2?[['A2','A2',c.A2]]:[]),...(c.B1?[['B1','B1',c.B1]]:[]),
+      ['culture', T('الثقافة', 'Culture', '文化'), c.culture]];
   };
   V.dictionaryResults = function (m) {
     var W = arr(m.words);
@@ -94,27 +96,53 @@
     var h = title(T('الثقافة', 'Culture', '文化'), T('أساطير وشخصيات وتاريخ وثقافة سعودية وروائع وأمثال ومطبخ ومناسبات. في كل بطاقة نص عربي قصير مع قراءة ومفردات واختبار صغير.', 'Legends, people, history, Saudi culture, classics, proverbs, kitchen and occasions. Each card has a short Arabic reading, audio, key words and a mini quiz.', '传说、人物、历史、沙特文化、经典、谚语、厨房和节日。每张卡片都有阿拉伯语短文、朗读、关键词和小测验。')) + sadu();
     var R = { proverbs:'arproverbs', kitchen:'arkitchen', calendar:'arcalendar' };
     h += C.length ? '<div class="hp-arx-chgrid">' + C.map(function (c) {
-      return '<button type="button" class="hp-arx-chtile"' + nav(R[c.k] || 'archapter', R[c.k] ? '' : c.k) + '>' + cover(c.icon) + zh(c.zh, 'hp-arx-b') + ar(c.ar, 'hp-arx-gold') + '<small lang="zh-Hans">' + E(c.sub) + '</small>' +
+      return '<button type="button" class="hp-arx-chtile"' + nav(R[c.k] || 'archapter', R[c.k] ? '' : c.k) + '>' + ((c.photo && typeof window.hpArContentPhoto === 'function' && window.hpArContentPhoto(c.photo, { compact: true })) || cover(c.icon)) + zh(c.zh, 'hp-arx-b') + ar(c.ar, 'hp-arx-gold') + '<small lang="zh-Hans">' + E(c.sub) + '</small>' +
         (c.count != null ? '<span class="hp-arx-cnt" dir="ltr">' + E(num(c.count)) + '</span>' : '') + '</button>';
     }).join('') + '</div>' : empty(T('لا توجد فصول بعد.', 'No chapters yet.', '暂无章节。'));
     return wrap('culture', h);
   };
+  function plain(h) { return String(h == null ? '' : h).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+  function cut(t, n) { t = plain(t); return t.length > n ? t.slice(0, n).replace(/[，。、；\s]+$/, '') + '…' : t; }
   function cardRow(c) {
-    var k = c.card || c;
-    return '<li><button type="button" class="hp-arx-unit"' + nav('arcard', c.id) + '>' + cover(k.ic) + '<span class="hp-arx-unit-t">' + zh(k.zh, 'hp-arx-b') + ar(k.ar, 'hp-arx-ar-row') + '</span><span class="hp-arx-r">' + (c.done ? '<span class="hp-arx-ok" role="img" aria-label="' + E(T('مكتمل', 'Done', '已完成')) + '">' + ic('check') + '</span>' : ic('forward', 'hp-arx-chev')) + '</span></button></li>';
+    var k = c.card || c, W = arr(k.words), rd = k.read || '', ex = cut(k.body, 74);
+    var head = '<button type="button" class="hp-arx-unit"' + nav('arcard', c.id) + '>' + cover(k.ic) + '<span class="hp-arx-unit-t">' + zh(k.zh, 'hp-arx-b') + ar(k.ar, 'hp-arx-ar-row') + (k.tag ? '<span class="hp-arx-art-meta" lang="zh-Hans">' + E(k.tag) + '</span>' : '') + '</span><span class="hp-arx-r">' + (c.done ? '<span class="hp-arx-ok" role="img" aria-label="' + E(T('مكتمل', 'Done', '已完成')) + '">' + ic('check') + '</span>' : ic('forward', 'hp-arx-chev')) + '</span></button>';
+    if (!ex && !rd && !W.length) return '<li>' + head + '</li>';
+    var meta = [W.length ? T(W.length + ' كلمات', W.length + ' key words', W.length + ' 个关键词') : '', arr(k.q).length >= 2 ? T('اختبار صغير', 'Mini quiz', '小测验') : '', c.done ? T('مكتمل', 'Completed', '已完成') : ''].filter(Boolean).join(' · ');
+    var ph = k.expansion && k.photo && typeof window.hpArContentPhoto === 'function' ? window.hpArContentPhoto(k.photo, { compact: true, illustrative: k.kind === 'wisdom' }) : '';
+    return '<li class="hp-arx-art">' + head + ph + '<div class="hp-arx-art-b">' +
+      (ex ? '<p class="hp-arx-art-ex" lang="zh-Hans">' + E(ex) + '</p>' : '') +
+      (rd ? '<div class="hp-arx-art-read">' + say(rd, T('اقرأ النص', 'Read passage', '朗读短文')) + ar(cut(rd, 90)) + '</div>' : '') +
+      (W.length ? '<ul class="hp-arx-art-kw" aria-label="' + E(T('كلمات مفتاحية', 'Key words', '关键词')) + '">' + W.map(function (w) { return '<li>' + ar(w[0]) + zh(w[1]) + '</li>'; }).join('') + '</ul>' : '') +
+      (meta ? '<span class="hp-arx-art-meta">' + E(meta) + '</span>' : '') + '</div></li>';
+  }
+  function planned(list) {
+    list = arr(list); if (!list.length) return '';
+    return '<details class="hp-arx-plan"><summary>' + E(T('مواضيع قيد الإعداد (' + list.length + ') · غير متاحة بعد', 'Topics in preparation (' + list.length + ') · not yet available', '筹备中的主题（' + list.length + '）· 尚未提供')) + '</summary><ul>' + list.map(function (t) { return '<li>' + ar(t) + '</li>'; }).join('') + '</ul></details>';
+  }
+  function overview(st, cards) {
+    st = st || {};
+    var total = num(st.total) || cards.length, done = st.completed != null ? num(st.completed) : cards.filter(function (x) { return x.done; }).length;
+    var words = st.words != null ? num(st.words) : cards.reduce(function (s, x) { return s + arr((x.card || x).words).length; }, 0);
+    var quiz = st.quizzes != null ? num(st.quizzes) : cards.filter(function (x) { return arr((x.card || x).q).length >= 2; }).length;
+    if (!total) return '';
+    var pct = Math.max(0, Math.min(100, Math.round(done / total * 100)));
+    var cell = function (l, v) { return '<div><dt>' + E(l) + '</dt><dd dir="ltr">' + E(v) + '</dd></div>'; };
+    return '<dl class="hp-arx-chov">' + cell(T('مقالات', 'Articles', '文章'), total) + cell(T('مكتملة', 'Done', '已完成'), done + '/' + total) + cell(T('كلمات', 'Words', '关键词'), words) + cell(T('اختبارات', 'Quizzes', '测验'), quiz) + '</dl>' +
+      '<div class="hp-arx-chbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '" aria-label="' + E(T('التقدم في الفصل', 'Chapter progress', '本章进度')) + '"><i style="width:' + pct + '%"></i></div>';
   }
   V.chapter = function (m) {
     var c = m.chapter || {}, cards = arr(m.cards), byId = {};
     cards.forEach(function (x) { byId[x.id] = x; });
-    var h = chhead(c.icon || c.ic, c.zh, c.ar, c.sub, 'arculture');
+    var h = chhead(c.icon || c.ic, c.zh, c.ar, c.sub, 'arculture') + overview(m.stats, cards);
     if (c.timeline) h += '<button type="button" class="hp-arx-btn hp-arx-sec" data-arx-action="timeline" data-arx-id="' + E(c.k) + '">' + E(T('الخط الزمني (ميلادي · هجري)', 'Timeline (Gregorian · Hijri)', '时间线（公历 · 伊斯兰历）')) + '</button>';
     if (arr(c.groups).length) {
       h += c.groups.map(function (g) {
-        var own = arr(g[2]).map(function (id) { return byId[id]; }).filter(Boolean), more = arr(g[3]);
-        return '<div class="hp-arx-lvl"><b lang="zh-Hans">' + E(g[0]) + '</b>' + ar(g[1]) + '</div><ul class="hp-arx-path">' + own.map(cardRow).join('') + more.map(lockRow).join('') + '</ul>';
+        var own = arr(g[2]).map(function (id) { return byId[id]; }).filter(Boolean);
+        return '<div class="hp-arx-lvl"><b lang="zh-Hans">' + E(g[0]) + '</b>' + ar(g[1]) + '</div>' + (own.length ? '<ul class="hp-arx-path">' + own.map(cardRow).join('') + '</ul>' : '') + planned(g[3]);
       }).join('');
     } else {
-      h += cards.length || arr(c.more).length ? '<ul class="hp-arx-path">' + cards.map(cardRow).join('') + arr(c.more).map(lockRow).join('') + '</ul>' : empty(T('لا توجد بطاقات بعد.', 'No cards yet.', '暂无卡片。'));
+      h += cards.length ? '<ul class="hp-arx-path">' + cards.map(cardRow).join('') + '</ul>' : empty(T('لا توجد بطاقات بعد.', 'No cards yet.', '暂无卡片。'));
+      h += planned(c.more);
     }
     return wrap('chapter', h);
   };
@@ -187,7 +215,7 @@
     var h = title(T('الألعاب', 'Games', '游戏'), T('تعلّم العربية وأنت تلعب.', 'Learn Arabic while you play.', '边玩边学阿拉伯语。') + (G.length ? ' ' + T('المتاح: ' + free + ' / ' + G.length, 'Open: ' + free + ' / ' + G.length, '已开放 ' + free + ' / ' + G.length) : '')) + sadu();
     h += G.length ? '<ul class="hp-arx-path">' + G.map(function (g) {
       var t = g.title || {};
-      return '<li><button type="button" class="hp-arx-unit' + (g.locked ? ' is-pro' : '') + '"' + nav('argame', g.key) + '>' + cover(g.icon || g.key) + '<span class="hp-arx-unit-t"><span class="hp-arx-b">' + E(L(t)) + '</span><span class="hp-arx-d">' + E(L(g.desc)) + '</span></span><span class="hp-arx-r">' + (g.locked ? '<span class="hp-arx-pro">PRO</span>' : E(T('مجاني', 'Free', '免费'))) + '</span></button></li>';
+      return '<li><button type="button" class="hp-arx-unit' + (g.locked ? ' is-pro' : '') + '"' + nav('argame', g.key) + '>' + cover(g.icon || g.key) + '<span class="hp-arx-unit-t"><span class="hp-arx-b">' + E(L(t)) + '</span><span class="hp-arx-d">' + E(L(g.desc)) + '</span></span><span class="hp-arx-r">' + (g.locked ? '<span class="hp-arx-pro">PRO</span>' : E(g.requiresPro ? T('مفتوح', 'Unlocked', '已解锁') : T('مجاني', 'Free', '免费'))) + '</span></button></li>';
     }).join('') + '</ul>' : empty(T('لا توجد ألعاب بعد.', 'No games yet.', '暂无游戏。'));
     return wrap('games', h);
   };

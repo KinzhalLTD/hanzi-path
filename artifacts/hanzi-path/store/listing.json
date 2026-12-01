@@ -12,7 +12,7 @@
   "marketingUrl": "https://wa.me/966547245934",
   "supportEmail": "it@kinbss.org",
   "en-US": {
-    "releaseNotes": "The Arabic path now follows a coordinated five-tab layout: Learn, Dictionary, Culture, Games and Me. Added searchable Arabic vocabulary, source culture cards and proverbs, six offline learning games, vowel-mark lessons, dialogue playback and unscored listen-and-repeat. Completed activity rewards and best scores are saved separately from Chinese progress. Monthly/yearly Pro, restore and Apple subscription management remain available where configured; Arabic checkout remains staged. No generative features, paid coin packs or microphone recording.",
+    "releaseNotes": "Added eight original educational wisdom fables, four culture readings and three themed Arabic practice lessons with 30 word exercises. Explore hospitality, date palms, Al Sadu weaving and Najdi architecture through four credited photographs bundled for offline reading. New readings include Arabic passages, English/Chinese translations, normal/slow device speech, glossaries and comprehension rewards. Fiction is clearly distinguished from factual heritage content. Existing lessons, games, saved progress and subscription rules remain unchanged. These supplements do not constitute complete A2/B1 courses. Arabic checkout remains staged pending review and store setup; language/culture review and signed-device checks remain required.",
     "name": "Hanzi Path",
     "subtitle": "Mandarin Lessons & Games",
     "promotionalText": "Practice Mandarin at your pace. Keep English/Arabic study explanations, with menus in English, Arabic or Simplified Chinese.",
@@ -20,7 +20,7 @@
     "keywords": "chinese,vocabulary,pinyin,hsk,strokes,flashcards,tones,writing,quiz"
   },
   "ar-SA": {
-    "releaseNotes": "أصبح المسار العربي بتصميم متناسق وخمس علامات تبويب: تعلّم، القاموس، الثقافة، الألعاب، وأنا. أُضيف البحث في المفردات وبطاقات ثقافية وأمثال وست ألعاب تعليمية دون اتصال ودروس التشكيل وتشغيل الحوارات وتمارين استماع وترديد دون تقييم آلي. تُحفظ مكافآت الأنشطة المكتملة وأفضل النتائج منفصلة عن التقدم الصيني. بقيت خيارات Pro الشهرية والسنوية والاستعادة وإدارة اشتراكات Apple وفق الإعدادات، مع بقاء شراء الاشتراك العربي معلّقًا حتى اكتمال متطلبات الإطلاق. لا ميزات توليدية ولا عملات مدفوعة ولا تسجيل للميكروفون.",
+    "releaseNotes": "أُضيفت ثماني قصص حكمة تعليمية خيالية أصلية وأربع قراءات ثقافية وثلاثة تدريبات موضوعية تضم ثلاثين كلمة. استكشف الضيافة والنخيل والسدو والعمارة النجدية مع أربع صور موثقة الحقوق ومدمجة للقراءة دون اتصال. تشمل القراءات نصوصًا عربية وترجمة إنجليزية وصينية ونطق الجهاز العادي والبطيء ومفردات وأسئلة فهم بمكافآت محفوظة. فُصل الخيال بوضوح عن المعلومات التراثية. لم تتغير الدروس والألعاب والتقدم وقواعد الاشتراك القائمة. هذه إضافات وليست مقرري A2 وB1 كاملين. يظل شراء الاشتراك العربي معلّقًا إلى اكتمال المراجعة وإعداد المتجر؛ وتبقى مراجعة اللغة والثقافة والاختبارات على أجهزة موقعة مطلوبة.",
     "name": "مسار هانزي",
     "subtitle": "الصينية: دروس وألعاب",
     "promotionalText": "تدرّب على المندرينية بوتيرتك. احتفظ بشروحات الدراسة العربية والإنجليزية، واختر واجهة عربية أو إنجليزية أو صينية مبسطة.",

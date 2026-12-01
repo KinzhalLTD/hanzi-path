@@ -1,0 +1,14 @@
+{
+  "schemaVersion":1,
+  "languageReview":"pending",
+  "wisdomChapter":{
+    "k":"wisdom","zh":"智慧故事","en":"Wisdom stories","ar":"قِصَصُ الْحِكْمَةِ","sub":"原创寓言 · 阅读、倾听、思考","icon":"classics","photo":"palms",
+    "cards":["wisdom-seed","wisdom-guest","wisdom-knot","wisdom-scales","wisdom-shade","wisdom-question","wisdom-lamp","wisdom-bridge"]
+  },
+  "chapterAdditions":{
+    "saudi":["culture-coffee-etiquette","culture-date-palm","culture-sadu-patterns"],
+    "history":["culture-earthen-homes"]
+  },
+  "chapterPhotos":{"saudi":"weaving","history":"diriyah"},
+  "copyright":"2026 Kinzhal LTD Co. Original teaching prose; photographs retain their stated licences."
+}

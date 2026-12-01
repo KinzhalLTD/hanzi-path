@@ -42,16 +42,24 @@ where readability requires them.
 
 The uploaded Arabic course preview is the visual reference, not merely a palette
 suggestion. Match its hierarchy, cards, icons and five-tab navigation as well as
-its colours.
+its colours. The owner's later request to compact Arabic content permits denser
+spacing and smaller decorative images while retaining that hierarchy, readable
+Arabic and usable controls.
 
 **Why:** The owner pointed out that the Arabic path still differed from the upload
 after the account/billing foundation was delivered, then explicitly repeated:
 “make sure it is the same design as per the uploaded file, check the tabs too”.
+The owner then requested: “debug the games in arabic path, compact the contents
+in arabic path”.
 
 **How to apply:** Match its actual screen hierarchy, compact header, shortcut
 doors, lesson cards and parchment teaching surfaces. A red recolour alone does
 not satisfy this request. Preserve working course data and controls; do not
 pretend the preview's unfinished modules are implemented.
+Audit the finished teaching material as well as its appearance: the owner
+repeatedly asked for all uploaded content, not just matching colours and cards.
+Keep unwritten outline titles explicitly separate from available articles and
+never present them as paid benefits.
 
 Guest study must stay offline. The expanded brief requests an eight-second
 network budget and both Apple and configured Google entry for Chinese-interface

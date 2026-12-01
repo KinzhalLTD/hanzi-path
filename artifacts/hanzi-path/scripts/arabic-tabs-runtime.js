@@ -2,7 +2,7 @@
 var hpArXCatalogue, hpArXTimerInterval;
 function hpArExtraData() {
   if(!hpArXCatalogue){
-    hpArXCatalogue=JSON.parse($('#d-ar-reference').textContent);
+    hpArXCatalogue=hpArExpandedCatalogue(JSON.parse($('#d-ar-reference').textContent),JSON.parse($('#d-ar-expansion').textContent));
     hpArXCatalogue.proverbs6=hpArXCatalogue.proverbs;
   }
   return hpArXCatalogue;
@@ -19,7 +19,7 @@ function hpArXChapterCards(chapter) {
 }
 function hpArXChapters() {
   const icons={legends:'legends',people:'people',history:'history',saudi:'saudi',
-    classics:'classics',proverbs:'proverbs',kitchen:'kitchen',calendar:'calendar'};
+    classics:'classics',wisdom:'classics',proverbs:'proverbs',kitchen:'kitchen',calendar:'calendar'};
   return hpArExtraData().chapters.map(c=>({...c,icon:icons[c.k],count:
     c.k==='proverbs'?hpArExtraData().proverbs.length:c.k==='kitchen'?1:
     c.k==='calendar'?hpArExtraData().occasions.length:hpArXChapterCards(c).length}));
@@ -28,14 +28,16 @@ function hpArXWords() {
   const core=hpArData().words.map(w=>({...w,level:'A1',kind:'course',
     locked:!hpArAllowed(hpArUnit(w.unit))}));
   const seen=new Set(core.map(w=>hpArXPlain(w.ar)));
-  for (const [cardId,c] of Object.entries(hpArExtraData().cards)) c.words.forEach(([ar,zh],i)=>{
+  for (const [cardId,c] of Object.entries(hpArExtraData().cards)) c.words.forEach(([ar,zh,en],i)=>{
     const key=hpArXPlain(ar);
-    if (!seen.has(key)) { core.push({id:'culture-'+cardId+'-'+i,ar,zh,translit:'',pos:'',level:'culture',kind:'culture',locked:false}); seen.add(key); }
+    if (!seen.has(key)) { core.push({id:'culture-'+cardId+'-'+i,ar,zh,en:en||'',translit:'',pos:'',level:'culture',kind:'culture',locked:false}); seen.add(key); }
   });
   return core;
 }
 SCREENS.ardictionary=m=>{
-  const all=hpArXWords(), counts={all:all.length,A1:all.filter(w=>w.level==='A1').length,culture:all.filter(w=>w.kind==='culture').length};
+  const all=hpArXWords(), counts={all:all.length,A1:all.filter(w=>w.level==='A1').length,
+    A2:all.filter(w=>w.level==='A2').length,B1:all.filter(w=>w.level==='B1').length,
+    culture:all.filter(w=>w.kind==='culture').length};
   let filter='all';
   const model=()=>({words:hpArXSearch(all,$('#hp-ar-dict-query',m)?.value||'',filter),filter,counts});
   hpArXView(m,'dictionary',model());
@@ -54,14 +56,17 @@ SCREENS.archapter=(m,arg)=>{
   if (!c) return hpArMissing(m);
   // Planned titles in the mockup are not products for sale. Only real cards
   // are exposed; no subscription button promises an unwritten article.
-  const chapter={...c,more:[],groups:(c.sub6||[]).filter(g=>g[2].length).map(g=>[g[0],g[1],g[2],[]])};
-  hpArXView(m,'chapter',{chapter,cards:hpArXChapterCards(c)});
+  const chapter={...c,groups:c.sub6||[]},cards=hpArXChapterCards(c);
+  hpArXView(m,'chapter',{chapter,cards,stats:{total:cards.length,
+    completed:cards.filter(x=>x.done).length,words:cards.reduce((n,x)=>n+(x.words?.length||0),0),
+    quizzes:cards.filter(x=>x.q).length}});
 };
 SCREENS.arcard=(m,arg)=>{
   const card=hpArExtraData().cards[arg?.id]; if (!card) return hpArMissing(m);
-  hpArXView(m,'card',{id:arg.id,card,done:hpArIsDone(hpArProgress().quests['extra:culture:'+arg.id])});
+  const chapter=hpArXChapters().find(c=>hpArXChapterCards(c).some(item=>item.id===arg.id));
+  hpArXView(m,'card',{id:arg.id,card,backChapter:card.expansion?chapter?.k:undefined,done:hpArIsDone(hpArProgress().quests['extra:culture:'+arg.id])});
   if(arg?.from==='ardictionary'){
-    const back=$('[data-arx-route="arculture"]',m);if(back)back.onclick=()=>go('ardictionary');
+    const back=$('[data-arx-route="arculture"],[data-arx-route="archapter"]',m);if(back)back.onclick=()=>go('ardictionary');
   }
 };
 SCREENS.arproverbs=m=>hpArXView(m,'proverbs',{proverbs:hpArExtraData().proverbs});
@@ -108,7 +113,7 @@ function hpArXGames() {
     {key:'proverb',title:t('أكمل المثل','Complete the proverb','补全谚语'),desc:t('اختر النصف الصحيح','Find the correct second half','找出谚语的后半句'),icon:'proverbs'},
     {key:'root',title:t('ابن الكلمة','Root builder','词根造词'),desc:t('جذر ووزن يصنعان كلمة','Combine a root and a pattern','一个词根，不同词形'),icon:'classics'},
     {key:'camel',title:t('سباق الهجن','Camel race','骆驼赛跑'),desc:t('تقدّم بإجابات المفردات الصحيحة','Move forward with correct vocabulary answers','答对词汇，让骆驼前进'),icon:'camel'}
-  ].map((g,i)=>({...g,locked:i>1&&!hpArContentAccess()}));
+  ].map((g,i)=>({...g,requiresPro:i>1,locked:i>1&&!hpArContentAccess()}));
 }
 SCREENS.argames=m=>hpArXView(m,'games',{games:hpArXGames()});
 SCREENS.argame=(m,arg)=>{
@@ -121,13 +126,20 @@ function hpArXBind(m) {
   hpArAudioBind(m);
   $$('[data-arx-route]',m).forEach(b=>b.onclick=()=>{
     const id=b.dataset.arxId,name=b.dataset.arxRoute;
-    if(name==='arword'&&id?.startsWith('culture-'))return go('arcard',{id:id.split('-')[1],from:'ardictionary'});
+    if(name==='arword'&&id?.startsWith('uploaded-')){const split=id.lastIndexOf('-');return go('arrefword',{id:id.slice(9,split)+':'+id.slice(split+1)});}
+    if(name==='arword'&&id?.startsWith('culture-'))return go('arcard',{id:id.slice(8,id.lastIndexOf('-')),from:'ardictionary'});
     if(name==='argame'&&hpArXGames().find(g=>g.key===id)?.locked)return hpCoursePro(b);
     go(name,{id,from:b.dataset.arxFrom,...(name==='argame'?{immersive:true}:{})});
   });
   $$('[data-arx-action]',m).forEach(b=>b.onclick=async()=>{
     const a=b.dataset.arxAction,id=b.dataset.arxId;
     if(a==='pro')return hpCoursePro(b);
+    if(a==='photo-source'||a==='photo-license'){
+      const photo=hpArExtraData().photos?.[id];
+      const url=a==='photo-source'?photo?.source:photo?.licenseUrl;
+      if(typeof url==='string'&&/^https:\/\/(?:commons\.wikimedia\.org|creativecommons\.org)\//.test(url))return openUrl(url);
+      return toast(hpArXText('رابط الصورة غير متاح','Photo credit link unavailable','图片署名链接不可用'));
+    }
     if(a==='source'){
       const src=hpArExtraData().cards[id]?.src;
       try { if(new URL(src).protocol==='https:')return openUrl(src); } catch {}

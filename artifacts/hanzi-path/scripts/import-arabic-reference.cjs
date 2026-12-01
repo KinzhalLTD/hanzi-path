@@ -9,7 +9,8 @@ const input = process.argv[2] || 'generated-artifacts/arabic-reference/reference
 const source = fs.readFileSync(input, 'utf8');
 const wanted = { CARDS:'cards', CH:'chapters', PROVERBS:'proverbs', KABSA:'recipe',
   EVENTS:'occasions', RIDDLES:'riddles', ROOT:'roots', NUMW:'numbers', TIMELINE:'timeline',
-  DLG:'dialogues', PLACE:'placement', HARAKAT:'harakat' };
+  DLG:'dialogues', PLACE:'placement', HARAKAT:'harakat',
+  UNITS:'referenceUnits', GRAM:'referenceGrammar', GATE:'checkpoint', LETTERS:'referenceLetters' };
 const result = { provenance:{ source:'Owner-supplied design/arabic-course-preview.html',
   sha256:crypto.createHash('sha256').update(source).digest('hex'), reviewed:false } };
 for (const match of source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -33,6 +34,10 @@ for (const match of source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
   visit(ast);
 }
 for (const key of Object.values(wanted)) if (!result[key]) throw new Error('Missing reference data: ' + key);
-fs.writeFileSync(path.join(__dirname, '../content/ar-reference.json'), JSON.stringify(result, null, 2) + '\n');
+const output=JSON.stringify(result,null,2)+'\n',target=path.join(__dirname,'../content/ar-reference.json');
+if(process.argv.includes('--check')){
+  require('node:assert/strict').equal(fs.readFileSync(target,'utf8'),output,'Supplied literal content must match the archive exactly');
+  console.log('PASS exact owner-source content parity, including all 16 literal content datasets.');
+}else fs.writeFileSync(target,output);
 console.log('Imported owner content:', Object.fromEntries(Object.entries(result)
   .filter(([key]) => key !== 'provenance').map(([key, value]) => [key, Array.isArray(value) ? value.length : Object.keys(value).length])));

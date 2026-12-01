@@ -110,7 +110,8 @@ render=function(){
   if(mapping[route.name])route={...route,name:mapping[route.name]};
   if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings',
     'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound',
-    'ardictionary','arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar','argames','argame','ardialogues','arspeaking','arplacement'].includes(route.name))
+    'ardictionary','arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar','argames','argame','ardialogues','arspeaking','arplacement',
+    'arreference','arrefunit','arrefword','arrefgrammar','arrefcheckpoint'].includes(route.name))
     route={name:'arhome'};
   applyLang();applyTheme();
   const app=$('#app');app.replaceChildren();

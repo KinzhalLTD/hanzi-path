@@ -128,7 +128,9 @@ function fixture(enabled=true){
     const panel={dataset:{},classList:{add(){}},querySelector:()=>Object.values(ids).find(n=>n.attributes['aria-busy']==='true')};
     let captured='',resolvePurchase,requests=0;
     const ui=vm.createContext({
-      S:{lang},RN:false,hpBrowserPreviewPrices:{monthly:'SAR 37.45',yearly:'SAR 337.05'},
+      S:{lang},RN:false,window:{},hpArData:()=>require('../content/ar.generated.json'),
+      hpArUnitAllowed:require('./arabic-model').hpArUnitAllowed,
+      hpBrowserPreviewPrices:{monthly:'SAR 37.45',yearly:'SAR 337.05'},
       hpNativeStatus:{epoch:1,team:null,billing:{active:false,arabic:{active:false,status:'unavailable',checkoutEnabled:false}}},
       tx:(a,e,z)=>lang==='ar'?a:lang==='zh'?z:e,esc:s=>String(s).replaceAll('<','&lt;'),
       hpContentAccess:()=>false,hpPlanPrice:p=>p.price||'',
@@ -145,6 +147,7 @@ function fixture(enabled=true){
         return new Promise(resolve=>{resolvePurchase=resolve;});
       },
     });
+    vm.runInContext(fs.readFileSync(path.join(__dirname,'arabic-pro-view.js'),'utf8'),ui);
     vm.runInContext(fs.readFileSync(path.join(__dirname,'arabic-billing.js'),'utf8'),ui);
     ui.hpOpenArabicPro();
     assert.equal(cards.length,2);assert(captured.includes('role="radiogroup"'));

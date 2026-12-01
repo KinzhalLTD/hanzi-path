@@ -62,3 +62,21 @@ linguistic approval or completion of the full Arabic expansion.
   lacks iOS system fonts. Production's offline fonts and CSP remain unchanged.
 
 See `ARABIC_EXPANSION_PHASES.md` for the larger course scope and release gates.
+
+## Game debugging and compact layout follow-up
+
+- Empty Mancala pits and invalid Siga cells are disabled. Siga has numbered
+  player/computer stones, selection instructions and legal-destination hints.
+- Camel counts, progress semantics and positions update immediately after an
+  answer, with RTL-safe positioning inside the track.
+- Placement returns to Learn. Saved game results offer Play again; rejected
+  storage promises expose Retry, and unavailable effects cannot block navigation.
+- Pro games are labelled Unlocked for verified subscribers, not Free.
+- The Arabic-only compact stylesheet reduces card/list padding, image sizes
+  and spacing while keeping all five tabs, content, the red/gold identity,
+  readable teaching text and at least 44px game controls. Rules use a disclosure.
+- Completed all six games through their real offline controls to an acknowledged
+  result in an isolated browser fixture; covered replay, loss, restart, placement
+  back navigation, 320/390/768/1024px, AR/EN/ZH and both themes.
+- Command: `CHROMIUM_PATH="$(command -v chromium)" node artifacts/hanzi-path/scripts/check-arabic-games-ui.cjs`.
+  Its access/save substitutes are fixture-only, not live IAP or native storage proof.

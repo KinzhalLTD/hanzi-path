@@ -7,7 +7,7 @@ function hpArXPlain(text) {
 function hpArXSearch(words, query, filter = 'all') {
   const q = hpArXPlain(query);
   return words.filter(w => (filter === 'all' || (filter === 'culture' ? w.kind === 'culture' : w.level === filter))
-    && (!q || [w.ar,w.zh,w.translit].some(s => hpArXPlain(s).includes(q))));
+    && (!q || [w.ar,w.zh,w.en,w.translit].some(s => hpArXPlain(s).includes(q))));
 }
 function hpArXShuffle(items) {
   const a = items.slice();

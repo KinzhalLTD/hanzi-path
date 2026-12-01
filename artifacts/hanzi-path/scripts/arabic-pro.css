@@ -1,0 +1,67 @@
+/* Arabic Pro sheet + culture chapter overview. Scoped: .hp-ar-billing-sheet/.hp-ar-paywall, .hp-arx-chapter only. */
+.hp-ar-billing-sheet .hp-ar-paywall { --arp-gold:var(--gold,#e9c46a); --arp-red:var(--red,#c8332b); --arp-line:var(--line,#3d2520); --arp-muted:var(--hp-muted,#b39e8f); display:flex; flex-direction:column; gap:10px; font-size:14px; line-height:1.55; }
+.hp-ar-paywall p { margin:0; }
+.hp-ar-paywall .hp-arp-ic { width:16px; height:16px; flex:none; }
+.hp-ar-paywall .hp-arp-hero { display:flex; gap:12px; align-items:center; padding:12px 14px; border-radius:16px; color:#f3e9df; background:linear-gradient(135deg,#6a1a14,#2a0f0c); border:1px solid #7a2d22; position:relative; overflow:hidden; }
+.hp-ar-paywall .hp-arp-hero::after { content:""; position:absolute; inset:auto 0 0 0; height:4px; background:repeating-linear-gradient(90deg,#e9c46a 0 10px,#c8332b 10px 20px); opacity:.85; }
+.hp-ar-paywall .hp-arp-glyph { flex:none; width:52px; height:52px; display:grid; place-items:center; border-radius:14px; border:1px solid rgba(233,196,106,.5); color:#e9c46a; font:400 32px/1 "Noto Naskh Arabic",serif; padding-bottom:6px; }
+.hp-ar-paywall .hp-arp-kicker { font-weight:800; font-size:16px; color:#e9c46a; }
+.hp-ar-paywall .hp-arp-lead { font-size:13.5px; color:#efdccd; }
+.hp-ar-paywall .hp-arp-status { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
+.hp-ar-paywall .hp-arp-status > div { padding:8px 10px; border-radius:12px; border:1px solid var(--arp-line); background:var(--hp-tile); }
+.hp-ar-paywall .hp-arp-status dt { font-size:12px; color:var(--arp-muted); }
+.hp-ar-paywall .hp-arp-status dd { margin:0; font-weight:700; }
+.hp-ar-paywall .hp-arp-note:empty { display:none; }
+.hp-ar-paywall .hp-arp-note, .hp-ar-paywall .hp-arp-legal { font-size:12.5px; color:var(--arp-muted); }
+.hp-ar-paywall .hp-arp-sep { display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border-radius:12px; border-inline-start:3px solid var(--arp-gold); background:var(--hp-tile); font-size:13px; }
+.hp-ar-paywall .hp-arp-sep .hp-arp-ic { color:var(--arp-gold); margin-top:2px; }
+.hp-ar-paywall .hp-arp-cmp { width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--arp-line); border-radius:14px; overflow:hidden; font-size:13.5px; }
+.hp-ar-paywall .hp-arp-cmp caption { text-align:start; font-weight:800; padding:0 0 6px; }
+.hp-ar-paywall .hp-arp-cmp :is(th,td) { padding:8px 10px; border-top:1px solid var(--arp-line); text-align:center; font-variant-numeric:tabular-nums; }
+.hp-ar-paywall .hp-arp-cmp thead :is(th,td) { border-top:0; font-size:12px; color:var(--arp-muted); }
+.hp-ar-paywall .hp-arp-cmp tbody th { text-align:start; font-weight:500; }
+.hp-ar-paywall .hp-arp-cmp td.hp-arp-pro { font-weight:800; color:var(--arp-gold); background:rgba(233,196,106,.08); }
+.hp-ar-paywall .hp-arp-cmp thead .hp-arp-pro { color:var(--arp-gold); font-weight:800; }
+.hp-ar-paywall .hp-pro-plans { margin:0; gap:8px; }
+.hp-ar-paywall .hp-pro-plan { padding:10px; gap:3px; border-color:var(--arp-line); border-radius:14px; }
+.hp-ar-paywall .hp-pro-plan[aria-checked="true"] { border:2px solid var(--arp-gold); padding:9px; box-shadow:none; background:rgba(233,196,106,.1); }
+.hp-ar-paywall .hp-pro-period { font-weight:700; font-size:13px; }
+.hp-ar-paywall .hp-pro-plan .hp-pro-amount { font-size:clamp(1.1rem,4.6vw,1.4rem); }
+.hp-ar-paywall .hp-pro-plan-term { color:var(--arp-muted); font-size:12px; }
+.hp-ar-paywall .hp-pro-plan:focus-visible { outline:3px solid var(--arp-gold); outline-offset:2px; }
+.hp-ar-paywall .hp-arp-avail { font-size:12.5px; padding:8px 10px; border-radius:10px; background:var(--hp-tile); }
+.hp-ar-paywall .hp-arp-avail:empty { display:none; }
+.hp-ar-paywall #hp-ar-buy { min-height:48px; margin:0; background:var(--arp-red); color:#fff; font-weight:800; border-radius:14px; }
+.hp-ar-paywall #hp-ar-buy:disabled { opacity:.55; cursor:not-allowed; }
+.hp-ar-paywall .hp-arp-ops { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.hp-ar-paywall .hp-arp-ops .btn { min-height:44px; margin:0; font-size:13px; padding:6px 8px; }
+.hp-ar-paywall .hp-arp-ops #hp-ar-manage { grid-column:1 / -1; }
+.hp-ar-paywall .hp-arp-links { justify-content:center; gap:16px; }
+.hp-ar-paywall .hp-arp-links .link { min-height:44px; }
+.hp-ar-paywall .hp-ar-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[dir="rtl"] .hp-ar-paywall .hp-arp-lead { font-family:"Noto Naskh Arabic",serif; }
+@media (max-width:340px) { .hp-ar-paywall .hp-arp-ops { grid-template-columns:1fr; } }
+@media (max-width:360px) { .hp-ar-paywall .hp-pro-plan .hp-pro-amount { font-size:clamp(.82rem,4.5vw,1rem); } }
+
+/* Culture chapter: overview + rich previews */
+.hp-arx-chapter .hp-arx-chov { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:10px 0 0; padding:0; }
+.hp-arx-chapter .hp-arx-chov > div { padding:8px 4px; border-radius:12px; background:var(--arx-card); border:1px solid var(--arx-line); text-align:center; }
+.hp-arx-chapter .hp-arx-chov dt { font-size:11px; color:var(--arx-muted); }
+.hp-arx-chapter .hp-arx-chov dd { margin:0; font-size:18px; font-weight:800; color:var(--arx-gold); font-variant-numeric:tabular-nums; }
+.hp-arx-chapter .hp-arx-chbar { height:5px; border-radius:99px; background:var(--arx-card2); margin:8px 0 0; overflow:hidden; }
+.hp-arx-chapter .hp-arx-chbar i { display:block; height:100%; background:var(--arx-gold); border-radius:inherit; }
+.hp-arx-chapter .hp-arx-art { border-radius:16px; background:var(--arx-card); border:1px solid var(--arx-line); overflow:hidden; }
+.hp-arx-chapter .hp-arx-art .hp-arx-unit { border:0; border-radius:0; background:none; }
+.hp-arx-chapter .hp-arx-art-b { padding:0 12px 12px; display:flex; flex-direction:column; gap:8px; }
+.hp-arx-chapter .hp-arx-art-ex { margin:0; font-size:13px; line-height:1.7; color:var(--arx-muted); }
+.hp-arx-chapter .hp-arx-art-read { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:12px; background:var(--arx-card2); }
+.hp-arx-chapter .hp-arx-art-read .hp-arx-ar { flex:1; min-width:0; font-size:18px; line-height:1.8; text-align:right; }
+.hp-arx-chapter .hp-arx-art-kw { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; }
+.hp-arx-chapter .hp-arx-art-kw li { display:inline-flex; align-items:baseline; gap:6px; padding:2px 10px; border-radius:99px; border:1px solid var(--arx-line); font-size:12.5px; }
+.hp-arx-chapter .hp-arx-art-kw .hp-arx-ar { font-size:16px; color:var(--arx-gold); }
+.hp-arx-chapter .hp-arx-art-meta { font-size:12px; color:var(--arx-muted); }
+.hp-arx-chapter .hp-arx-plan { margin:12px 0 0; border:1px dashed var(--arx-line); border-radius:14px; padding:0 12px; }
+.hp-arx-chapter .hp-arx-plan summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-size:13px; color:var(--arx-muted); }
+.hp-arx-chapter .hp-arx-plan summary:focus-visible { outline:2px solid var(--arx-gold); }
+.hp-arx-chapter .hp-arx-plan ul { list-style:none; margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.hp-arx-chapter .hp-arx-plan li { padding:0 10px; border-radius:99px; background:var(--arx-card2); font-size:15px; color:var(--arx-muted); }

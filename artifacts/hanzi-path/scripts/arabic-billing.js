@@ -50,31 +50,19 @@ function hpUpdateArabicProDetails(){
     ?tx('أسعار مرجعية للعرض فقط؛ لا يمكن الشراء هنا. تؤكد Apple السعر المحلي داخل التطبيق الموقّع.','Labelled preview prices only; purchases are unavailable here. Apple confirms the local price in the signed app.','仅为预览参考价格，此处无法购买；Apple 会在已签名的应用内确认当地价格。')
     :billing.status==='loading'?tx('جارٍ التحقق من متجر Apple…','Checking Apple’s store…','正在检查 Apple 商店…')
     :['signed-ios-required','purchase-configuration','purchase-identity'].includes(billing.reason)?hpArabicBillingError(billing.reason)
-    :billing.checkoutEnabled!==true?hpArabicBillingError('arabic-release-hold')
     :billing.active||team?tx('الوصول للعربية فعّال.','Arabic access is active.','阿拉伯语访问权限已生效。')
+    :billing.checkoutEnabled!==true?hpArabicBillingError('arabic-release-hold')
     :selected?.status==='ready'?tx('تؤكد Apple السعر والإجمالي قبل الدفع.','Apple confirms the price and total before payment.','Apple 会在付款前确认价格和总额。')
     :hpArabicBillingError(selected?.reason||billing.reason);
 }
 function hpOpenArabicPro(){
   const T=(...args)=>esc(tx(...args)),billing=hpArabicBilling();
   hpArabicSelectedPlan=billing.plans?.yearly?.status==='ready'?'yearly':'monthly';
-  hpNativeSheet(T('Pro العربية','Arabic Pro','阿拉伯语 Pro'),`
-    <p>${T('اشتراك مستقل عن Pro الصينية. شراء المقررين يعني اشتراكين منفصلين.','A separate subscription from Chinese Pro. Buying both means two independent subscriptions.','此订阅独立于中文 Pro。同时购买两者意味着两项独立订阅。')}</p>
-    <dl class="hp-ar-meta"><div><dt>${T('Pro العربية','Arabic Pro','阿拉伯语 Pro')}</dt><dd id="hp-ar-status"></dd></div><div><dt>${T('Pro الصينية','Chinese Pro','中文 Pro')}</dt><dd id="hp-ar-zh-status"></dd></div></dl>
-    <p id="hp-ar-access-source" role="status"></p>
-    <p>${T('الحروف وأول خمس وحدات مجانية. المحتوى العربي الإضافي قيد التطوير والمراجعة اللغوية؛ لا تشترك لميزات غير معتمدة.','The alphabet and first five units are free. Additional Arabic content is being developed and language-reviewed; do not subscribe for unapproved features.','字母和前五个单元免费。更多阿拉伯语内容正在开发和语言审校中，请勿为尚未批准的功能订阅。')}</p>
-    <div class="hp-pro-plans" role="radiogroup" aria-label="${T('فترة الاشتراك','Billing period','订阅周期')}">
-      ${['monthly','yearly'].map(key=>`<button type="button" class="hp-pro-plan" role="radio" aria-checked="false" data-ar-plan="${key}">
-        <span class="hp-pro-period">${key==='monthly'?T('شهري','Monthly','每月'):T('سنوي','Yearly','每年')}</span>
-        <bdi class="hp-pro-amount">—</bdi><span class="hp-pro-plan-term">${!RN?T('سعر مرجعي للعرض · ','Preview price · ','预览参考价 · '):''}${key==='monthly'?T('يُحصّل كل شهر','Billed each month','每月收取'):T('يُحصّل كاملًا كل سنة','Billed in full yearly','每年一次性全额收取')}</span></button>`).join('')}
-    </div>
-    <p id="hp-ar-billing-availability" role="status"></p>
-    <p>${T('تُحصّل الدفعة من حساب Apple. تتجدد الخطة تلقائيًا ما لم تُلغَ قبل نهاية الفترة بـ24 ساعة على الأقل. يتم تحصيل كامل المبلغ السنوي دفعة واحدة للخطة السنوية. للإدارة أو الإلغاء: إعدادات الآيفون ← اسمك ← الاشتراكات.','Payment is charged to your Apple account. Renews automatically unless cancelled at least 24 hours before the period ends. The yearly plan charges the full annual total at once. Manage or cancel in iPhone Settings → your name → Subscriptions.','费用将从 Apple 账户扣除，除非至少在当前周期结束前 24 小时取消，否则自动续订。年付方案一次性收取全年总额。可在 iPhone 设置 → 你的姓名 → 订阅中管理或取消。')}</p>
-    <button class="btn block" id="hp-ar-buy" disabled>${T('اشترك','Subscribe','订阅')}</button>
-    <button class="btn ghost block" id="hp-ar-restore" data-ar-billing-operation>${T('استعادة مشتريات المقررين','Restore both courses’ purchases','恢复两门课程的购买')}</button>
-    <button class="btn ghost block" id="hp-ar-refresh" data-ar-billing-operation>${T('تحديث المتجر','Refresh store','刷新商店')}</button>
-    <button class="btn ghost block" id="hp-ar-manage">${T('إدارة اشتراكات Apple','Manage Apple subscriptions','管理 Apple 订阅')}</button>
-    <div class="row"><button class="link" id="hp-ar-policy">${T('سياسة الخصوصية','Privacy policy','隐私政策')}</button><button class="link" id="hp-ar-terms">${T('شروط الاستخدام','Terms of use','使用条款')}</button></div>`,panel=>{
+  const data=hpArData(),freeUnits=data.units.filter(u=>hpArUnitAllowed(u,false));
+  hpNativeSheet(T('Pro العربية','Arabic Pro','阿拉伯语 Pro'),window.hpArabicProView({
+    preview:!RN,units:data.units.length,words:data.words.length,grammar:data.grammar.length,
+    freeUnits:freeUnits.length,freeWords:data.words.filter(w=>freeUnits.some(u=>u.id===w.unit)).length
+  }),panel=>{
       panel.classList.add('hp-ar-billing-sheet');
       panel.dataset.accountEpoch=String(hpNativeStatus.epoch);
       const status=$('#hp-native-error',panel);

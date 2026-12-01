@@ -1,3 +1,18 @@
+> **Arabic subscription and uploaded-content audit (1 December 2026).**
+> The Arabic sheet now uses compact red/gold plan cards, actual-catalogue or
+> explicitly labelled browser-reference prices, a data-derived Free/Pro table,
+> both-course status, restore/manage controls and unchanged renewal/legal terms.
+> Approved totals remain SAR 37.45 monthly / SAR 337.05 fully billed yearly.
+> Supplementary source lessons, all 30 supplied sample words and examples,
+> three grammar lessons (including the verb-form table), the five-question
+> alphabet checkpoint and all 28 supplied letter notes are connected.
+> Practice outcomes use separate acknowledged Arabic quest records and cannot
+> overwrite Chinese progress or grant entitlement. See
+> `artifacts/hanzi-path/store/ARABIC_CONTENT_COVERAGE.md`.
+> **The archive supplies seven finished culture articles, not all the articles
+> named in its planned outline. Full A2/B1 courses, native-speaker review and
+> studio recordings are not complete. No provider deployment or release occurred.**
+>
 > **Unreleased Arabic core course — release hold (1 December 2026).**
 > Phase 2 adds real Modern Standard Arabic learning for Chinese speakers:
 > 28 letters, ten phonics topics, 300 vowelled words in 30 units, and 20 grammar
@@ -466,9 +481,52 @@ dictionary search, six offline games, daily cards, vowel marks, dialogue playbac
 unscored speaking and short placement practice are connected. Completed activity
 rewards use acknowledged, course-isolated saves without replay farming.
 No microphone permission, new SDK, new tracking or new IAP product was added.
+Follow-up game checks completed all six offline loops and checked losing/repeated
+rounds, restart controls, instant race feedback, legal-move hints and save-failure
+recovery. Arabic content density was reduced without changing the Chinese path
+or subscription access. These fixtures do not replace signed-iPhone checks.
 See `artifacts/hanzi-path/store/ARABIC_REFERENCE_ALIGNMENT.md` for coverage and
 explicit differences. This visual change does not complete the A1–B1 expansion,
 activate Arabic checkout, authorize publishing or replace signed-device and
 human content review.
 
 Official references: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [SDK and submission requirements](https://developer.apple.com/news/upcoming-requirements/) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Expo Launch iOS process](https://docs.replit.com/build/mobile-upload-ios).
+
+### Arabic illustrated culture and wisdom enrichment
+
+Added eight original fictional wisdom readings, four sourced factual culture
+readings and three supplementary vocabulary lessons (30 practice records).
+New Arabic texts include device-voice playback at normal/slow rates,
+English/Chinese translations, glossaries and working comprehension/practice
+rewards using the existing acknowledgement/replay-protection flow. Interfaces
+continue to support English, Arabic RTL and Simplified Chinese.
+
+Four optimized photographs are bundled offline (298,982 bytes total), with
+localized captions, photographer credits, source/licence buttons and change
+notices. Full rights details are in
+`artifacts/hanzi-path/assets/arabic-photos/CREDITS.md`. The palm photograph and
+its resized/compressed derivative retain CC BY-SA 4.0; the other three images
+are CC0. Photo licences do not change the licence of separate app code/prose.
+No remote-image request, tracking, new SDK, permission, paid coin item or
+gambling mechanism was added.
+
+Fables are explicitly marked as original fiction, not historical events,
+hadith, folklore or quotations from named sages. Photos are thematic, not
+evidence of fictional events. The UAE furniture photo is not labelled Saudi;
+the Diriyah photo is labelled reconstructed. Factual readings link UNESCO
+references, acknowledge variation and avoid claiming a universal Arab custom.
+
+The uploaded reference remains intact. Chinese lessons, billing, games, saved
+IDs and Arabic core curriculum are preserved. Added A2 practice retains the
+existing verified Arabic subscription gate; this is **not** a free-unlock change
+or evidence of complete A2/B1 coverage. Arabic checkout's existing release hold
+is unchanged. Store release notes were updated in English and Arabic.
+
+**Before submission:** obtain qualified native Arabic and Chinese language/
+cultural review of the new prose and quizzes, retain image-rights evidence,
+verify actual voice availability, offline photos, RTL/VoiceOver/larger text and
+progress persistence on the signed iOS build, refresh real-device screenshots,
+and finish the existing provider/privacy/legal checklist. Browser/source checks
+do not constitute native certification or Apple approval. No build, store
+submission, provider activation or publishing was authorized by this content
+update.
