@@ -109,11 +109,11 @@ SCREENS.arunit=(m,arg)=>{
   m.innerHTML=hpArView('unit',{unit,words:hpArAllowed(unit)?hpArData().words.filter(w=>w.unit===unit.id):[],locked:!hpArAllowed(unit)});
   hpArBind(m,{unitId:unit.id});
 };
-function hpArShowWord(m,word,index,total,advance,unitId){
+function hpArShowWord(m,word,index,total,advance,unitId,from){
   let visible=false;
   function draw(){
     m.innerHTML=hpArView('word',{word:{...word,index,total},translitVisible:visible});
-    m.insertAdjacentHTML('afterbegin',`<button type="button" class="hp-ar-back" data-ar-route="arunit" data-ar-id="${esc(unitId)}">${tx('رجوع','Back','返回')}</button>`);
+    m.insertAdjacentHTML('afterbegin',`<button type="button" class="hp-ar-back" data-ar-route="${from==='ardictionary'?'ardictionary':'arunit'}" data-ar-id="${esc(unitId)}">${tx('رجوع','Back','返回')}</button>`);
     hpArBind(m,{unitId});
     $('[data-ar-action="transliteration"]',m).onclick=()=>{visible=!visible;draw();};
     $('#hp-ar-word-next',m).onclick=()=>{stopVoice();advance();};
@@ -124,7 +124,7 @@ SCREENS.arword=(m,arg)=>{
   const word=hpArWord(arg?.id);if(!word)return hpArMissing(m);
   const unit=hpArUnit(word.unit);if(!hpArAllowed(unit))return SCREENS.arunit(m,{id:unit.id});
   const words=hpArData().words.filter(w=>w.unit===unit.id),index=words.findIndex(w=>w.id===word.id);
-  hpArShowWord(m,word,index,words.length,()=>index+1<words.length?go('arword',{id:words[index+1].id}):go('arlesson',{id:unit.id,mode:'unit',practiceOnly:true}),unit.id);
+  hpArShowWord(m,word,index,words.length,()=>index+1<words.length?go('arword',{id:words[index+1].id,from:arg?.from}):arg?.from==='ardictionary'?go('ardictionary'):go('arlesson',{id:unit.id,mode:'unit',practiceOnly:true}),unit.id,arg?.from);
 };
 SCREENS.arphonics=m=>{m.innerHTML=hpArView('phonics',{topics:hpArData().phonics.map(p=>({...p,done:hpArIsDone(hpArProgress().quests[p.id])}))});hpArBind(m);};
 SCREENS.arsound=(m,arg)=>{

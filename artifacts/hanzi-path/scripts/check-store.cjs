@@ -7,7 +7,7 @@ const { urls } = require('./legal.cjs');
 const { expo } = require('../app.json');
 const listing = require('../store/listing.json');
 const root = path.resolve(__dirname, '..');
-for (const script of ['check-auth-config.cjs', 'check-auth.cjs', 'check-billing-startup.cjs', 'check-arabic-billing.cjs']) {
+for (const script of ['check-auth-config.cjs', 'check-auth.cjs', 'check-billing-startup.cjs', 'check-arabic-billing.cjs','check-arabic-extras.cjs']) {
   require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, script)], { stdio: 'inherit' });
 }
 // Expo Launch installs iOS dependencies with CocoaPods. RevenueCat 12 drops

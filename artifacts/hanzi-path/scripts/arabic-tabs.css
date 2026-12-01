@@ -1,0 +1,178 @@
+:root[data-course="ar"] .hp-course-top .hp-course-seal { border:0; opacity:1; box-shadow:none; }
+/* Arabic five-tab shell + Dictionary / Culture / Games destinations.
+   Geometry and palette from generated-artifacts/arabic-reference/reference.html.
+   Load AFTER arabic-red.css / arabic-reference.css / study-design.css. Arabic only. */
+:root[data-course="ar"] {
+  --arx-card: var(--hp-tile, #24130f); --arx-card2: var(--hp-ar-card2, #2e1914);
+  --arx-line: var(--line, #3d2520); --arx-muted: var(--hp-muted, #b39e8f);
+  --arx-gold: var(--gold, #e9c46a); --arx-red: var(--red, #c8332b); --arx-ink: #2a1a12;
+  --arx-tab-bg: #160b09; --arx-tab-on: var(--gold, #e9c46a);
+}
+:root[data-course="ar"][data-theme="light"] { --arx-tab-bg: var(--hp-dock, #f4e8d6); --arx-tab-on: #9a6a12; }
+
+/* ---------- Tab bar: 5 equal columns, glyph over label, gold text only ---------- */
+:root[data-course="ar"] #app .tabbar.hp-arx-tabs {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;
+  background:var(--arx-tab-bg); border-top:1px solid var(--arx-line); box-shadow:none;
+  padding:6px 4px calc(10px + env(safe-area-inset-bottom,0px));
+  padding-left:max(4px,env(safe-area-inset-left,0px)); padding-right:max(4px,env(safe-area-inset-right,0px));
+}
+:root[data-course="ar"] #app .tabbar.hp-arx-tabs .tab.hp-arx-tab,
+:root[data-course="ar"] #app .tabbar.hp-arx-tabs .tab.hp-arx-tab[aria-current="page"] {
+  min-width:0; min-height:44px; margin:0; padding:4px 0; border:0; border-radius:10px;
+  background:none !important; box-shadow:none !important; color:var(--arx-muted);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font:500 12px/1.25 "Noto Sans SC","PingFang SC",system-ui,sans-serif; cursor:pointer;
+}
+:root[data-course="ar"] #app .tabbar.hp-arx-tabs .tab.hp-arx-tab.on,
+:root[data-course="ar"] #app .tabbar.hp-arx-tabs .tab.hp-arx-tab[aria-current="page"] { color:var(--arx-tab-on); }
+:root[data-course="ar"] #app .hp-arx-tab b { display:grid; place-items:center; height:24px; font:400 19px/1.2 "Noto Naskh Arabic",serif; color:inherit; }
+:root[data-course="ar"] #app .hp-arx-tab span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+:root[data-course="ar"][dir="rtl"] #app .hp-arx-tab span, [dir="rtl"] .hp-arx-tab span { font-family:"Noto Naskh Arabic","Noto Sans SC",serif; font-size:12.5px; }
+.hp-arx-tab-menu { width:20px; height:20px; }
+:root[data-course="ar"] #app .hp-arx-tab:focus-visible { outline:2px solid var(--arx-gold); outline-offset:-2px; }
+
+/* ---------- Shared building blocks ---------- */
+.hp-arx { display:flex; flex-direction:column; gap:0; }
+.hp-arx-ar { font-family:"Noto Naskh Arabic",serif; direction:rtl; line-height:1.9; unicode-bidi:isolate; }
+.hp-arx-gold { color:var(--arx-gold); display:block; font-size:22px; line-height:1.6; }
+.hp-arx-ar-xl { font-size:24px; }
+.hp-arx-ar-lg { font-size:24px; line-height:1.7; }
+.hp-arx-ar-row { display:block; font-size:18px; line-height:1.6; color:var(--text); }
+.hp-arx-ar-sm { font-size:17px; }
+.hp-arx-read { display:block; font-size:22px; text-align:right; color:var(--text); }
+.hp-arx-head { display:flex; align-items:flex-start; gap:10px; margin:0 0 12px; }
+.hp-arx-head-t { min-width:0; flex:1; }
+.hp-arx-h { font-size:20px; font-weight:700; margin:6px 0 2px; line-height:1.35; color:var(--text); }
+.hp-arx-h2 { font-size:16px; font-weight:700; margin:16px 0 0; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.hp-arx-sub { color:var(--arx-muted); font-size:13.5px; margin:0 0 12px; line-height:1.6; }
+.hp-arx-tight { margin:0; }
+.hp-arx-k { font-size:12px; margin:0; }
+.hp-arx-b { font-weight:700; }
+.hp-arx-d { color:var(--arx-muted); font-size:12.5px; line-height:1.5; }
+.hp-arx-body { margin:10px 0; line-height:1.8; }
+.hp-arx-sadu { display:block; width:100%; height:14px; border-radius:3px; margin:8px 0 2px; }
+.hp-arx-back { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--arx-card); border:1px solid var(--arx-line); color:var(--text); cursor:pointer; }
+.hp-arx-back .hp-ar-ic { width:20px; height:20px; }
+[dir="rtl"] .hp-arx-back .hp-ar-ic, [dir="rtl"] .hp-arx-chev { transform:scaleX(-1); }
+.hp-arx-card { background:var(--arx-card); border:1px solid var(--arx-line); border-radius:16px; padding:14px; margin:12px 0 0; }
+.hp-arx-hero { background:var(--hp-ar-hero-bg, linear-gradient(135deg,#5a1712,#2a0f0c)); border-color:#6d2a20; text-align:center; color:#f3e9df; }
+.hp-arx-hero .hp-arx-h { color:#f3e9df; } .hp-arx-hero .hp-arx-sub { color:#d2b9a6; }
+.hp-arx-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.hp-arx-btn { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:44px; margin:10px 0 0; border:0; border-radius:14px; padding:12px; font:700 15px "Noto Sans SC",system-ui,sans-serif; cursor:pointer; background:var(--arx-gold); color:var(--arx-ink); }
+.hp-arx-sec { background:var(--arx-card2); color:var(--text); border:1px solid var(--arx-line); }
+.hp-arx-btn .hp-ar-ic { width:18px; height:18px; }
+.hp-arx-tmr { width:auto; padding:8px 14px; font-size:14px; }
+.hp-arx-mini { flex:none; min-height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--arx-gold); background:none; color:var(--arx-gold); font:600 13px inherit; cursor:pointer; }
+.hp-arx-say { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; border:0; background:var(--arx-red); color:#fff; cursor:pointer; }
+.hp-arx-say .hp-ar-ic { width:19px; height:19px; }
+.hp-arx-say.is-off { background:var(--arx-card2); color:var(--arx-muted); }
+.hp-arx-link { background:none; border:0; padding:6px 0; min-height:44px; color:var(--arx-gold); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; overflow-wrap:anywhere; text-align:start; }
+.hp-arx-src { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--arx-muted); font-size:13px; margin:10px 0 0; }
+.hp-arx-empty { display:flex; flex-direction:column; align-items:center; gap:6px; padding:28px 12px; color:var(--arx-muted); text-align:center; }
+.hp-arx-empty .hp-ar-ic { width:36px; height:36px; color:var(--arx-gold); }
+.hp-arx-cov { display:block; flex:none; width:52px; height:52px; border-radius:14px; }
+
+/* Lists (.ex rows) */
+.hp-arx-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.hp-arx-list > li { margin:0; }
+.hp-arx-ex { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:var(--arx-card); border:1px solid var(--arx-line); }
+.hp-arx-ex.is-locked { opacity:.6; }
+.hp-arx-ex-b { flex:1; min-width:0; display:flex; flex-direction:column; gap:0; }
+.hp-arx-ex-link { background:none; border:0; padding:0; margin:0; color:inherit; font:inherit; text-align:start; cursor:pointer; min-height:44px; justify-content:center; }
+.hp-arx-ex-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.hp-arx-ex-top .hp-arx-ar-lg { text-align:right; }
+.hp-arx-count { color:var(--arx-muted); font-size:12.5px; margin:4px 0 8px; }
+
+/* Dictionary */
+.hp-arx-srch { width:100%; min-height:44px; background:var(--arx-card); border:1px solid var(--arx-line); color:var(--text); border-radius:12px; padding:11px 12px; font:15px "Noto Sans SC",system-ui,sans-serif; }
+.hp-arx-srch:focus-visible { outline:2px solid var(--arx-gold); outline-offset:1px; }
+.hp-arx-srch::placeholder { color:var(--arx-muted); }
+.hp-arx-seg { display:flex; gap:4px; flex-wrap:wrap; margin:8px 0; }
+.hp-arx-seg button { min-height:44px; min-width:44px; padding:0 12px; border:0; border-radius:8px; background:var(--arx-card2); color:var(--arx-muted); font:500 13px "Noto Sans SC",system-ui,sans-serif; cursor:pointer; }
+.hp-arx-seg button[aria-pressed="true"] { background:var(--arx-gold); color:var(--arx-ink); font-weight:700; }
+.hp-arx-n { opacity:.75; font-variant-numeric:tabular-nums; }
+
+/* Culture hub */
+.hp-arx-chgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+.hp-arx-chtile { position:relative; display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px; border-radius:16px; background:var(--arx-card); border:1px solid var(--arx-line); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
+.hp-arx-chtile .hp-arx-cov { width:100%; height:auto; aspect-ratio:1.6; margin-bottom:4px; }
+.hp-arx-chtile .hp-arx-b { font-size:15px; }
+.hp-arx-chtile .hp-arx-gold { font-size:17px; text-align:start; }
+.hp-arx-chtile small { color:var(--arx-muted); font-size:11.5px; line-height:1.4; }
+.hp-arx-cnt { position:absolute; top:18px; inset-inline-end:18px; padding:1px 8px; border-radius:999px; background:rgba(0,0,0,.45); color:#f3e9df; font-size:11.5px; font-variant-numeric:tabular-nums; }
+.hp-arx-chhead, .hp-arx-cardhero { display:flex; gap:12px; align-items:center; }
+.hp-arx-chhead .hp-arx-cov, .hp-arx-cardhero .hp-arx-cov { width:76px; height:76px; }
+.hp-arx-chhead-t { min-width:0; flex:1; }
+.hp-arx-chhead .hp-arx-h, .hp-arx-cardhero .hp-arx-h { margin:0; }
+.hp-arx-lvl { display:flex; align-items:center; gap:8px; margin:16px 0 8px; }
+.hp-arx-lvl b { background:var(--arx-gold); color:var(--arx-ink); border-radius:8px; padding:2px 8px; font-size:13px; }
+.hp-arx-lvl .hp-arx-ar { color:var(--arx-muted); font-size:16px; }
+
+/* Path rows (.unit) */
+.hp-arx-path { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.hp-arx-unit { display:flex; align-items:center; gap:12px; width:100%; min-height:76px; padding:12px; border-radius:16px; background:var(--arx-card); border:1px solid var(--arx-line); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
+.hp-arx-unit.is-locked { opacity:.55; cursor:default; }
+.hp-arx-ic { flex:none; width:52px; height:52px; border-radius:14px; display:grid; place-items:center; background:var(--arx-card2); color:var(--arx-gold); }
+.hp-arx-ic .hp-ar-ic { width:20px; height:20px; }
+.hp-arx-ic-ar { font-family:"Noto Naskh Arabic",serif; font-size:15px; line-height:1.3; text-align:center; padding:0 3px; overflow:hidden; }
+.hp-arx-unit-t { flex:1; min-width:0; display:flex; flex-direction:column; overflow-wrap:anywhere; }
+.hp-arx-r { flex:none; margin-inline-start:auto; display:inline-flex; align-items:center; color:var(--arx-muted); font-size:12px; white-space:nowrap; }
+.hp-arx-r .hp-ar-ic { width:18px; height:18px; }
+.hp-arx-ok { color:var(--hp-jade, #4cc38a); display:inline-flex; }
+.hp-arx-pro { background:var(--arx-gold); color:var(--arx-ink); font-weight:800; border-radius:8px; padding:2px 8px; font-size:11.5px; }
+
+/* Card detail */
+.hp-arx-kw { list-style:none; margin:4px 0 0; padding:0; }
+.hp-arx-kw li { display:flex; align-items:center; gap:10px; padding:6px 0; border-top:1px solid var(--arx-line); }
+.hp-arx-kw-zh { flex:1; min-width:0; }
+.hp-arx-q { margin:6px 0 8px; }
+.hp-arx-opts { display:grid; gap:9px; }
+.hp-arx-opt { min-height:48px; padding:12px 14px; border-radius:14px; background:var(--arx-card); border:1px solid var(--arx-line); color:var(--text); font:600 16px "Noto Sans SC",system-ui,sans-serif; cursor:pointer; text-align:center; }
+.hp-arx-opt.ok, .hp-arx-opt[data-state="ok"] { border-color:#4cc38a; background:rgba(76,195,138,.14); }
+.hp-arx-opt.no, .hp-arx-opt[data-state="no"] { border-color:#e5534b; background:rgba(229,83,75,.14); }
+.hp-arx-done { display:flex; align-items:center; gap:6px; margin:10px 0 0; color:var(--hp-jade, #4cc38a); }
+.hp-arx-done .hp-ar-ic { width:16px; height:16px; }
+
+/* Recipe + calendar */
+.hp-arx-step { align-items:flex-start; }
+.hp-arx-stepn { flex:none; width:26px; height:26px; border-radius:50%; background:var(--arx-gold); color:var(--arx-ink); display:grid; place-items:center; font-weight:700; font-size:13px; margin-top:6px; }
+.hp-arx-evt { align-items:flex-start; }
+.hp-arx-cnt-box { flex:none; width:56px; text-align:center; background:var(--arx-card2); border-radius:12px; padding:6px 0; }
+.hp-arx-cnt-box b { display:block; font-size:20px; color:var(--arx-gold); font-variant-numeric:tabular-nums; }
+.hp-arx-cnt-box small { font-size:11px; color:var(--arx-muted); }
+
+/* Interaction */
+.hp-arx :is(.hp-arx-unit:not(.is-locked),.hp-arx-chtile,.hp-arx-say,.hp-arx-btn,.hp-arx-opt,.hp-arx-back,.hp-arx-seg button,.hp-arx-ex-link,.hp-arx-mini,.hp-arx-link):focus-visible { outline:3px solid var(--arx-gold); outline-offset:2px; }
+.hp-arx :is(.hp-arx-unit:not(.is-locked),.hp-arx-chtile,.hp-arx-btn,.hp-arx-opt,.hp-arx-say):active { transform:scale(.98); }
+@media (hover:hover) { .hp-arx :is(.hp-arx-unit:not(.is-locked),.hp-arx-chtile,.hp-arx-opt):hover { border-color:var(--arx-gold); } }
+@media (prefers-reduced-motion:reduce) { .hp-arx :is(.hp-arx-unit,.hp-arx-chtile,.hp-arx-btn,.hp-arx-opt,.hp-arx-say):active { transform:none; } }
+
+/* Light theme: parchment cards, darker gold for contrast */
+:root[data-course="ar"][data-theme="light"] .hp-arx { --arx-gold:#9a6a12; }
+:root[data-course="ar"][data-theme="light"] .hp-arx-chtile .hp-arx-gold,
+:root[data-course="ar"][data-theme="light"] .hp-arx-chhead .hp-arx-gold { color:#8f1f19; }
+:root[data-course="ar"][data-theme="light"] .hp-arx-btn:not(.hp-arx-sec), :root[data-course="ar"][data-theme="light"] .hp-arx-seg button[aria-pressed="true"],
+:root[data-course="ar"][data-theme="light"] .hp-arx-lvl b, :root[data-course="ar"][data-theme="light"] .hp-arx-stepn, :root[data-course="ar"][data-theme="light"] .hp-arx-pro { background:#e9c46a; color:#2a1a12; }
+:root[data-course="ar"][data-theme="light"] .hp-arx-hero .hp-arx-gold { color:#e9c46a; }
+
+/* Responsive */
+@media (max-width:359px) {
+  .hp-arx-chgrid { gap:8px; } .hp-arx-chtile { padding:10px; }
+  .hp-arx-chhead .hp-arx-cov, .hp-arx-cardhero .hp-arx-cov { width:60px; height:60px; }
+  :root[data-course="ar"] #app .tabbar.hp-arx-tabs .tab.hp-arx-tab { font-size:11px; }
+}
+@media (min-width:740px) {
+  .hp-arx-chgrid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  :root[data-course="ar"] #app .tabbar.hp-arx-tabs { max-width:560px; margin-inline:auto; border-radius:16px 16px 0 0; }
+}
+
+/* Home (uploaded composition): six doors, daily culture card, proverb, placement */
+:root[data-course="ar"] .hp-ar-doors.hp-ar-doors6 { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+:root[data-course="ar"] .hp-ar-doors6 button { min-height:56px; padding:6px 2px; gap:0; font-size:11px; font-weight:500; }
+.hp-ar-door-glyph { font-family:"Noto Naskh Arabic",serif; font-size:20px; line-height:1.5; font-weight:400; color:var(--gold); }
+.hp-ar-today-card .hp-arx-cov { width:52px; height:52px; }
+.hp-ar-today-ar { display:block; font-size:18px; line-height:1.7; }
+.hp-ar-proverb .hp-ar-gloss b { color:var(--text); }
+.hp-ar-place-btn { width:100%; min-height:44px; }
+@media (max-width:380px) { :root[data-course="ar"] .hp-ar-doors.hp-ar-doors6 { grid-template-columns:repeat(3,minmax(0,1fr)); } }

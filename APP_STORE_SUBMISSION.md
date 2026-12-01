@@ -460,6 +460,12 @@ Do not sell unfinished benefits or treat fixtures as live IAP/OAuth verification
 
 The current Arabic screens now follow the uploaded preview's compact header,
 red hero, lesson-card path, supplied icons and parchment teaching cards.
+The five reference tabs are Learn, Dictionary, Culture, Games and Me, with gold
+selected states and correct selection on child pages. Source culture samples,
+dictionary search, six offline games, daily cards, vowel marks, dialogue playback,
+unscored speaking and short placement practice are connected. Completed activity
+rewards use acknowledged, course-isolated saves without replay farming.
+No microphone permission, new SDK, new tracking or new IAP product was added.
 See `artifacts/hanzi-path/store/ARABIC_REFERENCE_ALIGNMENT.md` for coverage and
 explicit differences. This visual change does not complete the A1–B1 expansion,
 activate Arabic checkout, authorize publishing or replace signed-device and

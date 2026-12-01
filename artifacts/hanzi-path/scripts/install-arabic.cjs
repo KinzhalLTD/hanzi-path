@@ -7,7 +7,8 @@ module.exports=function installArabic(html){
     if(actual!==expected)throw Error(`Arabic source changed: run python3 -I scripts/ar_build.py before packaging (${name})`);
   }
   const data=fs.readFileSync(path.join(root,'content/ar.generated.json'),'utf8').replaceAll('<','\\u003c');
-  html=html.replace('</head>',`<script type="application/json" id="d-ar">${data}</script></head>`);
+  const reference=fs.readFileSync(path.join(root,'content/ar-reference.json'),'utf8').replaceAll('<','\\u003c');
+  html=html.replace('</head>',`<script type="application/json" id="d-ar">${data}</script><script type="application/json" id="d-ar-reference">${reference}</script></head>`);
   let installed=false;
   html=html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/g,(all,attrs,source)=>{
     if(attrs.includes('application/json')||!source.includes('function runQuiz('))return all;

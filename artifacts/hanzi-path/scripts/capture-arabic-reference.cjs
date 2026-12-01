@@ -31,13 +31,20 @@ async function capture() {
       ['arhome', 'en', 'dark', 1024], ['arletter', 'zh', 'dark', 390],
       ['arword', 'zh', 'dark', 390], ['arunit', 'en', 'dark', 390],
       ['arreview', 'ar', 'dark', 390],
+      ['ardictionary', 'zh', 'dark', 390], ['arculture', 'zh', 'dark', 390],
+      ['argames', 'zh', 'dark', 390], ['arme', 'zh', 'dark', 390],
+      ['ardictionary', 'ar', 'dark', 320], ['arculture', 'en', 'light', 768],
+      ['argames', 'ar', 'light', 320], ['arphonics', 'zh', 'dark', 390],
+      ['ardialogues', 'zh', 'dark', 390], ['arspeaking', 'en', 'dark', 390],
+      ['arcard', 'zh', 'dark', 390], ['arproverbs', 'zh', 'dark', 390],
+      ['arrecipe', 'en', 'dark', 390], ['arcalendar', 'ar', 'light', 320],
     ];
     for (const [screen, lang, theme, width] of cases) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate(({ screen, lang, theme }) => {
         S.lang = lang; S.course = 'ar'; S.theme = theme;
         const data = hpArData();
-        const id = screen === 'arletter' ? data.letters[0].id
+        const id = screen === 'arcard' ? 'zarqa' : screen === 'arletter' ? data.letters[0].id
           : screen === 'arword' ? data.words[0].id
           : screen === 'arunit' ? data.units[0].id : null;
         route = { name: screen, ...(id ? { arg: { id } } : {}) };
@@ -51,11 +58,17 @@ async function capture() {
         if (theme === 'dark') {
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--hp-tile').trim()), '#24130f', 'Use the uploaded Arabic dark card palette');
         }
-        assert.equal(await page.locator('.hp-ar-doors button').count(), 4, 'Four real destinations, not placeholder doors');
-        assert(await page.locator('.hp-ar-daily [data-ar-audio]').count(), 'Daily sentence uses actual lesson audio binding');
+        assert.equal(await page.locator('.hp-ar-doors button').count(), 6, 'Six reference learning doors');
+        assert(await page.locator('[data-ar-audio]').count(), 'Daily proverb uses actual audio binding');
         assert(await page.locator('.hp-ar-unit').count() > 28, 'Real unit-card path');
         assert(await page.locator('.hp-ar-doors button').first().evaluate(b => typeof b.onclick === 'function'), 'Keep navigation bindings');
         assert(await page.locator('.hp-ar-door-img').evaluateAll(imgs => imgs.every(i => i.complete && i.naturalWidth > 0)), 'Offline supplied icons must resolve');
+      }
+      if (!baseline) {
+        assert.equal(await page.locator('[data-course-route]').count(), 5, 'Five reference tabs');
+        assert.equal(await page.locator('[data-course-route][aria-current="page"]').count(), 1, 'Exactly one selected tab');
+        assert.deepEqual(await page.locator('[data-course-route]').evaluateAll(bs=>bs.map(b=>b.dataset.courseRoute)),
+          ['arhome','ardictionary','arculture','argames','arme']);
       }
       await page.screenshot({ path: path.join(out, label + '.jpg') });
       if (screen === 'arhome' && lang === 'zh') {
@@ -68,6 +81,33 @@ async function capture() {
         fs.writeFileSync(path.join(sandbox, baseline ? 'Current.html' : 'Updated.html'), snapshot);
       }
       console.log('PASS visual fixture:', label);
+    }
+    if(!baseline){
+      await page.evaluate(()=>{S.lang='en';go('arhome');});
+      for(const name of ['ardictionary','arculture','argames','arme','arhome']){
+        await page.locator(`[data-course-route="${name}"]`).click();
+        assert.equal(await page.evaluate(()=>route.name),name,'Tab click reaches its actual screen');
+        assert.equal(await page.locator(`[data-course-route="${name}"]`).getAttribute('aria-current'),'page');
+      }
+      await page.locator('[data-course-route="ardictionary"]').click();
+      await page.locator('#hp-ar-dict-query').fill('marhaban');
+      assert.equal(await page.locator('#hp-ar-dict-results [data-arx-route="arword"]').count(),1);
+      await page.locator('#hp-ar-dict-results [data-arx-route="arword"]').click();
+      assert.equal(await page.evaluate(()=>route.name),'arword');
+      assert.equal(await page.locator('[data-course-route="ardictionary"]').getAttribute('aria-current'),'page');
+      await page.locator('[data-ar-route="ardictionary"]').click();
+      await page.locator('[data-course-route="arculture"]').click();
+      await page.locator('[data-arx-route="arproverbs"]').click();
+      assert.equal(await page.evaluate(()=>route.name),'arproverbs');
+      assert.equal(await page.locator('[data-course-route="arculture"]').getAttribute('aria-current'),'page');
+      await page.locator('[data-course-route="argames"]').click();
+      await page.locator('[data-arx-route="argame"][data-arx-id="mancala"]').click();
+      assert.equal(await page.locator('[data-pit]').count(),12);
+      await page.locator('[data-pit="2"]').click();
+      assert.equal(await page.evaluate(()=>route.name),'argame');
+      await page.locator('#arx-game-back').click();
+      assert.equal(await page.evaluate(()=>route.name),'argames');
+      console.log('PASS actual tab clicks, dictionary search/detail/back, culture child selection and a playable Mancala turn.');
     }
     assert.deepEqual(errors, []);
     if (baseline) fs.writeFileSync(path.join(out, 'baseline-ready'), 'captured\n');

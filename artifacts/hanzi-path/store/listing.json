@@ -12,7 +12,7 @@
   "marketingUrl": "https://wa.me/966547245934",
   "supportEmail": "it@kinbss.org",
   "en-US": {
-    "releaseNotes": "Find Account and Pro together on Home. Choose monthly or yearly Pro with clear billing, restore and Apple subscription management. Pending purchases do not unlock paid lessons; verified active access can use the supported offline cache. Added normal/slow Mandarin examples, clearer price availability, Simplified Chinese menus alongside English/Arabic, culture narration and pinyin, compact layouts, optional local reminders and the daily-word widget. Saved study progress is preserved. No generative features or paid coin packs.",
+    "releaseNotes": "The Arabic path now follows a coordinated five-tab layout: Learn, Dictionary, Culture, Games and Me. Added searchable Arabic vocabulary, source culture cards and proverbs, six offline learning games, vowel-mark lessons, dialogue playback and unscored listen-and-repeat. Completed activity rewards and best scores are saved separately from Chinese progress. Monthly/yearly Pro, restore and Apple subscription management remain available where configured; Arabic checkout remains staged. No generative features, paid coin packs or microphone recording.",
     "name": "Hanzi Path",
     "subtitle": "Mandarin Lessons & Games",
     "promotionalText": "Practice Mandarin at your pace. Keep English/Arabic study explanations, with menus in English, Arabic or Simplified Chinese.",
@@ -20,7 +20,7 @@
     "keywords": "chinese,vocabulary,pinyin,hsk,strokes,flashcards,tones,writing,quiz"
   },
   "ar-SA": {
-    "releaseNotes": "الحساب وPro معًا في الرئيسية، مع الاختيار بين الشهري والسنوي وتوضيح الفوترة واستعادة المشتريات وإدارة اشتراكات Apple. لا تُفتح الدروس المدفوعة أثناء انتظار الموافقة؛ يدعم الوصول المؤكّد التخزين المؤقت دون اتصال. أُضيف نطق الأمثلة بالمندرينية بسرعتين، وحالات واضحة للأسعار، وقوائم صينية مبسطة بجانب العربية والإنجليزية، وسرد الثقافة والبينيين، وواجهات مدمجة وتذكيرات محلية اختيارية وأداة الكلمة اليومية. حُفظ التقدم. لا ميزات توليدية ولا عملات مدفوعة.",
+    "releaseNotes": "أصبح المسار العربي بتصميم متناسق وخمس علامات تبويب: تعلّم، القاموس، الثقافة، الألعاب، وأنا. أُضيف البحث في المفردات وبطاقات ثقافية وأمثال وست ألعاب تعليمية دون اتصال ودروس التشكيل وتشغيل الحوارات وتمارين استماع وترديد دون تقييم آلي. تُحفظ مكافآت الأنشطة المكتملة وأفضل النتائج منفصلة عن التقدم الصيني. بقيت خيارات Pro الشهرية والسنوية والاستعادة وإدارة اشتراكات Apple وفق الإعدادات، مع بقاء شراء الاشتراك العربي معلّقًا حتى اكتمال متطلبات الإطلاق. لا ميزات توليدية ولا عملات مدفوعة ولا تسجيل للميكروفون.",
     "name": "مسار هانزي",
     "subtitle": "الصينية: دروس وألعاب",
     "promotionalText": "تدرّب على المندرينية بوتيرتك. احتفظ بشروحات الدراسة العربية والإنجليزية، واختر واجهة عربية أو إنجليزية أو صينية مبسطة.",

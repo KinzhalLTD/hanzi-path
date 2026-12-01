@@ -89,7 +89,7 @@
   function today() {
     var d = new Date(), loc = isAr() ? 'ar' : isZh() ? 'zh-Hans' : 'en', g = '', h = '';
     try { g = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric' }).format(d); } catch (e) { g = d.toDateString(); }
-    try { h = new Intl.DateTimeFormat('ar-u-ca-islamic-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }).format(d); } catch (e) { h = ''; }
+    try { h = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }).format(d); } catch (e) { h = ''; }
     return { g: g, h: h, hour: d.getHours() };
   }
   V.home = function (m) {
@@ -101,26 +101,32 @@
       '<p class="hp-ar-hero-quote" dir="rtl" lang="ar">' + E('رِحْلَةُ الْأَلْفِ مِيلٍ تَبْدَأُ بِخُطْوَةٍ') + '</p><p class="hp-ar-hero-gloss">' + E(T('رحلة الألف ميل تبدأ بخطوة', 'A journey of a thousand miles begins with one step', '千里之行，始于足下')) + '</p>' +
       '<dl class="hp-ar-stats">' + [[T('أيام التعلّم', 'Learning days', '连续天数'), E(num(p.streak))], [T('نقاط الخبرة', 'XP', '经验值'), E(num(p.xp))], [T('مستوى الدورة', 'Course level', '当前级别'), 'A1']].map(function (s) { return '<div><dt>' + E(s[0]) + '</dt><dd dir="ltr">' + s[1] + '</dd></div>'; }).join('') + '</dl>' +
       bar(p.levelProgress, p.levelTarget, T('مستوى الخبرة ' + num(p.level) + ': ' + num(p.levelProgress) + ' / ' + num(p.levelTarget), 'XP level ' + num(p.level) + ': ' + num(p.levelProgress) + ' / ' + num(p.levelTarget), '经验等级 ' + num(p.level) + '：' + num(p.levelProgress) + ' / ' + num(p.levelTarget))) + '</header>';
-    h += '<nav class="hp-ar-doors" aria-label="' + E(T('أقسام', 'Sections', '板块')) + '">' + [
-      ['arletters', T('الحروف', 'Letters', '字母'), 'letters', 'alphabet'],
-      ['arphonics', T('الأصوات', 'Sounds', '发音'), 'speak', 'phonics'],
-      ['argrammar', T('القواعد', 'Grammar', '语法'), 'classics', 'grammar'],
-      ['arreview', T('المراجعة', 'Review', '复习') + (num(p.due) ? ' · ' + num(p.due) : ''), 'calendar', 'review']
-    ].map(function (s) { return '<button type="button" data-ar-route="' + s[0] + '">' + asset(s[2], s[3]) + '<span>' + E(s[1]) + '</span></button>'; }).join('') + '</nav>';
-    if (next) h += '<button type="button" class="hp-ar-today" data-ar-route="arunit" data-ar-id="' + E(next.id) + '"><span class="hp-ar-today-ic" dir="rtl" lang="ar" aria-hidden="true">' + E(unitGlyph(next, words)) + '</span><span class="hp-ar-today-text"><small>' + E(T('تابع · الوحدة ' + num(next.index), 'Continue · Unit ' + num(next.index), '继续学习 · 第 ' + num(next.index) + ' 单元')) + '</small>' + zh(next.titleZh, 'hp-ar-today-title') + '</span><span class="hp-ar-chev" aria-hidden="true">' + icon('forward') + '</span></button>';
-    // A daily sample must not reveal lesson content outside this user's access.
-    var ex = words.filter(function (w) {
-      return w.example && w.exampleZh && units.some(function (u) { return u.id === w.unit && !u.locked; });
-    });
-    if (ex.length) {
-      var d0 = new Date(), dx = ex[(d0.getFullYear() * 372 + d0.getMonth() * 31 + d0.getDate()) % ex.length];
-      h += '<section class="hp-ar-card hp-ar-daily"><p class="hp-ar-daily-k">' + E(T('جملة اليوم · من الدروس', 'Sentence of the day · from your lessons', '今日例句 · 来自课程')) + '</p><div class="hp-ar-ex-body">' + ar(dx.example, 'hp-ar-daily-ar') + zh(dx.exampleZh, 'hp-ar-gloss') + '</div>' + say(dx.example, T('استمع إلى الجملة', 'Play sentence', '播放例句')) + '</section>';
+    // Six doors, exactly as the uploaded home: letters / harakat / grammar / dialogues / speaking / placement.
+    h += '<nav class="hp-ar-doors hp-ar-doors6" aria-label="' + E(T('أقسام', 'Sections', '板块')) + '">' + [
+      ['arletters', T('الحروف', 'Letters', '字母'), 'letters', 'ب'],
+      ['arphonics', T('الحركات', 'Vowel marks', '元音符号'), '', 'ـَ'],
+      ['argrammar', T('القواعد', 'Grammar', '语法'), '', 'ن'],
+      ['ardialogues', T('الحوارات', 'Dialogues', '对话'), 'dialogue', 'ح'],
+      ['arspeaking', T('التحدث', 'Speaking', '口语'), 'speak', 'ق'],
+      ['arplacement', T('تحديد المستوى', 'Placement', '分级测试'), 'place', '؟']
+    ].map(function (s) { return '<button type="button" data-ar-route="' + s[0] + '">' + doorMark(s[2], s[3]) + '<span>' + E(s[1]) + '</span></button>'; }).join('') + '</nav>';
+    var X = extra(), zc = X.cards && X.cards.zarqa, PV = Array.isArray(X.proverbs6) ? X.proverbs6 : [];
+    if (zc) {
+      var cov = window.hpArTabHelpers && window.hpArTabHelpers.cover ? window.hpArTabHelpers.cover(zc.ic || 'eye') : '<span class="hp-ar-today-ic" aria-hidden="true">' + icon('seal') + '</span>';
+      h += '<button type="button" class="hp-ar-today hp-ar-today-card" data-ar-route="arcard" data-ar-id="zarqa">' + cov + '<span class="hp-ar-today-text"><small>' + E(T('بطاقة اليوم', 'Card of the day', '今日卡片')) + ' · <span lang="zh-Hans">' + E(zc.tag || '') + '</span></small>' + zh(zc.zh, 'hp-ar-today-title') + ar(zc.ar, 'hp-ar-today-ar') + '</span><span class="hp-ar-chev" aria-hidden="true">' + icon('forward') + '</span></button>';
     }
+    if (PV.length) {
+      var pv = PV[new Date().getDate() % PV.length] || [];
+      h += '<section class="hp-ar-card hp-ar-daily hp-ar-proverb"><p class="hp-ar-daily-k">' + E(T('مثل اليوم', 'Proverb of the day', '今日谚语')) + '</p><div class="hp-ar-ex-body">' + ar(pv[0], 'hp-ar-daily-ar') +
+        '<p class="hp-ar-gloss" lang="zh-Hans">' + E(pv[1]) + ' ≈ <b>' + E(pv[2]) + '</b></p></div>' + say(pv[0], T('استمع إلى المثل', 'Play proverb', '播放谚语')) + '</section>';
+    }
+    h += '<button type="button" class="hp-ar-btn hp-ar-sec hp-ar-place-btn" data-ar-route="arplacement">' + E(T('اختبار تحديد المستوى: أعرف بعض العربية', 'Placement test: I already know some', '分级测试：我已经会一些')) + '</button>';
     h += '<div class="hp-ar-lvl"><b>A1</b><span>' + E(T('الوحدات', 'Units', '单元')) + ' <span class="hp-ar-num">' + E(num(p.unitsDone) + ' / ' + units.length) + '</span></span></div><ol class="hp-ar-path">';
     if (letters.length) {
       var lp = pct(p.lettersDone, letters.length);
       h += '<li>' + unitCard('arletters', '', 'ا ب ت', T('الحروف', 'Letters', '字母'), T(num(p.lettersDone) + ' / ' + letters.length + ' حروف', num(p.lettersDone) + ' / ' + letters.length + ' letters', '已学 ' + num(p.lettersDone) + ' / ' + letters.length + ' 个字母'), lp, '', lp + '%') + '</li>';
     }
+    h += '<li>' + unitCard('arphonics', '', 'ـَ ـُ ـِ', T('الحركات', 'Vowel marks', '元音符号'), T('الفتحة والضمة والكسرة وغيرها', 'Fatha, damma, kasra and more', '开口符、合口符、齐齿符等'), null, '', icon('forward', 'hp-ar-chev')) + '</li>';
     h += units.map(function (u) {
       var st = u.locked ? 'locked' : u.done ? 'done' : u.id === m.nextUnit ? 'next' : '';
       var n = words.filter(function (w) { return w.unit === u.id; }).length;
@@ -132,6 +138,11 @@
     h += '<p class="hp-ar-review-note" role="note"><span aria-hidden="true"></span>' + E(T('محتوى الدروس قيد المراجعة اللغوية.', 'Lesson content is pending language review.', '课程内容正在进行语言审校。')) + '</p>';
     return wrap('home', h);
   };
+  function extra() { try { var x = typeof window.hpArExtraData === 'function' ? window.hpArExtraData() : null; return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } }
+  function doorMark(key, glyph) {
+    var A = window.hpArAssets || {};
+    return key && A[key] && /^data:image\/png;base64,/.test(A[key]) ? '<img class="hp-ar-door-img" src="' + A[key] + '" alt="" aria-hidden="true" width="30" height="30">' : '<b class="hp-ar-door-glyph" dir="rtl" lang="ar" aria-hidden="true">' + E(glyph) + '</b>';
+  }
   function unitGlyph(u, words) {
     var w = (words || []).filter(function (x) { return x.unit === u.id; })[0];
     return w && w.ar ? String(w.ar).split(/\s+/)[0] : String(num(u.index));

@@ -109,7 +109,8 @@ render=function(){
   const mapping={home:'arhome',me:'arme',review:'arreview',help:'arhelp'};
   if(mapping[route.name])route={...route,name:mapping[route.name]};
   if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings',
-    'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound'].includes(route.name))
+    'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound',
+    'ardictionary','arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar','argames','argame','ardialogues','arspeaking','arplacement'].includes(route.name))
     route={name:'arhome'};
   applyLang();applyTheme();
   const app=$('#app');app.replaceChildren();
@@ -126,16 +127,27 @@ render=function(){
   if(route.name!=='arlesson')m.appendChild(header);
   const body=document.createElement('div');m.appendChild(body);
   (SCREENS[route.name]||SCREENS.arhome)(body,route.arg);
-  if(route.name==='arlesson')return;
-  const nav=document.createElement('nav');nav.className='tabbar hp-course-tabs';
-  nav.setAttribute('aria-label',tx('التنقل','Navigation','导航'));
-  const hpIc=typeof window.hpArIcon==='function'?window.hpArIcon:()=>'';
-  nav.innerHTML=[['arhome',tx('الرئيسية','Home','首页'),'home'],['arreview',tx('المراجعة','Review','复习'),'review'],
-    ['arme',tx('أنا','Me','我的'),'me'],['courseSettings',tx('الإعدادات','Settings','设置'),'settings']]
-    .map(([name,label,ic])=>`<button class="tab" data-course-route="${name}" ${route.name===name?'aria-current="page"':''}>${hpIc(ic,'hp-course-tab-ic')}<span>${label}</span></button>`).join('');
+  if(route.name==='arlesson'||(route.name==='argame'&&route.arg&&route.arg.immersive))return;
+  m.classList.add('hp-arx-has-tabs');
+  const nav=document.createElement('nav');nav.className='tabbar hp-course-tabs hp-arx-tabs';
+  nav.setAttribute('aria-label',tx('التنقل الرئيسي','Main navigation','主导航'));
+  const active=hpArTabFor(route);
+  const menu='<svg class="hp-arx-tab-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
+  nav.innerHTML=[['arhome',tx('تعلّم','Learn','学习'),'ع'],['ardictionary',tx('القاموس','Dictionary','词典'),'ق'],
+    ['arculture',tx('الثقافة','Culture','文化'),'ث'],['argames',tx('الألعاب','Games','游戏'),'ل'],['arme',tx('حسابي','Me','我的'),'']]
+    .map(([name,label,g])=>`<button type="button" class="tab hp-arx-tab${active===name?' on':''}" data-course-route="${name}"${active===name?' aria-current="page"':''}><b aria-hidden="true"${g?' lang="ar"':''}>${g||menu}</b><span>${label}</span></button>`).join('');
   app.appendChild(nav);
-  $$('[data-course-route]',nav).forEach(b=>b.onclick=()=>go(b.dataset.courseRoute));
+  $$('[data-course-route]',nav).forEach(b=>b.onclick=()=>{NAV.stack=[];go(b.dataset.courseRoute);});
 };
+function hpArTabFor(r){
+  const n=r&&r.name||'arhome';
+  if(['ardictionary'].includes(n))return 'ardictionary';
+  if(['arword','arcard'].includes(n)&&r.arg&&r.arg.from==='ardictionary')return 'ardictionary';
+  if(['arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar'].includes(n))return 'arculture';
+  if(['argames','argame'].includes(n))return 'argames';
+  if(['arme','courseSettings','araccount','arcertificates','arnotifications','arhelp'].includes(n))return 'arme';
+  return 'arhome';
+}
 const hpCourseBaseApplyLang=applyLang;
 applyLang=function(){
   hpCourseBaseApplyLang();

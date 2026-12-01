@@ -41,10 +41,12 @@ Retain Arabic-specific teaching typography, vowel-mark spacing and RTL behavior
 where readability requires them.
 
 The uploaded Arabic course preview is the visual reference, not merely a palette
-suggestion.
+suggestion. Match its hierarchy, cards, icons and five-tab navigation as well as
+its colours.
 
 **Why:** The owner pointed out that the Arabic path still differed from the upload
-after the account/billing foundation was delivered.
+after the account/billing foundation was delivered, then explicitly repeated:
+“make sure it is the same design as per the uploaded file, check the tabs too”.
 
 **How to apply:** Match its actual screen hierarchy, compact header, shortcut
 doors, lesson cards and parchment teaching surfaces. A red recolour alone does
