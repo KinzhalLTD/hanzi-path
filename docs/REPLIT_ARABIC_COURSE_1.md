@@ -16,7 +16,7 @@ CONTEXT
 
 PHASE 1 – COURSE CHOICE AND CHINESE INTERFACE (stop and report after this phase)
 1. Add S.course: 'zh' (learn Chinese, the default for all existing users) or 'ar' (learn Arabic). Existing saved progress must load with S.course='zh' and nothing else changed.
-2. Onboarding (screens.js onboard → onbAccount): the first screen gets three language buttons: العربية / English / 中文. Choosing 中文 sets S.lang='zh' and S.course='ar'. Choosing Arabic or English keeps today's flow.
+2. Onboarding (screens.js onboard → onbAccount): the first screen gets three language buttons: العربية / English / 中文. Choosing 中文 sets S.lang='zh' and S.course='ar', then: 你想学什么？ (course) → 你的阿拉伯语水平？ (beginner / placement test) → the SAME account step as the Chinese course (reuse onbAccount, do not copy it), in Chinese: medallion ع, the title اَلْعَرَبِيَّةُ in Aref Ruqaa gold, "汉字之路 · 阿拉伯语课程", "创建你的账户", buttons 通过 Apple 继续 / 通过 Google 继续 / 以访客身份继续 (#guest), and "继续即表示你同意 使用条款 · 隐私政策" linking to LEGAL.terms / LEGAL.privacy. It is one Firebase account for both courses; each course keeps its own progress under that account. Choosing Arabic or English keeps today's flow. Me (我的) shows the account row (访客 → 登录 / 创建账户; signed in → name, 退出登录, 删除账户 – the existing account deletion flow, App Review 5.1.1(v)).
 3. Add isZh() and a helper tx(ar,en,zh) in core.js. Wherever the code uses isAr()?a:b, S.lang='zh' must fall back to English, never to empty text or an error.
 4. In Simplified Chinese (zh-Hans), translate every screen the Arabic course uses: onboarding, account step, tab bar, top bar, Arabic course screens, quiz screens, paywall, Me, settings, help/FAQ, privacy/terms links, certificates and notifications.
 5. Me → Settings: add "Course" (学中文 / 学阿拉伯语) and "Interface language" (العربية / English / 中文). Switching keeps each course's progress separately.
@@ -31,7 +31,7 @@ PHASE 1 – COURSE CHOICE AND CHINESE INTERFACE (stop and report after this phas
    - Every locked Arabic-course item (unit, dialogue, grammar point, culture card, recipe, game) opens the Arabic paywall; GA4 events paywall_view / purchase carry {course:'ar'|'zh'}.
    - Team licences (teams.js) unlock both courses; update their texts to say so. There is no Kinzhal Pass (removed by the owner).
    - Add the three products to npm run check:store and extend scripts/test_iap.py: S.proAr alone unlocks only the Arabic course, S.pro alone only the Chinese course, an active licence seat unlocks both, and an imported progress code never sets either.
-8. Mainland China: Google services (Google sign-in, Firebase, AdMob, GA4) may be blocked there. Every network call must time out within 8 seconds and fail silently. Guest mode and all lessons must work fully offline. Hide the Google sign-in button when S.lang==='zh' and keep Sign in with Apple.
+8. Mainland China: Google services (Google sign-in, Firebase, AdMob, GA4) may be blocked there. Every network call must time out within 8 seconds and fail silently. Guest mode and all lessons must work fully offline. Keep both sign-in buttons for S.lang==='zh' (Google works for Chinese speakers outside mainland China), but if Google sign-in fails or times out, show "Google 登录暂时无法使用，请选择 Apple 或访客" and keep the learner on the account step.
 
 PHASE 2 – ARABIC COURSE CONTENT AND SCREENS (stop and report after this phase)
 1. Content files (new): content/ar/letters.tsv, content/ar/words_a1.tsv, content/ar/grammar_a1.tsv. Put each file's format in a header comment line.
