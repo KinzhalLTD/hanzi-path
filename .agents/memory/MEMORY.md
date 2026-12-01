@@ -6,3 +6,4 @@
 - [No generative features](hanzi-path-no-ai.md) — Remove AI-powered features and hidden implementations, not educational vocabulary or ordinary game logic.
 - [Interface languages](hanzi-path-localization.md) — Hanzi Path offers English, Arabic and Simplified Chinese menus while preserving original educational translations.
 - [Arabic course boundaries](hanzi-path-arabic-course.md) — Add MSA for Chinese speakers in separate phases; preserve the original course and default all legacy saves to Chinese study.
+- [Legal and contact addresses](hanzi-path-legal-contact.md) — Website/terms/privacy at kinzhal.space/hanzipath; full trilingual policies must stay inside the app.

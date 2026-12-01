@@ -184,5 +184,37 @@ async function main(){
   assert.equal(linked.length,beforeResume+1,'Returning to the app must refresh SDK access for the current owner');
   coordinator.stop();assert(foregroundRemoved,'The foreground listener must be released');
   console.log('PASS: cold-start billing waits for account resolution, masks stale guest access and refreshes on foreground.');
+
+  // Native external-link policy and the user-started device check.
+  const links=load('links');
+  for(const url of ['https://wa.me/966547245934','mailto:it@kinbss.org','https://kinzhal.space/hanzipath/','https://kinzhal.space/hanzipath/privacy.html','https://kinzhal.space/hanzipath/terms.html',
+    'mailto:it@kinbss.org?subject=Hanzi%20Path%20device%20check&body=OK%20-%20Saved%20progress%0AINFO%20-%20Version'])assert(links.isAllowedLink(url),url);
+  for(const url of ['https://kinzhal.space/hanzipath/admin','http://kinzhal.space/hanzipath/','mailto:someone@else.org','mailto:it@kinbss.org?cc=x@y.z',
+    'mailto:it@kinbss.org?subject=a&bcc=x@y.z','mailto:it@kinbss.org,other@x.org','mailto:it@kinbss.org?subject=a%0A&body=b&to=x','javascript:alert(1)',
+    'mailto:it@kinbss.org?subject=a&body='+'A'.repeat(3600),12,null])assert(!links.isAllowedLink(url),String(url).slice(0,60));
+  let voiceList=[{language:'ar-SA',quality:'Enhanced'},{language:'ar_EG'},{language:'zh-CN',quality:'Default'},{language:'zh-TW'},{language:'en-US'},{language:'cmn-Hans-CN'}];
+  const asyncStore=new Map(),probes=[];
+  const deviceMocks={
+    '@react-native-async-storage/async-storage':{setItem:async(k,v)=>asyncStore.set(k,v),getItem:async k=>asyncStore.get(k)??null,removeItem:async k=>asyncStore.delete(k)},
+    'expo-constants':{expoConfig:{version:'1.0.0',ios:{buildNumber:'7'}}},
+    'expo-file-system':{Paths:{availableDiskSpace:5*1048576*1024}},
+    'expo-speech':{getAvailableVoicesAsync:async()=>voiceList},
+    'react-native':{Platform:{OS:'ios',Version:'18.2'}},
+  };
+  const device=load('deviceCheck',deviceMocks,{fetch:async(url,init)=>{probes.push([url,init.method]);return {status:404};},setTimeout,clearTimeout,AbortController});
+  let report=await device.runDeviceCheck();
+  assert.equal(report.ok,true);assert.equal(report.storage,true);assert.equal(asyncStore.size,0,'probe key is removed');
+  assert.deepEqual({count:report.arabic.count,enhanced:report.arabic.enhanced,saudi:report.arabic.saudi},{count:2,enhanced:1,saudi:true});
+  assert.equal(report.mandarin.count,3);assert.equal(report.freeMB,5120);assert.equal(report.appVersion,'1.0.0');assert.equal(report.build,'7');
+  assert.equal(JSON.stringify(report.network),JSON.stringify({state:'online',status:404}),'a missing website is reported, not hidden');
+  assert.equal(JSON.stringify(probes),JSON.stringify([['https://kinzhal.space/hanzipath/','HEAD']]),'one anonymous HEAD request, no report upload');
+  assert(!JSON.stringify(report).match(/uid|email|xp|coins/i),'report carries no personal data');
+  deviceMocks['expo-speech'].getAvailableVoicesAsync=async()=>{throw Error('unavailable');};
+  deviceMocks['@react-native-async-storage/async-storage'].setItem=async()=>{throw Error('full');};
+  deviceMocks['expo-file-system']={Paths:{get availableDiskSpace(){throw Error('denied');}}};
+  const failing=load('deviceCheck',deviceMocks,{fetch:async()=>{throw Error('offline');},setTimeout,clearTimeout,AbortController});
+  report=await failing.runDeviceCheck();
+  assert.equal(report.arabic,null);assert.equal(report.storage,false);assert.equal(report.freeMB,null);assert.equal(JSON.stringify(report.network),JSON.stringify({state:'offline'}));
+  console.log('PASS: strict external links (support mail subject/body only) and device check voices, storage, space, version and offline handling (fixtures).');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

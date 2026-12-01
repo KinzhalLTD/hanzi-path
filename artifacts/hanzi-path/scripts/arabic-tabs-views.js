@@ -70,11 +70,14 @@
   V.dictionaryResults = function (m) {
     var W = arr(m.words);
     if (!W.length) return empty(T('لا نتائج. جرّب كلمة أخرى.', 'No matches. Try another word.', '没有找到，换个词试试。'));
-    return '<p class="hp-arx-count" role="status">' + E(T(W.length + ' نتيجة', W.length + ' results', '共 ' + W.length + ' 条')) + '</p><ul class="hp-arx-list">' + W.map(function (w) {
+    var total=m.total==null?W.length:m.total,page=m.page||0,pages=m.pages||1;
+    var range=(page*24+1)+'–'+(page*24+W.length);
+    var pager=pages>1?'<nav class="hp-arc-dict-pager" aria-label="'+E(T('صفحات القاموس','Dictionary pages','词典分页'))+'"><button type="button" class="hp-arx-link" '+(page===0?'disabled':'data-ar-dict-page="'+(page-1)+'"')+'>'+E(T('السابق','Previous','上一页'))+'</button><span dir="ltr">'+(page+1)+' / '+pages+'</span><button type="button" class="hp-arx-link" '+(page>=pages-1?'disabled':'data-ar-dict-page="'+(page+1)+'"')+'>'+E(T('التالي','Next','下一页'))+'</button></nav>':'';
+    return '<p class="hp-arx-count" role="status">' + E(T(range+' من '+total+' نتيجة',range+' of '+total+' results','第 '+range+' 条，共 '+total+' 条')) + '</p><ul class="hp-arx-list hp-arc-dict">' + W.map(function (w) {
       var meta = [w.translit, w.pos, w.kind === 'culture' ? T('الثقافة', 'Culture', '文化') : w.level].filter(Boolean).join(' · ');
       if (w.locked) return '<li><div class="hp-arx-ex is-locked"><span class="hp-arx-say is-off" aria-hidden="true">' + ic('lock') + '</span><div class="hp-arx-ex-b"><div class="hp-arx-ex-top">' + zh(w.zh, 'hp-arx-b') + ar(w.ar, 'hp-arx-ar-lg') + '</div><span class="hp-arx-d">' + E(meta) + ' · Pro</span></div><button type="button" class="hp-arx-mini" data-arx-action="pro">' + E(T('افتح', 'Unlock', '解锁')) + '</button></div></li>';
       return '<li><div class="hp-arx-ex">' + say(w.ar) + '<button type="button" class="hp-arx-ex-b hp-arx-ex-link"' + nav('arword', w.id, ' data-arx-from="ardictionary"') + '><span class="hp-arx-ex-top">' + zh(w.zh, 'hp-arx-b') + ar(w.ar, 'hp-arx-ar-lg') + '</span><span class="hp-arx-d" dir="auto">' + E(meta) + '</span></button></div></li>';
-    }).join('') + '</ul>';
+    }).join('') + '</ul>'+pager;
   };
   V.dictionary = function (m) {
     var f = m.filter || 'all', c = m.counts || {};
@@ -86,6 +89,12 @@
     h += '<div class="hp-arx-seg" role="group" aria-label="' + E(T('تصفية', 'Filter', '筛选')) + '">' + FILTERS(c).map(function (x) {
       return '<button type="button" data-arx-filter="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + E(x[1]) + (x[2] != null ? ' <span class="hp-arx-n" dir="ltr">' + E(num(x[2])) + '</span>' : '') + '</button>';
     }).join('') + '</div>';
+    h = h.replace('class="hp-arx-seg"', 'class="hp-arx-seg hp-arc-seg"');
+    var so = m.sort || 'course';
+    h += '<div class="hp-arc-sort" role="group" aria-label="' + E(T('ترتيب النتائج', 'Sort results', '结果排序')) + '"><span class="hp-arc-sort-l" aria-hidden="true">' + E(T('الترتيب', 'Sort', '排序')) + '</span>' +
+      [['course', T('ترتيب الدروس', 'Lesson order', '课程顺序')], ['arabic', T('أبجدي عربي', 'Arabic A–Z', '阿拉伯字母序')], ['chinese', T('صيني (بينيين)', 'Chinese (pinyin)', '中文拼音序')]].map(function (x) {
+        return '<button type="button" data-ar-dict-sort="' + x[0] + '" aria-pressed="' + (so === x[0]) + '">' + E(x[1]) + '</button>';
+      }).join('') + '</div>';
     h += '<div id="hp-ar-dict-results" aria-live="polite">' + V.dictionaryResults(m) + '</div>';
     return wrap('dictionary', h);
   };
@@ -213,7 +222,7 @@
   V.games = function (m) {
     var G = arr(m.games), free = G.filter(function (g) { return !g.locked; }).length;
     var h = title(T('الألعاب', 'Games', '游戏'), T('تعلّم العربية وأنت تلعب.', 'Learn Arabic while you play.', '边玩边学阿拉伯语。') + (G.length ? ' ' + T('المتاح: ' + free + ' / ' + G.length, 'Open: ' + free + ' / ' + G.length, '已开放 ' + free + ' / ' + G.length) : '')) + sadu();
-    h += G.length ? '<ul class="hp-arx-path">' + G.map(function (g) {
+    h += G.length ? '<ul class="hp-arx-path hp-arc-games">' + G.slice().sort(function (a, b) { return (a.locked ? 1 : 0) - (b.locked ? 1 : 0); }).map(function (g) {
       var t = g.title || {};
       return '<li><button type="button" class="hp-arx-unit' + (g.locked ? ' is-pro' : '') + '"' + nav('argame', g.key) + '>' + cover(g.icon || g.key) + '<span class="hp-arx-unit-t"><span class="hp-arx-b">' + E(L(t)) + '</span><span class="hp-arx-d">' + E(L(g.desc)) + '</span></span><span class="hp-arx-r">' + (g.locked ? '<span class="hp-arx-pro">PRO</span>' : E(g.requiresPro ? T('مفتوح', 'Unlocked', '已解锁') : T('مجاني', 'Free', '免费'))) + '</span></button></li>';
     }).join('') + '</ul>' : empty(T('لا توجد ألعاب بعد.', 'No games yet.', '暂无游戏。'));

@@ -12,6 +12,10 @@
     "check:ad-rewards": "node scripts/check-ad-rewards.cjs",
     "check:study-browser": "node scripts/check-study-browser.cjs",
     "check:audio-browser": "node scripts/check-audio-lifecycle.cjs",
+    "check:arabic-certificates": "node scripts/check-arabic-certificates.cjs && node scripts/check-arabic-certificates-browser.cjs",
+    "check:arabic-compact": "node scripts/check-arabic-compact-browser.cjs",
+    "check:legal-center": "node scripts/check-legal-center-browser.cjs",
+    "check:store-live": "node scripts/check-store-live.cjs",
     "check:portable-source": "node scripts/check-portable-source.cjs",
     "check:account-browser": "node scripts/check-account-browser.cjs"
   },

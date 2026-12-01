@@ -60,7 +60,7 @@ function hpArCLChapterModels(){
 function hpArCLWire(m,state,idsFor){
   const draw=()=>{
     const box=$('#hp-cl-results',m);if(!box)return;
-    box.innerHTML=window.hpArTabView('libraryResults',{...hpArCLPage(idsFor(),state.page),query:state.query,scope:state.scope});
+    box.innerHTML=window.hpArTabView('libraryResults',{...hpArCLPage(idsFor(),state.page),query:state.query,scope:state.scope,show:state.show});
     hpArXBind(box);
     $$('[data-arx-route="arcard"]',box).forEach(b=>b.onclick=()=>go('arcard',{id:b.dataset.arxId,chapter:state.scope==='all'?hpArCLIndex().map[b.dataset.arxId]?.chapter:state.scope}));
     $$('[data-cl-page]',box).forEach(b=>b.onclick=()=>{state.page=Number(b.dataset.clPage);draw();$('#hp-cl-results',m)?.scrollIntoView({block:'start'});});
@@ -72,8 +72,10 @@ function hpArCLWire(m,state,idsFor){
     $$('[data-cl-group]',m).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     draw();
   });
+  m.hpArCLDraw=draw;
   draw();
 }
+function hpArCLRedraw(m){if(typeof m.hpArCLDraw==='function')m.hpArCLDraw();}
 const hpArCLOld={arculture:SCREENS.arculture,archapter:SCREENS.archapter,arcard:SCREENS.arcard,
   arproverbs:SCREENS.arproverbs,arkitchen:SCREENS.arkitchen,arcalendar:SCREENS.arcalendar};
 SCREENS.arculture=m=>{
@@ -96,8 +98,15 @@ function hpArCLOpenChapter(m,key){
   hpArXView(m,'libraryChapter',{chapter:c,groups,stats:{total:ids.length,done:c.done,words,
     quizzes:ids.filter(id=>(hpArExtraData().cards[id].q||[]).length>=3).length},
     hasRecipe:key==='kitchen'&&!!hpArExtraData().recipe?.zh,hasDates:key==='calendar',hasList:key==='proverbs'});
-  const state={query:'',page:0,group:'all',scope:key};
-  hpArCLWire(m,state,()=>hpArCLFilter(state.group==='all'?ids:(groups.find(g=>g.key===state.group)?.ids||[]),state.query));
+  const state={query:'',page:0,group:'all',scope:key,show:'all'};
+  // Reading status narrows the list without changing the chapter's order.
+  const byStatus=list=>state.show==='all'?list:list.filter(id=>hpArCLDone(id)===(state.show==='done'));
+  $$('[data-cl-show]',m).forEach(b=>b.onclick=()=>{
+    state.show=b.dataset.clShow;state.page=0;
+    $$('[data-cl-show]',m).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    hpArCLRedraw(m);
+  });
+  hpArCLWire(m,state,()=>byStatus(hpArCLFilter(state.group==='all'?ids:(groups.find(g=>g.key===state.group)?.ids||[]),state.query)));
 }
 SCREENS.archapter=(m,arg)=>hpArCLOpenChapter(m,arg?.id);
 const hpArCLComplete=k=>!!hpArXChapters().find(c=>c.k===k)?.libraryComplete;

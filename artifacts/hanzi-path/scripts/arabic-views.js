@@ -190,8 +190,14 @@
     var u = m.unit || {}, W = m.words || [];
     var h = head(T('الوحدة ' + num(u.index), 'Unit ' + num(u.index), '第 ' + num(u.index) + ' 单元'), u.titleZh, W.length ? T(W.length + ' كلمات', W.length + ' words', W.length + ' 个词') : '', 'arhome', 'units');
     if (m.locked) return wrap('unit', h + locked());
-    h += W.length ? '<ul class="hp-ar-list">' + W.map(function (w, i) {
-      return row('arreview', w.id, '<span class="hp-ar-num hp-ar-idx">' + (i + 1) + '</span>', ar(w.ar, 'hp-ar-row-ar'), zh(w.zh) + (w.translit ? ' <span class="hp-ar-translit" dir="ltr">' + E(w.translit) + '</span>' : ''), '');
+    if (W.length) {
+      var cnt = function (k) { return W.filter(function (w) { return w[k]; }).length; };
+      var cells = [[T('كلمات', 'Words', '词汇'), W.length], [T('بأمثلة', 'With examples', '含例句'), cnt('example')], [T('بجذر', 'With root', '含词根'), cnt('root')], [T('بجمع', 'With plural', '含复数'), cnt('plural')]].filter(function (c, i) { return i === 0 || c[1]; });
+      h += '<dl class="hp-arc-strip">' + cells.map(function (c) { return '<div><dt>' + E(c[0]) + '</dt><dd dir="ltr">' + E(c[1]) + '</dd></div>'; }).join('') + '</dl>';
+    }
+    h += W.length ? '<ul class="hp-ar-list hp-arc-words">' + W.map(function (w, i) {
+      var tags = [w.pos, w.gender && w.gender !== '不适用' ? w.gender : ''].filter(Boolean).map(function (t) { return '<span class="hp-arc-tag" lang="zh-Hans">' + E(t) + '</span>'; }).join('');
+      return row('arreview', w.id, '<span class="hp-ar-num hp-ar-idx">' + (i + 1) + '</span>', ar(w.ar, 'hp-ar-row-ar'), zh(w.zh) + (w.translit ? ' <span class="hp-ar-translit" dir="ltr">' + E(w.translit) + '</span>' : '') + tags, '');
     }).join('') + '</ul>' : empty(T('لا توجد كلمات في هذه الوحدة.', 'No words in this unit.', '本单元暂无词汇。'));
     h += '<div class="hp-ar-dock"><button type="button" class="hp-ar-btn hp-ar-primary" data-ar-action="start-unit" data-ar-id="' + E(u.id) + '"' + (W.length ? '' : ' disabled') + '>' + E(T('ابدأ الدرس', 'Start lesson', '开始学习')) + '</button></div>';
     return wrap('unit', h);

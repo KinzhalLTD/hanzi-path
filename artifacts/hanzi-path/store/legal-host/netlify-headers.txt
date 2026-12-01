@@ -1,12 +1,6 @@
 # Merge into the website's existing _headers file; do not replace it.
 # This file must reach the Netlify publish directory as _headers.
-/hanzi-path/privacy.html
-  Cache-Control: public, max-age=300, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-
-/hanzi-path/terms.html
+/hanzipath/*
   Cache-Control: public, max-age=300, must-revalidate
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

@@ -98,3 +98,15 @@ source layout was absent.
 **How to apply:** Extend the existing build and native integration boundaries;
 do not replace the application or import an unrelated framework to match the
 brief's illustrative paths.
+
+Arabic certificates should be generated inside the app as learning-achievement
+records, not accredited proficiency qualifications.
+
+**Why:** The owner requested “generate arabic certificate from the app its self.”
+Achievement records can serve that request before the full reviewed A1–B1
+curriculum and genuine proficiency gates are finished; they must not imply those
+unfinished capabilities exist.
+
+**How to apply:** Keep in-app achievement generation separate from future
+level-assessment certificates. Label its scope honestly, derive achievements from
+saved learning outcomes and preserve the release-review holds.

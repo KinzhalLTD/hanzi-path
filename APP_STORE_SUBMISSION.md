@@ -324,12 +324,23 @@ must not be submitted while the advertised cloud/team services remain disabled.
 The sections below retain earlier evidence; this update supersedes their
 historical statements that paid plans/cloud/widget integrations are not written.
 
-**Status: blocked — do not submit.** The publisher selected `kinzhal.space` for legal hosting. The prepared URLs `/hanzi-path/privacy.html` and `/hanzi-path/terms.html` both returned HTTP 404 at the last external check. The publisher confirmed the existing Firebase project, Apple/Google providers, and the App Store Connect bundle `app.replit.hanzipath`, and reported using TestFlight. The source identity is aligned, but remote OAuth bindings, signed sign-in/deletion, purchase continuity, and device behavior still need verification. No signed build or Apple record was independently inspected. Nothing was submitted, published, or changed in an Apple or Firebase account.
+**Status: blocked — do not submit.** The publisher selected `kinzhal.space/hanzipath` for the website and legal pages. On 1 December 2026 the public check returned HTTP 404 for `/hanzipath/`, `/hanzipath/privacy.html` and `/hanzipath/terms.html`; the WhatsApp support link resolved and `kinbss.org` publishes mail server records. The complete policies are also built into the app, so reviewers can read them offline. The publisher confirmed the existing Firebase project, Apple/Google providers, and the App Store Connect bundle `app.replit.hanzipath`, and reported using TestFlight. The source identity is aligned, but remote OAuth bindings, signed sign-in/deletion, purchase continuity, and device behavior still need verification. No signed build or Apple record was independently inspected. Nothing was submitted, published, or changed in an Apple or Firebase account.
 
-Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/README.md) and the [signed release evidence checklist](artifacts/hanzi-path/store/RELEASE_EVIDENCE.md). `npm run check:store` is the local package check. `npm run check:store:live` checks the public links without login and fails if either legal page is missing or differs from the candidate.
+Start with the [legal hosting handoff](artifacts/hanzi-path/store/legal-host/README.md) and the [signed release evidence checklist](artifacts/hanzi-path/store/RELEASE_EVIDENCE.md). `npm run check:store` is the local package check. `npm run check:store:live` checks, without login, the website, both legal pages (byte-for-byte against the generated files), the WhatsApp support link and the support email domain's mail records, and reports whether the bundle is publicly listed on the App Store. It fails while any page is missing or different.
 
 The [approved ZIP merge report](artifacts/hanzi-path/store/RELEASE_MERGE.md)
 records the imported updates, preservation checks and remaining release limits.
+
+## In-app Legal & support center and device check — 1 December 2026
+
+- **Where:** Chinese course Me → Legal & support / Device check; Arabic course حسابي → الدعم والقانونية. Settings and Help also link to both.
+- **Policies inside the app:** the complete Privacy Policy (11 sections) and Terms of Use (10 sections) are bundled in English, Arabic (RTL) and Simplified Chinese with the same section structure. The reader has a numbered contents list, section links, a language switch, email and web-version buttons, and opens as a sheet so paywall and sign-in contexts stay open. Publisher, governing law (Kingdom of Saudi Arabia), effective date, version, languages and copyright are shown in an About panel.
+- **Contact:** it@kinbss.org (optional prefilled subject/body for the device report only), WhatsApp +966 54 724 5934, website kinzhal.space/hanzipath. The native link allowlist accepts only these exact addresses, Apple's EULA and Apple subscription management.
+- **Device check:** user-started; checks saved-progress storage (write/read/delete), free space, installed Arabic and Mandarin voices (including Saudi and enhanced voices), Arabic word-timing highlighting (live test), Arabic letter joining/RTL with the bundled Naskh font, Chinese font availability, app sound, connection and website reachability (one anonymous HEAD request), offline policies, screen/text size and version. Each problem shows the exact iOS settings path to fix it. The optional report contains no personal data or study progress and is only sent if the person chooses email or share.
+- **Website handoff:** `artifacts/hanzi-path/store/legal-host/hanzipath/` holds `index.html`, `privacy.html` and `terms.html`, generated from the same text as the app. Upload that folder to `kinzhal.space/hanzipath/` (instructions in the legal-host README), then run `npm run check:store:live`.
+- **Also added:** Arabic dictionary sort (lesson order, Arabic A–Z, Chinese pinyin) with exact matches ranked first; culture chapter filter (All / To read / Completed); icons on every Settings, Me and Help row.
+- **Checks:** `pnpm --filter @workspace/hanzi-path run check:legal-center` (browser: both courses × EN/AR/ZH, RTL, 44 pt controls, no horizontal overflow, full reader, links, device check, sorting and filters); native fixtures in `check:store` cover the link allowlist and device check failure paths.
+- **Not verified here:** signed-iPhone behaviour (voices, free space, native share/email), TestFlight, and the public website (still HTTP 404).
 
 ## App Store Connect record
 
@@ -343,10 +354,10 @@ records the imported updates, preservation checks and remaining release limits.
 | Localizations | Store drafts: English (U.S.) and Arabic. App interfaces: English, Arabic RTL and Simplified Chinese. |
 | Pricing for integrated release | HSK 1/core games free; optional monthly SAR 37.45 or yearly SAR 337.05 Pro for the same HSK 2–6/advanced grammar benefits. Actual localized Apple total and period are shown before checkout. Annual is charged in full each year, not monthly installments. No trial, paid coins or external checkout. Existing rewarded-only QA setup unchanged. |
 | Support URL | https://wa.me/966547245934 |
-| Marketing URL | https://wa.me/966547245934 |
+| Marketing URL | https://kinzhal.space/hanzipath/ — the publisher website (awaiting publication; upload `store/legal-host/hanzipath/index.html`) |
 | Support email | it@kinbss.org |
-| **Privacy Policy URL — awaiting publication** | https://kinzhal.space/hanzi-path/privacy.html |
-| **Terms of Use URL — awaiting publication** | https://kinzhal.space/hanzi-path/terms.html |
+| **Privacy Policy URL — awaiting publication** | https://kinzhal.space/hanzipath/privacy.html |
+| **Terms of Use URL — awaiting publication** | https://kinzhal.space/hanzipath/terms.html |
 | iOS license | Apple standard EULA; the separate use terms specify the laws of the Kingdom of Saudi Arabia subject to mandatory rights |
 
 Copy the names, subtitles, promotional text, descriptions, and keywords from [`store/listing.json`](artifacts/hanzi-path/store/listing.json). `npm run check:store` validates the field limits, including the 100-byte keyword limit in both languages.
@@ -360,7 +371,7 @@ Copy the names, subtitles, promotional text, descriptions, and keywords from [`s
 - Lesson completion and earned rewards are saved before the results appear. Results show first-try accuracy, stars, coins, XP, and the next lesson. Listening exercises offer a written alternative. Lantern Riddles shows a real personal best and an achievable replay target.
 - The configured iOS build offers **Me → Account** for Sign in with Apple, Google sign-in, sign-out, and account deletion. These actions run outside the lesson experience. They do not upload or delete local lesson progress. See the [publisher sign-in setup](artifacts/hanzi-path/AUTH_SETUP.md).
 - The managed candidate serves no ads. A separately built signed iOS QA adapter can test optional rewarded ads after mini-game wins using only the Google test unit. Do not advertise or enable live ads without the [AdMob consent, disclosure, and device checks](artifacts/hanzi-path/ADMOB_SETUP.md).
-- The app shows the bilingual Privacy Policy and Terms without a network request. `npm run check:store` generates matching standalone pages at `artifacts/hanzi-path/public/legal/privacy.html` and `terms.html`. The owner of the existing host must approve the text and publish those files at the configured paths, or approve replacement HTTPS URLs before updating the app and listing.
+- The app shows the complete Privacy Policy and Terms in English, Arabic and Simplified Chinese without a network request (Me → Legal & support). `npm run check:store` generates matching standalone pages at `artifacts/hanzi-path/public/legal/` and the website folder `artifacts/hanzi-path/store/legal-host/hanzipath/`. The publisher must approve the text and publish that folder at `kinzhal.space/hanzipath/`, or approve replacement HTTPS URLs before updating the app and listing.
 - The attachment's demo auth/billing handlers are not used. The wrapper uses the official RevenueCat SDK for StoreKit purchases, restoration and verified access. Cloud/team integration is staged and disabled pending separate provider deployment approval; local reminders are opt-in. Microphone recording, generative features, live ads and remote push are not enabled. **Do not replace a live edition** until accounts, stored progress, entitlements and service continuity are confirmed.
 
 ### Uploaded release boundary / حدود الإصدار المرفوع
@@ -445,7 +456,7 @@ For the final ad-free build with sign-in enabled. Verify all routes and links on
 
 > No account is required for free study, purchase or restore. Choose English, Arabic or Simplified Chinese and start the first HSK 1 lesson. Review a vocabulary card, play its Chinese example at normal or slow speed (or use the written alternative), and answer the questions. Results show stars, coins, XP and the next lesson. Home has adjacent Account and Pro cards. Pro opens monthly/yearly selection with the full localized price and period; HSK 2–6 lessons and advanced grammar require verified Pro access. HSK 1 and core games remain free. Restore and Apple subscription management are in the same sheet, along with Privacy and Terms. No live ads, trial or paid coins are sold. Account offers Apple/Google sign-in and reauthenticated account deletion; deleting the app account does not cancel an Apple subscription. Local progress deletion is a separate action. Cloud/team operations are disabled pending deployment and are not required to review this build. Core free study works offline; speech uses installed device voices.
 >
-> Public Privacy Policy: https://kinzhal.space/hanzi-path/privacy.html · Terms of Use: https://kinzhal.space/hanzi-path/terms.html
+> Public Privacy Policy: https://kinzhal.space/hanzipath/privacy.html · Terms of Use: https://kinzhal.space/hanzipath/terms.html
 
 ## Before submission
 
@@ -493,6 +504,29 @@ human content review.
 Official references: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [SDK and submission requirements](https://developer.apple.com/news/upcoming-requirements/) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Expo Launch iOS process](https://docs.replit.com/build/mobile-upload-ios).
 
 ### Arabic illustrated culture and wisdom enrichment
+
+**Compact learning screens and local certificates:** Arabic unit rows now expose
+existing examples/root/plural coverage and word metadata without the nested
+unit-tile framing. The dictionary retains every entry, paged 24 at a time with
+search/filter reset and keyboard focus recovery. Culture, games and account
+screens use compact cards and grouped actions; all five tabs remain.
+
+Arabic Certificates is now a working in-app feature. Five achievement
+milestones are derived only from known saved outcomes: first core unit, five
+core units, alphabet practice, ten culture comprehension completions, and all
+core units. Issuance uses acknowledged storage, retries the same draft, does
+not grant XP/coins and cannot be unlocked by a certificate ID or XP alone.
+Issued IDs/date metadata live inside the existing Arabic progress collections;
+learner-entered names remain in the preview and exported image, not cloud
+quest metadata. The 1600×1131 Arabic-first PNG uses the bundled OFL Arabic font,
+platform Chinese fonts, an issue date and a clearly labelled **local reference**.
+It carries an explicit non-accreditation notice—no CEFR award, official
+signature or online verification is implied. Locked milestones have a
+watermarked, non-exportable design preview. Browser download/Web Share and
+the existing native PNG share boundary support export without new permissions,
+SDKs or network services. Verify shaping, names and Save Image/share behavior
+on the signed iPhone build before release. Chinese course certificates and
+subscription rules are unchanged.
 
 **Debugging audit:** see `artifacts/hanzi-path/store/DEBUG_AUDIT.md`.
 Fixed hidden-answer listening cancellation, stale playback/unavailable notices,

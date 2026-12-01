@@ -43,7 +43,8 @@
   }
   function list(rows) {
     return '<ul class="hp-course-list" role="list">' + rows.map(function (r) {
-      return '<li><button type="button" class="hp-course-row" data-hp-action="' + r[0] + '"><span class="hp-course-row-text"><span class="hp-course-row-title">' + r[1] + '</span>' + (r[2] ? '<span class="hp-course-row-sub">' + r[2] + '</span>' : '') + '</span><span class="hp-course-chev" aria-hidden="true"></span></button></li>';
+      var icon = r[3] && typeof g.hpLcIcon === 'function' ? '<span class="hp-course-row-ic">' + g.hpLcIcon(r[3]) + '</span>' : '';
+      return '<li><button type="button" class="hp-course-row" data-hp-action="' + r[0] + '">' + icon + '<span class="hp-course-row-text"><span class="hp-course-row-title">' + r[1] + '</span>' + (r[2] ? '<span class="hp-course-row-sub">' + r[2] + '</span>' : '') + '</span><span class="hp-course-chev" aria-hidden="true"></span></button></li>';
     }).join('') + '</ul>';
   }
   function seg(label, attr, cur, opts) {
@@ -83,25 +84,39 @@
         '<div class="hp-course-actions">' + btn('home', T('العودة إلى الرئيسية', 'Back to home', '返回首页'), true) + '</div>';
     },
     me: function (p) {
-      return head(T('حسابي', 'Me', '我的')) + stats(p) + list([
-        ['profile', T('الملف الشخصي', 'Profile', '个人资料'), ''],
-        ['account', T('الحساب', 'Account', '账户'), T('ضيف أو Apple أو Google', 'Guest, Apple or Google', '访客、Apple 或 Google')],
-        ['course-settings', T('إعدادات المقرر واللغة', 'Course and language settings', '课程与语言设置'), ''],
-        ['certificates', T('الشهادات', 'Certificates', '证书'), ''],
-        ['notifications', T('الإشعارات', 'Notifications', '通知'), ''],
-        ['pro', 'Pro', T('خطط الاشتراك', 'Subscription plans', '订阅方案')],
-        ['help', T('المساعدة', 'Help', '帮助'), '']
-      ]);
+      var cell = function (v, l) { return '<div class="hp-course-stat"><dt>' + l + '</dt><dd>' + v + '</dd></div>'; };
+      var grp = function (t, rows) { return '<section class="hp-arc-me-grp"><h2 class="hp-arc-me-h">' + t + '</h2>' + list(rows) + '</section>'; };
+      return '<div class="hp-arc-me">' + head(T('حسابي', 'Me', '我的')) +
+        '<dl class="hp-course-stats hp-arc-me-stats" aria-label="' + T('تقدّمك المحفوظ', 'Your saved progress', '已保存的进度') + '">' +
+        cell(p.xp, T('نقاط الخبرة', 'XP', '经验')) + cell(p.streak, T('أيام التعلّم', 'Learning days', '学习天数')) +
+        cell(p.units, T('وحدات مكتملة', 'Units done', '完成单元')) + cell(p.letters, T('حروف', 'Letters', '字母')) +
+        cell(p.srs, T('بطاقات المراجعة', 'Review cards', '复习卡片')) + cell(p.certificates, T('شهادات', 'Certificates', '证书')) + '</dl>' +
+        grp(T('التعلّم', 'Learning', '学习'), [
+          ['certificates', T('الشهادات', 'Certificates', '证书'), p.certificates ? T('محفوظة: ', 'Saved: ', '已保存：') + p.certificates : '', 'award'],
+          ['course-settings', T('إعدادات المقرر واللغة', 'Course and language settings', '课程与语言设置'), '', 'settings'],
+          ['notifications', T('الإشعارات', 'Notifications', '通知'), '', 'bell']
+        ]) +
+        grp(T('الحساب', 'Account', '账户'), [
+          ['profile', T('الملف الشخصي', 'Profile', '个人资料'), '', 'user'],
+          ['account', T('الحساب', 'Account', '账户'), T('ضيف أو Apple أو Google', 'Guest, Apple or Google', '访客、Apple 或 Google'), 'apple'],
+          ['pro', 'Pro', T('خطط الاشتراك', 'Subscription plans', '订阅方案'), 'star']
+        ]) +
+        grp(T('الدعم والقانونية', 'Support & legal', '支持与法律'), [
+          ['help', T('المساعدة', 'Help', '帮助'), T('ما المتوفر في المقرر', 'What the course includes', '课程包含的内容'), 'help'],
+          ['device', T('فحص الجهاز', 'Device check', '设备检查'), T('الأصوات والتخزين والنص', 'Voices, storage and text', '语音、存储与文字'), 'device'],
+          ['legal', T('القانونية والدعم', 'Legal & support', '法律与支持'), T('الخصوصية والشروط والتواصل', 'Privacy, terms and contact', '隐私、条款与联系'), 'scale']
+        ]) + '</div>';
     },
     settings: function () {
       return head(T('الإعدادات', 'Settings', '设置')) +
         seg(T('المقرر النشط', 'Active course', '当前课程'), 'data-hp-course', S.course, [['zh', T('تعلّم الصينية', 'Learn Chinese', '学中文')], ['ar', T('تعلّم العربية', 'Learn Arabic', '学阿拉伯语')]]) +
         seg(T('لغة الواجهة', 'Interface language', '界面语言'), 'data-hp-lang', S.lang, [['ar', 'العربية', 'ar'], ['en', 'English', 'en'], ['zh', '简体中文', 'zh-Hans']]) +
         list([
-          ['theme', T('المظهر', 'Appearance', '外观'), S.theme === 'light' ? T('فاتح', 'Light', '浅色') : T('داكن', 'Dark', '深色')],
-          ['sound', T('الصوت', 'Sound', '声音'), S.sound === false || S.sound === 'off' ? T('متوقف', 'Off', '关闭') : T('يعمل', 'On', '开启')],
-          ['privacy', T('الخصوصية', 'Privacy', '隐私'), ''],
-          ['terms', T('شروط الاستخدام', 'Terms of use', '使用条款'), '']
+          ['theme', T('المظهر', 'Appearance', '外观'), S.theme === 'light' ? T('فاتح', 'Light', '浅色') : T('داكن', 'Dark', '深色'), 'theme'],
+          ['sound', T('الصوت', 'Sound', '声音'), S.sound === false || S.sound === 'off' ? T('متوقف', 'Off', '关闭') : T('يعمل', 'On', '开启'), 'speaker'],
+          ['privacy', T('الخصوصية', 'Privacy', '隐私'), '', 'shield'],
+          ['terms', T('شروط الاستخدام', 'Terms of use', '使用条款'), '', 'scale'],
+          ['legal', T('القانونية والدعم', 'Legal & support', '法律与支持'), '', 'document']
         ]);
     },
     help: function () {
@@ -112,7 +127,7 @@
         '<li>' + T('يتطلب الصوت صوتًا عربيًا مثبتًا على الجهاز. لا تُسجَّل أصوات أو صور للكتابة.', 'Audio needs an installed Arabic device voice. No voice or handwriting images are recorded.', '发音需要设备已安装阿拉伯语语音；不录音，也不保存手写图像。') + '</li>' +
         '<li>' + T('واجهة بثلاث لغات وخط عربي مشكول.', 'Three-language interface and vowelled Arabic type.', '三语界面与带元音符号的阿拉伯文字体。') + '</li>' +
         '<li>' + T('دراستك للصينية لم تتغير.', 'Your Chinese study is unchanged.', '你的中文学习不受影响。') + '</li></ul></div>' +
-        notice('') + list([['support', T('التواصل مع الدعم', 'Contact support', '联系支持'), ''], ['privacy', T('الخصوصية', 'Privacy', '隐私'), ''], ['terms', T('شروط الاستخدام', 'Terms of use', '使用条款'), '']]);
+        notice('') + list([['support', T('التواصل مع الدعم', 'Contact support', '联系支持'), 'WhatsApp · it@kinbss.org', 'chat'], ['device', T('فحص الجهاز', 'Device check', '设备检查'), '', 'device'], ['privacy', T('الخصوصية', 'Privacy', '隐私'), '', 'shield'], ['terms', T('شروط الاستخدام', 'Terms of use', '使用条款'), '', 'scale'], ['legal', T('القانونية والدعم', 'Legal & support', '法律与支持'), '', 'document']]);
     },
     notifications: function () {
       return head(T('الإشعارات', 'Notifications', '通知')) +

@@ -7,7 +7,7 @@ const { urls } = require('./legal.cjs');
 const { expo } = require('../app.json');
 const listing = require('../store/listing.json');
 const root = path.resolve(__dirname, '..');
-for (const script of ['check-auth-config.cjs', 'check-auth.cjs', 'check-billing-startup.cjs', 'check-arabic-billing.cjs','check-arabic-extras.cjs','check-arabic-uploaded.cjs','check-arabic-expansion.cjs','check-arabic-culture-library.cjs']) {
+for (const script of ['check-auth-config.cjs', 'check-auth.cjs', 'check-billing-startup.cjs', 'check-arabic-billing.cjs','check-arabic-extras.cjs','check-arabic-uploaded.cjs','check-arabic-expansion.cjs','check-arabic-culture-library.cjs','check-arabic-certificates.cjs']) {
   require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, script)], { stdio: 'inherit' });
 }
 // Expo Launch installs iOS dependencies with CocoaPods. RevenueCat 12 drops
@@ -87,6 +87,23 @@ for (const [n, match] of [...generated.matchAll(/<script([^>]*)>([\s\S]*?)<\/scr
 for (const which of ['privacy', 'terms']) {
   const page = fs.readFileSync(path.join(root, 'public/legal', `${which}.html`), 'utf8');
   assert(page.includes('lang="ar" dir="rtl"') && page.includes('it@kinbss.org'), `${which} must include Arabic and a contact address`);
+}
+// In-app legal center: the complete policies ship inside the app in all three
+// interface languages, and the website handoff is generated from the same text.
+{
+  const { copy, legalPage, sitePage } = require('./legal.cjs');
+  for (const which of ['privacy', 'terms']) {
+    const sections = lang => (copy[which][lang].match(/<h2>/g) || []).length;
+    assert(sections('en') >= 8 && ['ar', 'zh'].every(lang => sections(lang) === sections('en')), `${which} must have matching EN/AR/ZH sections`);
+    assert(generated.includes(JSON.stringify(copy[which].ar).slice(1, 200).replaceAll('<', '\\u003c')), `${which} Arabic text must be bundled in the app`);
+    assert.equal(fs.readFileSync(path.join(root, 'store/legal-host/hanzipath', `${which}.html`), 'utf8'), legalPage(which));
+  }
+  assert.equal(fs.readFileSync(path.join(root, 'store/legal-host/hanzipath/index.html'), 'utf8'), sitePage());
+  for (const marker of ['SCREENS.hplegal', 'SCREENS.hpdevice', "go('hpdevice')", 'hpDeviceReportText', "['hp-legal-center', 'scale'", "['hp-device-check', 'device'", "legal:'hplegal',device:'hpdevice'"])
+    assert(generated.includes(marker), `legal center: missing ${marker}`);
+  assert(/Kinzhal LTD Co\./.test(sitePage()) && sitePage().includes('it@kinbss.org') && sitePage().includes('privacy.html') && sitePage().includes('terms.html'));
+  const lesson = fs.readFileSync(path.join(root, 'components/LessonView.tsx'), 'utf8');
+  assert(lesson.includes("case 'deviceCheck'") && lesson.includes('isAllowedLink(message.url)'), 'native bridge must keep the link allowlist and device check');
 }
 console.log('PASS: metadata limits, bundle ID, icon, privacy configuration, legal pages, and offline HTML syntax.');
 console.log('Not verified by this check: live legal URLs, native signing, TestFlight, device behavior, or Apple review.');

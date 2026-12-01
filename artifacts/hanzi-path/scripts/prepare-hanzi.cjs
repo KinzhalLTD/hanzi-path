@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { copy, urls, legalPage } = require('./legal.cjs');
+const { copy, urls, meta, legalPage, sitePage } = require('./legal.cjs');
 const installStudyFlow = require('./install-study-flow.cjs');
 const installCultureReading = require('./install-culture-reading.cjs');
 const installChinese = require('./install-chinese.cjs');
@@ -60,11 +60,13 @@ ${fs.readFileSync(path.join(__dirname, 'arabic-red.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-reference.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-tabs.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-games.css'), 'utf8')}
-${fs.readFileSync(path.join(__dirname, 'arabic-compact.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-pro.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-uploaded.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-expanded.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-certificates.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'chinese-polish.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-compact.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'legal-center.css'), 'utf8')}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
 .hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
 html[data-course="ar"][lang="zh-Hans"] .hp-course-shell{font-family:"PingFang SC","Noto Sans SC",sans-serif}
@@ -155,6 +157,10 @@ if(!window.ReactNativeWebView) try{
   adapters.unshift(`window.hpArPhotoAssets=Object.freeze(${JSON.stringify(arPhotos)});`);
   adapters.push(...['arabic-follow-along.js','arabic-extras-model.js','arabic-expansion-model.js','arabic-culture-library-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-culture-library-runtime.js','arabic-culture-library-views.js','arabic-pro-view.js']
     .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
+  adapters.push(...['arabic-certificates-model.js','arabic-certificates-canvas.js','arabic-certificates.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
+  const appConfig = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
+  adapters.push(`const hpLegalMeta=Object.freeze(${JSON.stringify(meta)});const hpAppRelease=Object.freeze(${JSON.stringify({ version: appConfig.version, build: appConfig.ios?.buildNumber || '' })});`);
+  adapters.push(fs.readFileSync(path.join(__dirname, 'legal-center.js'), 'utf8'));
   adapters.push(`const hpArabicFontLicense=${JSON.stringify(fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic-OFL.txt'),'utf8')).replaceAll('<','\\u003c')};`);
   replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){
     document.getElementById('app').innerHTML='<main class="screen"><h1>Saved progress could not be loaded · تعذّر تحميل التقدم المحفوظ</h1><p>Your save has not been overwritten. Free storage and reload. · لم تُستبدل بياناتك المحفوظة. وفّر مساحة تخزين ثم أعد التحميل.</p><button class="btn" id="hp-retry-load">Retry · إعادة المحاولة</button></main>';
@@ -168,7 +174,14 @@ if(!window.ReactNativeWebView) try{
   replace("const tx=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;",
     "const hpLegacyCultureText=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;");
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });
-  for (const which of ['privacy', 'terms']) writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));
+  // Public website handoff: same generated pages for the app bundle check and kinzhal.space/hanzipath.
+  const site = path.join(root, 'store/legal-host/hanzipath');
+  fs.mkdirSync(site, { recursive: true });
+  for (const which of ['privacy', 'terms']) {
+    writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));
+    writeIfChanged(path.join(site, `${which}.html`), legalPage(which));
+  }
+  writeIfChanged(path.join(site, 'index.html'), sitePage());
   writeIfChanged(output, html);
   return output;
 }

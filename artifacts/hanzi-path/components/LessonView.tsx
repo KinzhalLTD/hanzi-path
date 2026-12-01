@@ -16,6 +16,8 @@ import { createIntegrations } from '../native/integrations';
 import { IntegrationIssue } from '../native/policy';
 import { clearReminders } from '../native/reminders';
 import { clearWidget } from '../native/widget';
+import { runDeviceCheck } from '../native/deviceCheck';
+import { isAllowedLink } from '../native/links';
 
 const bundle = require('../public/hanzi-path.html') as number;
 // The library's exported all-platform intersection collapses to never on RN 0.88.
@@ -23,12 +25,6 @@ const bundle = require('../public/hanzi-path.html') as number;
 const LocalWebView = WebView as unknown as ComponentType<IOSWebViewProps & Pick<AndroidWebViewProps, 'setSupportMultipleWindows' | 'allowFileAccess'> & RefAttributes<WebView>>;
 const storageKey = 'hanzi-path:offline-state:v1';
 const maxStateSize = 1_500_000;
-const externalLinks = new Set([
-  'https://wa.me/966547245934',
-  'mailto:it@kinbss.org',
-  'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-  'https://apps.apple.com/account/subscriptions',
-]);
 const speakLanguages = new Set(['zh-CN', 'ar', 'ar-SA', 'en', 'en-US']);
 const accountEnabled = Platform.OS === 'ios' && process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true';
 type BundleState = { uri: string; saved: string };
@@ -197,12 +193,15 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
                 : Haptics.selectionAsync()).catch(() => {});
         return;
       case 'openUrl': {
-        if (typeof message.url === 'string' && externalLinks.has(message.url)) {
+        if (isAllowedLink(message.url)) {
           void Linking.openURL(message.url).catch(() => Alert.alert(label(lang, 'Can’t open the link', 'تعذّر فتح الرابط'), label(lang, 'Contact it@kinbss.org for support.', 'راسل it@kinbss.org للحصول على الدعم.')));
         }
         return;
       }
       case 'voiceInfo': reply(id, { ok: true, clips: 0 }); return;
+      case 'deviceCheck':
+        void runDeviceCheck().then(report => reply(id, { ...report, fontScale: textScale }), () => reply(id, { ok: false }));
+        return;
       case 'speakStop':
         speechRequest.current++;
         void stopSpeech().then(ok => reply(id, { ok }));

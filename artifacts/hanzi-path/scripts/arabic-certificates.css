@@ -1,0 +1,33 @@
+:root[data-course="ar"] .hp-ar-cert-page { max-width:1000px;margin:auto;color:var(--text); }
+.hp-ar-cert-head,.hp-ar-cert-summary,.hp-ar-cert-card-top,.hp-ar-cert-sheet-head { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.hp-ar-cert-head h1 { font-size:24px;margin:0; }
+.hp-ar-cert-head p,.hp-ar-cert-card p { margin:0;color:var(--muted);font-size:13px;line-height:1.7; }
+.hp-ar-cert-symbol { display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid var(--gold2);border-radius:14px;color:var(--gold2);background:var(--red);font:700 32px "Noto Naskh Arabic",serif; }
+.hp-ar-cert-intro { color:var(--muted);font-size:14px;line-height:1.8;margin:10px 0; }
+.hp-ar-cert-summary { flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;font-size:13px; }
+.hp-ar-cert-summary b { color:var(--gold2);margin-inline-start:5px; }
+.hp-ar-cert-text { background:transparent;border:0;color:var(--gold2);font:inherit;min-height:44px;min-width:44px;cursor:pointer; }
+.hp-ar-cert-disclaimer { font-size:12px;line-height:1.8;color:var(--muted); }
+.hp-ar-cert-list { display:grid;gap:8px; }
+.hp-ar-cert-card { border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);min-width:0; }
+.hp-ar-cert-card.is-earned { border-color:var(--gold2); }
+.hp-ar-cert-card h2 { margin:0;font:600 23px/1.7 "Noto Naskh Arabic",serif; }
+.hp-ar-cert-status { flex:none;border:1px solid var(--line);border-radius:8px;font-size:11px;padding:4px 6px; }
+.is-earned .hp-ar-cert-status { color:var(--gold2); }
+.hp-ar-cert-progress { display:flex;align-items:center;gap:10px;font-size:12px;margin:8px 0; }
+.hp-ar-cert-progress progress { flex:1;min-width:0;accent-color:var(--gold2);height:7px; }
+.hp-ar-cert-action { width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);font:600 14px/1.6 var(--f-ui,system-ui);padding:8px 12px;cursor:pointer; }
+.hp-ar-cert-action.is-primary { background:var(--red);color:#fff;border-color:var(--red); }
+.hp-ar-cert-action:disabled { opacity:.55;cursor:default; }
+.hp-ar-cert-save-status:empty { display:none; }
+.hp-ar-cert-sheet { display:grid;gap:10px;min-width:0; }
+.hp-ar-cert-sheet h2 { margin:0;font-size:20px; }
+.hp-ar-cert-preview { aspect-ratio:1600/1131;display:grid;place-items:center;background:#fbf4e6;border:1px solid #c49a4b;border-radius:10px;overflow:hidden; }
+.hp-ar-cert-preview img { display:block;width:100%;height:auto; }
+.hp-ar-cert-name { display:grid;gap:5px;font-size:13px; }
+.hp-ar-cert-name input { width:100%;box-sizing:border-box;min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 12px;font:inherit; }
+.hp-ar-cert-export { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.hp-ar-cert-sheet [role="status"] { margin:0;font-size:13px;line-height:1.7; }
+.hp-ar-cert-page button:focus-visible,.hp-ar-cert-sheet :is(button,input):focus-visible { outline:3px solid var(--gold2);outline-offset:2px; }
+@media(min-width:740px){.hp-ar-cert-list { grid-template-columns:repeat(2,minmax(0,1fr)); }}
+@media(max-width:350px){.hp-ar-cert-card-top { align-items:flex-start;flex-wrap:wrap; }.hp-ar-cert-export { grid-template-columns:1fr; }}

@@ -61,7 +61,8 @@ async function pairedCards(app) {
         document.documentElement.lang==='ar'?'مسار هانزي':'The Hanzi Path')));
       assert(await app.locator('#hp-pro-availability').evaluate(el=>el.textContent.includes(
         document.documentElement.lang==='ar'?'تطبيق iOS الموقّع':'signed iOS app')));
-      assert.equal(await app.locator('.hp-pro-amount').textContent(),'—');
+      // Browser preview shows labelled preview prices (see check-preview-prices.cjs); purchase stays disabled.
+      assert.deepEqual(await app.locator('.hp-pro-amount').evaluateAll(els=>els.map(el=>el.dataset.priceState)),['preview','preview']);
       assert(await app.locator('#hp-buy-monthly').isDisabled());
       assert.equal(await app.locator('.hp-pro-comparison tbody tr').count(),5);
       assert.equal(await app.locator('.hp-pro-comparison thead th').count(),3);

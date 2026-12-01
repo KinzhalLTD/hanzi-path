@@ -51,6 +51,9 @@
   V.libraryResults = function (m) {
     var items = arr(m.items);
     if (m.scope === 'all' && !String(m.query || '').trim()) return '';
+    if (!items.length && !String(m.query || '').trim() && (m.show === 'done' || m.show === 'todo')) return '<div class="hp-arx-empty hp-cl-status-empty">' + ic('seal') + '<p>' + E(m.show === 'done'
+      ? T('لم تكمل مقالات في هذا الفصل بعد. ابدأ من «للقراءة».', 'No completed articles in this chapter yet. Start with “To read”.', '本章还没有已完成的文章。从“待阅读”开始吧。')
+      : T('أكملت كل مقالات هذا الفصل.', 'You have completed every article in this chapter.', '你已完成本章所有文章。')) + '</p></div>';
     if (!items.length) return '<div class="hp-arx-empty">' + ic('seal') + '<p>' + E(T('لا توجد مقالات مطابقة. جرّب كلمة أخرى.', 'No matching articles. Try another word.', '没有匹配的文章，换个词试试。')) + '</p></div>';
     var from = m.page * 8 + 1, to = from + items.length - 1;
     return '<p class="hp-arx-count" role="status" dir="auto">' + E(T(from + '–' + to + ' من ' + m.total, from + '–' + to + ' of ' + m.total, '第 ' + from + '–' + to + ' 篇，共 ' + m.total + ' 篇')) + '</p>' +
@@ -62,7 +65,7 @@
       E(T('نصوص عربية كاملة مع استماع ومفردات وسؤال فهم.', 'Full Arabic texts with audio, glossary and a comprehension check.', '完整阿拉伯语原文，配朗读、词汇和理解测验。')) + '</p></div></header>' + sadu();
     if (total) h += '<section class="hp-cl-prog"><div class="hp-arx-row"><b>' + E(T('تقدمك في المكتبة', 'Library progress', '书库进度')) + '</b><span dir="ltr">' + done + ' / ' + total + '</span></div>' + bar(done, total, T('تقدم المكتبة', 'Library progress', '书库进度')) + '</section>';
     h += '<div id="hp-cl-search-wrap">' + search(T('ابحث في كل المقالات', 'Search all articles', '搜索全部文章')) + '<div id="hp-cl-results" aria-live="polite"></div></div>';
-    h += '<div class="hp-cl-grid">' + C.map(function (c) {
+    h += '<div class="hp-cl-grid hp-arc-lib">' + C.map(function (c) {
       var t = c.title || {}, R = { proverbs: 'arproverbs', kitchen: 'arkitchen', calendar: 'arcalendar' };
       var route = c.complete ? 'archapter' : (R[c.k] || 'archapter');
       var desc = T(t.descAr, t.descEn, t.descZh);
@@ -91,6 +94,13 @@
     h += search(T('ابحث في هذا الفصل', 'Search this chapter', '搜索本章'));
     if (G.length > 1) h += '<div class="hp-arx-seg hp-cl-groups" role="group" aria-label="' + E(T('الأقسام', 'Sections', '分组')) + '"><button type="button" data-cl-group="all" aria-pressed="true">' + E(T('الكل', 'All', '全部')) + ' <span class="hp-arx-n" dir="ltr">' + st.total + '</span></button>' +
       G.map(function (g) { return '<button type="button" data-cl-group="' + E(g.key) + '" aria-pressed="false" dir="auto">' + E(T(g.ar, g.en || g.ar, g.zh)) + ' <span class="hp-arx-n" dir="ltr">' + g.ids.length + '</span></button>'; }).join('') + '</div>';
+    if (st.total > 3) {
+      var shown = m.show || 'all', left = Math.max(0, st.total - st.done);
+      h += '<div class="hp-arx-seg hp-cl-status" role="group" aria-label="' + E(T('حالة القراءة', 'Reading status', '阅读状态')) + '">' +
+        [['all', T('الكل', 'All', '全部'), st.total], ['todo', T('للقراءة', 'To read', '待阅读'), left], ['done', T('مكتملة', 'Completed', '已完成'), st.done]].map(function (x) {
+          return '<button type="button" data-cl-show="' + x[0] + '" aria-pressed="' + (shown === x[0]) + '">' + E(x[1]) + ' <span class="hp-arx-n" dir="ltr">' + x[2] + '</span></button>';
+        }).join('') + '</div>';
+    }
     h += '<div id="hp-cl-results" aria-live="polite"></div>';
     return '<div class="hp-ar-page hp-arx hp-cl hp-arx-chapter">' + h + '</div>';
   };

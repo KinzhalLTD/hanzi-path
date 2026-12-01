@@ -35,21 +35,61 @@ function hpArXWords() {
   });
   return core;
 }
+// Session-only dictionary order. Search results always put exact and
+// prefix matches first, so typing a word finds it on page one.
+let hpArDictSort='course';
+const hpArDictCollators={};
+function hpArDictCollator(locale){
+  if(!hpArDictCollators[locale]){
+    try{hpArDictCollators[locale]=new Intl.Collator(locale,{sensitivity:'base',numeric:true});}
+    catch(e){hpArDictCollators[locale]=new Intl.Collator(undefined,{sensitivity:'base'});}
+  }
+  return hpArDictCollators[locale];
+}
+function hpArDictOrder(words,query,sort){
+  const indexed=words.map((w,i)=>({w,i}));
+  const q=hpArXPlain(query);
+  const rank=w=>{
+    if(!q)return 0;
+    const fields=[w.ar,w.zh,w.en,w.translit].map(hpArXPlain);
+    if(fields.some(f=>f===q))return 0;
+    if(fields.some(f=>f.startsWith(q)||f.split(/[\s,;/·]+/).some(part=>part===q)))return 1;
+    return 2;
+  };
+  const ar=hpArDictCollator('ar'),zh=hpArDictCollator('zh-Hans-u-co-pinyin');
+  const by={course:()=>0,arabic:(a,b)=>ar.compare(hpArXPlain(a.ar),hpArXPlain(b.ar)),chinese:(a,b)=>zh.compare(String(a.zh||''),String(b.zh||''))}[sort]||(()=>0);
+  return indexed.map(x=>({...x,r:rank(x.w)})).sort((a,b)=>a.r-b.r||by(a.w,b.w)||a.i-b.i).map(x=>x.w);
+}
 SCREENS.ardictionary=m=>{
   const all=hpArXWords(), counts={all:all.length,A1:all.filter(w=>w.level==='A1').length,
     A2:all.filter(w=>w.level==='A2').length,B1:all.filter(w=>w.level==='B1').length,
     culture:all.filter(w=>w.kind==='culture').length};
-  let filter='all';
-  const model=()=>({words:hpArXSearch(all,$('#hp-ar-dict-query',m)?.value||'',filter),filter,counts});
+  let filter='all',page=0;
+  const model=()=>{
+    const query=$('#hp-ar-dict-query',m)?.value||'';
+    const matches=hpArDictOrder(hpArXSearch(all,query,filter),query,hpArDictSort),pages=Math.max(1,Math.ceil(matches.length/24));
+    page=Math.max(0,Math.min(page,pages-1));
+    return {words:matches.slice(page*24,page*24+24),filter,counts,total:matches.length,page,pages,sort:hpArDictSort};
+  };
   hpArXView(m,'dictionary',model());
   const draw=()=>{
     const results=$('#hp-ar-dict-results',m);
     results.innerHTML=window.hpArTabView('dictionaryResults',model());
     hpArXBind(results);
+    $$('[data-ar-dict-page]',results).forEach(button=>button.onclick=()=>{
+      page=Number(button.dataset.arDictPage);draw();results.scrollIntoView({block:'start',behavior:'auto'});
+      results.setAttribute('tabindex','-1');results.focus({preventScroll:true});
+    });
     $$('[data-arx-filter]',m).forEach(b=>{b.classList.toggle('on',b.dataset.arxFilter===filter);b.setAttribute('aria-pressed',String(b.dataset.arxFilter===filter));});
   };
-  $('#hp-ar-dict-query',m).oninput=draw;
-  $$('[data-arx-filter]',m).forEach(b=>b.onclick=()=>{filter=b.dataset.arxFilter;draw();});
+  $('#hp-ar-dict-query',m).oninput=()=>{page=0;draw();};
+  $$('[data-arx-filter]',m).forEach(b=>b.onclick=()=>{filter=b.dataset.arxFilter;page=0;draw();});
+  $$('[data-ar-dict-sort]',m).forEach(b=>b.onclick=()=>{
+    hpArDictSort=b.dataset.arDictSort;page=0;
+    $$('[data-ar-dict-sort]',m).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();
+  });
+  // Install the first page's controls through the same binding path.
+  draw();
 };
 SCREENS.arculture=m=>hpArXView(m,'culture',{chapters:hpArXChapters()});
 SCREENS.archapter=(m,arg)=>{

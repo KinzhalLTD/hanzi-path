@@ -75,3 +75,81 @@
 @media(min-width:740px) {
   :root[data-course="ar"] .hp-ar-game .hp-ar-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* ---- Compact layer v2: unit strip, dictionary, library hub, games, Me groups ---- */
+:root[data-course="ar"] { --arc-gap: 6px; }
+
+/* Unit word list */
+/* A page and path buttons share hp-ar-unit; the page must not become a tile. */
+:root[data-course="ar"] .hp-ar-page.hp-ar-unit {
+  padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  align-items:stretch;cursor:default;transform:none;
+}
+.hp-arc-words .hp-ar-row-text { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 8px; }
+:root[data-course="ar"] .hp-arc-words .hp-ar-row-ar { font-size:1.3em;line-height:1.65; }
+.hp-arc-strip { display:flex; gap:6px; margin:6px 0 10px; padding:0; flex-wrap:wrap; }
+.hp-arc-strip div { flex:1 1 0; min-width:64px; padding:6px 8px; border-radius:10px; background:var(--hp-tile,#24130f); border:1px solid var(--line,#3d2520); }
+.hp-arc-strip dt { font-size:11px; color:var(--hp-muted,#b39e8f); margin:0; }
+.hp-arc-strip dd { margin:0; font-weight:700; font-size:16px; color:var(--gold,#e9c46a); font-variant-numeric:tabular-nums; }
+.hp-arc-words { display:grid !important; grid-template-columns:1fr; gap:var(--arc-gap) !important; }
+.hp-arc-words .hp-ar-row { min-height:56px; padding:6px 10px; }
+.hp-arc-words .hp-ar-row-ar { font-size:22px; line-height:1.7; }
+.hp-arc-words .hp-ar-row-sub { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
+.hp-arc-tag { font-size:10.5px; padding:0 6px; border-radius:6px; border:1px solid var(--line,#3d2520); color:var(--hp-muted,#b39e8f); }
+
+/* Dictionary */
+.hp-arc-dict-pager { display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0; }
+.hp-arc-dict-pager button { min-width:70px;min-height:44px; }
+.hp-arc-dict-pager button:disabled { opacity:.5;cursor:default; }
+.hp-arc-seg { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+.hp-arc-seg::-webkit-scrollbar { display:none; }
+.hp-arc-seg button { flex:none; }
+.hp-arc-dict { gap:var(--arc-gap); }
+.hp-arc-dict .hp-arx-ex { padding:4px 10px; }
+.hp-arc-dict .hp-arx-ar-lg { font-size:21px; }
+
+/* Culture library hub: compact horizontal tiles */
+.hp-cl .hp-arx-sadu { margin-block:6px; }
+.hp-arc-lib { display:grid; grid-template-columns:1fr; gap:var(--arc-gap); margin-top:10px; }
+.hp-arc-lib .hp-cl-tile { display:flex; align-items:center; gap:10px; min-height:64px; padding:8px 10px; text-align:start; }
+.hp-arc-lib .hp-cl-tile .hp-arx-cov { width:44px; height:44px; aspect-ratio:auto; margin:0; border-radius:12px; }
+.hp-arc-lib .hp-cl-tile-t { flex:1; min-width:0; display:flex; flex-direction:column; gap:0; }
+.hp-arc-lib .hp-cl-tile-t small { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+.hp-arc-lib .hp-cl-ar { font-size:16px; line-height:1.6; }
+
+/* Games */
+.hp-arc-games { gap:var(--arc-gap); }
+.hp-arc-games .hp-arx-unit { min-height:60px; padding:8px 10px; }
+.hp-arc-games .hp-arx-cov { width:44px; height:44px; }
+.hp-arc-games .hp-arx-d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Me */
+.hp-arc-me .hp-arc-me-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.hp-arc-me .hp-arc-me-stats .hp-course-stat { padding:8px 10px; min-height:44px; }
+.hp-arc-me .hp-arc-me-stats dd { font-size:18px; font-variant-numeric:tabular-nums; }
+.hp-arc-me .hp-arc-me-stats dt { font-size:11.5px; }
+.hp-arc-me-grp { margin-top:14px; }
+.hp-arc-me-h { font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--gold,#e9c46a); margin:0 4px 6px; }
+.hp-arc-me .hp-course-row { min-height:48px; }
+
+:root[data-course="ar"][data-theme="light"] .hp-arc-strip dd,
+:root[data-course="ar"][data-theme="light"] .hp-arc-me-h { color:#9a6a12; }
+
+@media (min-width:600px) {
+  .hp-arc-words, .hp-arc-lib { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hp-arc-me .hp-arc-me-stats { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hp-arc-words *, .hp-arc-lib *, .hp-arc-games *, .hp-arc-dict * { transition:none !important; transform:none !important; }
+}
+/* Dictionary sort and culture chapter filter */
+.hp-arc-sort { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:0 0 8px; }
+.hp-arc-sort-l { color:var(--arx-muted, var(--muted)); font-size:.78rem; font-weight:700; margin-inline-end:4px; }
+.hp-arc-sort button {
+  min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:none;
+  color:var(--arx-muted, var(--muted)); font:inherit; font-size:.82rem; font-weight:600; cursor:pointer;
+}
+.hp-arc-sort button[aria-pressed="true"] { border-color:var(--arx-gold, var(--gold)); color:var(--text); background:color-mix(in srgb, var(--arx-gold, var(--gold)) 14%, transparent); }
+.hp-arc-sort button:focus-visible { outline:3px solid var(--arx-gold, var(--gold)); outline-offset:2px; }
+.hp-arc-chfilter { margin-top:4px; }
+.hp-arc-chempty { text-align:center; padding:12px 0; }

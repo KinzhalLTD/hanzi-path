@@ -57,7 +57,8 @@ function hpBindCourseView(m){
       return;
     }
     const routes={home:hpCourseHome(),profile:'arme',review:'arreview',
-      'course-settings':'courseSettings',help:'arhelp',certificates:'arcertificates',notifications:'arnotifications'};
+      'course-settings':'courseSettings',help:'arhelp',certificates:'arcertificates',notifications:'arnotifications',
+      legal:'hplegal',device:'hpdevice'};
     if(routes[action])go(routes[action]);
   });
 }
@@ -108,7 +109,7 @@ render=function(){
   }
   const mapping={home:'arhome',me:'arme',review:'arreview',help:'arhelp'};
   if(mapping[route.name])route={...route,name:mapping[route.name]};
-  if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings',
+  if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings','hplegal','hpdevice',
     'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound',
     'ardictionary','arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar','argames','argame','ardialogues','arspeaking','arplacement',
     'arreference','arrefunit','arrefword','arrefgrammar','arrefcheckpoint'].includes(route.name))
@@ -146,7 +147,7 @@ function hpArTabFor(r){
   if(['arword','arcard'].includes(n)&&r.arg&&r.arg.from==='ardictionary')return 'ardictionary';
   if(['arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar'].includes(n))return 'arculture';
   if(['argames','argame'].includes(n))return 'argames';
-  if(['arme','courseSettings','araccount','arcertificates','arnotifications','arhelp'].includes(n))return 'arme';
+  if(['arme','courseSettings','araccount','arcertificates','arnotifications','arhelp','hplegal','hpdevice'].includes(n))return 'arme';
   return 'arhome';
 }
 const hpCourseBaseApplyLang=applyLang;
