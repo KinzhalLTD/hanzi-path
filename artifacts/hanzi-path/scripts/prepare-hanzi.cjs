@@ -153,7 +153,7 @@ if(!window.ReactNativeWebView) try{
     return [key,'data:image/webp;base64,'+bytes.toString('base64')];
   }));
   adapters.unshift(`window.hpArPhotoAssets=Object.freeze(${JSON.stringify(arPhotos)});`);
-  adapters.push(...['arabic-extras-model.js','arabic-expansion-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-pro-view.js']
+  adapters.push(...['arabic-extras-model.js','arabic-expansion-model.js','arabic-culture-library-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-culture-library-runtime.js','arabic-culture-library-views.js','arabic-pro-view.js']
     .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
   adapters.push(`const hpArabicFontLicense=${JSON.stringify(fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic-OFL.txt'),'utf8')).replaceAll('<','\\u003c')};`);
   replace('render();</script>', `${adapters.join('\n')}\nif(hpBrowserLoadFailed){

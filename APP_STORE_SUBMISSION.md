@@ -494,6 +494,34 @@ Official references: [App Review Guidelines](https://developer.apple.com/app-sto
 
 ### Arabic illustrated culture and wisdom enrichment
 
+**Current culture completion update:** the catalogue now contains **177 unique
+readings across nine categories**, superseding the initial supplement count
+described below. All 70 previously unfinished culture-outline topics have
+introductory readings. Includes 60 explained proverbs, 11 household recipes
+with measured ingredients/methods/safety notes, seven occasion readings and
+15 linked timeline readings. Topic groups cover all 13 Saudi provinces and
+all eight heritage topics in the uploaded outline. See
+`artifacts/hanzi-path/store/ARABIC_CONTENT_COVERAGE.md` for exact totals and
+shared article identities.
+
+Every reading has Arabic text, English/Chinese translations, device-speech
+controls, a glossary and a translated comprehension check. Culture navigation
+adds full-text search, eight-item pages, subgroup filters and deduplicated
+library progress. The seven earlier article identities and indexed glossary
+entries are retained, so acknowledged rewards and saved words remain compatible.
+Imported course/reference data, separate subscription gates and the current
+Arabic checkout hold remain unchanged. No new data collection, permissions,
+SDKs, tracking or purchases were introduced.
+
+The new prose is simplified educational material, not complete classical books
+or completed A2/B1 courses. Folklore, literary figures and history are labelled;
+recipe variants and estimated lunar dates have explicit context. Before release,
+obtain qualified Arabic/Chinese language and cultural review, assess the current
+age-rating questionnaire for non-graphic references to conflict/grief, and
+verify VoiceOver, text sizes, voice availability and save/reward behaviour on
+the signed iOS candidate. Automated checks do not establish Apple approval.
+The existing legal-hosting, provider and TestFlight release gates still apply.
+
 Added eight original fictional wisdom readings, four sourced factual culture
 readings and three supplementary vocabulary lessons (30 practice records).
 New Arabic texts include device-voice playback at normal/slow rates,

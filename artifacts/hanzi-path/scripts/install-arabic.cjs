@@ -10,7 +10,8 @@ module.exports=function installArabic(html){
   const reference=fs.readFileSync(path.join(root,'content/ar-reference.json'),'utf8').replaceAll('<','\\u003c');
   const pack=require('./load-arabic-expansion.cjs')();
   // Fail the build, rather than ship missing translations or changed source IDs.
-  require('./arabic-expansion-model.js').hpArExpandedCatalogue(JSON.parse(reference),pack);
+  const expanded=require('./arabic-expansion-model.js').hpArExpandedCatalogue(JSON.parse(reference),pack);
+  require('./arabic-culture-library-model.js').hpArCompleteCultureLibrary(expanded,pack.library);
   const expansion=JSON.stringify(pack).replaceAll('<','\\u003c');
   html=html.replace('</head>',`<script type="application/json" id="d-ar">${data}</script><script type="application/json" id="d-ar-reference">${reference}</script><script type="application/json" id="d-ar-expansion">${expansion}</script></head>`);
   let installed=false;

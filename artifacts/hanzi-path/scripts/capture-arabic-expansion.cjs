@@ -8,6 +8,7 @@ async function run(){
   const browser=await chromium.launch({args:['--no-sandbox']});
   try{
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    page.setDefaultTimeout(12000);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(prepare()).href);
     await page.evaluate(()=>{
@@ -20,6 +21,7 @@ async function run(){
       const quiz=hpArXPlayQuiz;hpArXPlayQuiz=(m,g,q)=>{window.fixtureQuestions=q;return quiz(m,g,q);};
       go('arculture');
     });
+    console.log('Checking reward, audio and lesson flow');
     await page.locator('[data-arx-route="archapter"][data-arx-id="wisdom"]').click();
     assert.equal(await page.locator('[data-arx-route="arcard"]').count(),8);
     await page.locator('[data-arx-route="arcard"][data-arx-id="wisdom-seed"]').click();
@@ -52,21 +54,61 @@ async function run(){
     await page.evaluate(()=>{go('arrefunit',{id:'extra-values'});});
     assert.equal(await page.locator('#hp-ar-upload-practice').count(),0,'A2 must not expose practice without verified access');
     await page.evaluate(()=>{closeSheet();window.fixturePaid=true;});
+    console.log('Checking library navigation, search, groups and timeline');
+    // All category counts and pages must correspond to reachable articles.
+    await page.evaluate(()=>go('arculture'));
+    assert.equal(await page.locator('[data-arx-route="archapter"]').count(),9);
+    await page.locator('#hp-cl-query').fill('مطازيز');
+    assert(await page.locator('[data-arx-id="food-matazeez"]').count());
+    await page.evaluate(()=>go('archapter',{id:'saudi'}));
+    await page.locator('[data-cl-group="1"]').click();
+    assert.equal(await page.locator('#hp-cl-results [data-arx-route="arcard"]').count(),8);
+    await page.locator('[data-cl-page="1"]').click();
+    assert.equal(await page.locator('#hp-cl-results [data-arx-route="arcard"]').count(),5);
+    await page.locator('[data-cl-group="4"]').click();
+    await page.locator('[data-arx-id="arabian-horse"]').click();
+    await page.locator('[data-arx-route="archapter"][data-arx-id="saudi"]').click();
+    await page.evaluate(()=>go('archapter',{id:'history'}));
+    await page.locator('[data-arx-action="timeline"]').click();
+    assert.equal(await page.locator('[data-cl-time]').count(),15);
+    await page.locator('[data-cl-time="paper"]').click();
+    assert.equal(await page.locator('.hp-ar-expanded').count(),1);
+    await page.evaluate(()=>go('arproverbs',{id:'list'}));
+    assert.equal(await page.locator('[data-arx-route="arcard"]').count(),60);
+    await page.evaluate(()=>go('arcalendar',{id:'dates'}));
+    assert.equal(await page.locator('[data-arx-route="arcard"]').count(),7);
+    // Old completion keys stay valid even when their readings are expanded.
+    assert(await page.evaluate(()=>hpArIsDone(S.courseProgress.ar.quests['extra:culture:wisdom-seed'])));
     let layouts=0;
+    // Render every translation in-browser without hundreds of full navigations.
+    const rendered=await page.evaluate(()=>{
+      let n=0;
+      for(const lang of ['ar','en','zh']){
+        S.lang=lang;
+        for(const [id,card] of Object.entries(hpArExtraData().cards)){
+          const html=window.hpArTabView('card',{id,card,backChapter:'saudi'});
+          if(!html.includes('data-arx-correct="1"'))throw Error('Reader failed: '+lang+'/'+id);
+          n++;
+        }
+      }
+      return n;
+    });
+    assert.equal(rendered,531);
+    console.log('Rendered all 531 article/language combinations; checking representative layouts');
     for(const lang of ['ar','en','zh']){
       await page.setViewportSize({width:390,height:844});
-      for(const id of await page.evaluate(()=>Object.keys(hpArExtraData().cards).filter(id=>hpArExtraData().cards[id].expansion))){
+      for(const id of ['wisdom-seed','hatim','basus','kalila','makkah-region','uruq','paper','food-mutabbaq','food-saudi-coffee','occasion-adha','proverb-01','proverb-60']){
         await page.evaluate(({lang,id})=>{S.lang=lang;go('arcard',{id});},{lang,id});
         assert.equal(await page.locator('.hp-ar-expanded').count(),1);
         assert.equal(await page.locator('[data-arx-correct="1"]').count(),1);
-        await page.locator('.hp-ar-photo-img').evaluate(async im=>{await im.decode();if(!im.naturalWidth)throw Error('Photo decode failed');});
+        if(await page.locator('.hp-ar-photo-img').count())await page.locator('.hp-ar-photo-img').evaluate(async im=>{im.loading='eager';await im.decode();if(!im.naturalWidth)throw Error('Photo decode failed');});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'reader overflow '+lang+'/'+id);
         layouts++;
       }
     }
     for(const width of [320,390,1100])for(const lang of ['ar','en','zh']){
       await page.setViewportSize({width,height:844});
-      for(const [name,id] of [['arculture',''],['archapter','wisdom'],['arcard','wisdom-seed'],['arrefunit','extra-values']]){
+      for(const [name,id] of [['arculture',''],['archapter','saudi'],['archapter','proverbs'],['arcard','wisdom-seed'],['arcard','food-mutabbaq'],['arproverbs','list'],['arcalendar','dates'],['arrefunit','extra-values']]){
         await page.evaluate(({name,id,lang})=>{S.lang=lang;go(name,{id});},{name,id,lang});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+[width,lang,name]);
         if(name==='arcard')assert.equal(await page.locator('.hp-ar-expanded').count(),1);

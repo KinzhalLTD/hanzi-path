@@ -61,6 +61,16 @@ repeatedly asked for all uploaded content, not just matching colours and cards.
 Keep unwritten outline titles explicitly separate from available articles and
 never present them as paid benefits.
 
+Interpret “fix all culture contents” as completing every listed topic across
+all categories, including thin existing entries. Adding a small supplement or
+merely hiding unfinished titles does not satisfy this request.
+
+**Why:** The owner repeatedly reported that culture content was poor and missing.
+
+**How to apply:** Audit coverage against the full uploaded outline, verify that
+each topic opens substantial usable material, and distinguish introductory
+coverage from full books, proficiency courses and qualified human review.
+
 Guest study must stay offline. The expanded brief requests an eight-second
 network budget and both Apple and configured Google entry for Chinese-interface
 users, with an actionable Apple/guest fallback when Google is unavailable.

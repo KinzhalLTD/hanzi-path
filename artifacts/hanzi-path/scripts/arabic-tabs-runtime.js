@@ -2,7 +2,8 @@
 var hpArXCatalogue, hpArXTimerInterval;
 function hpArExtraData() {
   if(!hpArXCatalogue){
-    hpArXCatalogue=hpArExpandedCatalogue(JSON.parse($('#d-ar-reference').textContent),JSON.parse($('#d-ar-expansion').textContent));
+    const pack=JSON.parse($('#d-ar-expansion').textContent);
+    hpArXCatalogue=hpArCompleteCultureLibrary(hpArExpandedCatalogue(JSON.parse($('#d-ar-reference').textContent),pack),pack.library);
     hpArXCatalogue.proverbs6=hpArXCatalogue.proverbs;
   }
   return hpArXCatalogue;
@@ -21,7 +22,7 @@ function hpArXChapters() {
   const icons={legends:'legends',people:'people',history:'history',saudi:'saudi',
     classics:'classics',wisdom:'classics',proverbs:'proverbs',kitchen:'kitchen',calendar:'calendar'};
   return hpArExtraData().chapters.map(c=>({...c,icon:icons[c.k],count:
-    c.k==='proverbs'?hpArExtraData().proverbs.length:c.k==='kitchen'?1:
+    c.libraryComplete?hpArXChapterCards(c).length:c.k==='proverbs'?hpArExtraData().proverbs.length:c.k==='kitchen'?1:
     c.k==='calendar'?hpArExtraData().occasions.length:hpArXChapterCards(c).length}));
 }
 function hpArXWords() {

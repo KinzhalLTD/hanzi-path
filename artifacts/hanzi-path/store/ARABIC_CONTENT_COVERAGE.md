@@ -97,7 +97,7 @@ contained additional finished articles or a complete A2/B1 curriculum.
   and lesson captions contain credits and source/licence actions. The modified
   palm image remains CC BY-SA 4.0. Full credits accompany the bundled files.
 
-The culture catalogue now has **19 finished articles** (7 original + 12 new)
+The initial illustrated supplement contained **19 articles** (7 original + 12 new)
 and **9 categories**, including the new Wisdom stories category. The supplementary
 lesson catalogue has **6 units** (3 supplied + 3 new). The original **30 core A1
 units, 300 core words, 28 letters and core grammar** are not replaced or renumbered.
@@ -107,3 +107,57 @@ and cultural readings follow the existing supplementary-content access rules.
 
 Language and cultural review remain **pending**. References and automated checks
 do not certify teaching quality, full proficiency coverage or App Store approval.
+
+## Completion of the culture outline
+
+The current catalogue supersedes the earlier 19-article count: **177 unique
+introductory readings**, all reachable in nine categories:
+
+| Category | Available readings |
+| --- | ---: |
+| Wisdom | 8 |
+| Legends and folk tales | 10 |
+| People, including literary/folkloric figures | 10 |
+| History | 16 |
+| Saudi culture | 47 |
+| Classical literature introductions | 10 |
+| Proverbs and familiar expressions | 60 |
+| Kitchen | 11 |
+| Occasions | 7 |
+
+Chapter totals sum to 179 because Zarqa and Arabian horses each belong in two
+chapters. Library completion deduplicates by stable article ID and shows 177.
+
+All **70 previously planned outline slots** are mapped to actual readings.
+Saudi groups cover hospitality (6), all provinces (13), the uploaded World
+Heritage topics (8), dress/crafts (6), arts/traditions (7), daily life (6), plus
+one further reading. The date-palm, Sadu and horse readings are reused where
+appropriate, rather than duplicated to inflate counts.
+
+The seven old article IDs retain their original glossary entries at their old
+indices. Readings are expanded, not saved progress reset. The 15 timeline stops
+open full articles; uncertain early dates are described as approximate periods.
+All 60 proverbs have an original contextual explanation, example, phrase glossary
+and translated quiz. The first six imported quick-list records remain intact.
+The recipes include measured ingredients, servings, ordered methods, allergen
+and heat/food-safety notes. These are labelled household variants, not official
+standard recipes. Calendar readings distinguish religious dates, national
+occasions, estimated calculations and actual public holidays.
+
+The complete catalogue has trilingual titles, Arabic readings, English/Chinese
+translations, glossary entries and comprehension checks. Full-library and
+chapter searches include prose; eight-item paging keeps mobile pages compact.
+Counts and completion bars derive from reachable articles. Illustrations are
+explicitly distinguished from the four existing licensed photographs.
+
+Sources are background/further-reading references, not claims that original
+prose was quoted or professionally translated from them. Literary introductions
+are not full editions of the named books. Folklore is distinguished from
+archaeological and historical evidence. Human language/culture review remains
+pending; complete introductory topic coverage does not mean complete A2/B1.
+
+Content: `content/ar-library/*.json`; compilation/validation:
+`scripts/load-arabic-culture-library.cjs` and
+`scripts/arabic-culture-library-model.js`. Run
+`node artifacts/hanzi-path/scripts/check-arabic-culture-library.cjs` or
+`npm run check:store` for coverage and compatibility checks.
