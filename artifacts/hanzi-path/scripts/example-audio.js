@@ -4,10 +4,10 @@ const hpExamplePreviousStop = stopVoice;
 function hpExampleLabel(button, playing) {
   button.setAttribute('aria-pressed', String(playing));
   const label = playing ? hpText('Stop example', 'إيقاف المثال')
-    : button.dataset.slow === '1' ? hpText('Slow', 'ببطء') : hpText('Play example', 'استمع للمثال');
+    : button.dataset.hpExampleLabel || (button.dataset.slow === '1' ? hpText('Slow', 'ببطء') : hpText('Play example', 'استمع للمثال'));
   $('.hp-example-label', button).textContent = label;
-  button.setAttribute('aria-label', playing ? label : button.dataset.slow === '1'
-    ? hpText('Play example slowly', 'استمع للمثال ببطء') : label);
+  button.setAttribute('aria-label', playing ? label : button.dataset.hpExampleLabel || (button.dataset.slow === '1'
+    ? hpText('Play example slowly', 'استمع للمثال ببطء') : label));
 }
 stopVoice = () => {
   hpExampleEpoch++;

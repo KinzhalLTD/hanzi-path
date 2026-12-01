@@ -209,7 +209,11 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         const language = typeof message.lang === 'string' && speakLanguages.has(message.lang) ? message.lang : 'zh-CN';
         const rate = typeof message.rate === 'number' ? Math.max(0.35, Math.min(1.4, message.rate)) : 0.8;
         const request = ++speechRequest.current;
-        void Speech.stop().then(() => playSpeech(text, language, rate, message.voice === 'p', () => request === speechRequest.current, result => reply(id, result))).catch(() => reply(id, { ok: false, unavailable: true }));
+        const trackingToken = typeof message.trackingToken === 'string' && /^ar-follow-\d{1,12}$/.test(message.trackingToken) ? message.trackingToken : null;
+        void Speech.stop().then(() => playSpeech(text, language, rate, message.voice === 'p', () => request === speechRequest.current, result => reply(id, result), charIndex => {
+          if (!trackingToken || request !== speechRequest.current) return;
+          web.current?.injectJavaScript(`window.__fromNative&&window.__fromNative(${JSON.stringify({ type: 'hp:speech-boundary', token: trackingToken, charIndex })});true;`);
+        })).catch(() => reply(id, { ok: false, unavailable: true }));
         return;
       }
       case 'share': {
@@ -257,7 +261,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   </View>;
 }
 
-async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void) {
+async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void, boundary?: (charIndex: number) => void) {
   try {
     const arabic = /^ar(?:[-_]|$)/i.test(language);
     const voices = language === 'zh-CN'
@@ -271,6 +275,10 @@ async function playSpeech(text: string, language: string, rate: number, partner:
     if ((language === 'zh-CN' || arabic) && !voice) { done({ ok: false, unavailable: true }); return; }
     Speech.speak(text, {
       language: voice?.language ?? language, voice: voice?.identifier, rate,
+      onBoundary: (event?: { charIndex?: number }) => {
+        const index = event?.charIndex;
+        if (isCurrent() && typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < text.length) boundary?.(index);
+      },
       onDone: () => done({ ok: true }), onStopped: () => done({ ok: false }),
       onError: () => done({ ok: false, unavailable: true }),
     });

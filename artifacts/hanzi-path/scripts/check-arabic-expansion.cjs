@@ -60,8 +60,9 @@ for(lang of ['ar','en','zh'])for(const [id,card] of Object.entries(data.cards).f
   assert.ok(html.includes(ctx.esc(card.read)));
   assert.equal((html.match(/data-arx-correct="1"/g)||[]).length,1);
   assert.equal((html.match(/data-arx-correct="0"/g)||[]).length,2);
-  const q=lang==='ar'?card.qAr:lang==='en'?card.qEn:card.q;
-  q.forEach(text=>assert.ok(html.includes(ctx.esc(text))));
+  [...card.qAr,...card.q].forEach(text=>assert.ok(html.includes(ctx.esc(text))));
+  assert.match(html,/data-hp-example=/);
+  assert.ok(html.includes(ctx.esc(card.readzh)));
   assert.ok(html.includes(pack.photos[card.photo].author.replaceAll('&','&amp;')));
   assert.match(html,/photo-source/);assert.match(html,/photo-license/);
   const choices=[...html.matchAll(/data-arx-correct="([01])"/g)].map(m=>m[1]);

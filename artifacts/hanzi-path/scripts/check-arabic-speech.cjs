@@ -4,17 +4,18 @@ const ast=ts.createSourceFile('LessonView.tsx',text,ts.ScriptTarget.Latest,true,
 const fn=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='playSpeech').getText(ast);
 const compiled=ts.transpileModule(fn,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 async function fixture(voices,language='ar-SA',current=()=>true){
-  const calls=[],results=[];
+  const calls=[],results=[],boundaries=[];
   const context={Speech:{getAvailableVoicesAsync:async()=>{if(voices instanceof Error)throw voices;return voices;},
-    speak:(text,options)=>{calls.push({text,...options});options.onDone();}}};
+    speak:(text,options)=>{calls.push({text,...options});options.onBoundary?.({charIndex:0});options.onBoundary?.({charIndex:-1});options.onBoundary?.({charIndex:text.length});options.onDone();}}};
   vm.createContext(context);vm.runInContext(compiled,context);
-  await context.playSpeech('مَرْحَبًا',language,.55,false,current,result=>results.push(result));
-  return {calls,results};
+  await context.playSpeech('مَرْحَبًا',language,.55,false,current,result=>results.push(result),index=>boundaries.push(index));
+  return {calls,results,boundaries};
 }
 (async()=>{
   const sa={identifier:'sa-local',language:'ar-SA',quality:'Default'},eg={identifier:'eg-local',language:'ar-EG',quality:'Enhanced'};
   const selected=await fixture([eg,sa]);
   assert.equal(selected.calls[0].voice,'sa-local');assert.equal(selected.calls[0].rate,.55);assert.equal(selected.results[0].ok,true);
+  assert.deepEqual(selected.boundaries,[0],'forward real in-range word offsets only');
   assert.equal((await fixture([{identifier:'standard',language:'ar-001',quality:'Default'}])).calls[0].language,'ar-001');
   assert.equal((await fixture([])).results[0].unavailable,true);
   assert.equal((await fixture(new Error('voice lookup failed'))).results[0].unavailable,true);

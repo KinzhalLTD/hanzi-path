@@ -74,6 +74,16 @@
 .hp-ar-expanded .hp-arex-credits:focus-within summary:focus-visible { outline:3px solid var(--arx-gold); outline-offset:2px; }
 
 /* Culture library hub + chapter */
+.hp-ar-expanded .hp-arex-row { flex-wrap:wrap; }
+.hp-ar-expanded .hp-arex-zh { border-inline-start:2px solid var(--arx-gold); padding:4px 10px; margin:8px 0; line-height:1.8; overflow-wrap:anywhere; }
+.hp-ar-expanded .hp-arex-voice { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.hp-ar-expanded .hp-example-button { display:inline-flex; align-items:center; justify-content:center; width:auto; height:auto; min-width:44px; min-height:44px; padding:6px 10px; gap:5px; border-radius:12px; }
+.hp-ar-expanded .hp-example-label { font-size:12px; }
+.hp-ar-expanded .hp-arex-terms { list-style:none; padding:0; }
+.hp-ar-expanded .hp-arex-terms > li { border-top:1px solid var(--arx-line); padding:8px 0; }
+.hp-ar-expanded .hp-arx-opt > span { display:block; line-height:1.8; }
+.hp-ar-follow-word.is-speaking { background:#f4d483; color:#27160c; border-radius:5px; box-shadow:0 2px 9px #d4a74b80; outline:2px solid #f4d483; }
+.hp-ar-follow-note { font-size:13px; line-height:1.6; color:var(--arx-muted); }
 .hp-cl .hp-cl-prog { margin:10px 0 0; padding:10px 12px; border-radius:14px; background:var(--arx-card); border:1px solid var(--arx-line); font-size:13.5px; }
 .hp-cl .hp-cl-bar { height:6px; border-radius:99px; background:var(--arx-card2); overflow:hidden; margin-top:6px; }
 .hp-cl .hp-cl-bar i { display:block; height:100%; background:var(--arx-gold); border-radius:inherit; }

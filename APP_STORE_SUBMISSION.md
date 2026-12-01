@@ -494,6 +494,19 @@ Official references: [App Review Guidelines](https://developer.apple.com/app-sto
 
 ### Arabic illustrated culture and wisdom enrichment
 
+**Bilingual listening and follow-along:** culture learning text, recipes,
+glossaries and comprehension questions now show Arabic and Simplified Chinese
+together, regardless of the interface language. Arabic and Mandarin each have
+normal/slow device-speech controls. English remains an interface option and its
+stored translations are retained for compatibility. Arabic word highlighting
+uses actual browser/Expo speech-boundary UTF-16 offsets, including vowel marks,
+with stop/completion/navigation cleanup and stale-utterance protection. No
+microphone or remote audio service is used. A voice that supplies no word timing
+cannot provide synchronized highlighting; the app explains this limitation
+instead of inventing timing. Test real Arabic/Mandarin installed voices and
+boundary events on the signed iOS build; native bridge changes require a new
+build before existing TestFlight installations gain follow-along support.
+
 **Current culture completion update:** the catalogue now contains **177 unique
 readings across nine categories**, superseding the initial supplement count
 described below. All 70 previously unfinished culture-outline topics have

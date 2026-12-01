@@ -30,31 +30,37 @@ function hpArUnavailableAudio(element,text){
     '阿拉伯语音暂不可用，请开启声音并在设备设置中安装阿拉伯语语音。文字：')+text;
   note.dir='auto';
 }
-async function hpArSpeak(text,rate=.8,element=$('#app')){
+async function hpArSpeak(text,rate=.8,element=$('#app'),source){
   const epoch=hpArEpoch;
   if(!S.sound){hpArUnavailableAudio(element,text);return false;}
   stopVoice();
   const voiceGeneration=VOICE.gen;
+  const tracking=typeof hpArFollowStart==='function'?hpArFollowStart(text,element,source):null;
   try{
     if(window.ReactNativeWebView){
-      const result=await native('speak',{text,lang:'ar-SA',rate});
+      const result=await native('speak',{text,lang:'ar-SA',rate,...(tracking?{trackingToken:tracking.token}:{})});
+      tracking?.finish(!!result?.ok);
       if(epoch!==hpArEpoch||voiceGeneration!==VOICE.gen)return false;
       if(!result?.ok)hpArUnavailableAudio(element,text);
       return !!result?.ok;
     }
     const voices=window.speechSynthesis?.getVoices().filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)&&v.localService)
       .sort((a,b)=>Number(/^ar-SA$/i.test(b.lang))-Number(/^ar-SA$/i.test(a.lang)));
-    if(!voices?.length){hpArUnavailableAudio(element,text);return false;}
+    if(!voices?.length){tracking?.finish(false);hpArUnavailableAudio(element,text);return false;}
     const utterance=new SpeechSynthesisUtterance(text);utterance.voice=voices[0];utterance.lang=voices[0].lang;utterance.rate=rate;
+    utterance.onboundary=event=>{if(event.name==='word'||!event.name)tracking?.boundary(event.charIndex);};
+    utterance.onend=()=>tracking?.finish(true);
     utterance.onerror=event=>{
+      tracking?.finish(false);
       if(!['canceled','interrupted'].includes(event.error)&&epoch===hpArEpoch
         &&voiceGeneration===VOICE.gen&&element.isConnected)hpArUnavailableAudio(element,text);
     };
     speechSynthesis.speak(utterance);return true;
-  }catch{if(epoch===hpArEpoch&&voiceGeneration===VOICE.gen&&element.isConnected)hpArUnavailableAudio(element,text);return false;}
+  }catch{tracking?.finish(false);if(epoch===hpArEpoch&&voiceGeneration===VOICE.gen&&element.isConnected)hpArUnavailableAudio(element,text);return false;}
 }
 function hpArAudioBind(m){
-  $$('[data-ar-audio]',m).forEach(b=>b.onclick=()=>hpArSpeak(b.dataset.arAudio,Number(b.dataset.arRate)||.8,m));
+  $$('[data-ar-audio]',m).forEach(b=>b.onclick=()=>hpArSpeak(b.dataset.arAudio,Number(b.dataset.arRate)||.8,m,b));
+  $$('[data-ar-stop]',m).forEach(b=>b.onclick=()=>stopVoice());
 }
 function hpArBind(m,context={}){
   hpArAudioBind(m);

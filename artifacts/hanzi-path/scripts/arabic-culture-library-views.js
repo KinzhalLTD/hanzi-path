@@ -32,12 +32,12 @@
   }
   function row(x) {
     var k = x.card || {}, md = mode(), W = arr(k.words);
-    var ttl = md === 'ar' ? k.ar : md === 'en' ? (k.en || k.zh) : k.zh;
-    var intro = md === 'ar' ? (k.bodyAr || k.read) : md === 'en' ? (k.bodyEn || k.body) : k.body;
+    var ttl = k.ar;
+    var intro = k.body;
     var meta = [kindLabel(k.kind), W.length ? T(W.length + ' كلمات', W.length + ' words', W.length + ' 个词') : '', x.done ? T('مكتمل', 'Done', '已完成') : ''].filter(Boolean).join(' · ');
     return '<li><button type="button" class="hp-cl-row' + (x.done ? ' is-done' : '') + '" data-arx-route="arcard" data-arx-id="' + E(x.id) + '">' +
       '<span class="hp-cl-row-t"><span class="hp-cl-kind">' + E(meta) + '</span><b class="hp-cl-ttl" dir="auto">' + E(ttl) + '</b>' +
-      (md !== 'ar' ? '<span class="hp-arx-ar hp-cl-ar" dir="rtl" lang="ar">' + E(k.ar) + '</span>' : '') +
+      '<span class="hp-cl-ar" dir="ltr" lang="zh-Hans">' + E(k.zh) + '</span>' +
       (intro ? '<span class="hp-cl-ex" dir="auto">' + E(cut(intro, 96)) + '</span>' : '') + '</span>' +
       '<span class="hp-arx-r">' + (x.done ? '<span class="hp-arx-ok" role="img" aria-label="' + E(T('مكتمل', 'Done', '已完成')) + '">' + ic('check') + '</span>' : ic('forward', 'hp-arx-chev')) + '</span></button></li>';
   }
@@ -102,7 +102,7 @@
   };
   V.libraryProverbs=function(m){
     return '<div class="hp-ar-page hp-arx hp-cl"><button class="hp-arx-back" data-arx-route="archapter" data-arx-id="proverbs">'+E(T('رجوع','Back','返回'))+'</button><h1>'+E(T('ستون مثلًا وتعبيرًا','60 proverbs and expressions','60条谚语与表达'))+'</h1><ul class="hp-cl-list">'+m.items.map(function(x){
-      return '<li><button class="hp-cl-row" data-arx-route="arcard" data-arx-id="'+E(x.id)+'"><span><b class="hp-arx-ar" dir="rtl">'+E(x.card.ar)+'</b><p>'+E(T(x.card.bodyAr,x.card.en,x.p[1]))+'</p><small lang="zh-Hans">'+E(x.p[2])+'</small></span></button></li>';
+      return '<li><button class="hp-cl-row" data-arx-route="arcard" data-arx-id="'+E(x.id)+'"><span><b class="hp-arx-ar" dir="rtl" lang="ar">'+E(x.card.ar)+'</b><p dir="ltr" lang="zh-Hans">'+E(x.p[1])+'</p><small lang="zh-Hans">'+E(x.p[2])+'</small></span></button></li>';
     }).join('')+'</ul></div>';
   };
   var prior = window.hpArTabView;

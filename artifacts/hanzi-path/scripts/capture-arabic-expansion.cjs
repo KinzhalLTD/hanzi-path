@@ -14,6 +14,7 @@ async function run(){
     await page.evaluate(()=>{
       S=hpNormalizeCourseState({course:'ar',lang:'en',xp:777,coins:99});
       window.fixturePaid=false;hpArContentAccess=()=>window.fixturePaid;
+      window.fixtureRealArSpeak=hpArSpeak;
       hpReplaceProgress=async draft=>{S=draft;return true;};
       hpArSpeak=async text=>{window.fixtureHeard=text;return true;};
       openUrl=url=>{window.fixtureOpened=url;};
@@ -79,6 +80,58 @@ async function run(){
     assert.equal(await page.locator('[data-arx-route="arcard"]').count(),7);
     // Old completion keys stay valid even when their readings are expanded.
     assert(await page.evaluate(()=>hpArIsDone(S.courseProgress.ar.quests['extra:culture:wisdom-seed'])));
+    console.log('Checking bilingual listening and engine-timed Arabic word highlighting');
+    await page.evaluate(async()=>{
+      hpArSpeak=window.fixtureRealArSpeak;S.sound=true;go('arcard',{id:'basus'});
+      const c=hpArExtraData().cards.basus,host=document.querySelector('#app');
+      const voices=[{lang:'ar-SA',localService:true},{lang:'zh-CN',localService:true}];
+      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+        getVoices:()=>voices,cancel(){},speak:u=>{window.fixtureUtterance=u;}
+      }});
+      window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+      webVoice=()=>voices[1];
+      const check=(value,message)=>{if(!value)throw Error(message);};
+      document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      let u=window.fixtureUtterance;
+      check(u.lang==='ar-SA'&&u.text===c.read,'Arabic listening payload');
+      check(!document.querySelector('.is-speaking'),'Do not invent word timing before a boundary');
+      u.onboundary({name:'word',charIndex:0});
+      check(document.querySelector('.is-speaking')?.textContent===c.read.match(/\S+/)[0],'First Arabic word highlight');
+      const paragraph=c.read.split('\n\n')[1],offset=c.read.indexOf(paragraph);
+      u.onboundary({name:'word',charIndex:offset});
+      check(document.querySelector('.is-speaking')?.textContent===paragraph.match(/\S+/)[0],'UTF-16 paragraph offset');
+      document.querySelector('.hp-arex-read [data-hp-example]').click();
+      check(!document.querySelector('.hp-ar-follow-word'),'Chinese playback clears Arabic tracking');
+      u=window.fixtureUtterance;
+      check(u.lang==='zh-CN'&&u.text===c.readzh,'Chinese listening payload');
+      u.onend();await Promise.resolve();
+      // Real native bridge event shape, isolated from the device SDK.
+      window.ReactNativeWebView={};
+      let request,resolve;
+      native=(type,payload)=>{if(type==='speak'){request=payload;return new Promise(r=>resolve=r);}return Promise.resolve({ok:true});};
+      const playing=hpArSpeak(c.read,.55,host);
+      check(request.lang==='ar-SA'&&request.rate===.55,'Native slow Arabic payload');
+      window.__fromNative({type:'hp:speech-boundary',token:'stale-token',charIndex:0});
+      check(!document.querySelector('.is-speaking'),'Ignore stale utterance timing');
+      window.__fromNative({type:'hp:speech-boundary',token:request.trackingToken,charIndex:0});
+      check(!!document.querySelector('.is-speaking'),'Native boundary highlights the spoken word');
+      resolve({ok:true});await playing;
+      check(!document.querySelector('.hp-ar-follow-word'),'Completion restores original text');
+      check([...document.querySelectorAll('.hp-arex-passage')].map(p=>p.textContent).join('\n\n')===c.read,'Tracking preserves vowel marks and whitespace');
+      delete window.ReactNativeWebView;
+      document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      window.fixtureUtterance.onend();
+      check(!!document.querySelector('.hp-ar-follow-note'),'Explain voices without word timing');
+      document.querySelector('.hp-arex-read [data-ar-rate="0.8"]').click();
+      check(!document.querySelector('.hp-ar-follow-note'),'Clear an obsolete voice warning');
+      document.querySelector('[data-ar-stop]').click();
+      check(!document.querySelector('.hp-ar-follow-word'),'Stop control clears tracking');
+      const glossary=document.querySelector('.hp-arex-terms');
+      glossary.querySelector('[data-ar-audio]').click();
+      window.fixtureUtterance.onboundary({name:'word',charIndex:0});
+      check(glossary.contains(document.querySelector('.is-speaking')),'Highlight the clicked term, not a duplicate elsewhere');
+      stopVoice();
+    });
     let layouts=0;
     // Render every translation in-browser without hundreds of full navigations.
     const rendered=await page.evaluate(()=>{

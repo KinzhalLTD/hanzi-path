@@ -144,8 +144,14 @@ and heat/food-safety notes. These are labelled household variants, not official
 standard recipes. Calendar readings distinguish religious dates, national
 occasions, estimated calculations and actual public holidays.
 
-The complete catalogue has trilingual titles, Arabic readings, English/Chinese
-translations, glossary entries and comprehension checks. Full-library and
+The stored catalogue retains trilingual titles and translations for compatibility.
+The culture reader always displays Arabic and Simplified Chinese together,
+including recipes, glossary meanings and comprehension checks. Both languages
+have normal/slow device listening. Arabic word highlighting follows actual
+speech-engine boundary events, with stop/navigation cleanup; a voice without
+word timing receives an explicit explanation rather than simulated timing.
+English remains an interface choice, not a replacement for Chinese learning text.
+Native follow-along needs the updated signed iOS build. Full-library and
 chapter searches include prose; eight-item paging keeps mobile pages compact.
 Counts and completion bars derive from reachable articles. Illustrations are
 explicitly distinguished from the four existing licensed photographs.

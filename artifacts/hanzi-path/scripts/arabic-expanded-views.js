@@ -23,6 +23,10 @@
   function say(text, rate, label) {
     return '<button type="button" class="hp-arx-say hp-arex-say' + (rate < .7 ? ' is-slow' : '') + '" data-ar-audio="' + E(text) + '" data-ar-rate="' + rate + '" aria-label="' + E(label) + '">' + ic('speaker') + (rate < .7 ? '<span class="hp-arex-slow" aria-hidden="true">0.55</span>' : '') + '</button>';
   }
+  function sayZh(text,slow,label){
+    var name=label+' · '+(slow?T('صيني بطيء','Slow Chinese','中文慢速'):T('صيني','Chinese','中文'));
+    return '<button type="button" class="hp-arx-say hp-arex-say hp-example-button" data-hp-example="'+E(text)+'" data-slow="'+(slow?'1':'0')+'" data-hp-example-label="'+E(name)+'" aria-label="'+E(name)+'" aria-pressed="false">'+ic('speaker')+'<span class="hp-example-label">'+E(slow?'中文 · 0.5':'中文')+'</span></button>';
+  }
 
   function photo(key, opt) {
     opt = opt || {};
@@ -65,10 +69,7 @@
   function trilingual(o, md, label) {
     o = o || {};
     var h = '<div class="hp-arex-tl">' + (o.ar ? '<div class="hp-arex-row">' + arLine(o.ar, 'hp-arex-tl-ar') + say(o.ar, 0.8, label + ' · ' + T('عادي', 'normal', '正常')) + say(o.ar, 0.55, label + ' · ' + T('بطيء', 'slow', '慢速')) + '</div>' : '');
-    var tr = md === 'ar' ? '' : trOf(o, md);
-    if (tr) h += '<p class="hp-arex-tl-tr" dir="auto">' + E(tr) + '</p>';
-    var ot = others(o, md);
-    if (ot) h += '<details class="hp-arex-tr hp-arex-more"><summary>' + E(T('الترجمات', 'Other languages', '其他语言')) + '</summary><p>' + ot + '</p></details>';
+    if(o.zh)h+='<div class="hp-arex-zh" lang="zh-Hans" dir="ltr"><p>'+E(o.zh)+'</p><div class="hp-arex-voice">'+sayZh(o.zh,false,label)+sayZh(o.zh,true,label)+'</div></div>';
     return h + '</div>';
   }
   function art(c, wis) {
@@ -83,36 +84,32 @@
     var kl = typeof window.hpArCLKindLabel === 'function' ? window.hpArCLKindLabel(c.kind) : (wis ? T('قصة خيالية أصلية', 'Original fiction', '原创故事') : T('ثقافة', 'Culture', '文化'));
     var h = '<header class="hp-arex-head">' + back(m) + '<div class="hp-arex-head-t"><p class="hp-arex-kicker">' + E(kl) +
       (c.tag && md === 'zh' ? ' · <span lang="zh-Hans">' + E(c.tag) + '</span>' : '') + '</p>' +
-      '<h1 class="hp-arx-h" dir="auto">' + E(T(c.ar, c.en || c.zh, c.zh)) + '</h1>' +
-      (md !== 'ar' ? '<span class="hp-arx-ar hp-arex-title-ar" dir="rtl" lang="ar">' + E(c.ar) + '</span>' : '') + '</div></header>';
-    var body = T(c.bodyAr || '', c.bodyEn || c.body, c.body);
-    if (body) h += '<p class="hp-arex-body" dir="auto">' + E(body) + '</p>';
+      '<h1 class="hp-arx-h" dir="rtl" lang="ar">' + E(c.ar) + '</h1><p lang="zh-Hans" dir="ltr">' + E(c.zh) + '</p></div></header>';
+    if(c.bodyAr)h+='<p class="hp-arex-body" dir="rtl" lang="ar">'+E(c.bodyAr)+'</p>';
+    if(c.body)h+='<p class="hp-arex-body" dir="ltr" lang="zh-Hans">'+E(c.body)+'</p>';
     if (c.read) {
-      var P = paras(c.read), TR = paras(md === 'en' ? c.readEn : md === 'zh' ? c.readzh : c.readzh);
+      var P = paras(c.read), TR = paras(c.readzh);
       var paired = TR.length === P.length;
       h += '<section class="hp-arex-card hp-arex-read"><div class="hp-arex-row"><h2>' + E(T('النص العربي', 'Arabic text', '阿拉伯语原文')) + ' <small dir="ltr">' + P.length + '</small></h2><div class="hp-arex-play">' +
         say(c.read, 0.8, T('استمع إلى النص كاملًا', 'Play full text', '朗读全文')) + say(c.read, 0.55, T('استمع إلى النص كاملًا ببطء', 'Play full text slowly', '慢速朗读全文')) + '</div></div>';
+      h+='<div class="hp-arex-voice">'+sayZh(c.readzh,false,T('النص كاملًا','Full text','全文'))+sayZh(c.readzh,true,T('النص كاملًا','Full text','全文'))+'<button type="button" class="hp-arx-link" data-ar-stop>'+E(T('إيقاف الصوت','Stop audio','停止播放'))+'</button></div>';
       h += P.map(function (p, i) {
         var lab = T('فقرة ', 'Paragraph ', '第 ') + (i + 1) + T('', '', ' 段');
         return '<div class="hp-arex-para"><div class="hp-arex-para-a">' + say(p, 0.8, lab) + say(p, 0.55, lab + ' · ' + T('بطيء', 'slow', '慢速')) + '</div>' + arLine(p, 'hp-arex-passage') +
-          (paired && TR[i] ? '<details class="hp-arex-tr"' + (md === 'ar' ? '' : ' open') + '><summary>' + E(T('الترجمة الصينية', 'Translation', '译文')) + '</summary><p' + (md !== 'en' ? ' lang="zh-Hans"' : '') + '>' + E(TR[i]) + '</p></details>' : '') + '</div>';
+          (paired && TR[i] ? '<div class="hp-arex-zh" lang="zh-Hans" dir="ltr"><p>'+E(TR[i])+'</p><div class="hp-arex-voice">'+sayZh(TR[i],false,lab)+sayZh(TR[i],true,lab)+'</div></div>' : '') + '</div>';
       }).join('');
-      if (!paired && TR.length) h += '<details class="hp-arex-tr"><summary>' + E(T('الترجمة الصينية كاملة', 'Full translation', '全文译文')) + '</summary>' + TR.map(function (t) { return '<p' + (md !== 'en' ? ' lang="zh-Hans"' : '') + '>' + E(t) + '</p>'; }).join('') + '</details>';
-      if (md === 'zh' && c.readEn || md === 'en' && c.readzh || md === 'ar' && c.readEn) {
-        var alt = md === 'en' ? c.readzh : c.readEn;
-        h += '<details class="hp-arex-tr"><summary>' + E(md === 'en' ? 'Chinese translation' : T('الترجمة الإنجليزية', '', '英文译文')) + '</summary>' + paras(alt).map(function (t) { return '<p dir="auto">' + E(t) + '</p>'; }).join('') + '</details>';
-      }
+      if (!paired && TR.length) h += '<div class="hp-arex-zh" lang="zh-Hans" dir="ltr"><h3>'+E(T('الترجمة الصينية كاملة','Full Chinese translation','完整中文译文'))+'</h3>'+TR.map(function(t){return '<p>'+E(t)+'</p>';}).join('')+'</div>';
       h += '</section>';
     }
     var S = arr(c.sections);
     if (S.length) h += S.map(function (s, i) {
       var tt = s.title || {};
-      return '<section class="hp-arex-card"><h2 dir="auto">' + E(T(tt.ar, tt.en || tt.ar, tt.zh)) + '</h2>' + trilingual(s.text, md, T('القسم ', 'Section ', '第 ') + (i + 1)) + '</section>';
+      return '<section class="hp-arex-card"><h2 dir="rtl" lang="ar">' + E(tt.ar) + '</h2><p lang="zh-Hans" dir="ltr">'+E(tt.zh)+'</p>' + trilingual(s.text, md, T('القسم ', 'Section ', '第 ') + (i + 1)) + '</section>';
     }).join('');
     var R = c.recipeData;
     if (R) {
-      h += '<section class="hp-arex-card hp-arex-recipe"><h2>' + E(T('المكوّنات', 'Ingredients', '材料')) + (R.servings ? ' <small>' + E(T(R.servings + ' أشخاص', 'serves ' + R.servings, R.servings + ' 人份')) + '</small>' : '') + '</h2><ul class="hp-arex-gl">' +
-        arr(R.ingredients).map(function (g) { return '<li>' + say(g.ar, 0.8, T('استمع: ', 'Listen: ', '播放：') + g.ar) + '<span class="hp-arx-ar hp-arex-gl-ar" dir="rtl" lang="ar">' + E(g.ar) + '</span><span class="hp-arex-gl-m" dir="auto">' + E(md === 'ar' ? [g.zh, g.en].filter(Boolean).join(' · ') : trOf(g, md)) + (md !== 'ar' && others(g, md) ? ' · ' + E(md === 'en' ? g.zh : g.en) : '') + '</span></li>'; }).join('') + '</ul>';
+      h += '<section class="hp-arex-card hp-arex-recipe"><h2>' + E(T('المكوّنات', 'Ingredients', '材料')) + (R.servings ? ' <small>' + E(T(R.servings + ' أشخاص', 'serves ' + R.servings, R.servings + ' 人份')) + '</small>' : '') + '</h2><ul class="hp-arex-terms">' +
+        arr(R.ingredients).map(function (g) { return '<li>'+trilingual(g,md,T('مكوّن','Ingredient','材料'))+'</li>'; }).join('') + '</ul>';
       h += '<h2>' + E(T('الطريقة', 'Method', '做法')) + '</h2><ol class="hp-arex-steps">' + arr(R.steps).map(function (st, i) {
         return '<li><span class="hp-arx-stepn" dir="ltr">' + (i + 1) + '</span>' + trilingual(st, md, T('الخطوة ', 'Step ', '第 ') + (i + 1)) + '</li>';
       }).join('') + '</ol>';
@@ -120,20 +117,19 @@
       h += '</section>';
     }
     if (wis && c.moral) h += '<section class="hp-arex-moral"><h2>' + ic('seal') + E(T('العبرة', 'The moral', '寓意')) + '</h2>' +
-      (c.moral.ar ? '<p class="hp-arx-ar" dir="rtl" lang="ar">' + E(c.moral.ar) + '</p>' : '') + (md !== 'ar' ? '<p>' + E(T('', c.moral.en, c.moral.zh)) + '</p>' : '') + '</section>';
+      trilingual(c.moral,md,T('العبرة','Moral','寓意'))+'</section>';
     h += art(c, wis);
     var W = arr(c.words);
-    if (W.length) h += '<section class="hp-arex-card"><h2>' + E(T('المفردات', 'Glossary', '词汇表')) + '</h2><ul class="hp-arex-gl">' + W.map(function (w) {
-      var mean = md === 'en' ? (w[2] || w[1]) : md === 'zh' ? w[1] : [w[1], w[2]].filter(Boolean).join(' · ');
-      return '<li>' + say(w[0], 0.8, T('استمع: ', 'Listen: ', '播放：') + w[0]) + '<span class="hp-arx-ar hp-arex-gl-ar" dir="rtl" lang="ar">' + E(w[0]) + '</span><span class="hp-arex-gl-m" dir="auto">' + E(mean) + '</span></li>';
+    if (W.length) h += '<section class="hp-arex-card"><h2>' + E(T('المفردات', 'Glossary', '词汇表')) + '</h2><ul class="hp-arex-terms">' + W.map(function (w) {
+      return '<li>'+trilingual({ar:w[0],zh:w[1]},md,T('مفردة','Term','词语'))+'</li>';
     }).join('') + '</ul></section>';
-    var q = md === 'ar' ? arr(c.qAr) : md === 'en' ? arr(c.qEn) : arr(c.q);
+    var q = arr(c.qAr);
     if (q.length < 3) q = arr(c.q);
     if (q.length >= 3) {
-      var opts = q.slice(1).map(function (o, i) { return [o, i === 0 ? 1 : 0]; }), r = hash(id) % opts.length;
+      var opts = q.slice(1).map(function (o, i) { return [o, i === 0 ? 1 : 0,c.q[i+1]]; }), r = hash(id) % opts.length;
       opts = opts.slice(r).concat(opts.slice(0, r));
-      h += '<section class="hp-arex-card" id="hp-arx-quiz"><h2>' + E(T('سؤال الفهم', 'Comprehension check', '理解测验')) + '</h2><p class="hp-arx-q" dir="auto">' + E(q[0]) + '</p><div class="hp-arx-opts">' + opts.map(function (o) {
-        return '<button type="button" class="hp-arx-opt" dir="auto" data-arx-action="culture-quiz" data-arx-id="' + E(id) + '" data-arx-correct="' + o[1] + '">' + E(o[0]) + '</button>';
+      h += '<section class="hp-arex-card" id="hp-arx-quiz"><h2>' + E(T('سؤال الفهم', 'Comprehension check', '理解测验')) + '</h2>'+trilingual({ar:q[0],zh:c.q[0]},md,T('سؤال','Question','问题'))+'<div class="hp-arx-opts">' + opts.map(function (o) {
+        return '<button type="button" class="hp-arx-opt" data-arx-action="culture-quiz" data-arx-id="' + E(id) + '" data-arx-correct="' + o[1] + '"><span dir="rtl" lang="ar">' + E(o[0]) + '</span><span dir="ltr" lang="zh-Hans">'+E(o[2])+'</span></button>';
       }).join('') + '</div>' + (m.done ? '<p class="hp-arx-sub hp-arx-done">' + ic('check') + E(T('أكملت هذه البطاقة', 'Card completed', '已完成本卡片')) + '</p>' : '') + '</section>';
     }
     var cr = '';
