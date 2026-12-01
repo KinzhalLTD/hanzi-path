@@ -22,7 +22,16 @@ choosing how to integrate the full phased Arabic package.
 
 **How to apply:** This supersedes the earlier shared-Pro design for future Arabic
 access, not the approved Chinese prices or existing paid-customer protections.
-Confirm exact Arabic prices and any advertised regular/sale difference before
-configuring live products. Obtain a verified transition policy before removing
-Arabic access from existing shared-Pro subscribers. Do not infer authorization
-to make purchases, change the app identity or publish.
+Arabic totals are **SAR 37.45 monthly / SAR 337.05 yearly**, without the package's
+regular/sale distinction. Existing Chinese Pro subscribers keep Arabic access
+while their verified subscription remains active; new Chinese-only subscribers
+after the verified cutover do not automatically receive Arabic access.
+
+**Why:** The publisher selected “Match Chinese prices” and “Keep access while
+subscribed” when explicitly asked to approve Arabic commercial terms and the
+existing-customer policy.
+
+**How to apply:** Verify provider-backed eligibility and settle a cutover before
+activating separation; do not infer that date from a local save or revoke access
+on a catalogue outage. Approval does not authorize making purchases, changing app
+identity or publishing. Do not add the uploaded promotional-yearly product.

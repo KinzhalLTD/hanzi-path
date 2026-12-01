@@ -442,4 +442,18 @@ For the final ad-free build with sign-in enabled. Verify all routes and links on
 
 A different bundle ID is a separate iOS app. A signed install under the old ID will not automatically receive this build as an update or share its on-device data.
 
+## Arabic expansion — Phase 1 checkpoint
+
+The separate Arabic account/access/billing foundation is implemented in source;
+the full A1–B1/culture/games expansion is not complete. See
+`artifacts/hanzi-path/store/ARABIC_EXPANSION_PHASES.md` for scope, evidence,
+remaining phases and activation gates.
+
+The owner approved separate Arabic totals of SAR 37.45 monthly / SAR 337.05
+yearly, without a promotional-price claim. Existing Chinese Pro subscribers keep
+Arabic access while their verified subscription remains active. Chinese prices
+and products are unchanged. Live Arabic checkout remains disabled pending store
+setup, a verified legacy-cohort cutoff, content approval and signed-device checks.
+Do not sell unfinished benefits or treat fixtures as live IAP/OAuth verification.
+
 Official references: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [SDK and submission requirements](https://developer.apple.com/news/upcoming-requirements/) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Expo Launch iOS process](https://docs.replit.com/build/mobile-upload-ios).

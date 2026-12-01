@@ -1,5 +1,5 @@
 // Shared course selection and isolated progress. Never infer paid access from
-// progress, fabricate completion or introduce a separate Arabic product.
+// progress or fabricate completion. Arabic billing has its own native boundary.
 function isZh(){return S.lang==='zh';}
 function tx(ar,en,zh){
   if(arguments.length<3&&ar&&typeof ar==='object')return hpLegacyCultureText(ar,en);
@@ -36,7 +36,8 @@ function hpBindCourseView(m){
     m.appendChild(license);
   }
   $$('[data-hp-course]',m).forEach(b=>b.onclick=async()=>{
-    if(await hpChooseCourse({course:b.dataset.hpCourse},b))go(hpCourseHome());
+    const onboarding=route.name==='courseChoice';
+    if(await hpChooseCourse({course:b.dataset.hpCourse},b))go(onboarding?'courseAccount':hpCourseHome());
   });
   $$('[data-hp-lang]',m).forEach(b=>b.onclick=async()=>{
     if(await hpChooseCourse({lang:b.dataset.hpLang},b))go('courseSettings');
@@ -61,27 +62,17 @@ function hpBindCourseView(m){
   });
 }
 function hpCoursePro(opener){
-  // Never market unreviewed Arabic content as a completed public release.
-  // Existing verified Pro is reused; no Arabic-only subscription is created.
   if(S.course!=='ar')return hpOpenProInfo(opener);
-  sheet(`<h2>${tx('حول Pro','About Pro','关于 Pro')}</h2><p>${tx(
-    'الحروف وأول خمس وحدات مجانية. يفتح Pro الحالي الموثّق بقية الوحدات والقواعد. محتوى العربية قيد المراجعة اللغوية قبل النشر؛ لا تشترك من أجل محتوى غير معتمد. خطتك ومزايا الصينية لم تتغير.',
-    'The alphabet and first five units are free. Existing verified Pro unlocks the remaining units and grammar. Arabic content awaits language review before release; do not subscribe solely for unreviewed content. Your plan and Chinese benefits are unchanged.',
-    '字母和前五个单元免费。现有且经过验证的 Pro 可解锁其余单元和语法。阿拉伯语内容仍待母语审校后发布，请勿仅为未审校内容订阅。现有订阅和中文权益不变。')}</p>
-    <button class="btn block" id="hp-course-pro-current">${tx('عرض اشتراك Pro الحالي','View existing Pro subscription','查看现有 Pro 订阅')}</button>
-    <button class="btn ghost block" id="hp-course-pro-close">${t('close')}</button>`,s=>{
-      $('#hp-course-pro-current',s).onclick=()=>{closeSheet();hpOpenProInfo(opener);};
-      $('#hp-course-pro-close',s).onclick=closeSheet;
-    });
+  return hpOpenArabicPro(opener);
 }
 const hpCourseOriginalOnboard=SCREENS.onboard;
 SCREENS.onboard=app=>{
   hpCourseOriginalOnboard(app);
   const zh=$('[data-l="zh"]',app);
   if(zh){
-    zh.querySelector('.sub').textContent='为中文使用者学习现代标准阿拉伯语';
+    zh.querySelector('.sub').textContent='选择中文或现代标准阿拉伯语课程';
     zh.onclick=async()=>{
-      if(await hpChooseCourse({lang:'zh',course:'ar'},zh))go('araccount');
+      if(await hpChooseCourse({lang:'zh'},zh))go('courseChoice');
     };
   }
 };
@@ -95,6 +86,8 @@ SCREENS.me=(m,arg)=>{
 SCREENS.courseSettings=m=>{
   m.innerHTML=hpArabicCourseMarkup('settings');hpBindCourseView(m);
 };
+SCREENS.courseChoice=m=>{m.innerHTML=hpArabicCourseMarkup('choose');hpBindCourseView(m);};
+SCREENS.courseAccount=m=>{m.innerHTML=hpArabicCourseMarkup('account');hpBindCourseView(m);};
 for(const [route,kind] of Object.entries({arhome:'home',arme:'me',arreview:'review',
   arhelp:'help',arcertificates:'certificates',arnotifications:'notifications',araccount:'account'})){
   SCREENS[route]=m=>{m.innerHTML=hpArabicCourseMarkup(kind);hpBindCourseView(m);};
@@ -103,6 +96,12 @@ const hpCourseBaseRender=render;
 render=function(){
   S=hpNormalizeCourseState(S);
   document.documentElement.dataset.course=S.course;
+  if(['courseChoice','courseAccount'].includes(route.name)){
+    applyLang();applyTheme();
+    const m=document.createElement('main');m.className='screen hp-course-shell';
+    m.lang=isZh()?'zh-Hans':S.lang;m.dir=isAr()?'rtl':'ltr';
+    $('#app').replaceChildren(m);SCREENS[route.name](m);return;
+  }
   if(S.course!=='ar'||!S.lang){
     if(route.name.startsWith('ar'))route={name:'home'};
     return hpCourseBaseRender();

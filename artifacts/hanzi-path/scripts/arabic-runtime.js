@@ -3,7 +3,7 @@
 var hpArCatalogue;
 function hpArData(){return hpArCatalogue||(hpArCatalogue=JSON.parse($('#d-ar').textContent));}
 function hpArProgress(){return S.courseProgress.ar;}
-function hpArAllowed(unit){return hpArUnitAllowed(unit,hpContentAccess());}
+function hpArAllowed(unit){return hpArUnitAllowed(unit,hpArContentAccess());}
 function hpArUnit(id){return hpArData().units.find(u=>u.id===id);}
 function hpArWord(id){return hpArData().words.find(w=>w.id===id);}
 function hpArAvailableWords(){return hpArData().words.filter(w=>hpArAllowed(hpArUnit(w.unit)));}
@@ -132,11 +132,11 @@ SCREENS.arsound=(m,arg)=>{
   m.innerHTML=hpArView('sound',{topic});hpArBind(m);
 };
 SCREENS.argrammar=m=>{
-  m.innerHTML=hpArView('grammar',{points:hpArData().grammar.map(p=>({...p,done:hpArIsDone(hpArProgress().grammar[p.key]),locked:!hpContentAccess()}))});hpArBind(m);
+  m.innerHTML=hpArView('grammar',{points:hpArData().grammar.map(p=>({...p,done:hpArIsDone(hpArProgress().grammar[p.key]),locked:!hpArContentAccess()}))});hpArBind(m);
 };
 SCREENS.arpoint=(m,arg)=>{
   const point=hpArData().grammar.find(p=>p.key===arg?.id);if(!point)return hpArMissing(m);
-  m.innerHTML=hpArView('point',{point:hpContentAccess()?point:{key:point.key,titleZh:point.titleZh},locked:!hpContentAccess()});hpArBind(m);
+  m.innerHTML=hpArView('point',{point:hpArContentAccess()?point:{key:point.key,titleZh:point.titleZh},locked:!hpArContentAccess()});hpArBind(m);
 };
 SCREENS.arreview=m=>{
   const words=hpArDue();

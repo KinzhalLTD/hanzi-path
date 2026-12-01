@@ -1,7 +1,7 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
 - [Native startup test fidelity](hanzi-path-startup-tests.md) — Use real async SDK contracts in failure fixtures; source passes do not prove an unidentified device crash fixed.
 - [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve saved lesson meaning, replay economics and acknowledged outcomes; course markers never prove paid access.
-- [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Chinese totals stay SAR 37.45/337.05; separate Arabic tier approved, with exact prices and legacy-access transition to confirm.
+- [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Arabic has separate billing at SAR 37.45/337.05; existing Chinese subscribers retain Arabic while active, with a verified cutover required.
 - [Uploaded release boundary](hanzi-path-archive-validation.md) — Full compatible native/source integration approved; preserve settings and obtain separate build, provider-deployment and publishing approval.
 - [No generative features](hanzi-path-no-ai.md) — Remove AI-powered features and hidden implementations, not educational vocabulary or ordinary game logic.
 - [Interface languages](hanzi-path-localization.md) — Hanzi Path offers English, Arabic and Simplified Chinese menus while preserving original educational translations.

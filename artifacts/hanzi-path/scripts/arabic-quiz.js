@@ -88,7 +88,7 @@ SCREENS.arlesson=(m,arg={})=>{
   const mode=arg.mode||'unit',id=arg.id,data=hpArData();
   const unit=mode==='unit'?hpArUnit(id):null;
   if(mode==='unit'&&(!unit||!hpArAllowed(unit)))return unit?SCREENS.arunit(m,{id}):hpArMissing(m);
-  if(mode==='grammar'&&!hpContentAccess())return SCREENS.arpoint(m,{id});
+  if(mode==='grammar'&&!hpArContentAccess())return SCREENS.arpoint(m,{id});
   if(!['unit','review','letter','grammar','sound'].includes(mode))return hpArMissing(m);
   const words=mode==='unit'?data.words.filter(w=>w.unit===id):mode==='review'?hpArDue().slice(0,10):null;
   const questions=words?hpArQuestions(words):hpArPracticeQuestions(mode,id);
@@ -111,7 +111,7 @@ SCREENS.arlesson=(m,arg={})=>{
     finish(stats){
       if(epoch!==hpArEpoch)return;
       if(mode==='unit'&&!hpArAllowed(unit))return SCREENS.arunit(m,{id});
-      if(mode==='grammar'&&!hpContentAccess())return SCREENS.arpoint(m,{id});
+       if(mode==='grammar'&&!hpArContentAccess())return SCREENS.arpoint(m,{id});
       const draft=hpArDraft(),p=draft.courseProgress.ar,score=hpArScore(stats.firstCorrect,stats.original);
       const collection=mode==='unit'?p.units:mode==='letter'?p.letters:mode==='grammar'?p.grammar:p.quests;
       const key=mode==='review'?'ar-review-'+today():id,previous=collection[key]||{};

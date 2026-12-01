@@ -3,17 +3,21 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import type PurchasesSDK from 'react-native-purchases';
 import type { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
 import { IntegrationIssue, MONTHLY_PRODUCT, YEARLY_PRODUCT } from './policy';
+import { ARABIC_TERMS, arabicSeparationReady, courseEntitlements, type ProCourse } from './course-billing';
 
 export type ProPlan = 'monthly' | 'yearly';
 type StorePlan = { status: 'ready' | 'unavailable'; price?: string; amount?: number; currency?: string; reason?: string };
-export type Billing = { status: 'loading' | 'ready' | 'unavailable'; active: boolean; price?: string; reason?: string; plans?: Record<ProPlan, StorePlan> };
+type CourseBilling = { status: 'loading' | 'ready' | 'unavailable'; active: boolean; price?: string; reason?: string; plans?: Record<ProPlan, StorePlan> };
+export type Billing = CourseBilling & { arabic?: CourseBilling & { source?: string; checkoutEnabled?: boolean } };
 type OwnedBilling = Billing & { owner: string | null };
-let state: OwnedBilling = { status: 'loading', active: false, owner: null };
+let state: OwnedBilling = { status: 'loading', active: false, owner: null,
+  arabic: { status: 'loading', active: false, checkoutEnabled: false } };
 const listeners = new Set<(value: OwnedBilling) => void>();
 let configured = false, start: Promise<void> | undefined;
 let Purchases: typeof PurchasesSDK;
 let paymentPendingCode: string | number | undefined;
 const packages: Partial<Record<ProPlan, PurchasesPackage>> = {};
+const arabicPackages: Partial<Record<ProPlan, PurchasesPackage>> = {};
 // Approved Saudi totals, used only as checkout safeguards. Display prices always
 // come from the current Apple offering, not these configuration values.
 const terms = {
@@ -37,16 +41,16 @@ function applyCustomer(info: CustomerInfo) {
   // Honor existing verified Pro entitlements, including legacy subscriptions.
   // Both approved terms grant the same entitlement; never infer access from SKU.
   customerKnown = true;
-  const pro = info.entitlements.active.pro;
-  // Test Store inventory can share a RevenueCat project/customer with real apps.
-  // A demo receipt must never become App Store access via that shared identity.
-  const verifiedStore = !!pro?.store && pro.store !== 'TEST_STORE' && pro.store !== 'UNKNOWN_STORE';
-  publish({ active: pro?.isActive === true && verifiedStore });
+  const access = courseEntitlements(info);
+  publish({ active: access.chinese, arabic: { ...state.arabic,
+    status: state.arabic?.status ?? 'loading', active: access.arabic,
+    source: access.source, checkoutEnabled: access.separated } });
 }
 async function prices() {
   if (!customerKnown) throw new IntegrationIssue('store-unavailable');
   delete packages.monthly; delete packages.yearly;
-  const offering = (await Purchases.getOfferings()).current;
+  const offerings = await Purchases.getOfferings();
+  const offering = offerings.current;
   const plans = {} as Record<ProPlan, StorePlan>;
   for (const key of ['monthly', 'yearly'] as const) {
     const term = terms[key];
@@ -68,6 +72,27 @@ async function prices() {
   const ready = Object.values(plans).some(plan => plan.status === 'ready');
   publish({ status: ready ? 'ready' : 'unavailable', plans, price: plans.monthly.price,
     reason: ready ? undefined : plans.monthly.reason });
+  delete arabicPackages.monthly; delete arabicPackages.yearly;
+  const arabicPlans = {} as Record<ProPlan, StorePlan>;
+  const enabled = arabicSeparationReady();
+  // Arabic inventory is resolved by its named offering, never the Chinese
+  // default/current offering or a package that happens to have a similar price.
+  for (const key of ['monthly', 'yearly'] as const) {
+    const term = ARABIC_TERMS[key];
+    const pkg = enabled ? offerings.all.arabic?.availablePackages.find(p => p.product.identifier === term.product) : undefined;
+    const reason = !enabled ? 'arabic-release-hold'
+      : !pkg || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+      : pkg.product.introPrice ? 'trial-configuration'
+      : pkg.product.currencyCode === 'SAR' && Math.round(pkg.product.price * 100) !== term.halalas ? 'price-configuration' : undefined;
+    const display = pkg?.product.subscriptionPeriod === term.period
+      ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
+    arabicPlans[key] = { ...display, status: reason ? 'unavailable' : 'ready', reason };
+    if (pkg && !reason) arabicPackages[key] = pkg;
+  }
+  const arabicReady = Object.values(arabicPlans).some(plan => plan.status === 'ready');
+  publish({ arabic: { ...state.arabic, active: state.arabic?.active === true,
+    status: arabicReady ? 'ready' : 'unavailable', checkoutEnabled: enabled,
+    plans: arabicPlans, reason: arabicReady ? undefined : arabicPlans.monthly.reason } });
 }
 export function subscribeBilling(listener: (value: OwnedBilling) => void) {
   listeners.add(listener); listener(state);
@@ -78,10 +103,12 @@ export function startPurchases() {
   start ??= (async () => {
     const key = process.env.EXPO_PUBLIC_REVENUECAT_IOS_API_KEY?.trim() ?? '';
     if (Platform.OS !== 'ios' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient) {
-      publish({ status: 'unavailable', active: false, reason: 'signed-ios-required' }); return;
+      publish({ status: 'unavailable', active: false, reason: 'signed-ios-required',
+        arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason: 'signed-ios-required' } }); return;
     }
     if (!/^appl_[a-z0-9]{10,}$/i.test(key)) {
-      publish({ status: 'unavailable', active: false, reason: 'purchase-configuration' }); return;
+      publish({ status: 'unavailable', active: false, reason: 'purchase-configuration',
+        arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason: 'purchase-configuration' } }); return;
     }
     try {
       // The SDK registers native event listeners during import. Keep that work
@@ -103,7 +130,9 @@ export function startPurchases() {
       // session. Wait for Firebase (or an explicit guest) before reading access.
     } catch (error) {
       configured = false;
-      publish({ status: 'unavailable', active: false, reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' });
+      const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
+      publish({ status: 'unavailable', active: false, reason,
+        arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason } });
     }
   })();
   return start;
@@ -115,7 +144,8 @@ export async function linkPurchases(uid: string | null) {
     if (linkedOwner !== uid || !identityReady) {
       identityReady = false;
       customerKnown = false;
-      publish({ status: 'loading', active: false, price: undefined, plans: undefined });
+      publish({ status: 'loading', active: false, price: undefined, plans: undefined,
+        arabic: { status: 'loading', active: false, checkoutEnabled: false } });
       try {
         // Reopening offline as the already-linked owner must not require a new
         // network login before the SDK can return its cached CustomerInfo.
@@ -127,47 +157,58 @@ export async function linkPurchases(uid: string | null) {
         linkedOwner = uid;
         identityReady = true;
       } catch {
-        publish({ owner: uid, status: 'unavailable', active: false, reason: 'purchase-identity' });
+        publish({ owner: uid, status: 'unavailable', active: false, reason: 'purchase-identity',
+          arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason: 'purchase-identity' } });
         return;
       }
     }
     // getCustomerInfo uses RevenueCat's supported native cache. Never persist a
     // home-grown active flag or turn a catalogue/network failure into revocation.
     try { applyCustomer(await Purchases.getCustomerInfo()); await prices(); }
-    catch (error) { publish({ status: 'unavailable', reason: error instanceof IntegrationIssue ? error.code : 'store-unavailable' }); }
+    catch (error) {
+      const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
+      publish({ status: 'unavailable', reason,
+        arabic: { ...state.arabic, status: 'unavailable', active: state.arabic?.active === true, reason } });
+    }
   });
 }
-export async function purchasePlan(plan: ProPlan) {
+export async function purchasePlan(plan: ProPlan, course: ProCourse = 'zh') {
   if (plan !== 'monthly' && plan !== 'yearly') throw new IntegrationIssue('product-unavailable');
+  if (course !== 'zh' && course !== 'ar') throw new IntegrationIssue('product-unavailable');
   await startPurchases();
   return serial(async () => {
     if (!configured) throw new IntegrationIssue(state.reason ?? 'store-unavailable');
     if (!identityReady) throw new IntegrationIssue('purchase-identity');
-    if (state.active) return { ok: true, active: true, alreadyActive: true };
+    const active = () => course === 'ar' ? state.arabic?.active === true : state.active;
+    if (active()) return { ok: true, active: true, alreadyActive: true };
+    if (course === 'ar' && !arabicSeparationReady()) throw new IntegrationIssue('arabic-release-hold');
     await prices();
-    const pkg = packages[plan];
-    if (!pkg) throw new IntegrationIssue(state.plans?.[plan].reason ?? 'product-unavailable');
+    const pkg = (course === 'ar' ? arabicPackages : packages)[plan];
+    const selectedBilling = course === 'ar' ? state.arabic : state;
+    if (!pkg) throw new IntegrationIssue(selectedBilling?.plans?.[plan].reason ?? 'product-unavailable');
     try {
       applyCustomer((await Purchases.purchasePackage(pkg)).customerInfo);
-      return { ok: true, active: state.active };
+      return { ok: true, active: active() };
     } catch (error) {
       if (error && typeof error === 'object' && 'userCancelled' in error && error.userCancelled) return { ok: false, cancelled: true };
       if (error && typeof error === 'object' && 'code' in error && error.code === paymentPendingCode) {
-        return { ok: false, pending: true, active: state.active };
+        return { ok: false, pending: true, active: active() };
       }
       throw new IntegrationIssue('purchase-failed');
     }
   });
 }
 export const monthlyPurchase = () => purchasePlan('monthly');
-export async function restorePurchases() {
+export async function restorePurchases(course: ProCourse = 'zh') {
+  if (course !== 'zh' && course !== 'ar') throw new IntegrationIssue('product-unavailable');
   await startPurchases();
   return serial(async () => {
     if (!configured) throw new IntegrationIssue(state.reason ?? 'store-unavailable');
     if (!identityReady) throw new IntegrationIssue('purchase-identity');
     try {
       applyCustomer(await Purchases.restorePurchases());
-      return { ok: true, active: state.active };
+      return { ok: true, active: course === 'ar' ? state.arabic?.active === true : state.active,
+        chineseActive: state.active, arabicActive: state.arabic?.active === true };
     } catch { throw new IntegrationIssue('restore-failed'); }
   });
 }

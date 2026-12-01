@@ -45,7 +45,7 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
     }).catch(error => {
       if (live) {
         setState('failed');
-        const issue = accountError(error, ar);
+        const issue = accountError(error, ar, lang === 'zh');
         if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
       }
     });
@@ -73,7 +73,8 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
         return;
       }
       const issue = accountError(error, ar, lang === 'zh');
-      if (issue) setFeedback({ type: 'error', message: `${issue.message}\n${issue.reference}` });
+      if (issue) setFeedback({ type: 'error', message: `${task === 'google' && lang === 'zh'
+        ? 'Google 登录暂时无法使用，请选择 Apple 或访客。' : issue.message}\n${issue.reference}` });
     } finally {
       running.current = false;
       setBusy(null);
@@ -120,11 +121,11 @@ export default function AccountSheet({ lang, theme, close }: AccountSheetProps) 
             style={styles.apple}
             onPress={() => { void run('apple'); }}
           />
-          {lang !== 'zh' && <Pressable testID="sign-in-google" accessibilityRole="button" disabled={!!busy}
+          <Pressable testID="sign-in-google" accessibilityRole="button" disabled={!!busy}
             onPress={() => { void run('google'); }} style={[styles.google, ar && styles.reverse]}>
             <Image source={googleMark} style={styles.mark} accessible={false} />
-            <Text style={[styles.buttonLabel, styles.googleText]}>{t('Sign in with Google', 'تسجيل الدخول باستخدام Google')}</Text>
-          </Pressable>}
+            <Text style={[styles.buttonLabel, styles.googleText]}>{lang === 'zh' ? '通过 Google 登录' : t('Sign in with Google', 'تسجيل الدخول باستخدام Google')}</Text>
+          </Pressable>
         </View>}
         {state === 'ready' && user && <>
           <View style={[styles.profile, { backgroundColor: colors.surface }]}>

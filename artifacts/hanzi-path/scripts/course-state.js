@@ -31,7 +31,11 @@ function hpNormalizeCourseState(value) {
   for(const key of ['day','lastActive'])
     if(ar[key]!==null&&(typeof ar[key]!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(ar[key])))
       throw new Error('Invalid Arabic progress date');
-  return {...value,course,courseProgress:{...value.courseProgress,ar}};
+  const normalized={...value,course,courseProgress:{...value.courseProgress,ar}};
+  // Old/exported/debug flags are never purchase evidence and do not travel
+  // through local storage, course switching, backup codes or cloud restoration.
+  for(const key of ['proAr','arabicPro','arabicBilling'])delete normalized[key];
+  return normalized;
 }
 if(typeof module!=='undefined'&&module.exports)
   module.exports={hpNewArabicProgress,hpNormalizeCourseState};

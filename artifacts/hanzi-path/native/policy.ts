@@ -3,7 +3,7 @@ import { hpNormalizeCourseState } from '../scripts/course-state';
 export const MONTHLY_PRODUCT = 'space.kinzhal.hanzipath.pro.monthly';
 export const YEARLY_PRODUCT = 'space.kinzhal.hanzipath.pro.yearly';
 export const CLOUD_LIMIT = 750_000; // Below Firestore's 1 MiB document limit, including UTF-8.
-const privateFields = ['pro', 'user', 'org', 'kpi', 'reports', 'refCode', 'pushOk', 'syncedAt'];
+const privateFields = ['pro', 'proAr', 'arabicPro', 'arabicBilling', 'user', 'org', 'kpi', 'reports', 'refCode', 'pushOk', 'syncedAt'];
 const dangerous = new Set(['__proto__', 'constructor', 'prototype']);
 export class IntegrationIssue extends Error {
   constructor(readonly code: string) { super(code); }

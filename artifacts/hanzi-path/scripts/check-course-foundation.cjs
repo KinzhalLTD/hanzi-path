@@ -41,6 +41,19 @@ async function main(){
   assert.equal(await write,true);assert.equal(ctx.S.course,'ar');assert.equal(ctx.S.xp,320);
   assert.equal(vm.runInContext("tx({ar:'عربي',en:'English'},'name')",ctx),'English');
   console.log('PASS course persistence: pending and failed writes do not change active course; acknowledged writes preserve Chinese progress.');
+  ctx.route={name:'courseChoice'};
+  const destinations=[];ctx.go=name=>destinations.push(name);
+  ctx.hpReplaceProgress=async next=>{ctx.S=next;return true;};
+  for(const course of ['zh','ar']){
+    const button={dataset:{hpCourse:course}};
+    ctx.$$=selector=>selector==='[data-hp-course]'?[button]:[];
+    ctx.hpBindCourseView({});
+    await button.onclick();
+    assert.equal(ctx.S.course,course);assert.equal(ctx.S.lang,'zh');
+    assert.equal(ctx.S.xp,320,'Onboarding choice cannot replace existing Chinese progress');
+    assert.equal(destinations.at(-1),'courseAccount','Both choices must reach the same optional account stage');
+  }
+  console.log('PASS Chinese course choice: both paths reach shared account entry without changing interface language or Chinese progress.');
 
   // Real browser globals: let/const bindings are NOT window properties.
   const views=vm.createContext({window:{}});
@@ -48,15 +61,17 @@ async function main(){
   vm.runInContext(read('course-views.js'),views);
   for(const lang of ['ar','en','zh']){
     vm.runInContext(`S.lang='${lang}'`,views);
-    for(const kind of ['home','me','review','settings','help','certificates','notifications','account']){
+    for(const kind of ['home','me','review','settings','help','certificates','notifications','account','choose']){
       const html=views.window.hpArabicCourseMarkup(kind);
-      assert(html.length>100);assert(!html.includes('undefined'));assert(!html.includes('Google'));
+      assert(html.length>100);assert(!html.includes('undefined'));
+      if(kind==='account')assert(html.includes('Apple')&&html.includes('Google'),'Both configured providers must be discoverable');
+      if(kind==='choose')assert(html.includes('data-hp-course="ar"')&&html.includes('data-hp-course="zh"'));
       assert(html.includes(`dir="${lang==='ar'?'rtl':'ltr'}"`));
     }
   }
   vm.runInContext("S.course='zh'",views);
   assert(views.window.hpArabicCourseMarkup('settings').includes('data-hp-course="ar"'));
-  console.log('PASS course views: all 8 views render in AR/EN/zh-Hans; RTL and lexical globals work; Chinese settings work with legacy progress.');
+  console.log('PASS course views: all 9 views render in AR/EN/zh-Hans; RTL and lexical globals work; Chinese settings work with legacy progress.');
   assert.match(read('course-choice.css'),/\.tabbar\.hp-course-tabs,\s*\.hp-course-tabs \[data-course-route\]\s*\{\s*pointer-events:\s*auto/);
   assert.match(read('course-choice.js'),/action==='account'\|\|action==='profile'/);
   assert.match(read('course-choice.css'),/\.hp-course-font-license\s*\{\s*min-height:\s*44px/);

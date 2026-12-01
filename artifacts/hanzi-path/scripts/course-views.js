@@ -57,6 +57,14 @@
   }
 
   var views = {
+    choose: function () {
+      return head(T('ماذا تريد أن تتعلّم؟', 'What would you like to learn?', '你想学什么？'),
+        T('حساب واحد، وتقدّم مستقل لكل مقرر.', 'One account, separate progress for each course.', '同一账户，两门课程分别保存进度。')) +
+        seg(T('اختر المقرر', 'Choose a course', '选择课程'), 'data-hp-course', '', [
+          ['ar', T('العربية · الفصحى المعاصرة', 'Arabic · Modern Standard Arabic', 'العربية · 学阿拉伯语（标准语）')],
+          ['zh', T('الصينية', 'Chinese', '学中文（面向阿拉伯语和英语用户）')]
+        ]);
+    },
     home: function (p) {
       return head(T('مقرر العربية', 'Arabic course', '阿拉伯语课程'), T('حروف ومفردات وقواعد', 'Letters, vocabulary and grammar', '字母、词汇与语法')) +
         banner() + stats(p) + notice(T('يمكنك متابعة الصينية في أي وقت.', 'You can keep studying Chinese at any time.', '你可以随时继续学习中文。')) +
@@ -77,7 +85,7 @@
     me: function (p) {
       return head(T('حسابي', 'Me', '我的')) + stats(p) + list([
         ['profile', T('الملف الشخصي', 'Profile', '个人资料'), ''],
-        ['account', T('الحساب', 'Account', '账户'), T('ضيف أو Apple', 'Guest or Apple', '访客或 Apple')],
+        ['account', T('الحساب', 'Account', '账户'), T('ضيف أو Apple أو Google', 'Guest, Apple or Google', '访客、Apple 或 Google')],
         ['course-settings', T('إعدادات المقرر واللغة', 'Course and language settings', '课程与语言设置'), ''],
         ['certificates', T('الشهادات', 'Certificates', '证书'), ''],
         ['notifications', T('الإشعارات', 'Notifications', '通知'), ''],
@@ -100,7 +108,7 @@
       return head(T('المساعدة', 'Help', '帮助')) + banner() +
         '<div class="card hp-course-card"><h2>' + T('ما المتوفر الآن', 'Available now', '现已提供') + '</h2><ul class="hp-course-bullets">' +
         '<li>' + T('28 حرفًا مع تتبّع و300 كلمة مشكولة وتمارين بستة أنواع.', '28 traceable letters, 300 vowelled words and six exercise types.', '28 个可描写字母、300 个带元音词汇和六类练习。') + '</li>' +
-        '<li>' + T('الحروف وأول خمس وحدات مجانية؛ الباقي والقواعد ضمن Pro الحالي الموثّق.', 'Alphabet and first five units free; later units and grammar use existing verified Pro.', '字母和前五单元免费，其余单元和语法使用现有且经过验证的 Pro 权益。') + '</li>' +
+        '<li>' + T('الحروف وأول خمس وحدات مجانية. تُعرض حالة الوصول الموثّق وخطة العربية المستقلة في الاشتراكات، مع الحفاظ على وصول المشتركين الحاليين.', 'Alphabet and first five units are free. Subscriptions shows verified access and the separate Arabic plan while preserving existing subscriber access.', '字母和前五单元免费。订阅页面显示已验证的访问权限和独立阿拉伯语方案，并保留现有订阅用户的访问权限。') + '</li>' +
         '<li>' + T('يتطلب الصوت صوتًا عربيًا مثبتًا على الجهاز. لا تُسجَّل أصوات أو صور للكتابة.', 'Audio needs an installed Arabic device voice. No voice or handwriting images are recorded.', '发音需要设备已安装阿拉伯语语音；不录音，也不保存手写图像。') + '</li>' +
         '<li>' + T('واجهة بثلاث لغات وخط عربي مشكول.', 'Three-language interface and vowelled Arabic type.', '三语界面与带元音符号的阿拉伯文字体。') + '</li>' +
         '<li>' + T('دراستك للصينية لم تتغير.', 'Your Chinese study is unchanged.', '你的中文学习不受影响。') + '</li></ul></div>' +
@@ -114,7 +122,7 @@
     account: function () {
       return head(T('الحساب', 'Account', '账户'), T('اختياري. يُحفظ التقدّم دون اتصال على هذا الجهاز.', 'Optional. Offline progress is saved on this device.', '可选。离线进度保存在此设备上。')) +
         '<div class="hp-course-actions hp-course-auth">' +
-        '<button type="button" class="btn hp-course-btn hp-course-apple" data-hp-action="account">' + T('المتابعة باستخدام Apple', 'Continue with Apple', '通过 Apple 继续') + '</button>' +
+        '<button type="button" class="btn hp-course-btn hp-course-apple" data-hp-action="account">' + T('تسجيل الدخول باستخدام Apple أو Google', 'Sign in with Apple or Google', '通过 Apple 或 Google 登录') + '</button>' +
         btn('home', T('المتابعة كضيف', 'Continue as guest', '以访客身份继续')) + '</div>' +
         '<p class="hp-course-legal">' + T('بالمتابعة فإنك توافق على ', 'By continuing you agree to the ', '继续即表示你同意') +
         '<button type="button" class="hp-course-link" data-hp-action="terms">' + T('شروط الاستخدام', 'Terms of use', '使用条款') + '</button> · ' +

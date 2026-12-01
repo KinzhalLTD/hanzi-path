@@ -20,8 +20,8 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
   const snapshot = (): Snapshot => {
     const billing = billingSnapshot(), uid = auth?.currentUser?.uid ?? null;
     return { signedIn: !!uid, epoch, cloudReady,
-      billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason }
-        : { status: 'loading', active: false }, team };
+      billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason, arabic: billing.arabic }
+        : { status: 'loading', active: false, arabic: { status: 'loading', active: false, checkoutEnabled: false } }, team };
   };
   const send = () => { if (live) push(snapshot()); };
   const stopBilling = subscribeBilling(send);
@@ -73,6 +73,8 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
       const type = message.type;
       if (type === 'integrations:status') return { ok: true, snapshot: snapshot() };
       if (type === 'purchase' || type === 'restore' || type === 'store:refresh') {
+        if (message.course !== undefined && message.course !== 'zh' && message.course !== 'ar') throw new IntegrationIssue('product-unavailable');
+        const course = message.course === 'ar' ? 'ar' : 'zh';
         if (type === 'purchase' && message.sku !== undefined && message.sku !== 'pro_monthly' && message.sku !== 'pro_yearly') throw new IntegrationIssue('product-unavailable');
         // Resolve Firebase's persisted identity before linking an anonymous
         // receipt or starting checkout. Cold-start timing must not pick an owner.
@@ -82,7 +84,7 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
         await linkPurchases(auth?.currentUser?.uid ?? null);
         if (epoch !== billingEpoch) throw new IntegrationIssue('account-changed');
         const result = type === 'purchase'
-          ? await purchasePlan(message.sku === 'pro_yearly' ? 'yearly' : 'monthly') : type === 'restore' ? await restorePurchases() : { ok: true };
+          ? await purchasePlan(message.sku === 'pro_yearly' ? 'yearly' : 'monthly', course) : type === 'restore' ? await restorePurchases(course) : { ok: true };
         if (epoch !== billingEpoch) throw new IntegrationIssue('account-changed');
         send(); return { ...result, snapshot: snapshot() };
       }

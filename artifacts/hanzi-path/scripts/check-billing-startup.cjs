@@ -6,6 +6,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
+const courseModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'native/course-billing.ts'),'utf8'),{
+  compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
+}).outputText,{module:courseModule,exports:courseModule.exports,Date});
 const code = ts.transpileModule(fs.readFileSync(path.join(root, 'native/purchases.ts'), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
 }).outputText;
@@ -39,6 +43,7 @@ function load({ os = 'ios', environment = 'standalone', key = 'appl_fixturepubli
     module, exports: module.exports, console,
     process: { env: { EXPO_PUBLIC_REVENUECAT_IOS_API_KEY: key } },
     require(name) {
+      if (name === './course-billing') return courseModule.exports;
       if (name === './policy') return {
         IntegrationIssue: class extends Error { constructor(code) { super(code); this.code = code; } },
         MONTHLY_PRODUCT: 'fixture.monthly', YEARLY_PRODUCT: 'fixture.yearly',

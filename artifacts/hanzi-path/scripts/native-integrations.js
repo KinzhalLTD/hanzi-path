@@ -54,12 +54,14 @@ function hpUpdateAccountCards(root=document){
 }
 function hpReceiveIntegrations(value){
   if(!value||typeof value!=='object'||!value.billing) return;
-  const changed=hpNativeStatus.billing.active!==value.billing.active||hpNativeStatus.billing.status!==value.billing.status||hpNativeStatus.team?.active!==value.team?.active;
+  const changed=hpNativeStatus.billing.active!==value.billing.active||hpNativeStatus.billing.status!==value.billing.status
+    ||hpNativeStatus.billing.arabic?.active!==value.billing.arabic?.active||hpNativeStatus.billing.arabic?.status!==value.billing.arabic?.status||hpNativeStatus.team?.active!==value.team?.active;
   hpNativeStatus=value;
   S.pro=!!value.billing.active||value.team?.active===true;
   // No account identifier, auth token or customer object enters the HTML.
   hpUpdateAccountCards();
   hpUpdateProDetails();
+  if(typeof hpUpdateArabicProDetails==='function')hpUpdateArabicProDetails();
   if(changed&&['home','me','level','grammar','arhome','arunit','argrammar','arpoint'].includes(route.name)&&!$('.sheet')) render();
 }
 let hpSelectedProPlan='monthly';
@@ -82,6 +84,12 @@ function hpPlanPrice(plan){
 }
 function hpUpdateProDetails(){
   const panel=$('.hp-pro-sheet');if(!panel)return;
+  const arabicStatus=$('#hp-ar-subscription-status',panel);
+  if(arabicStatus){
+    const active=typeof hpArContentAccess==='function'&&hpArContentAccess();
+    arabicStatus.textContent=S.lang==='zh'?'阿拉伯语 Pro · '+(active?'已生效':'查看状态')
+      :hpText('Arabic Pro · '+(active?'Active':'View status'),'Pro العربية · '+(active?'فعّال':'عرض الحالة'));
+  }
   const billing=hpNativeStatus.billing,buy=$('#hp-buy-monthly',panel);
   if(!buy)return;
   const selected=hpStorePlan(hpSelectedProPlan),busy=buy.hasAttribute('aria-busy');
@@ -177,6 +185,7 @@ hpOpenProInfo=opener=>{
       <button class="btn ghost block" id="hp-restore">${hpText('Restore purchases','استعادة المشتريات')}</button>
       <button class="btn ghost block" id="hp-store-refresh">${hpText('Refresh store','تحديث المتجر')}</button>
       <button class="link" id="hp-manage-subscription">${hpText('Manage Apple subscriptions','إدارة اشتراكات Apple')}</button>
+       <button class="link" id="hp-ar-subscription-status">${S.lang==='zh'?'阿拉伯语订阅状态':hpText('Arabic subscription status','حالة اشتراك العربية')}</button>
       <div class="row" style="flex-wrap:wrap;gap:12px"><button class="link" id="hp-pro-privacy">${t('privacy')}</button><button class="link" id="hp-pro-terms">${t('termsL')}</button></div>
       <p id="hp-native-error" role="alert" class="sub"></p>
     </div>`);
@@ -196,6 +205,7 @@ hpOpenProInfo=opener=>{
     await hpNativeCall('store:refresh');closeSheet();hpOpenProInfo(opener);
   });
   $('#hp-manage-subscription',panel).onclick=()=>openUrl('https://apps.apple.com/account/subscriptions');
+  $('#hp-ar-subscription-status',panel).onclick=()=>{closeSheet();hpOpenArabicPro();};
   $('#hp-pro-privacy',panel).onclick=()=>{closeSheet();hpShowLegal('privacy');};
   $('#hp-pro-terms',panel).onclick=()=>{closeSheet();hpShowLegal('terms');};
   for(const card of panel.querySelectorAll('[data-pro-plan]')){
