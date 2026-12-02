@@ -450,6 +450,8 @@ The attached **Search Results** images are 1320 × 2868 Apple-sized capture draf
 
 The attached **Header** is optional marketing artwork, not a standard App Store Connect screenshot slot. Do not upload it as proof of in-app functionality. Ordinary search results use the app icon and listing screenshots; Apple does not require a separate search-results photo upload.
 
+**Canva kit (2 December 2026).** The Canva connection could not be used (Canva returned "The client ID is invalid" during sign-in), so the captioned screenshots and header were also exported as editable files for manual import into Canva: `Hanzi-Path-Screenshots-en-US.pptx`, `Hanzi-Path-Screenshots-ar-SA.pptx` and `Hanzi-Path-Header.pptx` (plus PDF and 1320 × 2868 / 1920 × 1080 JPEG previews). Text boxes stay editable; backgrounds and phone screens are separate image layers. Use the PowerPoint files for Arabic, because Arabic text in a PDF may not import as editable text. Order: learning, games, writing, privacy. The same rules apply: replace the phone screens with signed-build captures before upload and keep captions limited to features the app has.
+
 ## Reviewer notes — draft
 
 For the final ad-free build with sign-in enabled. Verify all routes and links on the signed candidate before copying:

@@ -79,3 +79,21 @@
 @media (prefers-reduced-motion: reduce) {
   .hp-outcome *, .hp-step-dock * { animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Writing hint: keep it inside the red practice frame on a paper backing so it never
+   collides with the border or guide lines, and let strokes pass through it. */
+.wbox .wmsg {
+  bottom: max(16px, 6.5%);
+  inset-inline: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(250, 243, 228, .9);
+  font-size: 12px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.wbox .wmsg:empty { display: none; }

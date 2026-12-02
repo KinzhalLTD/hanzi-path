@@ -322,3 +322,31 @@ mtime_ms = 1796136981949
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/3067989c-9ccf-4140-b99d-1405dd7d1fbe/baebe409-839f-4248-b121-b4f40653b8bb"
 storage_version_token = "1796137187892607"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "dhvJpvdO7VxsiN2QC4H83"
+uri = "file://generated-artifacts/Hanzi-Path-Canva-Kit.zip"
+type = "unspecified"
+title = "Hanzi Path – Canva kit (EN + AR)"
+description = "Editable PowerPoint and PDF files for the 4 captioned App Store screenshots in English and Arabic (1320 × 2868) and the header (1920 × 1080), with JPEG previews, separate image layers and import instructions."
+logical_id = "c524c1f8-27d7-4acb-96ae-60e83ba6ac0b"
+content_hash = "sha256:1c9cf5d914d9c44a9a10e65c027e5779e4e471a9068b1a60a35ea92bc7194f8b"
+size = 47605878
+mtime_ms = 1796244283384
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/c524c1f8-27d7-4acb-96ae-60e83ba6ac0b/665e861c-2600-4ff4-a455-fff781f2ab5d"
+storage_version_token = "1796244445061350"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4KD6VsO4SbOeV_Q90ah2I"
+uri = "file://generated-artifacts/hanzi-path-canva/previews/Screenshot-ar-SA-03.jpg"
+type = "image"
+title = "Arabic writing screenshot preview"
+description = "Re-captured writing screen with the fixed hint label."
+logical_id = "88d7c976-4e29-4ece-ba26-aceadd676bc6"
+content_hash = "sha256:79c836643cdbc595f6399cb374bb87be69cd9a6337efd29906b25f896c325557"
+size = 208261
+mtime_ms = 1796243804932
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:457881a5-42a1-4fa8-8b2e-142dc92acd61/88d7c976-4e29-4ece-ba26-aceadd676bc6/a3a1ea17-6dda-4e35-b590-f1e6510ed4b5"
+storage_version_token = "1796244446346035"
+content_type = "image/jpeg"
