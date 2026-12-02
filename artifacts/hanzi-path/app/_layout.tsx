@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ErrorFallback } from '@/components/ErrorFallback';
+import { installCrashGuard, onCaughtCrash } from '@/components/crashGuard';
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -11,8 +13,12 @@ import {
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 
+// Install before any screen code runs so a stray callback error cannot close the app.
+installCrashGuard();
+
 // Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
+// The promise can reject if the native splash is already gone; that is harmless.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootLayoutNav() {
   return (
@@ -29,20 +35,27 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Inter_700Bold,
   });
+  const [caught, setCaught] = useState<Error | null>(null);
+  const [generation, setGeneration] = useState(0);
+
+  useEffect(() => onCaughtCrash(setCaught), []);
 
   useEffect(() => {
-    if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync();
+    if (fontsLoaded || fontError || caught) {
+      SplashScreen.hideAsync().catch(() => {});
     }
-  }, [fontsLoaded, fontError]);
+  }, [fontsLoaded, fontError, caught]);
 
-  if (!fontsLoaded && !fontError) return null;
+  // Never hold the splash forever if a fatal error arrives before fonts settle.
+  if (!fontsLoaded && !fontError && !caught) return null;
 
   return (
     <SafeAreaProvider>
-      <ErrorBoundary>
-        <RootLayoutNav />
-      </ErrorBoundary>
+      {caught
+        ? <ErrorFallback error={caught} resetError={() => { setCaught(null); setGeneration(value => value + 1); }} />
+        : <ErrorBoundary key={generation}>
+            <RootLayoutNav />
+          </ErrorBoundary>}
     </SafeAreaProvider>
   );
 }

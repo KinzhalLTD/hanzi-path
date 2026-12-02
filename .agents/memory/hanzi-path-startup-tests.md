@@ -19,3 +19,9 @@ entitlement reads. Distinguish JavaScript containment tests and exports from
 actual signed-device startup; a generic React Native bridge abort is not proof
 that a specific provider or SDK caused it. Do not upgrade unrelated native
 dependencies or claim the device crash fixed merely because fixtures pass.
+
+In release builds, a JS exception outside React render (WebView/native callbacks,
+timers) becomes a fatal native abort that closes the app. Keep the root
+global-handler guard and try/catch around bridge callbacks. The owner has said
+they will not supply device crash reports (2026-12-03), so harden by inspection
+and say plainly what stays unverified.

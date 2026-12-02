@@ -28,6 +28,11 @@ const maxStateSize = 1_500_000;
 const speakLanguages = new Set(['zh-CN', 'ar', 'ar-SA', 'en', 'en-US']);
 const accountEnabled = Platform.OS === 'ios' && process.env.EXPO_PUBLIC_HANZI_AUTH_ENABLED === 'true';
 type BundleState = { uri: string; saved: string };
+function isBundleUrl(url: unknown, uri: string) {
+  if (typeof url !== 'string') return false;
+  if (url === uri) return true;
+  try { return url === decodeURI(uri); } catch { return false; }
+}
 
 export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProps) {
   const web = useRef<WebView>(null);
@@ -85,6 +90,10 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   }, [ready]);
 
   function reply(id: unknown, value: object) {
+    try { sendReply(id, value); } catch { /* The page may be unloading; nothing to deliver. */ }
+  }
+
+  function sendReply(id: unknown, value: object) {
     if (typeof id !== 'string' || !/^[a-z0-9]{1,24}$/.test(id)) return;
     web.current?.injectJavaScript(`window.__fromNative(${JSON.stringify({ id, ...value })}); true;`);
   }
@@ -96,9 +105,15 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
     setAttempt(value => value + 1);
   }
 
+  // Native event callbacks run outside React's error boundary. Contain any
+  // unexpected exception so one malformed lesson message cannot close the app.
   function receive(event: WebViewMessageEvent) {
+    try { handleMessage(event); } catch { /* Ignore a malformed message; the lesson keeps running. */ }
+  }
+
+  function handleMessage(event: WebViewMessageEvent) {
     // Accept only the locally bundled document; reject arbitrary page messages and URLs.
-    if (!loaded || (event.nativeEvent.url !== loaded.uri && event.nativeEvent.url !== decodeURI(loaded.uri)) || event.nativeEvent.data.length > maxStateSize * 2) return;
+    if (!loaded || !isBundleUrl(event.nativeEvent.url, loaded.uri) || typeof event.nativeEvent.data !== 'string' || event.nativeEvent.data.length > maxStateSize * 2) return;
     let message: Record<string, unknown>;
     try {
       message = JSON.parse(event.nativeEvent.data);
@@ -238,7 +253,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       containerStyle={styles.container}
       source={{ uri: loaded.uri }}
       originWhitelist={['*']}
-      onShouldStartLoadWithRequest={request => request.url === loaded.uri || request.url === decodeURI(loaded.uri)}
+      onShouldStartLoadWithRequest={request => isBundleUrl(request.url, loaded.uri)}
       allowingReadAccessToURL={loaded.uri}
       allowFileAccess
       allowFileAccessFromFileURLs={false}
@@ -251,9 +266,11 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       onError={() => setFailed(true)}
       onContentProcessDidTerminate={() => setFailed(true)}
       onLoad={() => {
-        const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
-        web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
-        setReady(true);
+        try {
+          const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
+          web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
+          setReady(true);
+        } catch { setFailed(true); }
       }}
     />}
     {!ready && !failed && <Loading lang={lang} />}
