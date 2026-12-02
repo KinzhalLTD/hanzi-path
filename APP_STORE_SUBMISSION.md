@@ -446,6 +446,13 @@ against `app.replit.hanzipath` before the next signed build.
 
 ## Screenshot and marketing files
 
+Arabic-path artwork update: retained all 16 supplied Arabic course illustrations
+and applied eight matching publisher-exported SVG symbols to Arabic-path
+controls (grammar, review, profile, settings, audio, completion, locks and stars).
+Assets remain offline; no permissions, tracking, products, prices, learning
+outcomes or course IDs were changed. Chinese imagery is not presented as Arabic
+lesson content. Native signed-device and artwork-rights checks remain required.
+
 The attached **Search Results** images are 1320 × 2868 Apple-sized capture drafts of real app screens, captured in the browser from the offline candidate. Capture or verify against the signed iOS build before uploading to App Store Connect. Put the clearest learning screenshot first, then mini-games and writing. Provide matching Arabic screenshots for the Arabic listing.
 
 The attached **Header** is optional marketing artwork, not a standard App Store Connect screenshot slot. Do not upload it as proof of in-app functionality. Ordinary search results use the app icon and listing screenshots; Apple does not require a separate search-results photo upload.

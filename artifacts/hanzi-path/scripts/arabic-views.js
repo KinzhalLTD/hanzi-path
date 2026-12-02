@@ -5,22 +5,25 @@
   var T = function (ar, en, zh) { return tx(ar, en, zh); };
   var num = function (v) { var n = Number(v); return isFinite(n) ? n : 0; };
   var pct = function (a, b) { b = num(b); return b > 0 ? Math.max(0, Math.min(100, Math.round(num(a) / b * 100))) : 0; };
+  // Geometry from the publisher's uploaded 2_ui_icons/svg artwork.
+  // Keep currentColor: completion, disabled and warning states must retain
+  // their accessible semantic colours rather than forcing every state gold.
   var IC = {
     home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-4.5a2 2 0 0 1 4 0V19"/>',
     alphabet:'<path d="M18 6c0 6-3 10-8 10H5"/><circle cx="13" cy="20" r="1.2" fill="currentColor" stroke="none"/><path d="M6 6v4"/>',
     phonics:'<path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 11v2"/>',
     units:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
-    grammar:'<path d="M5 5h14v14H5z"/><path d="M9 9h6M9 12h6M9 15h3"/>',
-    review:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l3 2"/>',
-    me:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-    settings:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
-    speaker:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    grammar:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5V21M8 7.5h8M8 11h6"/>',
+    review:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/>',
+    me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/>',
+    speaker:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2a3.8 3.8 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/>',
     slow:'<path d="M3 9.5h3L10 6v12l-4-3.5H3z" fill="currentColor"/><circle cx="17" cy="12" r="4.5"/><path d="M17 9.5V12l1.6 1.2"/>',
     back:'<path d="M14.5 6 8.5 12l6 6"/>',
     forward:'<path d="M9.5 6l6 6-6 6"/>',
-    check:'<path d="M6.5 12.5 10.5 16.5 17.5 8"/>',
-    lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.2v2.2"/>',
-    star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+    check:'<path d="M4.5 12.5l4.8 4.8L19.5 7"/>',
+    lock:'<rect x="5" y="10.5" width="14" height="10.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v3"/>',
+    star:'<path d="M12 3.3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
     seal:'<path d="M12 2.8l2.2 2 3-.3.7 2.9 2.6 1.6-1.2 2.7 1.2 2.7-2.6 1.6-.7 2.9-3-.3-2.2 2-2.2-2-3 .3-.7-2.9-2.6-1.6 1.2-2.7-1.2-2.7 2.6-1.6.7-2.9 3 .3z"/><path d="M8.5 12.2 11 14.6l4.5-5"/>'
   };
   var DIR = { back:1, forward:1 };
