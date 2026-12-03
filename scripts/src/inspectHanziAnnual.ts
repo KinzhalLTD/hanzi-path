@@ -5,12 +5,14 @@ const projectId = process.env.REVENUECAT_PROJECT_ID;
 const iosId = process.env.REVENUECAT_APPLE_APP_STORE_APP_ID;
 if (!projectId || !iosId) throw new Error("RevenueCat project and Apple app selection are required");
 const client = await getUncachableRevenueCatClient();
+type Page = { error?: unknown; data?: { items: Record<string, any>[]; next_page?: string | null }; response?: { status?: number } };
 async function all(url: string): Promise<Record<string, any>[]> {
   const items: Record<string, any>[] = [];
   let next: string | null = `${url}?limit=100`;
   while (next) {
-    const r = await client.get<{ 200: { items: Record<string, any>[]; next_page?: string | null } }>({
-      url: next.replace(/^\/v2(?=\/)/, ""),
+    const pageUrl: string = next;
+    const r: Page = await client.get<{ 200: { items: Record<string, any>[]; next_page?: string | null } }>({
+      url: pageUrl.replace(/^\/v2(?=\/)/, ""),
     });
     if (r.error || !r.data) throw new Error(`Catalogue unavailable: HTTP ${r.response?.status ?? "unknown"}`);
     items.push(...r.data.items);

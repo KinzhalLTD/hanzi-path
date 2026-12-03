@@ -5,12 +5,14 @@ const project = process.env.REVENUECAT_PROJECT_ID;
 const ios = process.env.REVENUECAT_APPLE_APP_STORE_APP_ID;
 if (!project || !ios) throw new Error("Select the existing RevenueCat project and Apple app first");
 const client = await getUncachableRevenueCatClient();
+type Page = { error?: unknown; data?: { items: Record<string, any>[]; next_page?: string | null }; response?: { status?: number } };
 async function list(route: string) {
   const rows: Record<string, any>[] = [];
   let next: string | null = `${route}?limit=100`;
   while (next) {
-    const result = await client.get<{200:{items:Record<string,any>[];next_page?:string|null}}>({
-      url: next.replace(/^\/v2(?=\/)/,""),
+    const pageUrl: string = next;
+    const result: Page = await client.get<{200:{items:Record<string,any>[];next_page?:string|null}}>({
+      url: pageUrl.replace(/^\/v2(?=\/)/,""),
     });
     if (result.error || !result.data) throw new Error(`Read-only audit failed: HTTP ${result.response?.status}`);
     rows.push(...result.data.items); next=result.data.next_page||null;
