@@ -1,6 +1,6 @@
 # Cipher Path – App Store Connect information
 
-Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.9" 1320×2868 and iPad 13" 2064×2752, English, Arabic and Simplified Chinese, 7 each).
+Everything to paste into App Store Connect, checked against Apple's limits (name and subtitle ≤ 30 characters, promotional text ≤ 170, keywords ≤ 100 bytes). Screenshots: `store/graphics/` (iPhone 6.3" 1206×2622 = required "Dynamic Island medium display" tab, iPhone 6.9" 1320×2868 = optional large display and iPad 13" 2064×2752, English, Arabic and Simplified Chinese, 7 each).
 
 ## App Information (all platforms)
 
