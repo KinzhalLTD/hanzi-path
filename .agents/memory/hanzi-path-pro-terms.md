@@ -45,7 +45,34 @@ creation operation rejected the same identifier as already existing. Replacing
 the identifier would bypass, rather than resolve, the existing-product mapping
 and could separate the app from its subscribers.
 
-**How to apply:** When these responses conflict, stop creation, reconcile the
-existing Apple subscription and group, and preserve original identifiers and
-entitlement associations. Do not infer supported prices or successful changes
-from an accepted asynchronous request; read its terminal result and store state.
+**How to apply:** When these responses conflict, stop creation and reconcile the
+existing Apple subscription and group, or obtain explicit approval for replacement
+checkout identifiers. Preserve original products and entitlement associations.
+Do not infer supported prices or successful changes from an accepted asynchronous
+request; read its terminal result and store state.
+
+The publisher approved new Chinese checkout identifiers
+`space.kinzhal.hanzipath.pro.monthly.v2` and
+`space.kinzhal.hanzipath.pro.yearly.v2`, while retaining the original products
+and entitlement links for existing subscribers.
+
+**Why:** Apple confirmed the original identifiers were already used, and the
+publisher chose “Use new identifiers” rather than continuing to locate the originals.
+
+**How to apply:** This approves the Chinese identifier migration, not a price
+change, Arabic rollout, app submission or deletion of legacy products. Verify
+actual Apple prices before switching checkout.
+
+## Exact Apple pricing must be read back
+A successful store-pricing operation does not guarantee Apple applied the exact
+requested total. Never silently accept a rounded price.
+
+**Why:** An exact approved SAR request completed successfully but readback showed
+a different retail amount. The provider also accepts Apple's three-letter Saudi
+territory code on input but normalizes it to two letters on readback.
+
+**How to apply:** Compare amount and currency from the store, support normalized
+territory codes, and stop for publisher approval if the actual amount differs.
+The provider requires storefront availability before it can apply draft prices;
+keep new drafts out of checkout until verified and disable their availability
+when readback fails the approved terms.

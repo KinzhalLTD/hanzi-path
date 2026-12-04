@@ -1,4 +1,20 @@
 > **TestFlight pricing and Mandarin audio investigation (4 December 2026).**
+> **Current blocker after approved replacement identifiers:** the publisher
+> approved Chinese products `space.kinzhal.hanzipath.pro.monthly.v2` and
+> `space.kinzhal.hanzipath.pro.yearly.v2`. Both now exist in RevenueCat.
+> The monthly Apple draft exists in the Hanzi Path Pro group with English,
+> Arabic and Simplified Chinese product localizations. Its setup request for
+> SAR 37.45 completed successfully, but Apple readback returned **SAR 37.49**.
+> Saudi availability was then disabled and verified empty. No checkout,
+> offering-package mapping or entitlement association was changed. Original
+> products and subscriber access remain intact.
+>
+> Stop for explicit approval of the different monthly price. The yearly
+> replacement has not been created in Apple and its SAR 337.05 price is not
+> verified. Do not switch the app to either replacement until both actual
+> Apple prices and entitlement mappings are verified. The monthly draft
+> remains `MISSING_METADATA`; neither product nor app was submitted for review.
+>
 > **Follow-up after approved Chinese-only Apple setup:** Apple's creation
 > operation rejected the existing monthly identifier as already in use, while
 > RevenueCat continued returning `not_found` for that same identifier. Thus the
