@@ -219,6 +219,17 @@ Files: `store/previews/` in the App Store kit zip (not committed to git, about 2
 Upload: App Store Connect → the version → **App Previews and Screenshots → iPhone 6.9" Display → drag the video in front of the screenshots** (up to 3 previews per language; 15–30 s; Apple accepts 886×1920 for 6.9"/6.5"). Choose the **poster frame** at about 0:02 (the home screen). iPad previews are optional; the iPad listing works with screenshots only.
 Scenes (real recordings of the app, 4.4 s each with a short caption): home · word with voice · lesson exercise · grammar · workplace conversation · stroke animation · culture. No prices, ads or device frames, so the video stays valid after price changes (Guideline 2.3.4: previews must show the app itself).
 
+## Product Page Header and Search Results (iOS 27, optional)
+
+Files: `creative_assets/` in the App Store kit zip. Upload in App Store Connect → Apps → Hanzi Path → **Asset Library** → + → Upload Creative Assets, choose the language, then submit them for review. One image *or* one video per placement and language.
+
+| Placement | Image | Video | Files |
+|---|---|---|---|
+| Product page header | 3840×1646 (21:9) PNG, RGB | 3840×1646, 8.8 s loop, 30 fps, H.264, no sound | `hp_header_{en,ar,zh}.png/.mp4` |
+| Search results | 3840×2560 (3:2) PNG, RGB | 3840×2560, 8.8 s loop, 30 fps, H.264, no sound | `hp_search_{en,ar,zh}.png/.mp4` |
+
+Content: app icon, name and one-line tagline centred at the top, three real app screens below (subject kept in the centre so both crops work). No prices, offers or URLs (Apple's rule for these assets).
+
 ## Subscriptions and in-app purchases – what to fill in
 
 Group **Hanzi Path Pro** (one group; the user can hold only one of these at a time). Prices: 37.45 SAR / month · 421.20 SAR / year · standing offer 337 SAR / year (set Saudi Arabia, let Apple fill the rest). Consumables: coins.600 / coins.1500 / coins.3500.
