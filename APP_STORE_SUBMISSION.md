@@ -29,6 +29,14 @@
 > discrepancy: `Hanzi Path Pro` contains two subscriptions, while `Hanzi Pro`
 > is a separate empty group. Inspect the two products and localization metadata
 > inside `Hanzi Path Pro`; do not create duplicates or alter the empty group.
+> Subsequent screenshots confirm both exact `.v2` identifiers and show Apple's
+> UI status `Prepare for Submission` for both products, whereas the integration
+> readback reports `MISSING_METADATA`. Do not assume those labels are equivalent
+> or that missing fields are proven from the UI shown. The group also ranks
+> monthly at level 1 and yearly at level 2. Both unlock identical benefits:
+> place both at level 1 in the group's Edit control, following Apple's same-content
+> subscription-level guidance. The supplied images do not yet show the group
+> localization or the product's lower Localizations/Review Information sections.
 > Public website/privacy/terms URLs still return HTTP 404. Native purchase,
 > restore, Mandarin speech and startup fixes require the next signed TestFlight
 > build. The installed old build cannot adopt new hardcoded checkout identifiers.
