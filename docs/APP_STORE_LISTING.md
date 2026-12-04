@@ -204,6 +204,43 @@ Cipher Path is an educational app for coding and defensive cybersecurity, in Ara
 • Contact: support@kinzhal.space
 ```
 
+## App Previews (video)
+
+Files: `store/previews/` in the App Store kit zip (not committed to git, about 27 MB each).
+
+| File | Use for listing | Spec |
+|---|---|---|
+| `iphone69_en.mp4` | English (U.S.) | 886×1920 portrait, 28.7 s, 30 fps, H.264 High, ~11 Mbit/s, stereo AAC 256 kbit/s (silent track) |
+| `iphone69_ar.mp4` | Arabic | same, Arabic captions and Arabic app interface |
+| `iphone69_zh.mp4` | Chinese (Simplified) | same, Chinese captions over the English interface (as in the zh screenshots) |
+
+Upload: App Store Connect → the version → **App Previews and Screenshots → iPhone 6.9" Display → drag the video in front of the screenshots** (up to 3 previews per language; 15–30 s; Apple accepts 886×1920 for 6.9"/6.5"). Choose the **poster frame** at about 0:02 (the home screen). iPad previews are optional; the iPad listing works with screenshots only.
+Scenes (real recordings of the app, 4.4 s each with a short caption): home · learning path · boss quiz · code lab with tests · phishing lab · career path · Chinese tech conversation. No prices, ads or device frames, so the video stays valid after price changes (Guideline 2.3.4: previews must show the app itself).
+
+## Subscriptions and in-app purchases – what to fill in
+
+Group **Cipher Path Pro** (one group; the user can hold only one of these at a time). Prices: 46.80 SAR / month · 573.90 SAR / year · standing offer 421.20 SAR / year (set Saudi Arabia, let Apple fill the rest). Consumables: bits.600 / bits.1500 / bits.3500.
+
+| Product ID | Name (EN) | Description (EN) | Name (AR) | Description (AR) |
+|---|---|---|---|---|
+| `space.kinzhal.cipherpath.pro.monthly` | PRO Monthly | All modules, labs and exams, no ads | PRO شهري | كل الوحدات والمختبرات بلا إعلانات |
+| `space.kinzhal.cipherpath.pro.yearly` | PRO Yearly | Best value: everything unlocked, no ads | PRO سنوي | الأوفر: كل شيء مفتوح وبلا إعلانات |
+| `space.kinzhal.cipherpath.pro.yearly.sale` | PRO Yearly | Best value: everything unlocked, no ads | PRO سنوي | الأوفر: كل شيء مفتوح وبلا إعلانات |
+
+- Add the same name and description in **Chinese (Simplified)** if you publish the zh listing (names may stay in English: "Cipher Path PRO").
+- **Review screenshot** for every product: `docs/iap/paywall-review-en.png` (780×1688, the real paywall).
+- **Free trial** (optional): introductory offer Free · 1 week on the yearly products.
+- RevenueCat: attach all three subscription products to the entitlement `pro`; no Kinzhal Pass products exist any more.
+- The first subscriptions must be submitted **together with the app version** (version page → In-App Purchases and Subscriptions → select them).
+
+## Pricing, availability and compliance
+
+- **Price:** Free (with in-app purchases).
+- **Availability:** all countries except **China mainland** until you have an ICP filing number.
+- **Encryption:** the app sets `ITSAppUsesNonExemptEncryption = false` (only HTTPS), so no export documents are needed.
+- **Content rights, age rating, privacy:** see the sections above.
+- **Version:** 1.0.0 · What's New: "First release." / "الإصدار الأول." / "首次发布。"
+
 ## Before you submit
 
 - iPad: supportsTablet is true, so iPad screenshots are required. On iPad the app runs as a centred phone-width column (shown honestly in the iPad screenshots). Either keep it (allowed) or set supportsTablet to false to ship iPhone-only.
