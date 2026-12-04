@@ -16,35 +16,24 @@
 > EN/AR/ZH bundled terms and website source distinguish the new Chinese prices
 > from unchanged Arabic SAR 37.45 / SAR 337.05. Arabic rollout remains disabled.
 >
-> **Remaining blockers:** Apple still reports `MISSING_METADATA` for both drafts,
-> even after price equalization removed the territory warning. This API does not
-> identify the outstanding field. Inspect the highlighted requirements on the
-> new product and its subscription-group page in App Store Connect; do not
-> assume the products are ready for review or sandbox merely from API success.
-> The publisher's screenshots show an empty group `Hanzi Pro` (22663723),
-> while the integration still reports both replacement products under
-> `Hanzi Path Pro`. The publisher's App Information screenshot confirms bundle
-> `app.replit.hanzipath` and Apple app ID `6839345746`, matching the configured
-> bundle. The publisher's 5 December group-list screenshot resolved the apparent
-> discrepancy: `Hanzi Path Pro` contains two subscriptions, while `Hanzi Pro`
-> is a separate empty group. Inspect the two products and localization metadata
-> inside `Hanzi Path Pro`; do not create duplicates or alter the empty group.
-> Subsequent screenshots confirm both exact `.v2` identifiers and show Apple's
-> UI status `Prepare for Submission` for both products, whereas the integration
-> readback reports `MISSING_METADATA`. Do not assume those labels are equivalent
-> or that missing fields are proven from the UI shown. The group also ranks
-> monthly at level 1 and yearly at level 2. Both unlock identical benefits:
-> place both at level 1 in the group's Edit control, following Apple's same-content
-> subscription-level guidance. The supplied images do not yet show the group
-> localization or the product's lower Localizations/Review Information sections.
-> The next screenshot confirms both products are now at level 1 in group
-> `22663637`. It also shows an empty group Display Name and Description section
-> with a Create button: group localization has not been configured. Add the
-> customer-facing group names in English (US), Arabic and Simplified Chinese,
-> preserving the existing app name. Product-level localization/review fields
-> still require inspection; group localization alone does not prove that all
-> metadata or TestFlight purchase requirements are complete.
-> Public website/privacy/terms URLs still return HTTP 404. Native purchase,
+> **Apple metadata hold cleared (5 December 2026):** fresh store readback now
+> reports raw status `READY_TO_SUBMIT` for BOTH replacement products. The approved
+> Saudi prices remain exact. The publisher added group display names in Arabic,
+> Simplified Chinese and English (UK), retaining the existing app name, and
+> placed both equal-benefit plans together at level 1. `Hanzi Path Pro` is group
+> `22663637`; the separate empty `Hanzi Pro` group (22663723) was not changed.
+> App Information confirms bundle `app.replit.hanzipath` and Apple app ID
+> `6839345746`. No additional group or product screenshots are needed to establish
+> the reported metadata readiness.
+>
+> The provider's generic `needs_action` wrapper remains, but raw
+> `READY_TO_SUBMIT` is no longer `MISSING_METADATA`. It means ready to submit,
+> NOT Apple approval, successful StoreKit loading or a verified native receipt.
+> Earlier product screenshots showed `Prepare for Submission`; their wording
+> alone did not identify the missing group localization.
+>
+> **Remaining release checks:** the latest public website/privacy/terms check
+> returned HTTP 404; publish the legal pages before review. Native purchase,
 > restore, Mandarin speech and startup fixes require the next signed TestFlight
 > build. The installed old build cannot adopt new hardcoded checkout identifiers.
 > No purchase, app build, deployment or Apple submission was performed.
@@ -370,8 +359,8 @@ Neither browser previews nor fixture receipts grant production access.
 RevenueCat readback confirmed both replacement bindings in the clean current
 offering `hanzi_path_chinese_v2`; original products retain their entitlement links.
 Apple readback confirmed SAR 37.49 / SAR 339.00, correct billing periods and Saudi
-availability. Apple still reports `MISSING_METADATA`. Complete its remaining
-requirements, publish the legal pages and verify sandbox purchase/restore in the
+availability. After group localization, Apple reports `READY_TO_SUBMIT` for both
+products. This is not Apple approval. Publish the legal pages and verify sandbox purchase/restore in the
 next signed build before submission. No build, purchase, deployment or store
 submission was performed; other release gates remain.
 

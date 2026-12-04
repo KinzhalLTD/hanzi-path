@@ -81,3 +81,20 @@ territory codes, and stop for publisher approval if the actual amount differs.
 The provider requires storefront availability before it can apply draft prices;
 keep new drafts out of checkout until verified and disable their availability
 when readback fails the approved terms.
+
+## Group localization can block otherwise complete products
+Check the subscription group's localized customer-facing names when all products
+in that group report missing metadata despite having product localizations,
+prices and review information. Group names and individual product names are
+separate metadata.
+
+**Why:** Both replacements remained blocked after complete price equalization.
+Adding group display-name localizations changed both raw Apple statuses to
+`READY_TO_SUBMIT`. Apple's visible `Prepare for Submission` label and the
+provider's generic `needs_action` wrapper did not identify the missing field.
+An unset group-localization field was absent from earlier store-state responses.
+
+**How to apply:** Inspect raw Apple status and group-level metadata rather than
+recreating products or assuming an absent response field is unsupported. Keep
+equal-benefit monthly/yearly products at the same level. Submission readiness
+does not prove approval, StoreKit availability or signed-device purchase success.
