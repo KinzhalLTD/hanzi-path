@@ -130,7 +130,7 @@ function fixture(enabled=true){
     const ui=vm.createContext({
       S:{lang},RN:false,window:{},hpArData:()=>require('../content/ar.generated.json'),
       hpArUnitAllowed:require('./arabic-model').hpArUnitAllowed,
-      hpBrowserPreviewPrices:{monthly:'SAR 37.45',yearly:'SAR 337.05'},
+      hpArabicBrowserPreviewPrices:{monthly:'SAR 37.45',yearly:'SAR 337.05'},
       hpNativeStatus:{epoch:1,team:null,billing:{active:false,arabic:{active:false,status:'unavailable',checkoutEnabled:false}}},
       tx:(a,e,z)=>lang==='ar'?a:lang==='zh'?z:e,esc:s=>String(s).replaceAll('<','&lt;'),
       hpContentAccess:()=>false,hpPlanPrice:p=>p.price||'',

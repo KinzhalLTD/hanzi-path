@@ -3,16 +3,16 @@ name: Hanzi Path Pro commercial terms
 description: Publisher-approved monthly/yearly subscription totals and access boundaries.
 ---
 
-The publisher requested a real paid Pro Plan on Home, originally at **monthly SAR 37.45** and **yearly SAR 337.05**, with the same **HSK 2–6 lessons and advanced grammar** benefits. The publisher subsequently approved **SAR 37.49 monthly for the new Chinese `.monthly.v2` product**. Yearly remains **SAR 337.05** unless separately approved. Keep **HSK 1 and core games free** and **preserve all saved progress**.
+The publisher requested a real paid Pro Plan on Home, originally at **monthly SAR 37.45** and **yearly SAR 337.05**, with the same **HSK 2–6 lessons and advanced grammar** benefits. The publisher subsequently approved **SAR 37.49 monthly for the new Chinese `.monthly.v2` product** and **SAR 339.00 yearly for the new Chinese `.yearly.v2` product**. Keep **HSK 1 and core games free** and **preserve all saved progress**.
 
 **Why:** The publisher explicitly selected a paid plan rather than an informational card and accepted these exact benefits and billing terms.
 
 **How to apply:** Treat this as authorization to implement both terms, not to make purchases or submit them. The annual total is charged once yearly, not monthly. Do not invent discounted annual products, trials or prices; obtain approval if an exact Apple Saudi price is unavailable. Do not restore the uploaded HTML's demo billing or change unrelated free features.
 
-**Why the new Chinese monthly amount differs:** Apple returned SAR 37.49 for the
-replacement monthly product, and the publisher explicitly selected “Approve SAR
-37.49.” This is not authorization to reprice original subscribers or change the
-separate Arabic subscription.
+**Why the new Chinese amounts differ:** Apple returned SAR 37.49 monthly and
+SAR 339.00 yearly for the replacement products. The publisher explicitly selected
+“Approve SAR 37.49” and “Approve SAR 339.00.” This is not authorization to reprice
+original subscribers or change the separate Arabic subscription.
 
 The publisher explicitly approved showing these Saudi prices as **labelled browser-preview references**, with purchases unavailable.
 

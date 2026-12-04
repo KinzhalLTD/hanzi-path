@@ -115,7 +115,7 @@ function hpOpenProInfo(opener) {
       </table>
     </div>
     <div class="hp-pro-price">
-      <div><span class="hp-pro-period">${hpText('Monthly','شهري')}</span><p><bdi class="hp-pro-amount">37.45</bdi> <span>${hpText('SAR / month','ر.س / شهريًا')}</span></p></div>
+      <div><span class="hp-pro-period">${hpText('Monthly','شهري')}</span><p><bdi class="hp-pro-amount">37.49</bdi> <span>${hpText('SAR / month','ر.س / شهريًا')}</span></p></div>
       <div class="hp-pro-price-note"><bdi>PRO</bdi><span>${hpText('Planned price','السعر المقترح')}</span></div>
     </div>
     <p class="hp-pro-free">${hpText('Start free. Keep HSK 1 and core games free.','ابدأ مجانًا. يبقى HSK 1 والألعاب الأساسية مجانية.')}</p>

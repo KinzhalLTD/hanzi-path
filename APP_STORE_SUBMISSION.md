@@ -1,23 +1,36 @@
 > **TestFlight pricing and Mandarin audio investigation (4 December 2026).**
-> **Current blocker after approved replacement identifiers:** the publisher
-> approved Chinese products `space.kinzhal.hanzipath.pro.monthly.v2` and
-> `space.kinzhal.hanzipath.pro.yearly.v2`. Both now exist in RevenueCat.
-> Both Apple drafts now exist in the Hanzi Path Pro group with English,
-> Arabic and Simplified Chinese product localizations. The publisher approved
-> Apple's **SAR 37.49 monthly** total after the original SAR 37.45 request
-> returned that different amount. The yearly SAR 337.05 setup request completed
-> successfully, but Apple readback returned **SAR 339.00**. Yearly availability
-> was disabled and read back; both drafts have empty availability. No checkout,
-> offering-package mapping or entitlement association was changed. Original
-> products and subscriber access remain intact.
+> **Current result after both price approvals:** Chinese
+> `space.kinzhal.hanzipath.pro.monthly.v2` is **SAR 37.49 monthly**, and
+> `space.kinzhal.hanzipath.pro.yearly.v2` is **SAR 339.00 yearly**, billed in full.
+> Both exact prices, periods and Saudi availability were read back from Apple.
+> Apple's equalization filled missing price-schedule metadata without enabling
+> any additional storefront. English, Arabic and Simplified Chinese product
+> localizations, the canonical privacy URL and reviewer notes are set.
 >
-> Stop for explicit approval of **SAR 339.00 yearly** before continuing. Do not
-> switch the app to either replacement until both actual Apple prices and
-> entitlement mappings are verified. Both drafts remain `MISSING_METADATA`;
-> neither product nor app was submitted for review. Arabic prices and rollout
-> are unchanged.
+> Both replacement products are linked to the existing `pro` entitlement and
+> `$rc_monthly` / `$rc_annual` in the clean current offering
+> `hanzi_path_chinese_v2`. All original product/entitlement links remain.
+> The old offering was retained rather than rewriting its stale app associations.
+> Native checkout now whitelists the two `.v2` identifiers and approved totals.
+> Store-returned prices remain mandatory; browser references never enable checkout.
+> EN/AR/ZH bundled terms and website source distinguish the new Chinese prices
+> from unchanged Arabic SAR 37.45 / SAR 337.05. Arabic rollout remains disabled.
 >
-> **Follow-up after approved Chinese-only Apple setup:** Apple's creation
+> **Remaining blockers:** Apple still reports `MISSING_METADATA` for both drafts,
+> even after price equalization removed the territory warning. This API does not
+> identify the outstanding field. Inspect the highlighted requirements on the
+> new product and its subscription-group page in App Store Connect; do not
+> assume the products are ready for review or sandbox merely from API success.
+> Public website/privacy/terms URLs still return HTTP 404. Native purchase,
+> restore, Mandarin speech and startup fixes require the next signed TestFlight
+> build. The installed old build cannot adopt new hardcoded checkout identifiers.
+> No purchase, app build, deployment or Apple submission was performed.
+> For the current catalogue, use `scripts/src/syncHanziChineseApple.ts` or
+> `scripts/src/activateHanziChineseV2.ts` in their default read-only mode.
+> Earlier isolated-export seed/check scripts and their six-package catalogue
+> describe historical setup, not this offering; do not rerun that legacy seed.
+>
+> **Earlier diagnosis before approved replacements (historical):** Apple's creation
 > operation rejected the existing monthly identifier as already in use, while
 > RevenueCat continued returning `not_found` for that same identifier. Thus the
 > lookup result below is NOT proof that the Apple product is absent. The setup
@@ -310,7 +323,7 @@ publish or verify the external privacy/terms URLs. Existing release gates remain
 
 ## Browser reference prices — display only
 
-The publisher approved displaying SAR 37.45/month and SAR 337.05/year in the
+The publisher approved displaying the Chinese SAR 37.49/month and SAR 339.00/year in the
 browser with explicit preview labels and a purchases-unavailable notice in
 English, Arabic and Simplified Chinese. These references do not populate billing
 state, enable checkout or grant Pro. Signed iOS still uses actual Apple prices;
@@ -318,7 +331,7 @@ an unavailable native catalogue never falls back to these references.
 
 ## Monthly and yearly Pro selection
 
-Approved totals: **SAR 37.45/month** or **SAR 337.05/year**, with the annual
+Approved new Chinese totals: **SAR 37.49/month** or **SAR 339.00/year**, with the annual
 amount charged once in full. Both unlock the same HSK 2–6 and advanced grammar;
 HSK 1, core games and saved progress remain unchanged. The compact EN/AR plan
 cards show live localized Apple prices, explicit billing periods and the
@@ -331,12 +344,13 @@ absence of unapproved introductory offers and the exact approved Saudi totals.
 An unavailable/misconfigured yearly product does not disable valid monthly sales.
 Neither browser previews nor fixture receipts grant production access.
 
-Read-only RevenueCat inspection confirmed the existing yearly product is linked
-to `$rc_annual` in the current offering. No remote products, prices or credentials
-were changed. Confirm **SAR 337.05** in App Store Connect for the yearly product
-and verify annual sandbox purchase/restore in the next signed build. No build,
-purchase, deployment or store submission was performed. Publish the revised
-legal copy at the existing terms URL before submission; other release gates remain.
+RevenueCat readback confirmed both replacement bindings in the clean current
+offering `hanzi_path_chinese_v2`; original products retain their entitlement links.
+Apple readback confirmed SAR 37.49 / SAR 339.00, correct billing periods and Saudi
+availability. Apple still reports `MISSING_METADATA`. Complete its remaining
+requirements, publish the legal pages and verify sandbox purchase/restore in the
+next signed build before submission. No build, purchase, deployment or store
+submission was performed; other release gates remain.
 
 ## Chinese culture reading
 

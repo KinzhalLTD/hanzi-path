@@ -74,8 +74,8 @@ async function main(){
   await reminders.clearReminders();assert.equal(schedules.length,0);assert(!cancelled.includes('another-feature'));
   console.log('PASS: reminders default off, explicit permission, validated scheduling and owned-only cancellation.');
 
-  let active=false,bought=0,productPrice=37.45,period='P1M',listener,customerFails=false,offeringFails=false,sdkUid='guest-fixture';
-  let yearlyPrice=337.05,yearlyPeriod='P1Y',yearlyAvailable=true,yearlyIntro=null,purchaseMode='ok',lastBought;
+  let active=false,bought=0,productPrice=37.49,period='P1M',listener,customerFails=false,offeringFails=false,sdkUid='guest-fixture';
+  let yearlyPrice=339.00,yearlyPeriod='P1Y',yearlyAvailable=true,yearlyIntro=null,purchaseMode='ok',lastBought;
   let entitlementStore='APP_STORE';
   const customer=()=>({entitlements:{active:active?{pro:{isActive:true,store:entitlementStore}}:{}}});
   const rc={
@@ -83,7 +83,7 @@ async function main(){
     getCustomerInfo:async()=>{if(customerFails)throw Error('fixture offline');return customer();},getAppUserID:async()=>sdkUid,isAnonymous:async()=>true,logIn:async uid=>{sdkUid=uid;},logOut:async()=>{},
     getOfferings:async()=>{if(offeringFails)throw Error('fixture catalogue offline');return{current:{availablePackages:[
       ...(yearlyAvailable?[{product:{identifier:policy.YEARLY_PRODUCT,subscriptionPeriod:yearlyPeriod,currencyCode:'SAR',price:yearlyPrice,priceString:`SAR ${yearlyPrice}`,introPrice:yearlyIntro}}]:[]),
-      {identifier:'monthly',product:{identifier:policy.MONTHLY_PRODUCT,subscriptionPeriod:period,currencyCode:'SAR',price:productPrice,priceString:'SAR 37.45'}},
+      {identifier:'monthly',product:{identifier:policy.MONTHLY_PRODUCT,subscriptionPeriod:period,currencyCode:'SAR',price:productPrice,priceString:`SAR ${productPrice.toFixed(2)}`}},
     ]}};},
     purchasePackage:async pkg=>{
       assert([policy.MONTHLY_PRODUCT,policy.YEARLY_PRODUCT].includes(pkg.product.identifier));
@@ -106,7 +106,7 @@ async function main(){
   active=false;listener(customer());
   productPrice=37.46;await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='price-configuration');assert.equal(bought,1);
   assert.equal(billing.billingSnapshot().plans.monthly.amount,37.46,'A blocked purchase must retain the real store amount for display');
-  productPrice=37.45;period='P1Y';await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='product-unavailable');
+  productPrice=37.49;period='P1Y';await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='product-unavailable');
   period='P1M';
   assert.equal((await billing.purchasePlan('yearly')).active,true);
   assert.equal(lastBought,policy.YEARLY_PRODUCT);
@@ -114,7 +114,7 @@ async function main(){
   yearlyPrice=337.06;await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='price-configuration');
   assert.equal(billing.billingSnapshot().plans.yearly.price,'SAR 337.06','Show the returned Apple price without enabling checkout');
   assert.equal(billing.billingSnapshot().plans.monthly.status,'ready','A yearly configuration failure must not hide monthly');
-  yearlyPrice=337.05;yearlyPeriod='P1M';await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
+  yearlyPrice=339.00;yearlyPeriod='P1M';await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
   yearlyPeriod='P1Y';yearlyIntro={price:0};await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='trial-configuration');
   yearlyIntro=null;yearlyAvailable=false;await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
   yearlyAvailable=true;purchaseMode='cancel';

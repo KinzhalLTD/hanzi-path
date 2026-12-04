@@ -32,7 +32,7 @@ function hpUpdateArabicProDetails(){
   for(const key of ['monthly','yearly']){
     const card=$(`[data-ar-plan="${key}"]`,panel),plan=billing.plans?.[key];
     card.disabled=busy;card.setAttribute('aria-checked',String(key===hpArabicSelectedPlan));
-    $('.hp-pro-amount',card).textContent=RN?hpPlanPrice(plan||{})||tx('السعر غير متاح','Price unavailable','价格暂不可用'):hpBrowserPreviewPrices[key];
+    $('.hp-pro-amount',card).textContent=RN?hpPlanPrice(plan||{})||tx('السعر غير متاح','Price unavailable','价格暂不可用'):hpArabicBrowserPreviewPrices[key];
   }
   const active=tx('فعّال','Active','已生效'),inactive=tx('غير فعّال','Not active','未生效');
   $('#hp-ar-status',panel).textContent=(billing.active||team)?active:inactive;

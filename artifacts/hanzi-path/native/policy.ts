@@ -1,7 +1,8 @@
 // Pure boundaries shared by native integrations and their offline regression tests.
 import { hpNormalizeCourseState } from '../scripts/course-state';
-export const MONTHLY_PRODUCT = 'space.kinzhal.hanzipath.pro.monthly';
-export const YEARLY_PRODUCT = 'space.kinzhal.hanzipath.pro.yearly';
+// New checkout only. Legacy products keep the same verified `pro` entitlement.
+export const MONTHLY_PRODUCT = 'space.kinzhal.hanzipath.pro.monthly.v2';
+export const YEARLY_PRODUCT = 'space.kinzhal.hanzipath.pro.yearly.v2';
 export const CLOUD_LIMIT = 750_000; // Below Firestore's 1 MiB document limit, including UTF-8.
 const privateFields = ['pro', 'proAr', 'arabicPro', 'arabicBilling', 'user', 'org', 'kpi', 'reports', 'refCode', 'pushOk', 'syncedAt'];
 const dangerous = new Set(['__proto__', 'constructor', 'prototype']);

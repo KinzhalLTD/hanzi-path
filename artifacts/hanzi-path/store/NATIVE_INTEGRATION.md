@@ -21,14 +21,16 @@ archive's demo auth, purchase or sync handlers.
 
 ### Preserved commercial and release settings
 
-- Main bundle: `app.replit.hanzipath`; existing provider/product IDs unchanged.
-- Existing monthly product: `space.kinzhal.hanzipath.pro.monthly`.
-- Yearly product: `space.kinzhal.hanzipath.pro.yearly`.
+- Main bundle: `app.replit.hanzipath`, unchanged.
+- New monthly checkout: `space.kinzhal.hanzipath.pro.monthly.v2`.
+- New yearly checkout: `space.kinzhal.hanzipath.pro.yearly.v2`.
+- Original products remain associated with `pro` for existing subscribers.
 - Entitlement: `pro`; only the **current offering's** approved monthly/yearly products are sold.
 - RevenueCat Test Store/unknown-store entitlements cannot grant App Store access,
   even for an otherwise shared customer identity. Real Apple sandbox receipts
   remain supported for signed-device testing; they are not Test Store demos.
-- Configured Saudi totals must be SAR 37.45 monthly or SAR 337.05 yearly. Other storefronts use
+- Approved new Chinese totals are SAR 37.49 monthly or SAR 339.00 yearly. Arabic remains
+  separately staged at SAR 37.45 / SAR 337.05. Other storefronts use
   Apple's localized price; no hardcoded checkout price or browser success.
 - The existing public iOS SDK key is configured and has Apple's `appl_` format;
   it was preserved. This is not receipt or remote-catalogue verification.
