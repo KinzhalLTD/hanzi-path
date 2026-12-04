@@ -8,7 +8,7 @@ function load(name,mocks={},extras={}){
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true},
   }).outputText;
   vm.runInNewContext(code,{module,exports:module.exports,Date,console,process:{env:{EXPO_PUBLIC_REVENUECAT_IOS_API_KEY:'appl_fixturepublicsdkkey'}},
-    require(key){if(key in mocks)return mocks[key];throw Error('Unexpected import '+key);},...extras});
+    require(key){if(key in mocks)return mocks[key];if(key==='../components/diagnostics')return{breadcrumb(){}};throw Error('Unexpected import '+key);},...extras});
   return module.exports;
 }
 const rules=load('course-billing');

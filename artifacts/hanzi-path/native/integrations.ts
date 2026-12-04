@@ -6,6 +6,7 @@ import { callTeam, pushTeamSummary, readCloud, readTeam, writeCloud } from './cl
 import { configureReminders, reminderPermission, reminderStatus } from './reminders';
 import { IntegrationIssue } from './policy';
 import { updateWidget } from './widget';
+import { breadcrumb } from '../components/diagnostics';
 
 const cloudReady = process.env.EXPO_PUBLIC_HANZI_CLOUD_ENABLED === 'true';
 type Snapshot = { signedIn: boolean; epoch: number; cloudReady: boolean; billing: Billing; team: { name: string; active: boolean } | null };
@@ -23,7 +24,12 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
       billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason, arabic: billing.arabic }
         : { status: 'loading', active: false, arabic: { status: 'loading', active: false, checkoutEnabled: false } }, team };
   };
-  const send = () => { if (live) push(snapshot()); };
+  // Called from SDK listeners (auth, StoreKit, app state). An exception there is
+  // fatal on iOS, so delivery failures are contained here.
+  const send = () => {
+    if (!live) return;
+    try { push(snapshot()); } catch (error) { breadcrumb(`status update failed: ${error instanceof Error ? error.message : 'unknown'}`); }
+  };
   const stopBilling = subscribeBilling(send);
   const owner = () => {
     if (!auth?.currentUser) throw new IntegrationIssue('signin');
@@ -45,13 +51,16 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
   void getAccountAuth().then(account => {
     if (!live) return;
     auth = account;
+    breadcrumb('account service ready');
     stopAuth = onAuthStateChanged(account, () => {
+      breadcrumb(`account: ${account.currentUser ? 'signed in' : 'guest'}`);
       accountResolved = true; resolveAccount();
       epoch++; prepared = undefined; team = null; send();
       void linkPurchases(account.currentUser?.uid ?? null).then(send);
       if (cloudReady && account.currentUser) void refreshTeam();
     });
-  }).catch(() => {
+  }).catch(error => {
+    breadcrumb(`account service unavailable: ${error instanceof Error ? error.message : 'unknown'}`);
     if (!live) return;
     accountResolved = true; resolveAccount();
     void linkPurchases(null).then(send);

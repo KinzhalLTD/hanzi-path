@@ -18,6 +18,7 @@ import { clearReminders } from '../native/reminders';
 import { clearWidget } from '../native/widget';
 import { runDeviceCheck } from '../native/deviceCheck';
 import { isAllowedLink } from '../native/links';
+import { breadcrumb } from './diagnostics';
 
 const bundle = require('../public/hanzi-path.html') as number;
 // The library's exported all-platform intersection collapses to never on RN 0.88.
@@ -41,6 +42,7 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   const textScale = Math.min(2, Math.max(1, fontScale || 1));
   const writeQueue = useRef(Promise.resolve());
   const saveWarning = useRef(false);
+  const lastMessage = useRef('');
   const integrations = useRef<ReturnType<typeof createIntegrations> | null>(null);
   const [loaded, setLoaded] = useState<BundleState>();
   const [progress, setProgress] = useState<Progress>();
@@ -67,9 +69,11 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
         if (live) {
           const restoredLang = saved && 'lang' in saved ? saved.lang : null;
           if (restoredLang === 'en' || restoredLang === 'ar' || restoredLang === 'zh') onLanguage(restoredLang);
+          breadcrumb('lesson file ready');
           setLoaded({ uri: asset.localUri, saved: JSON.stringify(saved) });
         }
-      } catch {
+      } catch (error) {
+        breadcrumb(`lesson file failed: ${error instanceof Error ? error.message : 'unknown'}`);
         if (live) setFailed(true);
       }
     })();
@@ -82,9 +86,19 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
 
   useEffect(() => {
     if (!ready) return;
-    const service = createIntegrations(snapshot => {
-      web.current?.injectJavaScript(`window.__fromNative&&window.__fromNative(${JSON.stringify({ type: 'hp:integrations', ...snapshot })});true;`);
-    });
+    breadcrumb('integrations starting');
+    let service: ReturnType<typeof createIntegrations>;
+    try {
+      service = createIntegrations(snapshot => {
+        try {
+          web.current?.injectJavaScript(`window.__fromNative&&window.__fromNative(${JSON.stringify({ type: 'hp:integrations', ...snapshot })});true;`);
+        } catch { /* The page may be reloading; the next snapshot will be delivered. */ }
+      });
+    } catch (error) {
+      // Sign-in and purchases stay unavailable; the lessons keep working.
+      breadcrumb(`integrations failed: ${error instanceof Error ? error.message : 'unknown'}`);
+      return;
+    }
     integrations.current = service;
     return () => { service.stop(); if (integrations.current === service) integrations.current = null; };
   }, [ready]);
@@ -108,7 +122,13 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   // Native event callbacks run outside React's error boundary. Contain any
   // unexpected exception so one malformed lesson message cannot close the app.
   function receive(event: WebViewMessageEvent) {
-    try { handleMessage(event); } catch { /* Ignore a malformed message; the lesson keeps running. */ }
+    try {
+      const type = /"type":"([a-zA-Z:]{1,30})"/.exec(String(event.nativeEvent.data).slice(0, 200))?.[1] ?? '?';
+      if (type !== lastMessage.current && type !== 'haptic') { lastMessage.current = type; breadcrumb(`lesson asked: ${type}`); }
+      handleMessage(event);
+    } catch (error) {
+      breadcrumb(`message failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    }
   }
 
   function handleMessage(event: WebViewMessageEvent) {
@@ -263,14 +283,15 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       dataDetectorTypes="none"
       contentInsetAdjustmentBehavior="never"
       onMessage={receive}
-      onError={() => setFailed(true)}
-      onContentProcessDidTerminate={() => setFailed(true)}
+      onError={() => { breadcrumb('lesson page error'); setFailed(true); }}
+      onContentProcessDidTerminate={() => { breadcrumb('lesson page process ended'); setFailed(true); }}
       onLoad={() => {
         try {
           const data = loaded.saved.replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
           web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); window.__hanziAccountAvailable = ${accountEnabled}; window.__hanziRewardedAvailable = ${canOfferRewardedAds}; window.__restoreHanziState(${data}); true;`);
+          breadcrumb('lesson page loaded');
           setReady(true);
-        } catch { setFailed(true); }
+        } catch { breadcrumb('lesson restore failed'); setFailed(true); }
       }}
     />}
     {!ready && !failed && <Loading lang={lang} />}

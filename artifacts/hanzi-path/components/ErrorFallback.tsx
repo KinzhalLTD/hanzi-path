@@ -1,274 +1,113 @@
 import React, { useState } from 'react';
-import {
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useColors } from '@/hooks/useColors';
-import { Feather } from '@expo/vector-icons';
+import { Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Constants from 'expo-constants';
 import { reloadAppAsync } from 'expo';
+import { recentSteps } from './diagnostics';
+import { palette } from './hanzi-ui';
 
 export type ErrorFallbackProps = {
   error: Error;
   resetError: () => void;
 };
 
+type Lang = 'en' | 'ar' | 'zh';
+const copy = {
+  en: {
+    title: 'Something went wrong', body: 'Your saved progress is safe. Tap Try again to reopen Hanzi Path.',
+    retry: 'Try again', show: 'Show error details', hide: 'Hide error details', share: 'Share details',
+    email: 'Email support', hint: 'A screenshot of these details helps us fix the problem.',
+  },
+  ar: {
+    title: 'حدث خطأ ما', body: 'تقدمك المحفوظ بأمان. اضغط «حاول مجددًا» لإعادة فتح مسار هانزي.',
+    retry: 'حاول مجددًا', show: 'عرض تفاصيل الخطأ', hide: 'إخفاء تفاصيل الخطأ', share: 'مشاركة التفاصيل',
+    email: 'راسل الدعم', hint: 'لقطة شاشة لهذه التفاصيل تساعدنا على إصلاح المشكلة.',
+  },
+  zh: {
+    title: '出现了问题', body: '你保存的进度是安全的。点按“重试”重新打开汉字之路。',
+    retry: '重试', show: '显示错误详情', hide: '隐藏错误详情', share: '分享详情',
+    email: '联系支持', hint: '截图这些详情可以帮助我们修复问题。',
+  },
+} as const;
+
+function deviceLanguage(): Lang {
+  try {
+    const locale = Intl.DateTimeFormat().resolvedOptions().locale.toLowerCase();
+    return locale.startsWith('ar') ? 'ar' : locale.startsWith('zh') ? 'zh' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function describe(error: Error) {
+  const version = Constants.expoConfig?.version ?? '?';
+  const build = Constants.expoConfig?.ios?.buildNumber ?? '?';
+  const stack = (error.stack ?? '').split('\n').slice(0, 6).join('\n');
+  return [
+    `Hanzi Path ${version} (${build}) · ${Platform.OS} ${String(Platform.Version)}`,
+    `${error.name || 'Error'}: ${String(error.message).slice(0, 400)}`,
+    stack && `Stack:\n${stack}`,
+    `Steps:\n${recentSteps().join('\n') || '-'}`,
+  ].filter(Boolean).join('\n\n');
+}
+
 export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
-  const colors = useColors();
-  const insets = useSafeAreaInsets();
+  const [open, setOpen] = useState(false);
+  const lang = deviceLanguage();
+  const t = copy[lang];
+  const rtl = lang === 'ar';
+  const colors = palette.dark;
+  const details = describe(error);
 
-  const [isModalVisible, setIsModalVisible] = useState(false);
-
-  const handleRestart = async () => {
+  const restart = async () => {
     try {
       await reloadAppAsync();
-    } catch (restartError) {
-      console.error('Failed to restart app:', restartError);
+    } catch {
       resetError();
     }
   };
 
-  const formatErrorDetails = (): string => {
-    let details = `Error: ${error.message}\n\n`;
-    if (error.stack) {
-      details += `Stack Trace:\n${error.stack}`;
-    }
-    return details;
-  };
-
-  const monoFont = Platform.select({
-    ios: 'Menlo',
-    android: 'monospace',
-    default: 'monospace',
-  });
+  const button = (label: string, onPress: () => void, primary = false, testID?: string) => (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [styles.button, primary ? { backgroundColor: colors.gold } : { borderColor: colors.gold, borderWidth: 1 }, { opacity: pressed ? 0.85 : 1 }]}
+    >
+      <Text style={[styles.buttonText, { color: primary ? palette.light.foreground : colors.gold }]}>{label}</Text>
+    </Pressable>
+  );
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {__DEV__ ? (
-        <Pressable
-          onPress={() => setIsModalVisible(true)}
-          accessibilityLabel="View error details"
-          accessibilityRole="button"
-          style={({ pressed }) => [
-            styles.topButton,
-            {
-              top: insets.top + 16,
-              backgroundColor: colors.card,
-              opacity: pressed ? 0.8 : 1,
-            },
-          ]}
-        >
-          <Feather name="alert-circle" size={20} color={colors.foreground} />
-        </Pressable>
-      ) : null}
-
-      <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.foreground }]}>
-          Something went wrong
-        </Text>
-
-        <Text style={[styles.message, { color: colors.mutedForeground }]}>
-          Please reload the app to continue.
-        </Text>
-
-        <Pressable
-          onPress={handleRestart}
-          style={({ pressed }) => [
-            styles.button,
-            {
-              backgroundColor: colors.primary,
-              opacity: pressed ? 0.9 : 1,
-              transform: [{ scale: pressed ? 0.98 : 1 }],
-            },
-          ]}
-        >
-          <Text
-            style={[styles.buttonText, { color: colors.primaryForeground }]}
-          >
-            Try Again
-          </Text>
-        </Pressable>
-      </View>
-
-      {__DEV__ ? (
-        <Modal
-          visible={isModalVisible}
-          animationType="slide"
-          transparent={true}
-          onRequestClose={() => setIsModalVisible(false)}
-        >
-          <View style={styles.modalOverlay}>
-            <View
-              style={[
-                styles.modalContainer,
-                { backgroundColor: colors.background },
-              ]}
-            >
-              <View
-                style={[
-                  styles.modalHeader,
-                  { borderBottomColor: colors.border },
-                ]}
-              >
-                <Text style={[styles.modalTitle, { color: colors.foreground }]}>
-                  Error Details
-                </Text>
-                <Pressable
-                  onPress={() => setIsModalVisible(false)}
-                  accessibilityLabel="Close error details"
-                  accessibilityRole="button"
-                  style={({ pressed }) => [
-                    styles.closeButton,
-                    { opacity: pressed ? 0.6 : 1 },
-                  ]}
-                >
-                  <Feather name="x" size={24} color={colors.foreground} />
-                </Pressable>
-              </View>
-
-              <ScrollView
-                style={styles.modalScrollView}
-                contentContainerStyle={[
-                  styles.modalScrollContent,
-                  { paddingBottom: insets.bottom + 16 },
-                ]}
-                showsVerticalScrollIndicator
-              >
-                <View
-                  style={[
-                    styles.errorContainer,
-                    { backgroundColor: colors.card },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.errorText,
-                      {
-                        color: colors.foreground,
-                        fontFamily: monoFont,
-                      },
-                    ]}
-                    selectable
-                  >
-                    {formatErrorDetails()}
-                  </Text>
-                </View>
-              </ScrollView>
-            </View>
+    <SafeAreaView style={[styles.page, { backgroundColor: colors.background }]}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.foreground }]}>{t.title}</Text>
+        <Text style={[styles.body, { color: colors.muted, writingDirection: rtl ? 'rtl' : 'ltr' }]}>{t.body}</Text>
+        {button(t.retry, () => { void restart(); }, true, 'error-retry')}
+        {button(open ? t.hide : t.show, () => setOpen(value => !value), false, 'error-details')}
+        {open && <>
+          <Text style={[styles.body, { color: colors.muted, writingDirection: rtl ? 'rtl' : 'ltr' }]}>{t.hint}</Text>
+          <View style={[styles.details, { backgroundColor: colors.surface }]}>
+            <Text selectable style={[styles.mono, { color: colors.foreground }]}>{details}</Text>
           </View>
-        </Modal>
-      ) : null}
-    </View>
+          {button(t.share, () => { void Share.share({ message: details }).catch(() => {}); })}
+          {button(t.email, () => {
+            const url = `mailto:it@kinbss.org?subject=${encodeURIComponent('Hanzi Path error')}&body=${encodeURIComponent(details)}`;
+            void Linking.openURL(url).catch(() => {});
+          })}
+        </>}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-  content: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 16,
-    width: '100%',
-    maxWidth: 600,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-    lineHeight: 40,
-  },
-  message: {
-    fontSize: 16,
-    textAlign: 'center',
-    lineHeight: 24,
-  },
-  topButton: {
-    position: 'absolute',
-    right: 16,
-    width: 44,
-    height: 44,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 10,
-  },
-  button: {
-    paddingVertical: 16,
-    borderRadius: 8,
-    paddingHorizontal: 24,
-    minWidth: 200,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  buttonText: {
-    fontWeight: '600',
-    textAlign: 'center',
-    fontSize: 16,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    width: '100%',
-    height: '90%',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  closeButton: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  modalScrollView: {
-    flex: 1,
-  },
-  modalScrollContent: {
-    padding: 16,
-  },
-  errorContainer: {
-    width: '100%',
-    borderRadius: 8,
-    overflow: 'hidden',
-    padding: 16,
-  },
-  errorText: {
-    fontSize: 12,
-    lineHeight: 18,
-    width: '100%',
-  },
+  page: { flex: 1 },
+  content: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 14 },
+  title: { fontSize: 26, fontWeight: '800', textAlign: 'center' },
+  body: { fontSize: 16, lineHeight: 23, textAlign: 'center' },
+  button: { minHeight: 48, borderRadius: 14, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
+  buttonText: { fontSize: 16, fontWeight: '700' },
+  details: { borderRadius: 12, padding: 12 },
+  mono: { fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }), fontSize: 12, lineHeight: 17 },
 });

@@ -3,6 +3,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import type PurchasesSDK from 'react-native-purchases';
 import type { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
 import { IntegrationIssue, MONTHLY_PRODUCT, YEARLY_PRODUCT } from './policy';
+import { breadcrumb } from '../components/diagnostics';
 import { ARABIC_TERMS, arabicSeparationReady, courseEntitlements, type ProCourse } from './course-billing';
 
 export type ProPlan = 'monthly' | 'yearly';
@@ -35,7 +36,9 @@ function serial<T>(task: () => Promise<T>) {
 }
 function publish(patch: Partial<OwnedBilling>) {
   state = { ...state, ...patch };
-  for (const listener of listeners) listener(state);
+  for (const listener of listeners) {
+    try { listener(state); } catch { /* One listener must not stop billing updates. */ }
+  }
 }
 function applyCustomer(info: CustomerInfo) {
   // Honor existing verified Pro entitlements, including legacy subscriptions.
@@ -124,12 +127,17 @@ export function startPurchases() {
       // configure() queues native work and returns void. Do not advertise a
       // configured controller until the native SDK acknowledges initialization.
       if (!await Purchases.isConfigured()) throw new IntegrationIssue('purchase-configuration');
-      Purchases.addCustomerInfoUpdateListener(info => { if (identityReady) applyCustomer(info); });
+      // Runs from a native StoreKit event; an exception here would close the app.
+      Purchases.addCustomerInfoUpdateListener(info => {
+        try { if (identityReady) applyCustomer(info); } catch { breadcrumb('purchase update ignored'); }
+      });
       configured = true;
+      breadcrumb('purchases ready');
       // The SDK can remember a DIFFERENT identified customer from a previous
       // session. Wait for Firebase (or an explicit guest) before reading access.
     } catch (error) {
       configured = false;
+      breadcrumb(`purchases unavailable: ${error instanceof Error ? error.message : 'unknown'}`);
       const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
       publish({ status: 'unavailable', active: false, reason,
         arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason } });

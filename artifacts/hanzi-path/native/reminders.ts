@@ -7,9 +7,12 @@ function serial<T>(task: () => Promise<T>) {
   const next = queue.then(task); queue = next.catch(() => {}); return next;
 }
 // Permission is requested only by an explicit button, never at app startup.
-Notifications.setNotificationHandler({ handleNotification: async () => ({
-  shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false,
-}) });
+// Runs when this module loads at startup; a failure must not stop the app.
+try {
+  Notifications.setNotificationHandler({ handleNotification: async () => ({
+    shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false,
+  }) });
+} catch { /* Reminders report themselves unavailable when used. */ }
 async function cancelOwned() {
   const current = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(current.filter(item => item.identifier.startsWith(prefix)).map(item => Notifications.cancelScheduledNotificationAsync(item.identifier)));

@@ -49,6 +49,7 @@ function load({ os = 'ios', environment = 'standalone', key = 'appl_fixturepubli
         MONTHLY_PRODUCT: 'fixture.monthly', YEARLY_PRODUCT: 'fixture.yearly',
       };
       if (name === 'react-native') return { Platform: { OS: os } };
+      if (name === '../components/diagnostics') return { breadcrumb() {} };
       if (name === 'expo-constants') return {
         __esModule: true, default: { executionEnvironment: environment },
         ExecutionEnvironment: { StoreClient: 'go' },

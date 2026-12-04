@@ -25,3 +25,9 @@ timers) becomes a fatal native abort that closes the app. Keep the root
 global-handler guard and try/catch around bridge callbacks. The owner has said
 they will not supply device crash reports (2026-12-03), so harden by inspection
 and say plainly what stays unverified.
+
+## TestFlight-only code paths (added 2026-12-04)
+Sign-in (Firebase) and purchases (RevenueCat) are switched on only in signed builds; the preview and
+Expo Go never run them. A TestFlight-only failure points at those paths first. The recovery screen
+shows the error message and a step log, so ask the owner for a screenshot of "Show error details"
+instead of a crash report.

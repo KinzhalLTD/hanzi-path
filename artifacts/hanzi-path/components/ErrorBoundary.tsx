@@ -1,5 +1,6 @@
 import React, { Component, ComponentType, PropsWithChildren } from 'react';
 import { ErrorFallback, ErrorFallbackProps } from '@/components/ErrorFallback';
+import { breadcrumb } from '@/components/diagnostics';
 
 export type ErrorBoundaryProps = PropsWithChildren<{
   FallbackComponent?: ComponentType<ErrorFallbackProps>;
@@ -29,6 +30,8 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: { componentStack: string }): void {
+    const component = (info.componentStack ?? '').trim().split('\n')[0]?.trim() ?? '';
+    breadcrumb(`render error in ${component.slice(0, 40)}: ${error.message}`);
     if (typeof this.props.onError === 'function') {
       this.props.onError(error, info.componentStack);
     }

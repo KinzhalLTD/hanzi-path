@@ -5,6 +5,8 @@
 // root layout shows the recovery screen instead, so a learner never loses the
 // session to a single faulty callback. Render errors are still handled by
 // ErrorBoundary; native (Swift/Objective-C) faults cannot be caught from JS.
+import { breadcrumb } from './diagnostics';
+
 type Listener = (error: Error) => void;
 type GlobalHandler = (error: unknown, isFatal?: boolean) => void;
 type ErrorUtilsShape = { getGlobalHandler(): GlobalHandler; setGlobalHandler(handler: GlobalHandler): void };
@@ -27,6 +29,7 @@ export function installCrashGuard() {
     // Development keeps the standard red-box so defects remain visible.
     if (__DEV__) { previous(value, isFatal); return; }
     const error = asError(value);
+    breadcrumb(`${isFatal ? 'fatal' : 'non-fatal'} JS error: ${error.message}`);
     if (!isFatal) return;
     if (listeners.size === 0) { pending = error; return; }
     for (const listener of listeners) {

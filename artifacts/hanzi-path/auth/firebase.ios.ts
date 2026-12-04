@@ -42,12 +42,20 @@ const googleDiscovery = {
 };
 
 const appName = 'hanzi-path-account';
-let auth: Auth | undefined;
-export async function getAccountAuth() {
-  if (!authAvailable || !await SecureStore.isAvailableAsync()) throw new AccountIssue('unavailable');
+let auth: Promise<Auth> | undefined;
+// Shared by the startup integrations and the account sheet. Two callers racing
+// through the async availability check would otherwise both call initializeAuth,
+// and the second fails with auth/already-initialized.
+export function getAccountAuth(): Promise<Auth> {
   if (!auth) {
-    const app = getApps().find(app => app.name === appName) ?? initializeApp(firebaseConfig, appName);
-    auth = initializeAuth(app, { persistence: getReactNativePersistence(keychain) });
+    const starting = (async () => {
+      if (!authAvailable || !await SecureStore.isAvailableAsync()) throw new AccountIssue('unavailable');
+      const app = getApps().find(app => app.name === appName) ?? initializeApp(firebaseConfig, appName);
+      return initializeAuth(app, { persistence: getReactNativePersistence(keychain) });
+    })();
+    auth = starting;
+    // A failed start (for example Keychain briefly unavailable) may be retried.
+    starting.catch(() => { if (auth === starting) auth = undefined; });
   }
   return auth;
 }
