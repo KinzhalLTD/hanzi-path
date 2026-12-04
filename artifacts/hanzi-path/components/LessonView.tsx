@@ -315,17 +315,35 @@ async function stopSpeech(): Promise<boolean> {
 async function playSpeech(text: string, language: string, rate: number, partner: boolean, isCurrent: () => boolean, done: (result: object) => void, boundary?: (charIndex: number) => void) {
   try {
     const arabic = /^ar(?:[-_]|$)/i.test(language);
+    // Expo's iOS adapter maps AVSpeechSynthesisVoiceQuality.premium to "Default".
+    // Inspect the native identifier too, or Enhanced beats an installed Premium
+    // voice. Do not infer Apple's Spoken Content selection: no public API exposes
+    // that preference to expo-speech.
+    const quality = (voice: Speech.Voice) => {
+      const label = `${voice.quality} ${voice.identifier} ${voice.name}`;
+      return /premium/i.test(label) ? 2 : /enhanced/i.test(label) ? 1 : 0;
+    };
+    let installed = await Speech.getAvailableVoicesAsync();
+    if (!installed.length && isCurrent()) {
+      // On a cold start iOS may not have finished exposing downloaded voices.
+      await new Promise(resolve => setTimeout(resolve, 250));
+      installed = await Speech.getAvailableVoicesAsync();
+    }
     const voices = language === 'zh-CN'
-      ? (await Speech.getAvailableVoicesAsync()).filter(item => /^(?:zh[-_]?(?:CN|Hans|TW)|cmn(?:-|$))/i.test(item.language))
-        .sort((a, b) => Number(/enhanced|premium/i.test(b.quality)) - Number(/enhanced|premium/i.test(a.quality)))
-      : arabic ? (await Speech.getAvailableVoicesAsync()).filter(item => /^ar(?:[-_]|$)/i.test(item.language))
+      ? installed.filter(item => /^(?:zh(?:[-_](?:CN|Hans|TW)(?:[-_]|$)|$)|cmn(?:[-_]|$))/i.test(item.language))
+        .sort((a, b) => quality(b) - quality(a)
+          || Number(/(?:CN|Hans)/i.test(b.language)) - Number(/(?:CN|Hans)/i.test(a.language)))
+      : arabic ? installed.filter(item => /^ar(?:[-_]|$)/i.test(item.language))
         .sort((a, b) => Number(/^ar[-_]SA$/i.test(b.language)) - Number(/^ar[-_]SA$/i.test(a.language))
-          || Number(/enhanced|premium/i.test(b.quality)) - Number(/enhanced|premium/i.test(a.quality))) : [];
+          || quality(b) - quality(a)) : [];
     const voice = partner && voices.length > 1 ? voices[1] : voices[0];
     if (!isCurrent()) { done({ ok: false }); return; }
     if ((language === 'zh-CN' || arabic) && !voice) { done({ ok: false, unavailable: true }); return; }
     Speech.speak(text, {
       language: voice?.language ?? language, voice: voice?.identifier, rate,
+      // The WebView's game sounds must not control the native speech session.
+      // Let AVSpeechSynthesizer manage its audio route, interruptions and ducking.
+      useApplicationAudioSession: false,
       onBoundary: (event?: { charIndex?: number }) => {
         const index = event?.charIndex;
         if (isCurrent() && typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < text.length) boundary?.(index);

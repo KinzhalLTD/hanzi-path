@@ -38,3 +38,17 @@ instead of a crash report.
 - An error thrown while a JS file is being evaluated (including via `await import()`) is reported by
   Metro as FATAL even when the importer has a try/catch. Create native objects (e.g. `createWidget`)
   lazily inside functions, never at module top level.
+
+## Native speech test fidelity
+Do not promise that the app inherits Apple's Spoken Content preferred-voice
+selection. That preference is not exposed through the installed speech API.
+
+**Why:** A device had Han Premium installed, but the Expo adapter flattened its
+quality to Default. Fixtures that only model Premium as `quality: Premium`
+miss this real-device behavior. A browser preview also cannot verify native
+voice availability, routing or audible playback.
+
+**How to apply:** Model native identifiers and SDK-reported qualities together,
+preserve Mandarin versus Cantonese boundaries, and distinguish automatic
+available-voice selection from the user's system-wide preferred voice. Verify
+audio changes on a signed iPhone before declaring the device symptom resolved.

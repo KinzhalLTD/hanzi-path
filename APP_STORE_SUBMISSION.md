@@ -1,3 +1,27 @@
+> **TestFlight pricing and Mandarin audio investigation (4 December 2026).**
+> Read-only RevenueCat inspection found the correct Chinese monthly/yearly
+> identifiers in the current offering and the matching iOS bundle ID.
+> RevenueCat's live App Store lookup returned `store_status.status: not_found`
+> for both subscriptions, with empty prices, localizations and territories.
+> RevenueCat configuration alone does not create Apple's products. Sync the
+> approved Chinese products in Publishing → Manage → Sync RevenueCat to App
+> Store Connect, then verify their prices, subscription periods, metadata,
+> availability and any required Apple agreements. Do not invent native prices
+> or enable checkout without an actual Apple product.
+>
+> No Arabic products or named Arabic offering were present in the provider
+> catalogue. Keep the Arabic rollout hold until separate products, content
+> review and the verified existing-subscriber cutover are approved; do not
+> substitute the Chinese offering or revoke existing access.
+>
+> Native speech now recognizes Premium voices by their Apple identifiers as
+> well as the quality label (Expo maps Premium quality to Default), retries an
+> initially empty device voice list once, and asks the speech synthesizer to
+> manage its own audio session. The app selects the highest-ranked available
+> matching voice; Apple's Spoken Content preferred-voice setting is not exposed
+> by expo-speech. Verify audible Mandarin and installed Han Premium selection
+> on an iPhone in TestFlight; a JavaScript export cannot prove native audio.
+>
 > **Arabic subscription and uploaded-content audit (1 December 2026).**
 > The Arabic sheet now uses compact red/gold plan cards, actual-catalogue or
 > explicitly labelled browser-reference prices, a data-derived Free/Pro table,

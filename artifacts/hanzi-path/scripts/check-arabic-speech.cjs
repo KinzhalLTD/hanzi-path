@@ -5,7 +5,8 @@ const fn=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='pla
 const compiled=ts.transpileModule(fn,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 async function fixture(voices,language='ar-SA',current=()=>true){
   const calls=[],results=[],boundaries=[];
-  const context={Speech:{getAvailableVoicesAsync:async()=>{if(voices instanceof Error)throw voices;return voices;},
+  let reads=0;
+  const context={setTimeout:fn=>{fn();return 0;},Speech:{getAvailableVoicesAsync:async()=>{if(voices instanceof Error)throw voices;return typeof voices==='function'?voices(++reads):voices;},
     speak:(text,options)=>{calls.push({text,...options});options.onBoundary?.({charIndex:0});options.onBoundary?.({charIndex:-1});options.onBoundary?.({charIndex:text.length});options.onDone();}}};
   vm.createContext(context);vm.runInContext(compiled,context);
   await context.playSpeech('مَرْحَبًا',language,.55,false,current,result=>results.push(result),index=>boundaries.push(index));
@@ -40,6 +41,14 @@ async function fixture(voices,language='ar-SA',current=()=>true){
   assert.equal((await fixture([sa],'ar-SA',()=>false)).calls.length,0);
   const mandarin={identifier:'mandarin-local',language:'zh-CN',quality:'Enhanced'};
   assert.equal((await fixture([eg,mandarin],'zh-CN')).calls[0].voice,'mandarin-local');
+  const han={identifier:'com.apple.voice.premium.zh-CN.Han',name:'Han',language:'zh-CN',quality:'Default'};
+  const lanlan={identifier:'com.apple.voice.enhanced.zh-CN.Lanlan',name:'Lanlan',language:'zh-CN',quality:'Enhanced'};
+  const premium=await fixture([lanlan,han],'zh-CN');
+  assert.equal(premium.calls[0].voice,han.identifier,'Expo reports iOS Premium quality as Default; rank the native identifier');
+  assert.equal(premium.calls[0].useApplicationAudioSession,false,'speech must manage its own session independently of WebView sounds');
+  assert.equal((await fixture(n=>n===1?[]:[han],'zh-CN')).calls[0].voice,han.identifier,'retry voice enumeration after a cold-start empty result');
+  assert.equal((await fixture([{identifier:'mandarin',language:'cmn_Hans_CN',quality:'Default'}],'zh-CN')).calls[0].voice,'mandarin');
+  assert.equal((await fixture([{identifier:'cantonese',language:'zh-HK',quality:'Enhanced'}],'zh-CN')).results[0].unavailable,true,'do not substitute Cantonese for Mandarin');
   assert.equal((await fixture([eg],'zh-CN')).results[0].unavailable,true);
   console.log('PASS: native Arabic installed-voice selection, Saudi preference, MSA fallback, slow rate, unavailable/error/cancel handling (SDK fixtures).');
   console.log('PASS: existing Mandarin voice selection and missing-Mandarin handling preserved (SDK fixtures).');
