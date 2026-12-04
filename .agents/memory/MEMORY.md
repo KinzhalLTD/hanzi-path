@@ -1,5 +1,5 @@
 - [Hanzi Path release continuity](hanzi-path-release.md) — An offline build from the HTML export must not replace a live build until service and player continuity are confirmed.
-- [Native startup test fidelity](hanzi-path-startup-tests.md) — Use real async SDK contracts in failure fixtures; source passes do not prove an unidentified device crash fixed.
+- [Native startup test fidelity](hanzi-path-startup-tests.md) — Real async SDK fixtures; no null in native bridge data; never create native objects at file load.
 - [Hanzi Path lesson persistence](hanzi-path-lesson-persistence.md) — Preserve saved lesson meaning, replay economics and acknowledged outcomes; course markers never prove paid access.
 - [Hanzi Path Pro terms](hanzi-path-pro-terms.md) — Arabic has separate billing at SAR 37.45/337.05; existing Chinese subscribers retain Arabic while active, with a verified cutover required.
 - [Uploaded release boundary](hanzi-path-archive-validation.md) — Full compatible native/source integration approved; preserve settings and obtain separate build, provider-deployment and publishing approval.

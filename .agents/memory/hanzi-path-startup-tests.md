@@ -31,3 +31,10 @@ Sign-in (Firebase) and purchases (RevenueCat) are switched on only in signed bui
 Expo Go never run them. A TestFlight-only failure points at those paths first. The recovery screen
 shows the error message and a step log, so ask the owner for a screenshot of "Show error details"
 instead of a crash report.
+
+## Native bridge: no null, no native objects at file load (confirmed from TestFlight, 2026-12-04)
+- The iOS Expo bridge rejects `null` inside `[String: Any]` data ("Exception in HostFunction: <unknown>").
+  Leave keys out instead of sending null to native modules (widget data especially).
+- An error thrown while a JS file is being evaluated (including via `await import()`) is reported by
+  Metro as FATAL even when the importer has a try/catch. Create native objects (e.g. `createWidget`)
+  lazily inside functions, never at module top level.

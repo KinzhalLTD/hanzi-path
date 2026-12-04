@@ -11,14 +11,16 @@ export async function updateWidget(input: unknown) {
   const text = (n: unknown, limit: number) => typeof n === 'string' ? n.slice(0, limit) : '';
   const word = value.word && typeof value.word === 'object' ? value.word as Record<string, unknown> : null;
   const fest = value.fest && typeof value.fest === 'object' ? value.fest as Record<string, unknown> : null;
+  if (!requireOptionalNativeModule('ExpoWidgets')) throw new IntegrationIssue('widget-native-build');
+  // Keys are left out rather than set to null: the native bridge rejects null.
   const props: WordWidgetProps = {
     lang: value.lang === 'ar' ? 'ar' : value.lang === 'zh' ? 'zh' : 'en', streak: integer(value.streak), xp: integer(value.xp), done: value.done === true,
-    word: word ? { h: text(word.h, 20), p: text(word.p, 100), m: text(word.m, 100) } : null,
-    fest: fest ? { n: text(fest.n, 60), d: integer(fest.d) } : null,
+    ...(word ? { word: { h: text(word.h, 20), p: text(word.p, 100), m: text(word.m, 100) } } : {}),
+    ...(fest ? { fest: { n: text(fest.n, 60), d: integer(fest.d) } } : {}),
   };
   try {
-    const { dailyWidget } = await import('./word-widget');
-    dailyWidget.updateSnapshot(props);
+    const { getDailyWidget } = await import('./word-widget');
+    getDailyWidget().updateSnapshot(props);
     return { ok: true };
   } catch { throw new IntegrationIssue('widget-native-build'); }
 }
@@ -27,7 +29,7 @@ export async function clearWidget() {
   if (Platform.OS !== 'ios' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return;
   if (!requireOptionalNativeModule('ExpoWidgets')) return;
   try {
-    const { dailyWidget } = await import('./word-widget');
-    dailyWidget.updateSnapshot({ lang: 'en', streak: 0, xp: 0, done: false, word: null, fest: null });
+    const { getDailyWidget } = await import('./word-widget');
+    getDailyWidget().updateSnapshot({ lang: 'en', streak: 0, xp: 0, done: false });
   } catch { throw new IntegrationIssue('widget-native-build'); }
 }
