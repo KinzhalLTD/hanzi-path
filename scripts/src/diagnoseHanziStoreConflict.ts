@@ -16,15 +16,22 @@ const current = offerings.find((o: any) => o.is_current);
 assert(current, "Current offering is required");
 const { items: packages } = await get(`${base}/offerings/${current.id}/packages?limit=100&expand=items.product`);
 const products = packages.flatMap((p: any) => p.products?.items?.map((i: any) => i.product) ?? [])
-  .filter((p: any) => /^space\.kinzhal\.hanzipath\.pro\.(monthly|yearly)$/.test(p.store_identifier));
+  .filter((p: any) => /^space\.kinzhal\.hanzipath\.pro\.(monthly|yearly)(\.v2)?$/.test(p.store_identifier));
 for (const appId of new Set(products.map((p: any) => p.app_id))) {
   const app = await get(`${base}/apps/${appId}`);
   console.log(JSON.stringify({ app: { id: appId, missing: app.missing, name: app.name, type: app.type,
     bundle: app.app_store?.bundle_id,
+    appStoreFieldNames: Object.keys(app.app_store ?? {}),
     appleApiConfigured: app.app_store?.app_store_connect_api_key_configured,
     subscriptionKeyConfigured: app.app_store?.subscription_key_configured } }, null, 2));
 }
 for (const p of products) {
+  const store = await get(`${base}/products/${p.id}/store_state`);
   console.log(JSON.stringify({ id: p.id, appId: p.app_id, sku: p.store_identifier,
-    state: await get(`${base}/products/${p.id}/store_state`) }, null, 2));
+    state: {
+      group: store.store_state?.subscription_group_name,
+      status: store.store_status,
+      saudiPrice: store.common?.pricing?.territory_prices?.SA ?? store.common?.pricing?.territory_prices?.SAU,
+      storeStateFieldNames: Object.keys(store.store_state ?? {}),
+    } }, null, 2));
 }

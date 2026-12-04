@@ -21,6 +21,12 @@
 > identify the outstanding field. Inspect the highlighted requirements on the
 > new product and its subscription-group page in App Store Connect; do not
 > assume the products are ready for review or sandbox merely from API success.
+> The publisher's screenshots show an empty group `Hanzi Pro` (22663723),
+> while the integration still reports both replacement products under
+> `Hanzi Path Pro`. RevenueCat is configured for `app.replit.hanzipath`, but
+> the screenshot does not establish the Apple app's bundle identifier. Reconcile
+> the publisher's App Information identifiers before creating more products,
+> changing groups or treating the visible Apple setup as verified.
 > Public website/privacy/terms URLs still return HTTP 404. Native purchase,
 > restore, Mandarin speech and startup fixes require the next signed TestFlight
 > build. The installed old build cannot adopt new hardcoded checkout identifiers.
