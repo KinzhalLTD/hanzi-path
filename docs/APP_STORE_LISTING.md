@@ -206,6 +206,43 @@ Hanzi Path is a Chinese (Mandarin) course for Arabic and English speakers.
 • Contact: support@kinzhal.space
 ```
 
+## App Previews (video)
+
+Files: `store/previews/` in the App Store kit zip (not committed to git, about 27 MB each).
+
+| File | Use for listing | Spec |
+|---|---|---|
+| `iphone69_en.mp4` | English (U.S.) | 886×1920 portrait, 28.7 s, 30 fps, H.264 High, ~11 Mbit/s, stereo AAC 256 kbit/s (silent track) |
+| `iphone69_ar.mp4` | Arabic | same, Arabic captions and Arabic app interface |
+| `iphone69_zh.mp4` | Chinese (Simplified) | same, Chinese captions over the English interface (as in the zh screenshots) |
+
+Upload: App Store Connect → the version → **App Previews and Screenshots → iPhone 6.9" Display → drag the video in front of the screenshots** (up to 3 previews per language; 15–30 s; Apple accepts 886×1920 for 6.9"/6.5"). Choose the **poster frame** at about 0:02 (the home screen). iPad previews are optional; the iPad listing works with screenshots only.
+Scenes (real recordings of the app, 4.4 s each with a short caption): home · word with voice · lesson exercise · grammar · workplace conversation · stroke animation · culture. No prices, ads or device frames, so the video stays valid after price changes (Guideline 2.3.4: previews must show the app itself).
+
+## Subscriptions and in-app purchases – what to fill in
+
+Group **Hanzi Path Pro** (one group; the user can hold only one of these at a time). Prices: 37.45 SAR / month · 421.20 SAR / year · standing offer 337 SAR / year (set Saudi Arabia, let Apple fill the rest). Consumables: coins.600 / coins.1500 / coins.3500.
+
+| Product ID | Name (EN) | Description (EN) | Name (AR) | Description (AR) |
+|---|---|---|---|---|
+| `space.kinzhal.hanzipath.pro.monthly` | Pro Monthly | All HSK 1–6, writing and grammar, no ads | برو شهري | كل HSK والكتابة والقواعد بلا إعلانات |
+| `space.kinzhal.hanzipath.pro.yearly` | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
+| `space.kinzhal.hanzipath.pro.yearly.sale` | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
+
+- Add the same name and description in **Chinese (Simplified)** if you publish the zh listing (names may stay in English: "Hanzi Path PRO").
+- **Review screenshot** for every product: `docs/iap/paywall-review-en.png` (780×1688, the real paywall).
+- **Free trial** (optional): introductory offer Free · 1 week on the yearly products.
+- RevenueCat: attach all three subscription products to the entitlement `pro`; no Kinzhal Pass products exist any more.
+- The first subscriptions must be submitted **together with the app version** (version page → In-App Purchases and Subscriptions → select them).
+
+## Pricing, availability and compliance
+
+- **Price:** Free (with in-app purchases).
+- **Availability:** all countries except **China mainland** until you have an ICP filing number.
+- **Encryption:** the app sets `ITSAppUsesNonExemptEncryption = false` (only HTTPS), so no export documents are needed.
+- **Content rights, age rating, privacy:** see the sections above.
+- **Version:** 1.0.0 · What's New: "First release." / "الإصدار الأول." / "首次发布。"
+
 ## Before you submit
 
 - Microphone: the app declares NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription and shows "Say it" pronunciation buttons, but speech recognition is not yet wired in the native bridge (HanziBridge answers "listen" with nothing). Before submitting, either wire expo-speech-recognition or hide the mic buttons in the native app and remove both keys. Otherwise App Review may see a feature that does not work (2.1).
