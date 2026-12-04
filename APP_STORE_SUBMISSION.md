@@ -37,6 +37,13 @@
 > place both at level 1 in the group's Edit control, following Apple's same-content
 > subscription-level guidance. The supplied images do not yet show the group
 > localization or the product's lower Localizations/Review Information sections.
+> The next screenshot confirms both products are now at level 1 in group
+> `22663637`. It also shows an empty group Display Name and Description section
+> with a Create button: group localization has not been configured. Add the
+> customer-facing group names in English (US), Arabic and Simplified Chinese,
+> preserving the existing app name. Product-level localization/review fields
+> still require inspection; group localization alone does not prove that all
+> metadata or TestFlight purchase requirements are complete.
 > Public website/privacy/terms URLs still return HTTP 404. Native purchase,
 > restore, Mandarin speech and startup fixes require the next signed TestFlight
 > build. The installed old build cannot adopt new hardcoded checkout identifiers.
