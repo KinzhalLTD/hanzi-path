@@ -25,10 +25,10 @@
 > while the integration still reports both replacement products under
 > `Hanzi Path Pro`. The publisher's App Information screenshot confirms bundle
 > `app.replit.hanzipath` and Apple app ID `6839345746`, matching the configured
-> bundle. The app identity is confirmed, but the group-list discrepancy remains:
-> the complete subscription-group list has not been shown. Reconcile that list
-> before creating more products, changing groups or treating the visible Apple
-> setup as verified.
+> bundle. The publisher's 5 December group-list screenshot resolved the apparent
+> discrepancy: `Hanzi Path Pro` contains two subscriptions, while `Hanzi Pro`
+> is a separate empty group. Inspect the two products and localization metadata
+> inside `Hanzi Path Pro`; do not create duplicates or alter the empty group.
 > Public website/privacy/terms URLs still return HTTP 404. Native purchase,
 > restore, Mandarin speech and startup fixes require the next signed TestFlight
 > build. The installed old build cannot adopt new hardcoded checkout identifiers.
