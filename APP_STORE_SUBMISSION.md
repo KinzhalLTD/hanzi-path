@@ -1,13 +1,29 @@
 > **TestFlight pricing and Mandarin audio investigation (4 December 2026).**
+> **Follow-up after approved Chinese-only Apple setup:** Apple's creation
+> operation rejected the existing monthly identifier as already in use, while
+> RevenueCat continued returning `not_found` for that same identifier. Thus the
+> lookup result below is NOT proof that the Apple product is absent. The setup
+> attempt failed before confirmed pricing or availability changes; yearly
+> creation was not attempted. Do not repeat creation or replace identifiers.
+> Inspect the existing subscriptions and their group in App Store Connect and
+> reconcile the provider mapping first.
+>
+> Read-only inspection also found package associations to a RevenueCat app
+> record that now returns 404, alongside associations to the active app with
+> bundle ID `app.replit.hanzipath`. This is a configuration inconsistency, not
+> proof of which association caused the unavailable prices. No app, package,
+> entitlement, old product or subscriber was deleted or detached.
+>
 > Read-only RevenueCat inspection found the correct Chinese monthly/yearly
 > identifiers in the current offering and the matching iOS bundle ID.
 > RevenueCat's live App Store lookup returned `store_status.status: not_found`
 > for both subscriptions, with empty prices, localizations and territories.
-> RevenueCat configuration alone does not create Apple's products. Sync the
-> approved Chinese products in Publishing → Manage → Sync RevenueCat to App
-> Store Connect, then verify their prices, subscription periods, metadata,
-> availability and any required Apple agreements. Do not invent native prices
-> or enable checkout without an actual Apple product.
+> RevenueCat configuration alone does not establish usable Apple products.
+> After reconciling the existing products/group, verify their prices,
+> subscription periods, metadata, availability and any required Apple
+> agreements. Do not invent native prices or enable checkout without an actual
+> Apple product. Preserve the approved SAR 37.45 monthly / SAR 337.05 yearly
+> totals; obtain approval before using any different Apple price.
 >
 > No Arabic products or named Arabic offering were present in the provider
 > catalogue. Keep the Arabic rollout hold until separate products, content

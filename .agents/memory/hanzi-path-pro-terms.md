@@ -35,3 +35,17 @@ existing-customer policy.
 activating separation; do not infer that date from a local save or revoke access
 on a catalogue outage. Approval does not authorize making purchases, changing app
 identity or publishing. Do not add the uploaded promotional-yearly product.
+
+## Provider lookup versus Apple identity
+Treat a provider `not_found` lookup as incomplete evidence, not permission to
+replace an established product identifier.
+
+**Why:** A Chinese subscription lookup returned `not_found` while Apple's
+creation operation rejected the same identifier as already existing. Replacing
+the identifier would bypass, rather than resolve, the existing-product mapping
+and could separate the app from its subscribers.
+
+**How to apply:** When these responses conflict, stop creation, reconcile the
+existing Apple subscription and group, and preserve original identifiers and
+entitlement associations. Do not infer supported prices or successful changes
+from an accepted asynchronous request; read its terminal result and store state.
