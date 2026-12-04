@@ -8,7 +8,7 @@ import { Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
 
-export const WEBSITE_PROBE = 'https://kinzhal.space/hanzipath/';
+export const WEBSITE_PROBE = 'https://kinzhal.space/hanzi-path/';
 const probeKey = 'hanzi-path:device-check';
 const enhanced = /enhanced|premium/i;
 

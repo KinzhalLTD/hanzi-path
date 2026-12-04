@@ -187,9 +187,9 @@ async function main(){
 
   // Native external-link policy and the user-started device check.
   const links=load('links');
-  for(const url of ['https://wa.me/966547245934','mailto:it@kinbss.org','https://kinzhal.space/hanzipath/','https://kinzhal.space/hanzipath/privacy.html','https://kinzhal.space/hanzipath/terms.html',
+  for(const url of ['https://wa.me/966547245934','mailto:it@kinbss.org','https://kinzhal.space/apps/','https://kinzhal.space/hanzi-path/','https://kinzhal.space/hanzi-path/privacy/','https://kinzhal.space/hanzi-path/terms/','https://kinzhal.space/hanzi-path/support/',
     'mailto:it@kinbss.org?subject=Hanzi%20Path%20device%20check&body=OK%20-%20Saved%20progress%0AINFO%20-%20Version'])assert(links.isAllowedLink(url),url);
-  for(const url of ['https://kinzhal.space/hanzipath/admin','http://kinzhal.space/hanzipath/','mailto:someone@else.org','mailto:it@kinbss.org?cc=x@y.z',
+  for(const url of ['https://kinzhal.space/hanzipath/','https://kinzhal.space/hanzi-path/admin','http://kinzhal.space/hanzi-path/','https://kinzhal.space/hanzi-path/support/?redirect=https://example.com','mailto:someone@else.org','mailto:it@kinbss.org?cc=x@y.z',
     'mailto:it@kinbss.org?subject=a&bcc=x@y.z','mailto:it@kinbss.org,other@x.org','mailto:it@kinbss.org?subject=a%0A&body=b&to=x','javascript:alert(1)',
     'mailto:it@kinbss.org?subject=a&body='+'A'.repeat(3600),12,null])assert(!links.isAllowedLink(url),String(url).slice(0,60));
   let voiceList=[{language:'ar-SA',quality:'Enhanced'},{language:'ar_EG'},{language:'zh-CN',quality:'Default'},{language:'zh-TW'},{language:'en-US'},{language:'cmn-Hans-CN'}];
@@ -207,7 +207,7 @@ async function main(){
   assert.deepEqual({count:report.arabic.count,enhanced:report.arabic.enhanced,saudi:report.arabic.saudi},{count:2,enhanced:1,saudi:true});
   assert.equal(report.mandarin.count,3);assert.equal(report.freeMB,5120);assert.equal(report.appVersion,'1.0.0');assert.equal(report.build,'7');
   assert.equal(JSON.stringify(report.network),JSON.stringify({state:'online',status:404}),'a missing website is reported, not hidden');
-  assert.equal(JSON.stringify(probes),JSON.stringify([['https://kinzhal.space/hanzipath/','HEAD']]),'one anonymous HEAD request, no report upload');
+  assert.equal(JSON.stringify(probes),JSON.stringify([['https://kinzhal.space/hanzi-path/','HEAD']]),'one anonymous HEAD request, no report upload');
   assert(!JSON.stringify(report).match(/uid|email|xp|coins/i),'report carries no personal data');
   deviceMocks['expo-speech'].getAvailableVoicesAsync=async()=>{throw Error('unavailable');};
   deviceMocks['@react-native-async-storage/async-storage'].setItem=async()=>{throw Error('full');};

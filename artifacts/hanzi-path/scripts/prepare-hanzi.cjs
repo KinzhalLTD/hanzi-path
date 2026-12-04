@@ -174,12 +174,13 @@ if(!window.ReactNativeWebView) try{
   replace("const tx=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;",
     "const hpLegacyCultureText=(o,k)=>isAr()?o[k+'Ar']??o.ar:o[k+'En']??o.en;");
   fs.mkdirSync(path.join(root, 'public/legal'), { recursive: true });
-  // Public website handoff: same generated pages for the app bundle check and kinzhal.space/hanzipath.
-  const site = path.join(root, 'store/legal-host/hanzipath');
+  // Canonical directory URLs: each policy is served by its own index.html.
+  const site = path.join(root, 'store/legal-host/hanzi-path');
   fs.mkdirSync(site, { recursive: true });
   for (const which of ['privacy', 'terms']) {
     writeIfChanged(path.join(root, 'public/legal', `${which}.html`), legalPage(which));
-    writeIfChanged(path.join(site, `${which}.html`), legalPage(which));
+    fs.mkdirSync(path.join(site, which), { recursive: true });
+    writeIfChanged(path.join(site, which, 'index.html'), legalPage(which));
   }
   writeIfChanged(path.join(site, 'index.html'), sitePage());
   writeIfChanged(output, html);

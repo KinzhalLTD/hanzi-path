@@ -5,16 +5,14 @@ const { urls, legalPage, sitePage } = require('./legal.cjs');
 
 const html = body => new Response(body,{headers:{'content-type':'text/html; charset=utf-8'}});
 
-test('recognizes the exact trilingual website, legal pages and an unauthenticated WhatsApp redirect', async () => {
+test('recognizes exact trilingual legal pages and the public support and apps URLs', async () => {
   const result=await checkPublicLinks(async url=>{
-    if (url.href===urls.support) return new Response(null,{status:302,headers:{
-      location:`https://api.whatsapp.com/send?phone=${new URL(urls.support).pathname.slice(1)}`,
-    }});
+    if ([urls.support,urls.apps].includes(url.href)) return html('<html><body>'+ 'Publisher contact and apps. '.repeat(8)+'</body></html>');
     if (url.href===urls.website) return html(sitePage());
     const document=['privacy','terms'].find(type=>url.href===urls[type]);
-    return html(document?legalPage(document):'WhatsApp');
+    return html(document?legalPage(document):'Unexpected page');
   });
-  assert.deepEqual(result.map(item=>item.type),['website','privacy','terms','support']);
+  assert.deepEqual(result.map(item=>item.type),['apps','website','privacy','terms','support']);
   assert(result.every(({ok})=>ok),JSON.stringify(result));
 });
 
@@ -25,9 +23,9 @@ test('rejects a 404 and a 200 login or incorrect page', async () => {
     return html('<html>Please sign in</html>');
   });
   assert(result.every(({ok})=>!ok));
-  assert.match(result[0].detail,/content differs.*missing a language/);
-  assert.match(result[1].detail,/404/);
-  assert.match(result[2].detail,/content differs/);
+  assert.match(result.find(item=>item.type==='website').detail,/content differs.*missing a language/);
+  assert.match(result.find(item=>item.type==='privacy').detail,/404/);
+  assert.match(result.find(item=>item.type==='terms').detail,/content differs/);
 });
 
 test('does not follow HTTP downgrade redirects', async () => {

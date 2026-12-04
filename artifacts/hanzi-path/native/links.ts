@@ -7,9 +7,11 @@ export const externalLinks: ReadonlySet<string> = new Set([
   'mailto:it@kinbss.org',
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
   'https://apps.apple.com/account/subscriptions',
-  'https://kinzhal.space/hanzipath/',
-  'https://kinzhal.space/hanzipath/privacy.html',
-  'https://kinzhal.space/hanzipath/terms.html',
+  'https://kinzhal.space/apps/',
+  'https://kinzhal.space/hanzi-path/',
+  'https://kinzhal.space/hanzi-path/privacy/',
+  'https://kinzhal.space/hanzi-path/terms/',
+  'https://kinzhal.space/hanzi-path/support/',
 ]);
 const supportMail = /^mailto:it@kinbss\.org\?subject=[A-Za-z0-9%._~!*'()-]{1,300}(?:&body=[A-Za-z0-9%._~!*'()-]{1,3500})?$/;
 

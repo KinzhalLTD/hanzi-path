@@ -1,6 +1,6 @@
 # Merge into the website's existing _headers file; do not replace it.
 # This file must reach the Netlify publish directory as _headers.
-/hanzipath/*
+/hanzi-path/*
   Cache-Control: public, max-age=300, must-revalidate
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

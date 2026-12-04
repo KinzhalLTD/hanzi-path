@@ -59,9 +59,11 @@ No real user's browser storage, account or native device was used by these check
 The source/UI merge is ready to review, **not ready for App Store submission**.
 
 1. Publish and verify the approved bilingual pages on the existing host:
-   - Privacy: https://kinzhal.space/hanzipath/privacy.html
-   - Terms: https://kinzhal.space/hanzipath/terms.html
-   - Support: https://wa.me/966547245934
+   - Privacy: https://kinzhal.space/hanzi-path/privacy/
+   - Terms: https://kinzhal.space/hanzi-path/terms/
+   - Support: https://kinzhal.space/hanzi-path/support/
+   - Marketing: https://kinzhal.space/hanzi-path/
+   - Publisher apps: https://kinzhal.space/apps/
 2. Verify Firebase and Google iOS client bindings against
    `app.replit.hanzipath`, then obtain approved signed-build evidence for Apple
    and Google login, returning accounts and account deletion.

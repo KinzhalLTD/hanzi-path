@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/hanzipath/privacy.html",
+      "source": "/hanzi-path/privacy/**",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
@@ -10,7 +10,7 @@
       ]
     },
     {
-      "source": "/hanzipath/terms.html",
+      "source": "/hanzi-path/terms/**",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },

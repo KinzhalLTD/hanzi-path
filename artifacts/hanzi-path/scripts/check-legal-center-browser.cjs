@@ -28,7 +28,7 @@ const sections=key=>(copy[key].en.match(/<h2>/g)||[]).length;
       await page.locator(entry).first().click();
       assert.equal(await page.evaluate(()=>route.name),'hplegal');
       const rows=await page.locator('.hp-lc-row').count();
-      assert.equal(rows,9,`${course}/${lang}: policies, contact and device rows`);
+      assert.equal(rows,11,`${course}/${lang}: policies, contact and device rows`);
       const about=await page.locator('.hp-lc-about').innerText();
       assert.match(about,/Kinzhal LTD Co\./);assert.match(about,/1\.0\.0/);assert.match(about,/2026/);
       if(course==='ar')assert.equal(await page.locator('.hp-arx-tab.on').getAttribute('data-course-route'),'arme','Me tab stays active');
@@ -59,9 +59,9 @@ const sections=key=>(copy[key].en.match(/<h2>/g)||[]).length;
       assert.match(await page.locator('.sheet .hp-lc-doc').innerText(),/it@kinbss\.org/);
       await page.locator('#hp-legal-close').click();
       opened.length=0;
-      for(const action of ['email','whatsapp','website','eula','subscriptions'])await page.locator(`[data-lc="${action}"]`).click();
+      for(const action of ['email','support','whatsapp','website','apps','eula','subscriptions'])await page.locator(`[data-lc="${action}"]`).click();
       await settle();
-      assert.deepEqual(opened,['mailto:it@kinbss.org','https://wa.me/966547245934','https://kinzhal.space/hanzipath/',
+      assert.deepEqual(opened,['mailto:it@kinbss.org','https://kinzhal.space/hanzi-path/support/','https://wa.me/966547245934','https://kinzhal.space/hanzi-path/','https://kinzhal.space/apps/',
         'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/','https://apps.apple.com/account/subscriptions']);
       // Device check: runs in the browser preview without native bridge.
       await page.locator('[data-lc="device"]').click();

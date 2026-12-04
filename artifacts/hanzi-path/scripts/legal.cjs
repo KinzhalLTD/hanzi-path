@@ -2,11 +2,13 @@
 // The app shows the full text offline; the website files under
 // store/legal-host/hanzipath/ are generated from this module, byte-for-byte.
 const urls = {
-  website: 'https://kinzhal.space/hanzipath/',
-  privacy: 'https://kinzhal.space/hanzipath/privacy.html',
-  terms: 'https://kinzhal.space/hanzipath/terms.html',
-  support: 'https://wa.me/966547245934',
-  marketing: 'https://kinzhal.space/hanzipath/',
+  apps: 'https://kinzhal.space/apps/',
+  website: 'https://kinzhal.space/hanzi-path/',
+  privacy: 'https://kinzhal.space/hanzi-path/privacy/',
+  terms: 'https://kinzhal.space/hanzi-path/terms/',
+  support: 'https://kinzhal.space/hanzi-path/support/',
+  whatsapp: 'https://wa.me/966547245934',
+  marketing: 'https://kinzhal.space/hanzi-path/',
   email: 'mailto:it@kinbss.org',
   eula: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
 };
@@ -21,7 +23,7 @@ const meta = {
 };
 
 const mail = '<a href="mailto:it@kinbss.org">it@kinbss.org</a>';
-const site = '<a href="https://kinzhal.space/hanzipath/">kinzhal.space/hanzipath</a>';
+const site = '<a href="https://kinzhal.space/hanzi-path/">kinzhal.space/hanzi-path</a>';
 const eula = label => `<a href="${urls.eula}">${label}</a>`;
 const section = (h, p) => `<h2>${h}</h2><p>${p}</p>`;
 const head = (title, lang) => `<h1>${title}</h1><p><b>${meta.name[lang]} · ${meta.publisher}</b><br>${
@@ -120,9 +122,9 @@ hr{border:0;border-top:1px solid #d9b98f}footer{margin-top:28px;font-size:.9rem;
 const shell = (title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <meta name="description" content="Hanzi Path by Kinzhal LTD Co. · مسار هانزي · 汉字之路"><style>${pageStyle}</style>
 <body><header><span class="seal" aria-hidden="true">汉</span><b>Hanzi Path · مسار هانزي · 汉字之路</b></header>
-<nav aria-label="Site"><a href="./">Home · الرئيسية · 首页</a><a href="privacy.html">Privacy · الخصوصية · 隐私</a><a href="terms.html">Terms · الشروط · 条款</a><a href="mailto:it@kinbss.org">it@kinbss.org</a></nav>
+<nav aria-label="Site"><a href="${urls.apps}">Apps · التطبيقات · 应用</a><a href="${urls.website}">Home · الرئيسية · 首页</a><a href="${urls.privacy}">Privacy · الخصوصية · 隐私</a><a href="${urls.terms}">Terms · الشروط · 条款</a><a href="${urls.support}">Support · الدعم · 支持</a><a href="mailto:it@kinbss.org">it@kinbss.org</a></nav>
 ${body}
-<footer>© 2026 ${meta.publisher} · ${meta.country.en} · <a href="mailto:it@kinbss.org">it@kinbss.org</a> · <a href="${urls.support}">WhatsApp</a></footer></body></html>`;
+<footer>© 2026 ${meta.publisher} · ${meta.country.en} · <a href="mailto:it@kinbss.org">it@kinbss.org</a> · <a href="${urls.support}">Support · الدعم · 支持</a> · <a href="${urls.whatsapp}">WhatsApp</a></footer></body></html>`;
 
 function legalPage(which) {
   const title = which === 'privacy' ? 'Privacy Policy | سياسة الخصوصية | 隐私政策' : 'Terms of Use | شروط الاستخدام | 使用条款';
@@ -145,7 +147,7 @@ function sitePage() {
   };
   return shell('Hanzi Path · مسار هانزي · 汉字之路 — Kinzhal LTD Co.', `<nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#ar" lang="ar">العربية</a><a href="#zh" lang="zh-Hans">简体中文</a></nav>
 <main>${part('en')}<hr>${part('ar', 'rtl')}<hr>${part('zh')}
-<hr><section><h2>Support · الدعم · 支持</h2><p><a href="mailto:it@kinbss.org">it@kinbss.org</a> · <a href="${urls.support}">WhatsApp</a></p></section></main>`);
+<hr><section><h2>Support · الدعم · 支持</h2><p><a href="${urls.support}">Support center · مركز الدعم · 支持中心</a> · <a href="mailto:it@kinbss.org">it@kinbss.org</a> · <a href="${urls.whatsapp}">WhatsApp</a></p></section></main>`);
 }
 
 module.exports = { urls, meta, copy, legalPage, sitePage };

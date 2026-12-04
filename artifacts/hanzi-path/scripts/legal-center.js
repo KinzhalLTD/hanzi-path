@@ -1,7 +1,7 @@
 // Legal & support center and device check, shared by the Chinese and Arabic
 // courses. The full Privacy Policy and Terms are bundled (hpLegalCopy) so they
 // read offline in English, Arabic and Simplified Chinese; the web copies at
-// kinzhal.space/hanzipath are generated from the same source.
+// kinzhal.space/hanzi-path are generated from the same source.
 const hpLcRoutes = ['hplegal', 'hpdevice'];
 const hpLcLangs = [['en', 'English', 'en', 'ltr'], ['ar', 'العربية', 'ar', 'rtl'], ['zh', '简体中文', 'zh-Hans', 'ltr']];
 const hpLcIcons = {
@@ -160,8 +160,10 @@ SCREENS.hplegal = m => {
     ]) +
     hpLcGroup(hpLcT('تواصل معنا', 'Contact us', '联系我们'), [
       hpLcRow('email', 'mail', hpLcT('البريد الإلكتروني', 'Email support', '邮件支持'), 'it@kinbss.org', { external: true, ltrSub: true }),
+      hpLcRow('support', 'chat', hpLcT('مركز الدعم', 'Support center', '支持中心'), 'kinzhal.space/hanzi-path/support/', { external: true, ltrSub: true }),
       hpLcRow('whatsapp', 'chat', hpLcT('واتساب', 'WhatsApp', 'WhatsApp'), zhNum, { external: true, ltrSub: true }),
-      hpLcRow('website', 'globe', hpLcT('الموقع الإلكتروني', 'Website', '网站'), 'kinzhal.space/hanzipath', { external: true, ltrSub: true }),
+      hpLcRow('website', 'globe', hpLcT('الموقع الإلكتروني', 'Website', '网站'), 'kinzhal.space/hanzi-path/', { external: true, ltrSub: true }),
+      hpLcRow('apps', 'globe', hpLcT('تطبيقات الناشر', 'Publisher apps', '发布者的应用'), 'kinzhal.space/apps/', { external: true, ltrSub: true }),
     ]) +
     hpLcGroup(hpLcT('الجهاز', 'This device', '此设备'), [
       hpLcRow('device', 'device', hpLcT('فحص الجهاز', 'Device check', '设备检查'),
@@ -182,7 +184,7 @@ SCREENS.hplegal = m => {
     if (action === 'privacy' || action === 'terms') return hpShowLegal(action);
     if (action === 'rights') return hpShowLegal('privacy', { section: hpLcSectionCount('privacy') - 1 });
     if (action === 'device') return go('hpdevice');
-    const links = { eula: LEGAL.eula, subscriptions: 'https://apps.apple.com/account/subscriptions', email: LEGAL.email, whatsapp: LEGAL.support, website: LEGAL.website };
+    const links = { eula: LEGAL.eula, subscriptions: 'https://apps.apple.com/account/subscriptions', email: LEGAL.email, support: LEGAL.support, whatsapp: LEGAL.whatsapp, website: LEGAL.website, apps: LEGAL.apps };
     if (links[action]) hpExternal(links[action]);
   });
 };
@@ -276,7 +278,7 @@ function hpDeviceRows() {
   add('network', 'wifi', tx('الاتصال والموقع', 'Connection & website', '网络与网站'), !net ? 'idle' : net.state === 'online' ? (net.status === undefined || (net.status >= 200 && net.status < 400) ? 'pass' : 'info') : 'info',
     !net ? '' : net.state === 'offline' ? tx('دون اتصال. الدروس والسياسات تعمل دون إنترنت.', 'Offline. Lessons and policies still work without internet.', '离线。课程和政策无需网络也可使用。')
       : net.status === undefined ? tx('متصل (معاينة المتصفح: يُفحص الموقع في تطبيق الآيفون).', 'Online (browser preview: the website is checked in the iPhone app).', '在线（浏览器预览：网站在 iPhone 应用中检查）。')
-        : net.status >= 200 && net.status < 400 ? tx('متصل · kinzhal.space/hanzipath متاح.', 'Online · kinzhal.space/hanzipath is reachable.', '在线 · kinzhal.space/hanzipath 可访问。')
+        : net.status >= 200 && net.status < 400 ? tx('متصل · kinzhal.space/hanzi-path متاح.', 'Online · kinzhal.space/hanzi-path is reachable.', '在线 · kinzhal.space/hanzi-path 可访问。')
           : tx(`متصل · ردّ الموقع بالرمز ${net.status}. النص الكامل للسياسات متاح داخل التطبيق.`, `Online · the website returned HTTP ${net.status}. Full policies are available in the app.`, `在线 · 网站返回 HTTP ${net.status}。完整政策可在应用内阅读。`));
   add('legal', 'shield', tx('السياسات دون اتصال', 'Policies offline', '离线政策'), l.legalOffline ? 'pass' : 'fail',
     l.legalOffline ? tx('الخصوصية والشروط مضمّنة بثلاث لغات.', 'Privacy and Terms are bundled in three languages.', '隐私政策和使用条款已内置三种语言。') : tx('نص السياسات غير مكتمل.', 'Policy text is incomplete.', '政策文本不完整。'));

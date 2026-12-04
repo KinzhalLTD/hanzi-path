@@ -205,8 +205,10 @@ development server document is uncached and cannot be fetched without network.
    verified entitlement, no new Arabic SKU.
 4. Complete the previously documented hosted-legal and native purchase/account
    checks before submission. Current configured public URLs remain:
-   - Privacy: https://kinzhal.space/hanzipath/privacy.html
-   - Terms: https://kinzhal.space/hanzipath/terms.html
-   - Support / Marketing: https://wa.me/966547245934
+   - Privacy: https://kinzhal.space/hanzi-path/privacy/
+   - Terms: https://kinzhal.space/hanzi-path/terms/
+   - Support: https://kinzhal.space/hanzi-path/support/
+   - Marketing: https://kinzhal.space/hanzi-path/
+   - Publisher apps: https://kinzhal.space/apps/
    - Publisher / copyright: Kinzhal LTD Co.; applicable Saudi Arabian law.
    These URLs were not republished or live-validated in this phase.

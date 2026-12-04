@@ -25,25 +25,25 @@ async function getHttps(initialUrl, fetchPage = fetch) {
 }
 
 async function checkPublicLinks(fetchPage) {
-  return Promise.all(['website','privacy','terms','support'].map(async type => {
+  return Promise.all(['apps','website','privacy','terms','support'].map(async type => {
     try {
       const { response,url } = await getHttps(urls[type],fetchPage);
       if (response.status!==200) {
         await response.body?.cancel();
         return {type,ok:false,detail:`HTTP ${response.status}`};
       }
-      if (type==='support') {
-        await response.body?.cancel();
-        const expectedPhone = new URL(urls.support).pathname.slice(1);
-        const isWhatsApp = url.hostname==='wa.me' && url.pathname===`/${expectedPhone}` ||
-          ['api.whatsapp.com','www.whatsapp.com'].includes(url.hostname) && url.searchParams.get('phone')===expectedPhone;
-        return {type,ok:isWhatsApp,detail:isWhatsApp?'public WhatsApp contact URL (receipt not verified)':'did not reach the configured WhatsApp contact'};
-      }
       if (!/^text\/html\b/i.test(response.headers.get('content-type') || '')) {
         await response.body?.cancel();
         return {type,ok:false,detail:'HTTP 200 but not an HTML page'};
       }
       const html = await response.text();
+      if (type==='support' || type==='apps') {
+        const expected = new URL(urls[type]);
+        const matches = url.origin===expected.origin && url.pathname===expected.pathname && html.trim().length>100;
+        return {type,ok:matches,detail:matches
+          ? type==='support'?'public support page (contact delivery not verified)':'public publisher app directory'
+          :'did not reach the configured public HTML page'};
+      }
       const normalize = fragment => fragment.replace(/\r\n/g,'\n').trim();
       const consistent = normalize(html)===normalize(pages[type]());
       const languages = ['lang="en"','lang="ar" dir="rtl"','lang="zh-Hans"'].every(marker=>html.includes(marker));

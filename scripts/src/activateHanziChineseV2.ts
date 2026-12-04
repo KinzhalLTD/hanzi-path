@@ -127,7 +127,7 @@ try {
       const path: { project_id: string; product_id: string } = { project_id: project, product_id: product.id };
       const r = await setProductStoreState({ client, path, body: {
         store: "app_store", common: { availability: { territories: { SAU: true }, available_in_new_territories: false } },
-        store_state: { privacy_policy_url: "https://kinzhal.space/hanzipath/privacy.html",
+        store_state: { privacy_policy_url: "https://kinzhal.space/hanzi-path/privacy/",
           review_information: { notes: "Chinese Pro unlocks HSK 2–6 and advanced grammar. HSK 1 and core games remain free. No free trial. Use Restore purchases for existing subscribers. Arabic Pro is separate and is not offered by these products." } },
       } });
       assert(r.data && !r.error, `Cannot enable approved draft: ${JSON.stringify(r.error)}`);
