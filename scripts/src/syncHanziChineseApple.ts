@@ -13,7 +13,7 @@ import { getUncachableRevenueCatClient } from "./revenueCatClient";
 // exact Apple prices are verified. No Arabic, sale, coin or submission changes.
 const approved = [
   { sku: "space.kinzhal.hanzipath.pro.monthly.v2", title: "Hanzi Path Pro Monthly v2",
-    duration: "ONE_MONTH", micros: 37_450_000, ar: "مسار هانزي Pro شهري", zh: "汉字之路 Pro 月度订阅" },
+    duration: "ONE_MONTH", micros: 37_490_000, ar: "مسار هانزي Pro شهري", zh: "汉字之路 Pro 月度订阅" },
   { sku: "space.kinzhal.hanzipath.pro.yearly.v2", title: "Hanzi Path Pro Yearly v2",
     duration: "ONE_YEAR", micros: 337_050_000, ar: "مسار هانزي Pro سنوي", zh: "汉字之路 Pro 年度订阅" },
 ] as const;

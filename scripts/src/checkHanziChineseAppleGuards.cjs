@@ -17,6 +17,9 @@ const snapshot = (territory, amount, currency = 'SAR') => ({
 assert.equal(ctx.exactPrice(snapshot('SA', 37450000), 37450000), true);
 assert.equal(ctx.exactPrice(snapshot('SAU', 37450000), 37450000), true);
 assert.equal(ctx.exactPrice(snapshot('SA', 37490000), 37450000), false, 'Apple-rounded price must require approval');
+assert.equal(ctx.exactPrice(snapshot('SA', 37490000), 37490000), true, 'accept the newly publisher-approved monthly total');
+assert.equal(ctx.exactPrice(snapshot('SA', 337050000), 337050000), true, 'yearly approval remains unchanged');
+assert.equal(ctx.exactPrice(snapshot('SA', 339000000), 337050000), false, 'the different Apple yearly total must require separate approval');
 assert.equal(ctx.exactPrice(snapshot('SA', 37450000, 'USD'), 37450000), false);
 assert.equal(ctx.exactPrice({ common: {} }, 37450000), false);
 const draft = { store_status: { raw_store_status: 'MISSING_METADATA' }, common: {
