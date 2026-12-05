@@ -38,6 +38,18 @@ ADS={
  'hype_zh':dict(ad='hype',aud='zh',bpm=128,music='hype',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[1.875,3.75,7.5,13.125],hits=[0, 1.875, 3.75, 4.2188, 4.6875, 5.1562, 5.625, 6.0938, 6.5625, 7.0312, 7.5, 9.375, 11.25, 13.125],total=17.2,phoneZoom=1.05,
    h1='阿拉伯语难？',h1b='العربية صعبة؟',no='不！',no2='一个词一个词，就不难',flash=[['مَرْحَبًا','你好','marḥaban'],['شُكْرًا','谢谢','shukran'],['صَدِيق','朋友','ṣadīq'],['الصِّين','中国','aṣ-Ṣīn'],['تَعَلَّمْ','学习','ta‘allam'],['قَهْوَة','咖啡','qahwa'],['مَعَ السَّلَامَة','再见','ma‘a s-salāma'],['يَلَّا','走吧！加油！','yallā']],step='每天进步一点点',step2='كل يوم خطوة',appT='汉字之路 · 阿拉伯语课程',
    mock=dict(title='阿拉伯语 · 第1单元',w='صَدِيق',tr='ṣadīq',opts=['老师','朋友','咖啡','中国'],ok=1)),
+ 'chat_ar':dict(ad='chat',aud='ar',frames='2_word',light=True,bpm=130,music='phonk',hue=['#6C2BD9','#FF3D7F','#FFB000'],tl=[1.846,5.538,9.231,14.769],hits=[0,1.846,4.0,6.0,7.5,12.923,14.769],total=18.0,
+   h1=['تخيّل…'],h2=['صديقك','الصيني','يراسلك','بالصينية'],h3='😳 وأنت ولا كلمة؟',
+   chat=dict(name='小林 · شياو لين',avatar='🧑🏻',avBg='#ffe3ec',status='متصل الآن',msgs=[dict(side='them',txt='我们去哪儿？😄',sub='wǒmen qù nǎr? · وين نروح؟',t=.3),dict(side='me',txt='我们去吃饭吧！🍜',sub='wǒmen qù chīfàn ba!',t=4.5),dict(side='them',txt='你的中文说得真好！🔥',sub='nǐ de Zhōngwén shuō de zhēn hǎo!',t=5.9),dict(side='them',txt='走！👋',sub='zǒu!',t=8.4)],
+     typing=[5.0,5.9],sheet=dict(t0=2.2,t1=4.4,brand='مسار هانزي',badge='汉字之路',ph='我们去吃饭吧！',tr='wǒmen qù chīfàn ba!',mean='= يلا نروح ناكل!',mrtl=True,btn='استمع وأرسِل ▶')),
+   stk=[dict(txt='؟؟؟ 😵‍💫',x=560,y=1330,r=8,t=1.0,d=1.2,bg='#fff6a8',rtl=True),dict(txt='أنا؟ طبعًا 😎',x=520,y=1330,r=-6,t=7.0,d=1.8,bg='#00e5c8',rtl=True),dict(txt='كل هذا بفضل مسار هانزي ✨',x=150,y=1330,r=4,t=9.2,d=1.9,bg='#fff6a8',rtl=True,size=46)],rainT=6.2,
+   bigA=['يلا','نبدأ!','🚀'],bigB=['加油！'],endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا 🔥'),
+ 'chat_zh':dict(ad='chat',aud='zh',frames='2_word',light=True,bpm=130,music='phonk',hue=['#0F9D58','#00B3A4','#2F80FF'],tl=[1.846,5.538,9.231,14.769],hits=[0,1.846,4.0,6.0,7.5,12.923,14.769],total=18.0,
+   h1=['想象一下……'],h2=['你的','沙特朋友','用阿拉伯语','给你发消息'],h3='😳 一个字都不会？',
+   chat=dict(name='سعود · 沙特朋友',avatar='🧔🏻',avBg='#e3fff0',status='在线',nameRtl=False,msgs=[dict(side='them',txt='إِلَى أَيْنَ نَذْهَبُ؟ 😄',sub='ilā ayna nadhhab? · 我们去哪儿？',t=.3,rtl=True),dict(side='me',txt='هَيَّا نَتَغَدَّى! 🍽️',sub='hayyā natagaddā! · 我们去吃午饭吧！',t=4.5,rtl=True),dict(side='them',txt='ما شاء الله! عربيتك رهيبة 🔥',sub='天哪！你的阿拉伯语太棒了！',t=5.9,rtl=True),dict(side='them',txt='يلا! 👋',sub='走！',t=8.4,rtl=True)],
+     typing=[5.0,5.9],sheet=dict(t0=2.2,t1=4.4,brand='汉字之路 · 阿拉伯语课程',badge='预览 · 即将上线',ph='هَيَّا نَتَغَدَّى!',tr='hayyā natagaddā!',mean='= 我们去吃午饭吧！',rtl=True,btn='听一听，发送 ▶')),
+   stk=[dict(txt='？？？😵‍💫',x=600,y=1330,r=8,t=1.0,d=1.2,bg='#fff6a8'),dict(txt='我？当然 😎',x=560,y=1330,r=-6,t=7.0,d=1.8,bg='#ffe3ec'),dict(txt='都靠汉字之路 ✨',x=300,y=1330,r=4,t=9.2,d=1.9,bg='#fff6a8')],rainT=6.2,
+   bigA=['走起！','🚀'],bigB=['يلا!'],endH='阿拉伯语课程',endP='用中文学阿拉伯语 · العربية للناطقين بالصينية',pill='即将上线 🔥'),
  'rtl':dict(ad='rtl',phoneZoom=1.13,endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
