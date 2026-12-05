@@ -3,7 +3,7 @@ import sys, json, os, subprocess, asyncio, glob
 S='__ROOT__'; R='__REPO__'
 AD=sys.argv[1]; STILLS=[float(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
 V1=f'{S}/vid/out/hp_ar'; V2=f'{S}/vid/out/hp_ar2'
-FR=[f'{V2}/9_vo',f'{V2}/1_home',f'{V2}/2_word',f'{V1}/3_lesson',f'{V2}/8_ba',f'{V2}/6_write',f'{V2}/7_culture',f'{V1}/5_talk']
+FR=[f'{V2}/9_vo',f'{V2}/1_home',f'{V2}/2_word',f'{V1}/3_lesson',f'{V2}/8_ba',f'{V2}/6_write',f'{V2}/7_culture',f'{V1}/5_talk',f'{V2}/10_price',f'{V2}/11_spring']
 D=f'{S}/ad5/'
 ADS={
  'yo_ar':dict(aud='ar',bpm=130,total=18.46,music='phonk',
@@ -37,6 +37,63 @@ ADS={
          dict(mock='chat',l='情景对话 💬',c='#D4880F'),dict(mock='trace',l='手写练习 🖌️',c='#E0245E'),dict(mock='word',l='中文讲解 📖',c='#FF5A1F'),dict(mock='quiz',l='每天几分钟 ⏱️',c='#C2185B')],
    endH='阿拉伯语课程',endFont='Sans,Emoji',endP='用中文学阿拉伯语 · 界面预览',endPFont='Sans,Emoji',endPill='即将上线 🔥'),
 }
+
+SA=dict(h1=D+'saudi_y1_c.png',h2=D+'saudi_y2_c.png',av=D+'chinese_y2_c.png')
+CN=dict(h1=D+'chinese_y1_c.png',h2=D+'chinese_y2_c.png',av=D+'saudi_y2_c.png')
+ARB=dict(aud='ar',bpm=130,total=18.46,music='phonk',glow='rgba(255,46,136,.85)',glow2='rgba(0,209,255,.85)',glowA='rgba(255,46,136,.4)',h1x=-60,h2x=470,qx=[640,780,900],appName='مسار هانزي',sayY=1330,c4a='أرسل ✅',c4px=720,
+   endH='مسار هانزي',endFont='Cairo,Emoji',endPFont='Cairo,Emoji',endPill='قريبًا على متجر آبل 🔥')
+ZHB=dict(aud='zh',bpm=130,total=18.46,music='phonk',s3mock=1,glow='rgba(0,209,255,.85)',glow2='rgba(255,46,136,.85)',glowA='rgba(0,209,255,.4)',h1x=-60,h2x=470,qx=[640,780,900],appName='汉字之路 · 阿拉伯语课程',
+   zoom=1.12,cardY=200,ringY=466,ringH=322,sayY=1330,c4a='发送 ✅',c4px=720,c2b='打开 汉字之路 👇',c2bhi=[1],c2pill='答案就在 手机里 📱',
+   endH='阿拉伯语课程',endFont='Sans,Emoji',endP='用中文学阿拉伯语 · 界面预览',endPFont='Sans,Emoji',endPill='即将上线 🔥',
+   mont=[dict(mock='trace',l='28个字母 一笔一画 ✍️',c='#FF2E88'),dict(mock='word',l='常用词 + 标准发音 🔊',c='#7B2CFF'),dict(mock='rtl',l='从右往左读 ↩️',c='#00A3FF'),dict(mock='quiz',l='趣味测验 🎯',c='#0FA37F'),
+         dict(mock='chat',l='情景对话 💬',c='#D4880F'),dict(mock='trace',l='手写练习 🖌️',c='#E0245E'),dict(mock='word',l='中文讲解 📖',c='#FF5A1F'),dict(mock='quiz',l='每天几分钟 ⏱️',c='#C2185B')])
+ZM=dict(name='سعود · 沙特朋友',status='在线',avBg='#e3fff0,#b8f0ff',ph='发消息…')
+AM=dict(status='متصل الآن',avBg='#ffe3ec,#ffd1a8',ph='اكتب رسالة…')
+ADS.update({
+ 'deal_ar':dict(ARB,img=dict(SA,bg=D+'riyadh_s.jpg'),
+   notif=dict(name='周经理 🇨🇳',when='الآن',txt='每台三千二百元。',avBg='#ffe3ec,#ffd1a8'),
+   hook1='المورّد الصيني أرسل السعر 💸',hook1hi=[1],hook2='وش ترد؟ 🤔',
+   chat1=dict(AM,name='周经理 · مدير المبيعات',msgs=[dict(txt='这是我们的报价，每台三千二百元。',sub='عرضنا: ٣٢٠٠ يوان للوحدة',subRtl=1,size=50,t=0)],typing=None,draft=[.75,3],draftTxt='太贵了！'),
+   c2a='بتكتب له «太贵了»؟ 😬',c2stop=[1.0,'✋ لا! ردّ جاف يخرّب الصفقة'],c2b='خلّ مسار هانزي يعلّمك 👇',c2bhi=[1,2],c2pill='الرد الأذكى؟ 🤔',
+   s3=dict(f=8,a0=66,a1=125,dur=3.0,tb=2.0,rings=[dict(l=3,r=3,y=1100,h=220,t=1.6)]),
+   c3a='محادثات عمل حقيقية 💼',c3b='أفضل ردّ ✅',c3bhi=[0,1],c3bFont='Cairo,Emoji',c3bRtl=True,c3c='لو طلبنا ٥٠٠ وحدة… كم الخصم؟ 💡',c3cSize=54,c3say='',
+   chat2=dict(AM,name='周经理 · مدير المبيعات',msgs=[dict(txt='这是我们的报价，每台三千二百元。',sub='عرضنا: ٣٢٠٠ يوان للوحدة',subRtl=1,size=46,t=-1),
+     dict(me=1,txt='谢谢。如果我们订五百台，价格能优惠多少？',sub='لو طلبنا ٥٠٠ وحدة، كم الخصم؟',subRtl=1,size=46,t=.05),dict(txt='五百台的话，我们可以给百分之五的折扣。🤝',sub='لـ ٥٠٠ وحدة: خصم ٥٪',subRtl=1,size=46,t=1.45)],typing=[.55,1.45]),
+   c4b='خصم ٥٪ بسطر واحد 🤝',c4bhi=[0,1],c4pill='تاجر شاطر 😎',
+   mont=[dict(f=8,at=.4,l='مصطلحات تجارية 📘',c='#FF2E88'),dict(f=8,at=4.0,l='ردود أذكى ✅',c='#0FA37F'),dict(f=7,at=2.8,l='محادثات عمل 💬',c='#00A3FF'),dict(f=2,at=1.4,l='+٥٠٠٠ كلمة HSK 📚',c='#7B2CFF'),
+         dict(f=4,at=2.6,l='القواعد بالعربي ✍️',c='#E0245E'),dict(f=9,at=1.2,l='أعياد الصين 🧧',c='#D4880F'),dict(f=1,at=.2,l='امتحان HSK تجريبي 📝',c='#FF5A1F'),dict(f=2,at=.3,l='نطق بصوت استوديو 🔊',c='#C2185B')],
+   endP='الصينية للأعمال والحياة'),
+ 'cny_ar':dict(ARB,img=dict(SA,bg=D+'riyadh_s.jpg'),
+   notif=dict(name='小林 🇨🇳',when='الآن',txt='新年快乐！🧧',avBg='#ffe3ec,#ffd1a8'),
+   hook1='صاحبك الصيني يهنّيك بالسنة الصينية 🧧',hook1hi=[4,5],hook2='وش ترد؟ 😳',hookSize=84,
+   chat1=dict(AM,name='小林 · شياو لين',msgs=[dict(txt='新年快乐！🧧',sub='xīnnián kuàilè!',t=0)],typing=None),
+   c2a='ما تعرف الرد؟ 😶',c2b='افتح مسار هانزي 👇',c2bhi=[1,2],c2pill='تقويم الأعياد الصينية 📅',
+   s3=dict(f=9,a0=56,a1=150,dur=1.5,tb=2.3,rings=[dict(l=5,r=5,y=771,h=197,t=1.0),dict(l=66,r=5,y=1362,h=217,t=1.9,rad=24)]),
+   c3a='كل عيد صيني… بتهنئته وكلماته 🏮',c3b='新年快乐！恭喜发财！',c3bhi=[0],c3bSize=92,c3c='سنة سعيدة… وأتمنى لك الرخاء 🧧',c3cSize=50,c3say='',
+   chat2=dict(AM,name='小林 · شياو لين',msgs=[dict(txt='新年快乐！🧧',sub='xīnnián kuàilè!',t=-1),dict(me=1,txt='新年快乐！恭喜发财！🧧',sub='xīnnián kuàilè! gōngxǐ fācái!',t=.05),dict(txt='哇！你还会说“恭喜发财”！🔥',sub='wā! nǐ hái huì shuō “gōngxǐ fācái”!',size=50,t=1.45)],typing=[.55,1.45]),
+   c4b='صاحبك انبهر! 🧧🔥',c4bhi=[0,1],c4pill='جاهز للعيد 😎',
+   mont=[dict(f=9,at=1.2,l='أعياد الصين 🧧',c='#E0245E'),dict(f=2,at=1.4,l='+٥٠٠٠ كلمة HSK 📚',c='#FF2E88'),dict(f=4,at=2.6,l='القواعد بالعربي ✍️',c='#7B2CFF'),dict(f=3,at=3.3,l='النغمات الأربع 🎵',c='#00A3FF'),
+         dict(f=5,at=4.6,l='اكتب الحرف بيدك 🖌️',c='#C2185B'),dict(f=6,at=5.0,l='ثقافة الصين 🏮',c='#D4880F'),dict(f=7,at=2.8,l='محادثات حقيقية 💬',c='#0FA37F'),dict(f=1,at=.2,l='امتحان HSK تجريبي 📝',c='#FF5A1F')],
+   endP='تعلّم الصينية بالعربية'),
+ 'deal_zh':dict(ZHB,img=dict(CN,bg=D+'beijing_s.jpg'),
+   notif=dict(name='سعود 🇸🇦',when='刚刚',txt='السِّعْرُ مُرْتَفِعٌ قَلِيلًا.',rtl=1,avBg='#e3fff0,#b8f0ff'),
+   hook1='沙特客户 说价格 太高了 💸',hook1hi=[0],hook2='你怎么回？🤔',
+   chat1=dict(ZM,msgs=[dict(txt='السِّعْرُ مُرْتَفِعٌ قَلِيلًا.',rtl=1,sub='价格有点儿高。',t=0)],typing=None,draft=[.75,3],draftTxt='لا!'),
+   c2a='想直接说 “不”？😬',c2stop=[1.0,'✋ 别！太生硬了'],
+   phr=dict(title='阿拉伯语 · 商务 · 谈价格',cards=[['شُكْرًا عَلَى اهْتِمَامِكُمْ.','shukran ʿalā ihtimāmikum.','感谢您的关注。'],['نُقَدِّمُ خَصْمًا لِلْكَمِّيَّاتِ الْكَبِيرَة.','nuqaddimu khaṣman lil-kammiyyāti l-kabīra.','大批量订购，我们有折扣。'],['كَمْ قِطْعَةً تَحْتَاجُونَ؟','kam qiṭʿatan taḥtājūn?','您需要多少件？']],o0=dict(fs=46,h=280),o1=dict(fs=46,h=280),o2=dict(fs=46,h=280)),
+   c3a='每个商务场景 都有标准说法',c3b='نُقَدِّمُ خَصْمًا لِلْكَمِّيَّاتِ الْكَبِيرَة',c3bhi=[1],c3bFont='Cairo,Emoji',c3bRtl=True,c3bSize=74,c3c='大批量订购，我们有折扣 🤝',c3say='🔊 听一听，跟着读',
+   chat2=dict(ZM,msgs=[dict(txt='السِّعْرُ مُرْتَفِعٌ قَلِيلًا.',rtl=1,sub='价格有点儿高。',t=-1),dict(me=1,txt='نُقَدِّمُ خَصْمًا لِلْكَمِّيَّاتِ الْكَبِيرَة 🤝',rtl=1,sub='大批量订购，我们有折扣。',size=48,t=.05),dict(txt='مُمْتَاز! نَطْلُبُ خَمْسَمِئَةِ قِطْعَة 🔥',rtl=1,sub='太好了！我们订五百件！',size=48,t=1.45)],typing=[.55,1.45]),
+   c4b='订单 到手！🔥',c4bhi=[0,1],c4pill='那当然 😎'),
+ 'ram_zh':dict(ZHB,img=dict(CN,bg=D+'beijing_s.jpg'),
+   notif=dict(name='سعود 🇸🇦',when='刚刚',txt='رَمَضَانُ كَرِيمٌ 🌙',rtl=1,avBg='#e3fff0,#b8f0ff'),
+   hook1='沙特朋友 祝你 斋月快乐 🌙',hook1hi=[2],hook2='该怎么回？😳',
+   chat1=dict(ZM,msgs=[dict(txt='رَمَضَانُ كَرِيمٌ 🌙',rtl=1,sub='ramaḍānu karīm · 斋月快乐',t=0)],typing=None),
+   c2a='不知道 怎么回？😶',
+   phr=dict(title='阿拉伯语 · 节日问候 · 斋月',cards=[['رَمَضَانُ كَرِيمٌ','ramaḍānu karīm','斋月快乐（问候）'],['اللَّهُ أَكْرَمُ','allāhu akram','标准回答：真主更慷慨'],['كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ','kullu ʿāmin wa-antum bikhayr','年年安康']],o0=dict(fs=66),o1=dict(fs=72,h=280),o2=dict(fs=58)),
+   c3a='节日问候 和标准回答',c3b='اللَّهُ أَكْرَمُ',c3bhi=[0],c3bFont='Cairo,Emoji',c3bRtl=True,c3bSize=110,c3c='标准回答：真主更慷慨 🌙',c3say='🔊 听一听，跟着读',
+   chat2=dict(ZM,msgs=[dict(txt='رَمَضَانُ كَرِيمٌ 🌙',rtl=1,sub='ramaḍānu karīm',t=-1),dict(me=1,txt='اللَّهُ أَكْرَمُ 🌙',rtl=1,sub='allāhu akram',t=.05),dict(txt='مَا شَاءَ اللَّه! 🌙❤️',rtl=1,sub='天哪！你连这个都会！',t=1.45)],typing=[.55,1.45]),
+   c4b='沙特朋友 被我惊到了 🌙',c4bhi=[0],c4pill='那当然 😎'),
+})
 A=ADS[AD]; frames=[sorted(glob.glob(d+'/*.jpg')) for d in FR]
 html=open(f'{S}/ad5/stage9.html').read().replace('__ROOT__',S).replace('__REPO__',R).replace('DATA',json.dumps(dict(t=A,frames=frames),ensure_ascii=False))
 run=f'{S}/ad5/stage9_run_{AD}.html'; open(run,'w').write(html)

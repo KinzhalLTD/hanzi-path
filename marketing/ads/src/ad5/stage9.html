@@ -103,7 +103,7 @@ function mockScreen(id,a){ let h=`<div style="position:absolute;inset:0;backgrou
   else if(id==='rtl'){ h+=mTop('阿拉伯语 · 从右往左读',35)+`<div dir="rtl" style="position:absolute;left:0;right:0;top:420px;text-align:center;font-family:Cairo;font-weight:900;font-size:200px;color:#fff">مَدْرَسَة</div>
      <svg style="position:absolute;left:140px;top:760px" width="500" height="80"><path d="M480 40H30" stroke="${MK.gold}" stroke-width="12" stroke-linecap="round"/><path d="M60 10L20 40L60 70" fill="none" stroke="${MK.gold}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
      <div style="position:absolute;left:0;right:0;top:900px;text-align:center;font-family:Lat;font-weight:700;font-size:64px;color:#c0392b">madrasa</div><div style="position:absolute;left:0;right:0;top:1000px;text-align:center;font-family:Sans;font-weight:900;font-size:84px;color:#fff">学校</div>`; }
-  else if(id==='phrase'){ h+=mTop('阿拉伯语 · 第3单元 · 吃饭',60)+aCard('أَنَا جَائِع.','anā jā’iʿ.','我饿了。',330)+aCard('هَيَّا نَتَغَدَّى!','hayyā nataghaddā!','我们去吃午饭吧！',620,{h:280})+aCard('الطَّعَامُ لَذِيذ!','aṭ-ṭaʿāmu ladhīdh!','饭菜很好吃！',940); }
+  else if(id==='phrase'){ const P=T.phr||{title:'阿拉伯语 · 第3单元 · 吃饭',cards:[['أَنَا جَائِع.','anā jā’iʿ.','我饿了。'],['هَيَّا نَتَغَدَّى!','hayyā nataghaddā!','我们去吃午饭吧！'],['الطَّعَامُ لَذِيذ!','aṭ-ṭaʿāmu ladhīdh!','饭菜很好吃！']]}; h+=mTop(P.title,60)+aCard(...P.cards[0],330,P.o0||{})+aCard(...P.cards[1],620,Object.assign({h:280},P.o1||{}))+aCard(...P.cards[2],940,P.o2||{}); }
   h+=`<div style="position:absolute;right:30px;bottom:40px;padding:10px 24px;border-radius:999px;background:rgba(242,196,106,.15);border:2px solid ${MK.gold};font-family:Sans;font-weight:700;font-size:28px;color:${MK.gold};z-index:6">界面预览 · 即将上线</div>`;
   return h; }
 const fr=(i,a,fps=30)=>{ const F=W.frames[i]; return F[Math.min(F.length-1,Math.max(0,Math.floor(a*fps)))]; };
@@ -126,6 +126,19 @@ window.render=async function(t){ let h='', fx='';
     h+=cap(T.c2a,110,96,.15,a,{t1:1.15});
     h+=cap(T.c2b,110,96,1.2,a,{sh:'#00D1FF',hi:T.c2bhi});
     h+=pill(T.c2pill,540,1700,cl((a-1.25)/.2),{bg:'#FFE14D',rot:-3,size:54});
+    if(T.c2stop&&a>T.c2stop[0]) h+=pill(T.c2stop[1],540,1000,cl((a-T.c2stop[0])/.15),{bg:'#FF2D55',col:'#fff',rot:-6,size:70});
+  } else if(t<S[3]&&T.s3){ // ===== 3b. THE APP (play mode): a real screen recording plays, rings mark the answer, captions on top
+    const a=t-S[2], P=T.s3; h+=bg(t,.6,10); const k=ease(a/.35);
+    const scr=P.mock?mockScreen(P.mock,a):appScreen(fr(P.f,(P.a0+(P.a1-P.a0)*cl(a/P.dur))/30),{});
+    const rings=(P.rings||[]).map(r=>a>r.t?`<div style="position:absolute;left:${r.l}%;right:${r.r}%;top:${r.y}px;height:${r.h}px;border-radius:${r.rad||36}px;box-shadow:0 0 0 ${8+4*Math.sin(t*10)}px #FFE14D,0 0 60px #FFE14D;z-index:9;opacity:${cl((a-r.t)/.2)}"></div>`:'').join('');
+    h+=iphone(scr+rings,{x:150,y:300,w:780,ry:12*(1-k)+3*Math.sin(a*1.4),rx:4,s:.9+.1*k,glow:'rgba(242,196,106,.55)'});
+    const tb=P.tb||2.2;
+    h+=pill(`<img src="${ICON}" style="width:70px;height:70px;border-radius:18px;vertical-align:middle;margin-inline-end:16px">${T.appName}`,540,150,cl((a-.05)/.25)*cl((tb-a)/.15),{bg:'#140d0b',col:'#F2C46A',size:56,pad:'14px 34px 14px 18px'});
+    if(a<tb) h+=cap(T.c3a,1720,80,.35,a,{sh:'#B8860B'});
+    if(a>=tb){ h+=`<div class="abs" style="left:0;right:0;top:0;height:380px;z-index:60;background:linear-gradient(0deg,rgba(7,4,12,0),rgba(7,4,12,.92) 40%)"></div>`;
+      h+=cap(T.c3b,40,T.c3bSize||100,tb+.05,a,{sh:'#FF2E88',hi:T.c3bhi,font:T.c3bFont,rtl:T.c3bRtl??false}); h+=cap(T.c3c,175,T.c3cSize||60,tb+.25,a,{sh:'#7B2CFF'}); }
+    if(T.c3say&&a>tb+.45) h+=pill(T.c3say,540,T.sayY,cl((a-tb-.45)/.2),{bg:'#fff',size:44,rot:-2});
+    if(a<.18) fx+=`<div class="abs" style="inset:0;background:#fff;opacity:${1-a/.18}"></div>`;
   } else if(t<S[3]){ // ===== 3. THE APP: real Hanzi Path screen, zoom into the ready-made sentence
     const a=t-S[2]; h+=bg(t,.6,10);
     const z=1+(T.zoom-1)*eio((a-1.55)/.7), ty=-T.cardY*eio((a-1.55)/.7);
@@ -135,8 +148,8 @@ window.render=async function(t){ let h='', fx='';
     h+=pill(`<img src="${ICON}" style="width:70px;height:70px;border-radius:18px;vertical-align:middle;margin-inline-end:16px">${T.appName}`,540,150,cl((a-.05)/.25),{bg:'#140d0b',col:'#F2C46A',size:56,pad:'14px 34px 14px 18px'});
     h+=cap(T.c3a,1690,84,.35,a,{t1:2.05,sh:'#B8860B'});
     if(a>2.05) h+=`<div class="abs" style="left:0;right:0;top:1480px;height:440px;z-index:60;background:linear-gradient(180deg,rgba(7,4,12,0),rgba(7,4,12,.92) 35%)"></div>`;
-    if(a>2.1){ h+=cap(T.c3b,1600,110,2.15,a,{sh:'#FF2E88',hi:T.c3bhi,font:T.c3bFont,rtl:T.c3bRtl??false}); h+=cap(T.c3c,1760,66,2.35,a,{sh:'#7B2CFF'}); }
-    if(a>2.55) h+=pill(T.c3say,540,T.sayY,cl((a-2.55)/.2),{bg:'#fff',size:44,rot:-2});
+    if(a>2.1){ h+=cap(T.c3b,1600,T.c3bSize||110,2.15,a,{sh:'#FF2E88',hi:T.c3bhi,font:T.c3bFont,rtl:T.c3bRtl??false}); h+=cap(T.c3c,1760,66,2.35,a,{sh:'#7B2CFF'}); }
+    if(a>2.55&&T.c3say) h+=pill(T.c3say,540,T.sayY,cl((a-2.55)/.2),{bg:'#fff',size:44,rot:-2});
     if(a<.18) fx+=`<div class="abs" style="inset:0;background:#fff;opacity:${1-a/.18}"></div>`;
   } else if(t<S[4]){ // ===== 4. SENT + the friend is impressed
     const a=t-S[3]; h+=bg(t,.5,4);
