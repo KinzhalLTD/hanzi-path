@@ -35,6 +35,8 @@ SC = {
   ('4_grammar', [('js', "go('gpoint',{k:'g1-shi'})"), ('wait', 1100), ('scroll', 480, 1600), ('wait', 900)]),
   ('5_talk', [('js', "go('talkscene',{d:'biz',i:0})"), ('wait', 1100), ('tap', '#go'), ('wait', 2900)]),
   ('6_write', [('js', "go('write',{chars:['好']})"), ('wait', 700), ('tap', '[data-x=watch]'), ('wait', 3500)]),
+  ('8_ba', [('js', "go('gpoint',{k:'g1-ba-sug'})"), ('wait', 1000), ('scroll', 300, 1400), ('wait', 800)]),
+  ('9_vo', [('js', "go('gpoint',{k:'g1-v-o'})"), ('wait', 1000), ('scroll', 500, 1600), ('wait', 800)]),
   ('7_culture', [('js', "go('culture')"), ('wait', 900), ('scroll', 650, 1900), ('wait', 900)]),
  ],
  'cp': [
