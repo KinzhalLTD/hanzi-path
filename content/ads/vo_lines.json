@@ -1,29 +1,222 @@
-{"_doc": "Voice-over lines for the Hanzi Path ad videos. lang ar-XA or cmn-CN; voice = Chirp 3 HD short name; rate = speakingRate. Recorded by scripts/ad_voice_cloudshell.sh into content/ads/vo.json.",
+{
+ "_doc": "Voice-over lines for the Hanzi Path ad videos (marketing/ads). Arabic is fully vowelled. lang ar-XA or cmn-CN; voice = Chirp 3 HD short name (NARRATOR = the app narrator chosen by voice_cloudshell.sh --audition); rate = speakingRate. Recorded by scripts/ad_voice_cloudshell.sh into content/ads/vo.json; marketing/ads/voice/mix.py uses those studio clips.",
  "lines": [
-  {"id":"s_hook_ar","lang":"ar-XA","voice":"Charon","rate":1.05,"t":"أنتَ تتكلّمُ الصينية… ولا تعرف!"},
-  {"id":"s_hook_zh","lang":"cmn-CN","voice":"NARRATOR","rate":1.0,"t":"你其实会说中文！"},
-  {"id":"s_tea_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"شاي"},
-  {"id":"s_tea_zh","lang":"cmn-CN","voice":"NARRATOR","rate":0.9,"t":"茶"},
-  {"id":"s_kf_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"كونغ فو"},
-  {"id":"s_kf_zh","lang":"cmn-CN","voice":"NARRATOR","rate":0.9,"t":"功夫"},
-  {"id":"s_yy_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"يين يانغ"},
-  {"id":"s_yy_zh","lang":"cmn-CN","voice":"NARRATOR","rate":0.9,"t":"阴阳"},
-  {"id":"s_rest_ar","lang":"ar-XA","voice":"Charon","rate":1.05,"t":"والباقي… خمسةُ آلافِ كلمة، في مسار هانزي."},
-  {"id":"end_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"مسار هانزي… تعلّم الصينية بالعربية. قريبًا على آب ستور."},
-  {"id":"end_zh","lang":"cmn-CN","voice":"NARRATOR","rate":0.95,"t":"汉字之路"},
-  {"id":"b_hook_ar","lang":"ar-XA","voice":"Charon","rate":1.08,"t":"أوّل يوم لك في بكين… وما تعرف ولا كلمة؟"},
-  {"id":"b_q_zh","lang":"cmn-CN","voice":"NARRATOR","rate":1.0,"t":"你好！你是哪国人？"},
-  {"id":"b_c1_ar","lang":"ar-XA","voice":"Charon","rate":1.05,"t":"سؤالٌ بسيط… وما عرف يردّ."},
-  {"id":"open_ar","lang":"ar-XA","voice":"Charon","rate":1.05,"t":"افتح مسار هانزي."},
-  {"id":"b_teach_zh","lang":"cmn-CN","voice":"Leda","rate":0.9,"t":"我是沙特人。"},
-  {"id":"b_a_zh","lang":"cmn-CN","voice":"Puck","rate":0.95,"t":"我是沙特人！"},
-  {"id":"b_r_zh","lang":"cmn-CN","voice":"NARRATOR","rate":1.0,"t":"哇！你的中文很好！"},
-  {"id":"b_c3_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"جملةٌ واحدة… وصار عندك صديق."},
-  {"id":"r_hook_ar","lang":"ar-XA","voice":"Charon","rate":1.08,"t":"سائحةٌ صينية تسألك في الرياض… بماذا تردّ؟"},
-  {"id":"r_q_zh","lang":"cmn-CN","voice":"Kore","rate":1.0,"t":"请问，博物馆在哪儿？"},
-  {"id":"r_c1_ar","lang":"ar-XA","voice":"Charon","rate":1.05,"t":"تسألك عن المتحف… بالصينية."},
-  {"id":"r_teach_zh","lang":"cmn-CN","voice":"Leda","rate":0.9,"t":"在那边！走五分钟。"},
-  {"id":"r_a_zh","lang":"cmn-CN","voice":"Aoede","rate":0.95,"t":"在那边！走五分钟。"},
-  {"id":"r_r_zh","lang":"cmn-CN","voice":"Kore","rate":1.05,"t":"谢谢！你会说中文？！"},
-  {"id":"r_c3_ar","lang":"ar-XA","voice":"Charon","rate":1.0,"t":"وصرتِ أنتِ المُرشدة."}
- ]}
+  {
+   "id": "s_hook_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.1,
+   "t": "أَنْتَ تَتَكَلَّمُ الصِّينِيَّةَ… وَلَا تَعْرِفُ!"
+  },
+  {
+   "id": "s_hook_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "你其实会说中文！"
+  },
+  {
+   "id": "s_tea_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "شَاي."
+  },
+  {
+   "id": "s_tea_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 0.9,
+   "t": "茶。"
+  },
+  {
+   "id": "s_kf_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "كُونْغ فُو."
+  },
+  {
+   "id": "s_kf_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 0.9,
+   "t": "功夫。"
+  },
+  {
+   "id": "s_yy_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "يِين يَانْغ."
+  },
+  {
+   "id": "s_yy_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 0.9,
+   "t": "阴阳。"
+  },
+  {
+   "id": "s_rest_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.1,
+   "t": "وَالْبَاقِي… خَمْسَةُ آلَافِ كَلِمَةٍ، فِي مَسَارِ هَانْزِي."
+  },
+  {
+   "id": "end_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "汉字之路。"
+  },
+  {
+   "id": "soon_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.05,
+   "t": "قَرِيبًا عَلَى مَتْجَرِ آبْ سْتُور."
+  },
+  {
+   "id": "b_hook_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.1,
+   "t": "أَوَّلُ يَوْمٍ لَكَ فِي بِكِين… وَمَا تَعْرِفُ وَلَا كَلِمَة؟"
+  },
+  {
+   "id": "b_q_zh",
+   "lang": "cmn-CN",
+   "voice": "Fenrir",
+   "rate": 1.0,
+   "t": "你好！你是哪国人？"
+  },
+  {
+   "id": "b_c1s_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.05,
+   "t": "وَمَا عَرَفَ يَرُدّ!"
+  },
+  {
+   "id": "b_teach_zh",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.95,
+   "t": "我是沙特人。"
+  },
+  {
+   "id": "b_a_zh",
+   "lang": "cmn-CN",
+   "voice": "Puck",
+   "rate": 1.0,
+   "t": "我是沙特人！"
+  },
+  {
+   "id": "b_r_zh",
+   "lang": "cmn-CN",
+   "voice": "Fenrir",
+   "rate": 1.05,
+   "t": "哇！你的中文很好！"
+  },
+  {
+   "id": "end2_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.1,
+   "t": "مَسَارُ هَانْزِي… قَرِيبًا عَلَى مَتْجَرِ آبْ سْتُور."
+  },
+  {
+   "id": "r_hook_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.1,
+   "t": "سَائِحَةٌ صِينِيَّةٌ تَسْأَلُكَ فِي الرِّيَاضِ… بِمَاذَا تَرُدّ؟"
+  },
+  {
+   "id": "r_q_zh",
+   "lang": "cmn-CN",
+   "voice": "Kore",
+   "rate": 1.0,
+   "t": "请问，博物馆在哪儿？"
+  },
+  {
+   "id": "r_c1s_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.05,
+   "t": "تَسْأَلُكَ… بِالصِّينِيَّة!"
+  },
+  {
+   "id": "r_teach_zh",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.95,
+   "t": "在那边！走五分钟。"
+  },
+  {
+   "id": "r_a_zh",
+   "lang": "cmn-CN",
+   "voice": "Aoede",
+   "rate": 1.0,
+   "t": "在那边！走五分钟。"
+  },
+  {
+   "id": "r_r_zh",
+   "lang": "cmn-CN",
+   "voice": "Kore",
+   "rate": 1.05,
+   "t": "谢谢！你会说中文？！"
+  },
+  {
+   "id": "a_hook_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.1,
+   "t": "第一次去利雅得，一句阿拉伯语都不会？"
+  },
+  {
+   "id": "a_q_ar",
+   "lang": "ar-XA",
+   "voice": "Orus",
+   "rate": 1.0,
+   "t": "أَهْلًا وَسَهْلًا! مِنْ أَيْنَ أَنْتِ؟"
+  },
+  {
+   "id": "a_c1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.15,
+   "t": "简单的一句问候，却答不上来。"
+  },
+  {
+   "id": "a_teach_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.95,
+   "t": "أَنَا مِنَ الصِّين."
+  },
+  {
+   "id": "a_a_ar",
+   "lang": "ar-XA",
+   "voice": "Aoede",
+   "rate": 0.95,
+   "t": "أَنَا مِنَ الصِّين!"
+  },
+  {
+   "id": "a_r_ar",
+   "lang": "ar-XA",
+   "voice": "Orus",
+   "rate": 1.0,
+   "t": "مَا شَاءَ اللّٰهُ! عَرَبِيَّتُكِ مُمْتَازَة!"
+  },
+  {
+   "id": "a_end_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "汉字之路阿拉伯语课程，即将上线！"
+  }
+ ]
+}
