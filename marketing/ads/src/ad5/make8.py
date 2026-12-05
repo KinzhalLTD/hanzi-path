@@ -20,14 +20,14 @@ ADS={
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
 html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月木林森日明人休'}),ensure_ascii=False))
-open(f'{S}/ad5/stage8_run.html','w').write(html)
+open(f'{S}/ad5/stage8_run_{AD}.html','w').write(html)
 from playwright.async_api import async_playwright
 TOTAL=A['total']; E=A['tl']; SEG=[('a',0,E[0]),('b',E[0],E[1]),('d',E[1],E[2]),('e',E[2],E[3]),('f',E[3],TOTAL)]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--force-gpu-mem-available-mb=4096','--disable-gpu-rasterization']); pg=await b.new_page(viewport={'width':1080,'height':1920}); errs=[]
         pg.on('pageerror',lambda e: errs.append(str(e)))
-        await pg.goto(f'file://{S}/ad5/stage8_run.html'); await pg.evaluate('document.fonts.ready'); await pg.evaluate('Promise.all(PRE.map(i=>i.decode()))'); await pg.wait_for_timeout(600)
+        await pg.goto(f'file://{S}/ad5/stage8_run_{AD}.html'); await pg.evaluate('document.fonts.ready'); await pg.evaluate('Promise.all(PRE.map(i=>i.decode()))'); await pg.wait_for_timeout(600)
         if STILLS:
             for t in STILLS:
                 await pg.evaluate(f'render({t})'); await pg.wait_for_timeout(80); await pg.screenshot(path=f'{S}/ad5/s8_{AD}_{t}.jpg',type='jpeg',quality=85)
