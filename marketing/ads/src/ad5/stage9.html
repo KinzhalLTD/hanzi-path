@@ -106,12 +106,33 @@ function mockScreen(id,a){ let h=`<div style="position:absolute;inset:0;backgrou
   else if(id==='phrase'){ const P=T.phr||{title:'阿拉伯语 · 第3单元 · 吃饭',cards:[['أَنَا جَائِع.','anā jā’iʿ.','我饿了。'],['هَيَّا نَتَغَدَّى!','hayyā nataghaddā!','我们去吃午饭吧！'],['الطَّعَامُ لَذِيذ!','aṭ-ṭaʿāmu ladhīdh!','饭菜很好吃！']]}; h+=mTop(P.title,60)+aCard(...P.cards[0],330,P.o0||{})+aCard(...P.cards[1],620,Object.assign({h:280},P.o1||{}))+aCard(...P.cards[2],940,P.o2||{}); }
   h+=`<div style="position:absolute;right:30px;bottom:40px;padding:10px 24px;border-radius:999px;background:rgba(242,196,106,.15);border:2px solid ${MK.gold};font-family:Sans;font-weight:700;font-size:28px;color:${MK.gold};z-index:6">界面预览 · 即将上线</div>`;
   return h; }
+
+// ---------- summit: two delegates in a grand hall, speech bubbles, press flashes
+function bub(x,y,w,k,B,tail){ if(k<=0) return ''; const s=.3+.7*back(k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:66;transform:scale(${s});transform-origin:${tail==='left'?'15%':'85%'} 100%">
+   <div style="position:relative;padding:30px 38px;border-radius:46px;background:#fffaf0;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 6px rgba(242,196,106,.9)">
+    <div ${B.rtl?'dir="rtl"':''} style="font-family:${B.rtl?'Cairo,Emoji':'Sans,Emoji'};font-weight:900;font-size:${B.fs||58}px;line-height:1.3;color:#1d120c;text-align:${B.rtl?'right':'left'}">${B.main}</div>
+    ${B.py?`<div dir="ltr" style="font-family:Lat;font-weight:700;font-size:30px;color:#c0392b;margin-top:6px">${B.py}</div>`:''}
+    ${B.tr?`<div ${B.trRtl?'dir="rtl"':''} style="font-family:${B.trRtl?'Cairo,Emoji':'Sans,Emoji'};font-weight:700;font-size:34px;color:#6b5a4e;margin-top:4px">${B.tr}</div>`:''}
+    <div style="position:absolute;${tail==='left'?'left:90px':'right:90px'};bottom:-34px;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:38px solid #fffaf0"></div></div></div>`; }
+function flashes(t,a){ let h=''; for(let i=0;i<9;i++){ const ph=(a*1.7+i*.37)%1.6; if(ph<.12){ const x=(i*317)%1000+40, y=900+(i*211)%700; h+=`<div class="abs" style="left:${x-90}px;top:${y-90}px;width:180px;height:180px;border-radius:50%;z-index:64;background:radial-gradient(circle,rgba(255,255,255,${.95*(1-ph/.12)}),rgba(255,255,255,0) 65%)"></div>`; } } return h; }
+function stage(t,a,o){ let h=bg(t,.3,T.stageBlur??8);
+  h+=`<div class="abs" style="left:0;right:0;bottom:0;height:520px;z-index:5;background:linear-gradient(0deg,rgba(7,4,12,.85),rgba(7,4,12,0))"></div>`;
+  h+=hero(T.img.L,{x:-150,y:700,h:1250,glow:'rgba(242,196,106,.7)',flip:T.Lflip},cl((a-o.l)/.35),t);
+  h+=hero(T.img.R,{x:460,y:700,h:1250,glow:'rgba(242,196,106,.7)',flip:T.Rflip},cl((a-o.r)/.35),t+1.3);
+  return h; }
 const fr=(i,a,fps=30)=>{ const F=W.frames[i]; return F[Math.min(F.length-1,Math.max(0,Math.floor(a*fps)))]; };
 
 window.render=async function(t){ let h='', fx='';
   const S=[0,BAR,2*BAR,4*BAR,6*BAR,8*BAR,T.total]; // hook | chat | app | reply | montage | end
   const beatK=Math.max(0,1-((t%B)/B)*4); let cam=1+.018*beatK, camX=0, camY=0, rotW=0;
-  if(t<S[1]){ // ===== 1. HOOK: notification slams in, hero freaks out
+  if(t<S[1]&&T.summit){ // ===== 1s. SUMMIT HOOK: the host speaks, no interpreter
+    const a=t; h+=stage(t,a,{l:0,r:.1});
+    h+=cap(T.hook1,70,T.hookSize||84,.1,a,{hi:T.hook1hi,sh:'#B8860B'});
+    h+=bub(T.b1x,250,660,cl((a-.35)/.3),T.b1,T.b1tail);
+    h+=pill(T.hook2,540,1760,cl((a-1.05)/.2),{bg:'#FF2D55',col:'#fff',rot:-3,size:58});
+    h+=flashes(t,a);
+  } else if(t<S[1]){ // ===== 1. HOOK: notification slams in, hero freaks out
     const a=t; h+=bg(t,.35);
     h+=speedLines(a,'rgba(255,255,255,.5)');
     h+=notif(cl((a-.05)/.5),T.notif);
@@ -120,6 +141,12 @@ window.render=async function(t){ let h='', fx='';
     h+=cap(T.hook2,1420,124,1.0,a,{sh:'#7B2CFF',hi:[0,1,2,3]});
     ['❓','❗','❓'].forEach((e,i)=>{ const k=cl((a-1.1-i*.12)/.2); if(k>0) h+=`<div class="abs" style="left:${T.qx[i]}px;top:${560+i*30}px;font-family:Emoji;font-size:${120+i*20}px;z-index:74;transform:scale(${back(k)}) rotate(${(i-1)*18+Math.sin(t*12)*6}deg)">${e}</div>`; });
     if(a>.35&&a<.55) camX=Math.sin(t*90)*14;
+  } else if(t<S[2]&&T.summit){ // ===== 2s. the phone comes out
+    const a=t-S[1]; h+=bg(t,.55,8); const k=ease(a/.4);
+    h+=hero(T.img.me,{x:T.meX,y:760,h:1200,glow:'rgba(242,196,106,.6)',flip:T.meFlip,z:20},1,t);
+    h+=iphone(T.s2mock?mockScreen(T.s2mock,0):appScreen(fr(T.s2f,T.s2at),{}),{x:330,y:380+(1-k)*900,w:700,ry:-16+6*k,rz:4-2*k,glow:'rgba(242,196,106,.5)',z:40});
+    h+=cap(T.c2a,90,96,.15,a,{t1:1.0,sh:'#B8860B'});
+    h+=cap(T.c2b,90,92,1.05,a,{sh:'#00D1FF',hi:T.c2bhi});
   } else if(t<S[2]){ // ===== 2. CHAT: big phone, he has no idea what to reply
     const a=t-S[1]; h+=bg(t,.55,6);
     const k=ease(a/.4); h+=iphone(chat(a+.6,T.chat1),{x:130,y:250+(1-k)*500,w:820,ry:-14+8*k,rx:6,rz:-3+2*k,glow:T.glowA});
@@ -151,6 +178,13 @@ window.render=async function(t){ let h='', fx='';
     if(a>2.1){ h+=cap(T.c3b,1600,T.c3bSize||110,2.15,a,{sh:'#FF2E88',hi:T.c3bhi,font:T.c3bFont,rtl:T.c3bRtl??false}); h+=cap(T.c3c,1760,66,2.35,a,{sh:'#7B2CFF'}); }
     if(a>2.55&&T.c3say) h+=pill(T.c3say,540,T.sayY,cl((a-2.55)/.2),{bg:'#fff',size:44,rot:-2});
     if(a<.18) fx+=`<div class="abs" style="inset:0;background:#fff;opacity:${1-a/.18}"></div>`;
+  } else if(t<S[4]&&T.summit){ // ===== 4s. he answers in the host's language, the room applauds
+    const a=t-S[3]; h+=stage(t,a+1,{l:0,r:0});
+    h+=bub(T.b2x,110,660,cl((a-.1)/.3),T.b2,T.b2tail);
+    h+=bub(T.b3x,T.b3y||420,T.b3w||400,cl((a-1.45)/.3),T.b3,T.b3tail);
+    h+=cap(T.c4b,1560,100,1.7,a,{sh:'#FF2E88',hi:T.c4bhi,t1:9});
+    h+=pill(T.c4pill,540,1780,cl((a-2.2)/.2),{bg:'#00D1FF',rot:-3,size:58});
+    h+=flashes(t,a*1.6)+burst(540,700,a-1.5,['#FFE14D','#fff','#00D1FF','#F2C46A']);
   } else if(t<S[4]){ // ===== 4. SENT + the friend is impressed
     const a=t-S[3]; h+=bg(t,.5,4);
     const k=ease(a/.35), pz=a>1.6?ease((a-1.6)/.4):0;

@@ -3,7 +3,7 @@ import sys, json, os, subprocess, asyncio, glob
 S='__ROOT__'; R='__REPO__'
 AD=sys.argv[1]; STILLS=[float(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
 V1=f'{S}/vid/out/hp_ar'; V2=f'{S}/vid/out/hp_ar2'
-FR=[f'{V2}/9_vo',f'{V2}/1_home',f'{V2}/2_word',f'{V1}/3_lesson',f'{V2}/8_ba',f'{V2}/6_write',f'{V2}/7_culture',f'{V1}/5_talk',f'{V2}/10_price',f'{V2}/11_spring']
+FR=[f'{V2}/9_vo',f'{V2}/1_home',f'{V2}/2_word',f'{V1}/3_lesson',f'{V2}/8_ba',f'{V2}/6_write',f'{V2}/7_culture',f'{V1}/5_talk',f'{V2}/10_price',f'{V2}/11_spring',f'{V2}/12_banquet']
 D=f'{S}/ad5/'
 ADS={
  'yo_ar':dict(aud='ar',bpm=130,total=18.46,music='phonk',
@@ -93,6 +93,30 @@ ADS.update({
    c3a='节日问候 和标准回答',c3b='اللَّهُ أَكْرَمُ',c3bhi=[0],c3bFont='Cairo,Emoji',c3bRtl=True,c3bSize=110,c3c='标准回答：真主更慷慨 🌙',c3say='🔊 听一听，跟着读',
    chat2=dict(ZM,msgs=[dict(txt='رَمَضَانُ كَرِيمٌ 🌙',rtl=1,sub='ramaḍānu karīm',t=-1),dict(me=1,txt='اللَّهُ أَكْرَمُ 🌙',rtl=1,sub='allāhu akram',t=.05),dict(txt='مَا شَاءَ اللَّه! 🌙❤️',rtl=1,sub='天哪！你连这个都会！',t=1.45)],typing=[.55,1.45]),
    c4b='沙特朋友 被我惊到了 🌙',c4bhi=[0],c4pill='那当然 😎'),
+})
+
+ADS.update({
+ 'summit_ar':dict(ARB,summit=1,img=dict(bg=D+'summit_hall.jpg',L=D+'chinese_del_c.png',R=D+'saudi_del_c.png',me=D+'saudi_del_c.png',h2=D+'saudi_del_c.png',av=D+'chinese_del_c.png'),Lflip=True,Rflip=False,meX=-260,meFlip=False,endFlip=False,
+   hook1='قمّة سعودية–صينية 🇸🇦🇨🇳',hook1hi=[0],hookSize=88,
+   b1=dict(main='你下次来中国，我带你去长城。',py='Nǐ xià cì lái Zhōngguó, wǒ dài nǐ qù Chángchéng.',tr='في زيارتك القادمة سآخذك إلى سور الصين',trRtl=1,fs=56),b1x=40,b1tail='left',
+   hook2='والمترجم… غايب! 😳',
+   c2a='لحظة… 🤫',c2b='مسار هانزي عنده الرد 👇',c2bhi=[0,1],s2f=10,s2at=2.67,
+   s3=dict(f=10,a0=440,a1=503,dur=2.2,tb=1.9,rings=[dict(l=3,r=3,y=954,h=211,t=1.3)]),
+   c3a='مأدبة عمل… بالصيني 🥢',c3b='أفضل ردّ ✅',c3bhi=[0,1],c3bFont='Cairo,Emoji',c3bRtl=True,c3c='وأهلًا بك في الرياض… أضيّفك قهوة عربية ☕',c3cSize=48,c3say='',
+   b2=dict(main='太好了！也欢迎您来利雅得，我请您喝阿拉伯咖啡。☕',py='Tài hǎo le! Yě huānyíng nín lái Lìyǎdé, wǒ qǐng nín hē Ālābó kāfēi.',tr='رائع! وأهلًا بك في الرياض، أضيّفك قهوة عربية',trRtl=1,fs=48),b2x=420,b2tail='right',
+   b3=dict(main='一言为定！🤝',py='Yì yán wéi dìng!',tr='اتفقنا!',trRtl=1,fs=60),b3x=40,b3tail='left',
+   c4b='بدون مترجم 👏',c4bhi=[0,1],c4pill='لغة القمّة… بين يديك',
+   mont=ADS['yo_ar']['mont'],endP='تعلّم الصينية بالعربية'),
+ 'summit_zh':dict(ZHB,summit=1,img=dict(bg=D+'summit_hall.jpg',L=D+'saudi_del_c.png',R=D+'chinese_del_c.png',me=D+'chinese_del_c.png',h2=D+'chinese_del_c.png',av=D+'saudi_del_c.png'),Lflip=False,Rflip=False,meX=-260,meFlip=False,endFlip=False,
+   hook1='中沙 高峰会谈 🇨🇳🇸🇦',hook1hi=[0],hookSize=88,
+   b1=dict(main='فِي زِيَارَتِكَ الْقَادِمَةِ أَدْعُوكَ إِلَى قَهْوَةٍ عَرَبِيَّةٍ فِي الرِّيَاض.',rtl=1,py='fī ziyāratika l-qādima adʿūka ilā qahwa ʿarabiyya fī r-Riyāḍ.',tr='下次来访，我请您在利雅得喝阿拉伯咖啡。',fs=46),b1x=40,b1tail='left',
+   hook2='翻译… 不在！😳',
+   c2a='等一下… 🤫',c2b='汉字之路 有答案 👇',c2bhi=[0],s2mock='phrase',
+   phr=dict(title='阿拉伯语 · 商务 · 宴请与邀请',cards=[['شُكْرًا عَلَى الدَّعْوَة.','shukran ʿalā d-daʿwa.','谢谢您的邀请。'],['شُكْرًا جَزِيلًا! وَأَهْلًا بِكُمْ فِي بِكِين.','shukran jazīlan! wa-ahlan bikum fī Bikīn.','非常感谢！也欢迎您来北京。'],['يُسْعِدُنِي ذَلِكَ كَثِيرًا.','yusʿidunī dhālika kathīran.','我非常乐意。']],o0=dict(fs=50,h=280),o1=dict(fs=46,h=280),o2=dict(fs=50,h=280)),
+   c3a='宴请和邀请 都有标准说法',c3b='وَأَهْلًا بِكُمْ فِي بِكِين',c3bhi=[0],c3bFont='Cairo,Emoji',c3bRtl=True,c3bSize=92,c3c='也欢迎您来北京！🇨🇳',c3say='🔊 听一听，跟着读',
+   b2=dict(main='شُكْرًا جَزِيلًا! وَأَهْلًا بِكُمْ فِي بِكِين.',rtl=1,py='shukran jazīlan! wa-ahlan bikum fī Bikīn.',tr='非常感谢！也欢迎您来北京。',fs=52),b2x=420,b2tail='right',
+   b3=dict(main='حَيَّاكَ اللَّه! 🤝',rtl=1,py='ḥayyāka llāh!',tr='欢迎欢迎！',fs=60),b3x=40,b3tail='left',
+   c4b='不用翻译 👏',c4bhi=[0,1],c4pill='峰会的语言 就在手中'),
 })
 A=ADS[AD]; frames=[sorted(glob.glob(d+'/*.jpg')) for d in FR]
 html=open(f'{S}/ad5/stage9.html').read().replace('__ROOT__',S).replace('__REPO__',R).replace('DATA',json.dumps(dict(t=A,frames=frames),ensure_ascii=False))
