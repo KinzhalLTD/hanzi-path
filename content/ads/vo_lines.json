@@ -539,6 +539,139 @@
    "voice": "Charon",
    "rate": 0.9,
    "t": "هِلَال."
+  },
+  {
+   "id": "l_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "阿拉伯人说早安，怎么回答？"
+  },
+  {
+   "id": "l_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "早上好……回答是：光明的早晨！"
+  },
+  {
+   "id": "l_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "晚上好……回答：光明的夜晚。"
+  },
+  {
+   "id": "l_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "用光来回答问候。"
+  },
+  {
+   "id": "tn_seq_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "妈，麻，马，骂。"
+  },
+  {
+   "id": "tn_1_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "妈。"
+  },
+  {
+   "id": "tn_2_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "麻。"
+  },
+  {
+   "id": "tn_3_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "马。"
+  },
+  {
+   "id": "tn_4_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "骂。"
+  },
+  {
+   "id": "tn_s_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "妈妈骂马吗？"
+  },
+  {
+   "id": "eq_mu_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "木。"
+  },
+  {
+   "id": "eq_lin_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "林。"
+  },
+  {
+   "id": "eq_sen_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "森。"
+  },
+  {
+   "id": "eq_ming_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "明。"
+  },
+  {
+   "id": "eq_xiu_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "休。"
+  },
+  {
+   "id": "l_sabah_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "صَبَاحُ الْخَيْر."
+  },
+  {
+   "id": "l_nur_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.9,
+   "t": "صَبَاحُ النُّور."
+  },
+  {
+   "id": "l_masa_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "مَسَاءُ الْخَيْر."
+  },
+  {
+   "id": "l_masanur_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.9,
+   "t": "مَسَاءُ النُّور."
   }
  ]
 }

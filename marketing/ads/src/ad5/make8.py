@@ -13,10 +13,13 @@ ADS={
  'brush':dict(ad='brush',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[5.0,9.6,13.4,16.4],total=21.4),
  'names':dict(ad='names',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,9.6,13.4,16.4],total=21.4),
  'moon':dict(ad='moon',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.6,9.2,13.4,16.4],total=21.4),
+ 'tones':dict(ad='tones',endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>',frames='3_lesson',tl=[4.3,10.6,13.6,16.8],total=22.0),
+ 'eq':dict(ad='eq',endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>',frames='2_word',tl=[4.3,8.6,12.9,16.0],total=21.0),
+ 'light':dict(ad='light',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=21.0),
  'rtl':dict(ad='rtl',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
-html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月'}),ensure_ascii=False))
+html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月木林森日明人休'}),ensure_ascii=False))
 open(f'{S}/ad5/stage8_run.html','w').write(html)
 from playwright.async_api import async_playwright
 TOTAL=A['total']; E=A['tl']; SEG=[('a',0,E[0]),('b',E[0],E[1]),('d',E[1],E[2]),('e',E[2],E[3]),('f',E[3],TOTAL)]

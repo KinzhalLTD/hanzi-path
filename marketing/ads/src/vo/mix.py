@@ -16,6 +16,9 @@ P={  # (line, earliest start); lines play in order, never overlapping
  'brush':(f'{S}/hanzi-path-story-brush.mp4',[('r_n1_zh',1.0),('r_n2_zh',6.8),('r_n3_zh',10.3),('r_n4_zh',13.6),('x_end_zh',17.6)],21.4),
  'names':(f'{S}/hanzi-path-story-names.mp4',[('n_n1_zh',0.3),('n_n2a_zh',4.6),('n_n2b_zh',6.0),('n_n2c_zh',7.4),('n_n3_zh',10.3),('n_n4_zh',13.6),('x_end_zh',17.6)],21.4),
  'moon':(f'{S}/hanzi-path-story-moon.mp4',[('m_n1_zh',0.5),('m_n2_zh',6.6),('m_n3_zh',9.8),('m_n4_zh',13.6),('x_end_zh',17.6)],21.4),
+ 'light':(f'{S}/hanzi-path-story-light.mp4',[('l_n1_zh',0.3),('l_n2_zh',4.7),('l_n3_zh',9.1),('l_n4_zh',13.1),('x_end_zh',16.6)],21.0),
+ 'tones':(f'{S}/hanzi-path-story-tones.mp4',[('tn_seq_s',1.0),('tn_1_s',4.6),('tn_2_s',5.95),('tn_3_s',7.3),('tn_4_s',8.65),('tn_s_s',11.4)],22.0),
+ 'eq':(f'{S}/hanzi-path-story-eq.mp4',[('eq_mu_s',1.6),('eq_lin_s',5.7),('eq_sen_s',8.3),('eq_ming_s',9.9),('eq_xiu_s',11.7)],21.0),
  'riyadh':(f'{S}/hanzi-path-story-riyadh.mp4',[('r_hook_ar',0.12),('r_q_zh',4.85),('r_c1s_ar',6.8),('r_teach_zh',8.6),
    ('r_a_zh',11.15),('r_r_zh',13.45),('end_zh',15.9),('end2_ar',17.2)],20.8),
 }
