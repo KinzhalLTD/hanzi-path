@@ -3,16 +3,20 @@ S='__ROOT__'
 AD=sys.argv[1]
 STILLS=[float(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
 import glob
+REPO_STROKES='__REPO__/out/strokes.json'
 V=f'{S}/vid/out/hp_ar'
 END=dict(endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>')
 ADS={
  'p28':dict(ad='p28',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
  'daily':dict(ad='daily',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,13.4,16.6],total=21.6),
  'biz':dict(ad='biz',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=21.0),
+ 'brush':dict(ad='brush',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[5.0,9.6,13.4,16.4],total=21.4),
+ 'names':dict(ad='names',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,9.6,13.4,16.4],total=21.4),
+ 'moon':dict(ad='moon',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.6,9.2,13.4,16.4],total=21.4),
  'rtl':dict(ad='rtl',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
-html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR),ensure_ascii=False))
+html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月'}),ensure_ascii=False))
 open(f'{S}/ad5/stage8_run.html','w').write(html)
 from playwright.async_api import async_playwright
 TOTAL=A['total']; E=A['tl']; SEG=[('a',0,E[0]),('b',E[0],E[1]),('d',E[1],E[2]),('e',E[2],E[3]),('f',E[3],TOTAL)]

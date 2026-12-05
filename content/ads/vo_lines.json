@@ -406,6 +406,139 @@
    "voice": "Charon",
    "rate": 0.95,
    "t": "الْجَبْر."
+  },
+  {
+   "id": "r_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "一支毛笔，写下永字八法。"
+  },
+  {
+   "id": "r_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "一支芦苇笔，写下平安。"
+  },
+  {
+   "id": "r_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "两种书法，同样的美。"
+  },
+  {
+   "id": "r_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "在汉字之路，一笔一画，跟着写。"
+  },
+  {
+   "id": "n_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "你的名字，用阿拉伯语怎么写？"
+  },
+  {
+   "id": "n_n2a_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "王芳。"
+  },
+  {
+   "id": "n_n2b_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "李明。"
+  },
+  {
+   "id": "n_n2c_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "张伟。"
+  },
+  {
+   "id": "n_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "四个字母，从右往左，拼出王。"
+  },
+  {
+   "id": "n_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "先学会写自己的名字。"
+  },
+  {
+   "id": "m_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "床前明月光，疑是地上霜。"
+  },
+  {
+   "id": "m_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "月亮，在阿拉伯语里，这样写。"
+  },
+  {
+   "id": "m_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "中秋的满月，斋月的新月。"
+  },
+  {
+   "id": "m_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "同一个月亮，两种语言。"
+  },
+  {
+   "id": "r_salam_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "سَلَام."
+  },
+  {
+   "id": "n_names_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.9,
+   "t": "وَانْغ فَانْغ، لِي مِينْغ، تْشَانْغ وَي."
+  },
+  {
+   "id": "m_qamar_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "قَمَر."
+  },
+  {
+   "id": "m_badr_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "بَدْر."
+  },
+  {
+   "id": "m_hilal_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.9,
+   "t": "هِلَال."
   }
  ]
 }
