@@ -7,6 +7,8 @@ V=f'{S}/vid/out/hp_ar'
 END=dict(endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>')
 ADS={
  'p28':dict(ad='p28',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
+ 'daily':dict(ad='daily',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,13.4,16.6],total=21.6),
+ 'biz':dict(ad='biz',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=21.0),
  'rtl':dict(ad='rtl',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))

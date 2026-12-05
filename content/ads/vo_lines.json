@@ -294,6 +294,118 @@
    "voice": "Charon",
    "rate": 0.95,
    "t": "أَهْلًا بِالصَّدِيقِ الْقَادِمِ مِنْ بَعِيدٍ."
+  },
+  {
+   "id": "d_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "你每天都在用阿拉伯语？"
+  },
+  {
+   "id": "d_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "一二三，叫阿拉伯数字。"
+  },
+  {
+   "id": "d_n2b_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "起源于印度，经阿拉伯人传向世界。"
+  },
+  {
+   "id": "d_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "咖啡这个词，老家在阿拉伯。"
+  },
+  {
+   "id": "d_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "代数，也来自阿拉伯语。"
+  },
+  {
+   "id": "d_n5_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "剩下的，交给汉字之路。"
+  },
+  {
+   "id": "b2_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "去沙特谈生意？先学这三句。"
+  },
+  {
+   "id": "b2_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "第一句，见面问候：愿你平安。"
+  },
+  {
+   "id": "b2_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "第二句，非常感谢。第三句，你一定会常听到。"
+  },
+  {
+   "id": "b2_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "一句话，拉近距离。"
+  },
+  {
+   "id": "b2_salam_ar",
+   "lang": "ar-XA",
+   "voice": "Puck",
+   "rate": 0.95,
+   "t": "السَّلَامُ عَلَيْكُمْ."
+  },
+  {
+   "id": "b2_reply_ar",
+   "lang": "ar-XA",
+   "voice": "Orus",
+   "rate": 0.95,
+   "t": "وَعَلَيْكُمُ السَّلَامُ."
+  },
+  {
+   "id": "b2_shukran_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.95,
+   "t": "شُكْرًا جَزِيلًا."
+  },
+  {
+   "id": "b2_insha_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.95,
+   "t": "إِنْ شَاءَ اللّٰهُ."
+  },
+  {
+   "id": "d_qahwa_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.95,
+   "t": "قَهْوَة."
+  },
+  {
+   "id": "d_jabr_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.95,
+   "t": "الْجَبْر."
   }
  ]
 }

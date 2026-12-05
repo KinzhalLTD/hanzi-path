@@ -11,6 +11,8 @@ P={  # (line, earliest start); lines play in order, never overlapping
    ('a_a_ar',11.25),('a_r_ar',13.2),('a_end_zh',15.9)],20.6),
  'p28':(f'{S}/hanzi-path-story-p28.mp4',[('p_n1_zh',0.9),('p_n2_zh',5.1),('p_n3_zh',9.0),('p_bab_ar',11.75),('p_n4_zh',13.1),('x_end_zh',16.8)],20.6),
  'rtl':(f'{S}/hanzi-path-story-rtl.mp4',[('t_n1_zh',1.5),('t_line_ar',4.5),('t_n2_zh',6.3),('t_n3_zh',8.9),('t_n4_zh',13.1),('x_end_zh',16.8)],20.6),
+ 'daily':(f'{S}/hanzi-path-story-daily.mp4',[('d_n1_zh',0.3),('d_n2_zh',4.8),('d_n2b_zh',6.6),('d_n3_zh',9.0),('d_n4_zh',11.4),('d_n5_zh',13.6),('x_end_zh',17.3)],21.6),
+ 'biz':(f'{S}/hanzi-path-story-biz.mp4',[('b2_n1_zh',0.4),('b2_n2_zh',6.4),('b2_n3_zh',8.9),('b2_n4_zh',13.1),('x_end_zh',16.9)],21.0),
  'riyadh':(f'{S}/hanzi-path-story-riyadh.mp4',[('r_hook_ar',0.12),('r_q_zh',4.85),('r_c1s_ar',6.8),('r_teach_zh',8.6),
    ('r_a_zh',11.15),('r_r_zh',13.45),('end_zh',15.9),('end2_ar',17.2)],20.8),
 }
