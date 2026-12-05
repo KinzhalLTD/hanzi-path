@@ -1,0 +1,78 @@
+<!doctype html><html dir="ltr"><meta charset="utf-8"><style>
+@font-face{font-family:Plex;font-weight:200;src:url(__ROOT__/shots/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-200-normal.woff2)}
+@font-face{font-family:Plex;font-weight:300;src:url(__ROOT__/shots/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-300-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(__ROOT__/shots/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:Serif;font-weight:300;src:url(__ROOT__/shots/node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-300-normal.woff2)}
+@font-face{font-family:Serif;font-weight:500;src:url(__ROOT__/shots/node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-500-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(__ROOT__/shots/node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:Sans;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-700-normal.woff2)}
+@font-face{font-family:Sans;font-weight:900;src:url(__ROOT__/shots/node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-900-normal.woff2)}
+@font-face{font-family:Lat;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Lat;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/inter/files/inter-latin-ext-800-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Brush;src:url(__ROOT__/shots/node_modules/@fontsource/ma-shan-zheng/files/ma-shan-zheng-chinese-simplified-400-normal.woff2)}
+@font-face{font-family:Emoji;src:url(/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+.abs{position:absolute}
+#world{position:absolute;inset:0;overflow:hidden}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:90;opacity:.05}
+</style><body><div id="world"></div><canvas id="grain" width="540" height="960"></canvas>
+<script>
+const W=DATA, T=W.t;
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, back=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const AR=T.aud==='ar', FZ='Sans,Emoji', FAr='Cairo,Emoji';
+const ICON='__REPO__/mobile/assets/app-icon-1024.png';
+const PRE=[ICON,...Object.values(T.img),...W.frames.flat()].map(u=>{const i=new Image();i.src=u;return i});
+const g=$('#grain').getContext('2d'), gi=g.createImageData(540,960); let seed=1; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function grain(t){ seed=1+Math.floor(t*24)*7919; for(let i=0;i<gi.data.length;i+=4){const v=rnd()*255; gi.data[i]=gi.data[i+1]=gi.data[i+2]=v; gi.data[i+3]=255;} g.putImageData(gi,0,0); }
+/*HELPERS*/
+const fr=(i,a,fps=30)=>{ const F=W.frames[i]; return F[Math.min(F.length-1,Math.max(0,Math.floor(a*fps)))]; };
+// elegant line: blur-in, rise, gold rule
+function line(txt,y,a,o={}){ const k=eio(a/.9), out=o.out!=null?cl((o.out-a)/.5):1; if(k<=0||out<=0) return ''; const rtl=o.rtl??AR;
+  return `<div class="abs" ${rtl?'dir="rtl"':''} style="left:60px;right:60px;top:${y}px;text-align:center;z-index:60;font-family:${o.font||(rtl?'Plex':'Serif')};font-weight:${o.w||300};font-size:${o.size||76}px;line-height:1.35;color:${o.col||'#fff'};opacity:${k*out};filter:blur(${(1-k)*14}px);transform:translateY(${(1-k)*26}px);letter-spacing:${rtl?0:(o.ls??.04)}em;text-shadow:0 4px 30px rgba(0,0,0,.55)">${txt}</div>`; }
+function rule(y,a,w=160){ const k=eio(a/.8); return k>0?`<div class="abs" style="left:${540-w*k/2}px;top:${y}px;width:${w*k}px;height:2px;z-index:60;background:linear-gradient(90deg,transparent,#E8C27A,transparent)"></div>`:''; }
+// photo plate with slow cinematic move
+function plate(src,a,d,o={}){ const k=eio(a/d); const s=(o.s0||1.06)+((o.s1||1.16)-(o.s0||1.06))*k, x=(o.x0||0)+((o.x1||0)-(o.x0||0))*k, y=(o.y0||0)+((o.y1||0)-(o.y0||0))*k;
+  return `<div class="abs" style="inset:0;overflow:hidden"><div class="abs" style="inset:0;background:url(${src}) ${o.pos||'center'}/cover;transform:translate(${x}px,${y}px) scale(${s});filter:saturate(1.05) contrast(1.04)"></div>
+   <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,${o.top??.45}),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,${o.bot??.65}))"></div></div>`; }
+function leak(a){ return `<div class="abs" style="inset:0;z-index:70;pointer-events:none;mix-blend-mode:screen;opacity:${.35*Math.max(0,Math.sin(cl(a)*Math.PI))};background:radial-gradient(circle at ${20+60*a}% 30%,rgba(255,190,110,.9),transparent 45%)"></div>`; }
+// Apple-style stage
+function studio(a){ return `<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 42%,#2a211b 0%,#0d0a08 55%,#000 100%)"></div>
+  <div class="abs" style="left:240px;top:1580px;width:600px;height:80px;border-radius:50%;background:radial-gradient(rgba(232,194,122,.28),transparent 70%);filter:blur(10px)"></div>`; }
+// real screen composited into the photoreal hands (screen rect measured on the Canva image)
+function handsScreen(inner,P){ return `<div class="abs" style="left:${P.x}px;top:${P.y}px;width:${P.w}px;height:${P.h}px;border-radius:${P.r}px;overflow:hidden;z-index:5;background:#000"><div style="position:absolute;left:0;top:0;width:731.6px;height:${P.h*731.6/P.w}px;transform-origin:0 0;transform:scale(${P.w/731.6})">${inner}</div>
+   <div class="abs" style="inset:0;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,0) 35%);pointer-events:none"></div></div>`; }
+
+const SC=T.scenes; // [{k,t0,t1,...}]
+function scene(S,a,t){ const d=S.t1-S.t0; let h='';
+  if(S.k==='plate'){ h+=plate(T.img[S.img],a,d+.6,S.mv||{}); (S.lines||[]).forEach(L=>h+=line(L.txt,L.y,a-L.at,Object.assign({out:d-L.at},L))); if(S.rule) h+=rule(S.rule.y,a-S.rule.at); }
+  else if(S.k==='studio'){ h+=studio(a); const n=S.screens.length, seg=d/n, i=Math.max(0,Math.min(n-1,Math.floor(a/seg))), b=Math.max(0,a-i*seg), X=S.screens[i];
+    const k=ease(a/.9), ry=-12+20*eio(a/d), fl=Math.sin(a*1.3)*10;
+    const inner=X.mock?mockScreen(X.mock,b):appScreen(fr(X.f,X.at+b*.9),{});
+    const cross=b<.35&&i>0?(S.screens[i-1].mock?mockScreen(S.screens[i-1].mock,seg):appScreen(fr(S.screens[i-1].f,S.screens[i-1].at+seg*.9),{})):'';
+    h+=iphone(inner+(cross?`<div style="position:absolute;inset:0;opacity:${1-b/.35};z-index:8">${cross}</div>`:''),{x:210,y:300+(1-k)*120+fl,w:660,ry,rx:3,rz:-1.5+1.5*eio(a/d),s:.94+.06*k,glow:'rgba(232,194,122,.25)'});
+    h+=line(X.l,170,b-.1,{size:64,w:300,col:'#F3E3C3',out:seg-.05});
+    if(S.tag) h+=line(S.tag,1745,a-.4,{size:44,w:200,col:'#bfb3a5'}); }
+  else if(S.k==='hands'){ h+=`<div class="abs" style="inset:0;transform:scale(${1.02+.1*eio(a/(d+.6))});transform-origin:50% 48%"><div class="abs" style="inset:0;background:url(${T.img.hands}) center/cover;z-index:4"></div>`+handsScreen(S.mock?mockScreen(S.mock,a):appScreen(fr(S.f,S.at+a),{}),T.screenRect)+`</div>`;
+    h+=`<div class="abs" style="inset:0;z-index:7;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 75%,rgba(0,0,0,.7))"></div>`;
+    (S.lines||[]).forEach(L=>h+=line(L.txt,L.y,a-L.at,L)); }
+  else if(S.k==='end'){ h+=studio(a); const k=ease(a/1.0);
+    h+=`<img class="abs" src="${ICON}" style="left:400px;top:${560+(1-k)*40}px;width:280px;border-radius:64px;z-index:60;opacity:${k};box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 120px rgba(232,194,122,${.35*k})">`;
+    h+=line(T.endH,920,a-.35,{size:96,w:500,font:T.endFont,rtl:AR});
+    h+=line('汉字之路',1065,a-.55,{size:70,w:400,font:'Brush',rtl:false,col:'#E8C27A',ls:.1});
+    h+=rule(1185,a-.7,220);
+    h+=line(T.endP,1220,a-.8,{size:50,w:300,col:'#d8cbb8'});
+    h+=line(T.endS,1560,a-1.1,{size:44,w:300,col:'#E8C27A'}); }
+  return h; }
+window.render=async function(t){ let h='';
+  SC.forEach((S,i)=>{ const x=.45; if(t>=S.t0-(i?x:0)&&t<S.t1+x){ const a=t-S.t0, op=i&&t<S.t0?cl((t-S.t0+x)/x):1; h+=`<div class="abs" style="inset:0;opacity:${op}">${scene(S,a,t)}</div>`; } });
+  SC.forEach((S,i)=>{ if(i&&S.leak&&Math.abs(t-S.t0)<.6) h+=leak((t-S.t0+.6)/1.2); });
+  h+=`<div class="abs" style="inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.5))"></div>`;
+  const fin=cl((t-(T.total-.5))/.5); if(fin>0) h+=`<div class="abs" style="inset:0;z-index:95;background:#000;opacity:${fin}"></div>`;
+  const fin0=cl(1-t/.6); if(fin0>0) h+=`<div class="abs" style="inset:0;z-index:95;background:#000;opacity:${fin0}"></div>`;
+  $('#world').innerHTML=h; grain(t);
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+};
+</script></body></html>
