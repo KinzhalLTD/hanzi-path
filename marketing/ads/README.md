@@ -8,6 +8,7 @@ Vertical 1080×1920 marketing videos in **Arabic + Chinese only**. The app is th
 | `ad5/stage5.html` + `make5.py` | Hook ad "أنت تتكلم الصينية… ولا تعرف! / 你其实会说中文！": kinetic type, Riyadh/Beijing split |
 | `ad5/stage6.html` + `make6.py AD` | Story ads `beijing`, `riyadh`: Canva characters, speech bubbles, real app screen, payoff |
 | `ad5/stage7.html` + `make7.py ar_story` | Same engine for the Arabic course for Chinese speakers (Chinese-first captions, phone mockup `MOCKS`, "coming soon" badge) |
+| `ad5/stage8.html` + `make8.py p28\|rtl` | Premium concept ads for the Arabic course (Chinese-first): "3500 汉字 → 28 字母" + letter forms + tracing preview; "从右往左" classical columns → Arabic Ruqaa line → Silk Road word bridges |
 | `ad5/*_c.png`, `*_s.jpg`, `silk_s.jpg` | Canva assets (design "Hanzi Path – Ad Assets" DAHcz2WJSsE, pages 2–8) |
 | `vid/out/hp_ar/<scene>/` | Real app screen recordings (record more with `vid/rec.py`) |
 | `sf/gz.flac` | Guzheng track (CC0 samples), 111.6 BPM, a cut every 4.3 s |

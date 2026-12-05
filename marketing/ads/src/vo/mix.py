@@ -9,6 +9,8 @@ P={  # (line, earliest start); lines play in order, never overlapping
    ('b_a_zh',11.15),('b_r_zh',13.0),('end_zh',15.6),('end2_ar',16.9)],20.4),
  'ar_story':(f'{S}/hanzi-path-story-ar_story.mp4',[('a_hook_zh',0.12),('a_q_ar',4.85),('a_c1_zh',6.7),('a_teach_ar',9.35),
    ('a_a_ar',11.25),('a_r_ar',13.2),('a_end_zh',15.9)],20.6),
+ 'p28':(f'{S}/hanzi-path-story-p28.mp4',[('p_n1_zh',0.9),('p_n2_zh',5.1),('p_n3_zh',9.0),('p_bab_ar',11.75),('p_n4_zh',13.1),('x_end_zh',16.8)],20.6),
+ 'rtl':(f'{S}/hanzi-path-story-rtl.mp4',[('t_n1_zh',1.5),('t_line_ar',4.5),('t_n2_zh',6.3),('t_n3_zh',8.9),('t_n4_zh',13.1),('x_end_zh',16.8)],20.6),
  'riyadh':(f'{S}/hanzi-path-story-riyadh.mp4',[('r_hook_ar',0.12),('r_q_zh',4.85),('r_c1s_ar',6.8),('r_teach_zh',8.6),
    ('r_a_zh',11.15),('r_r_zh',13.45),('end_zh',15.9),('end2_ar',17.2)],20.8),
 }
@@ -20,6 +22,7 @@ STUDIO=set() if os.environ.get('NO_STUDIO') else studio.load(HERE)
 print('studio clips:',len(STUDIO),'(Google Chirp 3 HD)' if STUDIO else '(none: using the open-source fallback voices; run scripts/ad_voice_cloudshell.sh for studio voices)')
 inp=['-i',f'{S}/sf/gz.wav']; fl=[]; labels=[]
 prev=0
+pl=[x for x in pl if os.path.exists(f'trim/{x[0]}.wav')]
 for i,(k,st) in enumerate(pl):
     f=f'trim/{k}.wav'; tempo=1.0 if k in STUDIO else TEMPO.get(k,1.04 if k.endswith('_ar') else 1.0); d=dur(f)/tempo; st=max(st,prev+0.08); prev=st+d
     if prev>TOT-0.1: print('!! OVER 18s',k,prev)

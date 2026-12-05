@@ -1,0 +1,183 @@
+<!doctype html><html dir="ltr"><meta charset="utf-8"><style>
+@font-face{font-family:Ruqaa;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-700-normal.woff2)}
+@font-face{font-family:Naskh;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:Brush;src:url(__ROOT__/shots/node_modules/@fontsource/ma-shan-zheng/files/ma-shan-zheng-chinese-simplified-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(__ROOT__/shots/node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-900-normal.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(__ROOT__/shots/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(__ROOT__/shots/node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2)}
+@font-face{font-family:InterX;font-weight:800;src:url(__ROOT__/shots/node_modules/@fontsource/inter/files/inter-latin-ext-800-normal.woff2)}
+@font-face{font-family:InterL;font-weight:800;src:url(__ROOT__/shots/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0303}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:50% 50%}
+.abs{position:absolute}
+.slam{position:absolute;left:0;right:0;direction:rtl;unicode-bidi:plaintext;text-align:center;font-family:Plex;font-weight:700;color:#fff;line-height:1.1}
+.zh{font-family:Serif;font-weight:900;direction:ltr}
+.py{font-family:InterL,InterX;font-weight:800;direction:ltr;letter-spacing:.02em}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:90;pointer-events:none;opacity:.07}
+#vig{position:absolute;inset:0;z-index:89;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+#sweep{position:absolute;inset:-200px;z-index:88;pointer-events:none;background:linear-gradient(110deg,rgba(255,220,150,0) 40%,rgba(255,220,150,.35) 50%,rgba(255,220,150,0) 60%)}
+.ph{position:absolute;width:560px;height:1210px;border-radius:78px;padding:13px;background:linear-gradient(145deg,#3a2a22,#120c0a);box-shadow:0 50px 120px rgba(0,0,0,.85),0 0 0 3px rgba(240,207,134,.65),0 0 80px rgba(242,196,106,.45)}
+.ph img{width:100%;height:100%;border-radius:66px;object-fit:cover;display:block}
+.brand{position:absolute;z-index:60;display:flex;align-items:center;gap:16px}
+.brand img{width:86px;height:86px;border-radius:20px;box-shadow:0 0 0 2px rgba(240,207,134,.6)}
+.brand b{font-family:Plex;font-size:46px;color:#fff}.brand span{font-family:Brush;font-size:46px;color:#f2c46a}
+</style><body><div id="world"></div><div id="vig"></div><canvas id="grain" width="540" height="960"></canvas>
+<script>
+const W=DATA;
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const DIR='__ROOT__/ad5/';
+const BEAT=60/(8/4.3*60), HOME='__ROOT__/vid/out/hp_ar/1_home/0206.jpg', WORDI='__ROOT__/vid/out/hp_ar/2_word/0081.jpg', ICON='__REPO__/mobile/assets/app-icon-1024.png', RIY='__ROOT__/ad5/riyadh_s.jpg', BEI='__ROOT__/ad5/beijing_s.jpg', RIYD='__ROOT__/ad5/riyadh_d.jpg', BEID='__ROOT__/ad5/beijing_d.jpg';
+const SILK=DIR+'silk_s.jpg', CH={sm:DIR+'saudi_m_c.png',cf:DIR+'chinese_f_c.png',sf:DIR+'saudi_f_c.png',cm:DIR+'chinese_m_c.png'};
+const PRE=[SILK,...Object.values(CH),...(W.frames||[]),RIY,BEI,RIYD,BEID,HOME,WORDI,ICON].map(u=>{const i=new Image();i.src=u;return i});
+const g=$('#grain').getContext('2d'); const gi=g.createImageData(540,960);
+let seed=1; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function grain(t){ seed=1+Math.floor(t*30)*7919; for(let i=0;i<gi.data.length;i+=4){const v=rnd()*255; gi.data[i]=gi.data[i+1]=gi.data[i+2]=v; gi.data[i+3]=255;} g.putImageData(gi,0,0); }
+// chromatic slam text
+function slam(txt,cls,top,size,k,extra=''){ const s=.4+.6*back(k), o=cl(k*3), ca=(1-cl(k*2))*18;
+  return `<div class="slam ${cls}" style="top:${top}px;font-size:${size}px;opacity:${o};transform:scale(${s});text-shadow:${ca}px 0 0 rgba(255,40,60,.8),${-ca}px 0 0 rgba(40,220,255,.8),0 10px 40px rgba(0,0,0,.6);${extra}">${txt}</div>`; }
+function ink(k,col){ // ink splash wipe: blobby circle growing
+  const r=2400*eio(k); let p=''; for(let i=0;i<14;i++){const a=i/14*6.283, rr=r*(0.85+.15*Math.sin(i*2.7)); p+=(i?'L':'M')+(540+Math.cos(a)*rr)+','+(960+Math.sin(a)*rr);} 
+  return `<svg class="abs" style="left:0;top:0;z-index:50" width="1080" height="1920"><path d="${p}Z" fill="${col}"/></svg>`; }
+function split(ar,zh,py,mean,a,accent){ // diagonal split: Arabic (right) vs Chinese (left)
+  const k=ease(a/.35), sw=ease((a-.25)/.4);
+  let h=`<div class="abs" style="inset:0;background:#120404"></div>
+  <div class="abs" style="inset:0;background:url(${BEID}) center/cover;clip-path:polygon(0 0,${62*sw}% 0,${38*sw}% 100%,0 100%)"></div>
+  <div class="abs" style="inset:0;background:url(${RIYD}) center/cover;clip-path:polygon(${62*sw}% 0,100% 0,100% 100%,${38*sw}% 100%)"></div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920"><line x1="${1080*.62*sw}" y1="0" x2="${1080*.38*sw}" y2="1920" stroke="#f2c46a" stroke-width="10" opacity="${sw}"/></svg>`;
+  const ka=ease((a-.35)/.3), kz=ease((a-.6)/.3), kp=ease((a-.95)/.3), km=ease((a-1.3)/.35);
+  h+=`<div class="abs" style="right:40px;top:520px;width:600px;text-align:center;font-family:Ruqaa;font-weight:700;font-size:250px;color:#fff;opacity:${ka};transform:translateX(${(1-ka)*-200}px) scale(${.6+.4*back(ka)});text-shadow:0 0 50px rgba(242,196,106,.6),0 12px 0 #5e100c">${ar}</div>`;
+  h+=`<div class="abs zh" style="left:40px;top:930px;width:560px;text-align:center;font-size:${zh.length>1?230:330}px;color:#ff3b3b;opacity:${kz};transform:translateX(${(1-kz)*200}px) scale(${.6+.4*back(kz)});text-shadow:0 0 60px rgba(255,60,60,.6),0 12px 0 #3a0808">${zh}</div>`;
+  h+=`<div class="abs py" style="left:0;right:0;top:1330px;text-align:center;font-size:84px;color:#f2c46a;opacity:${kp};transform:scale(${.7+.3*back(kp)})">= ${py}</div>`;
+  h+=`<div class="abs" style="left:60px;right:60px;top:1470px;text-align:center;font-family:Plex;font-weight:700;font-size:54px;color:#fff;opacity:${km};transform:translateY(${(1-km)*40}px)">${mean}</div>`;
+  return h; }
+function counter(n,a){ return `<div class="abs" style="left:0;right:0;top:130px;text-align:center;font-family:InterL;font-weight:800;font-size:64px;color:#fff;direction:ltr;z-index:60"><span style="padding:10px 34px;border-radius:999px;background:rgba(0,0,0,.55);border:3px solid #f2c46a">${'●'.repeat(n)}${'○'.repeat(3-n)} &nbsp;${n}/3</span></div>`; }
+
+const T=W.t, [E1,E2,E3,E4]=T.tl, HITS=[0,E1,E2,E3,E4];
+const CHARS='的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该领传近留红治决周保达办运武半候七必城父强步完革深区即求品士转量空甚众技轻程告江语英基派满式李息写呢识极令黄德收脸钱党倒未持取设始版双历越史商千片容研像找友孩站广改议形委早房音火际则首单据导影失拿网香似斯专石若兵弟谁校读志飞观争究包组造落视济喜离虽坏兴尔切怕显值';
+const AR28='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
+function rain(t,freeze,implode){ let h=''; const cols=18;
+  for(let c=0;c<cols;c++){ for(let r=0;r<16;r++){ const id=(c*131+r*17)%CHARS.length, sp=260+(c*37%140), y0=((r*150+ (Math.min(t,freeze)*sp) + c*97)%2400)-240, x0=30+c*58;
+    let x=x0,y=y0,o=.18+.5*((c*7+r*3)%10)/10, sc=1;
+    if(implode>0){ const k=eio(implode); x=x0+(540-x0)*k; y=y0+(820-y0)*k; o*=1-k*.9; sc=1-.7*k; }
+    h+=`<div class="abs zh" style="left:${x}px;top:${y}px;font-size:46px;color:rgba(242,196,106,${o});transform:scale(${sc});text-shadow:0 0 ${o>0.5?14:0}px rgba(242,196,106,.6)">${CHARS[id]}</div>`; } }
+  return h; }
+function counter3500(k){ const n=Math.round(3500*eio(k)); return `<div class="abs" style="left:0;right:0;top:560px;text-align:center;font-family:InterL;font-weight:800;font-size:${230}px;color:#fff;letter-spacing:-.02em;text-shadow:0 0 60px rgba(242,196,106,.7),0 10px 0 #5e100c;opacity:${cl(k*4)}">${n}</div>`; }
+function phone(inner,k,rot=30){ return `<div class="ph" style="left:260px;top:330px;transform:perspective(1800px) rotateY(${(1-k)*rot}deg) translateY(${(1-k)*900}px) scale(${.82+.08*k})">${inner}</div>`; }
+function badge(txt,k){ return `<div class="abs zh" style="left:0;right:0;top:250px;text-align:center;z-index:45;opacity:${k}"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;background:rgba(0,0,0,.6);border:2px solid #f2c46a;color:#f2c46a">${txt}</span></div>`; }
+function screen(body){ return `<div style="width:100%;height:100%;border-radius:66px;background:#140d0b;overflow:hidden;color:#f3e9dc;position:relative;font-family:Serif,Naskh">${body}</div>`; }
+function topbar(title,p){ return `<div style="display:flex;align-items:center;gap:14px;padding:70px 34px 12px"><div style="width:40px;height:40px;border-radius:50%;border:2px solid #6b5a4e;color:#a89f96;display:grid;place-items:center;font-size:24px">✕</div><div style="flex:1;height:14px;border-radius:7px;background:#2e2522"><div style="width:${p}%;height:100%;border-radius:7px;background:#f2c46a"></div></div></div><div style="padding:4px 34px;font-size:24px;color:#a89f96">${title}</div>`; }
+function traceMock(a){ const p=cl(a/1.8);
+  return screen(topbar('阿拉伯语 · 字母 · ب',20+50*p)+`
+   <div style="display:flex;gap:10px;justify-content:center;margin:16px 0"><span style="padding:8px 18px;border-radius:999px;background:#f2c46a;color:#2a0f08;font-size:24px">誊写体</span><span style="padding:8px 18px;border-radius:999px;border:2px solid #3a2c27;font-size:24px;color:#a89f96">手写体</span></div>
+   <div style="margin:0 30px;height:560px;border-radius:30px;background:#211816;border:2px solid #3a2c27;position:relative;overflow:hidden">
+     <div style="position:absolute;left:30px;right:30px;top:390px;border-top:3px dashed #4a3a33"></div>
+     <div dir="rtl" style="position:absolute;inset:0;display:grid;place-items:center;font-family:Naskh;font-size:380px;line-height:1;color:#3a2e29;padding-bottom:60px">ب</div>
+     <div dir="rtl" style="position:absolute;inset:0;display:grid;place-items:center;font-family:Naskh;font-size:380px;line-height:1;color:#f2c46a;padding-bottom:60px;clip-path:inset(0 0 0 ${100-100*p}%);text-shadow:0 0 30px rgba(242,196,106,.6)">ب</div>
+     ${p>=1?`<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:34px;color:#7be0a5">很好！ أَحْسَنْتَ</div>`:''}
+   </div>
+   <div style="display:flex;justify-content:space-around;margin:26px 30px 0;font-family:Naskh;font-size:64px;color:#fff" dir="rtl"><span>ب</span><span>بـ</span><span>ـبـ</span><span>ـب</span></div>
+   <div style="display:flex;justify-content:space-around;margin:0 30px;font-size:22px;color:#a89f96" dir="rtl"><span>独立</span><span>词首</span><span>词中</span><span>词尾</span></div>`); }
+function wordMock(a){ const ok=a>1.4;
+  return screen(topbar('阿拉伯语 · 第3单元 · 朋友',35+30*cl(a/2))+`
+   <div style="margin:18px 30px;padding:34px 20px;border-radius:30px;background:#211816;border:2px solid #3a2c27;text-align:center">
+    <div style="display:inline-grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#c0392b;font-size:34px">🔊</div>
+    <div dir="rtl" style="font-family:Naskh;font-size:96px;line-height:1.8;color:#fff">صَدِيق</div>
+    <div style="font-family:InterL;font-size:30px;color:#f2c46a">ṣadīq</div><div style="font-size:24px;color:#a89f96;margin-top:8px">选出正确的意思</div></div>
+   ${['老师','朋友','丝绸','门'].map((o,i)=>`<div style="margin:14px 30px;padding:24px;border-radius:24px;font-size:34px;text-align:center;background:${ok&&i===1?'#1d5c3a':'#211816'};border:2px solid ${ok&&i===1?'#5fd394':'#3a2c27'}">${o}${ok&&i===1?' ✓':''}</div>`).join('')}
+   ${ok?`<div style="position:absolute;left:0;right:0;bottom:0;padding:26px 30px 50px;background:#163d29;font-size:32px;color:#7be0a5">做得好！ أَحْسَنْتَ</div>`:''}`); }
+const QUOTE=['有朋自','远方来，','不亦','乐乎？'];
+window.render=async function(t){
+  let h=''; const beat=(t%BEAT)/BEAT, punch=1+.028*Math.pow(1-beat,4)*(t>E1&&t<E4?1:.5);
+  let shake=0; HITS.forEach(x=>{const d=t-x; if(d>=0&&d<.3) shake=Math.max(shake,.7*(1-d/.3));});
+  const cap2=(zh,ar,top,a,col)=>(a>0?`<div class="abs" style="left:0;right:0;top:${top-50}px;height:250px;background:linear-gradient(rgba(9,3,3,0),rgba(9,3,3,.88) 30%,rgba(9,3,3,.88) 75%,rgba(9,3,3,0));opacity:${cl(a/.3)}"></div>`:'')+slam(zh,'zh',top,78,a/.35,'color:'+(col||'#fff'))+slam(ar,'',top+112,48,(a-.3)/.35,'color:#f2c46a;font-family:Naskh,Plex;direction:rtl');
+  if(T.ad==='p28'){
+   if(t<E2){ // 3500 hanzi -> 28 letters
+     h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#2a0b07,#090303 70%)"></div>`;
+     const imp=t>E1-.6?(t-(E1-.6))/.7:0;
+     if(t<E1+.2) h+=rain(t,E1-.6,imp);
+     if(t<E1){ h+=counter3500((t-.3)/2.2); h+=cap2('你已经认识3500个常用汉字','تعرف ٣٥٠٠ حرف صيني',1180,t-1.2); }
+     else { const a=t-E1;
+       if(a<.25) h+=`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 43%,rgba(255,240,200,${1-a/.25}),rgba(0,0,0,0) 60%)"></div>`;
+       const kr=eio(a/.8);
+       AR28.forEach((L,i)=>{ const ang=i/28*6.283+a*.35, R=330*kr; h+=`<div class="abs" style="left:${540+Math.cos(ang)*R-40}px;top:${800+Math.sin(ang)*R-60}px;width:80px;text-align:center;font-family:Naskh;font-size:76px;color:${i%7===1?'#ff6a4a':'#f2c46a'};opacity:${kr};text-shadow:0 0 24px rgba(242,196,106,.7)">${L}</div>`; });
+       h+=`<div class="abs" style="left:0;right:0;top:680px;text-align:center;font-family:InterL;font-weight:800;font-size:${200+20*Math.sin(a*3)}px;color:#fff;text-shadow:0 0 60px rgba(242,196,106,.8);opacity:${ease((a-.4)/.4)}">28</div>`;
+       h+=cap2('阿拉伯语，只有28个字母','العربية: ٢٨ حرفًا فقط',1300,a-.9);
+       if(t>E2-.4) h+=ink((t-(E2-.4))/.4,'#120404'); }
+   } else if(t<E3){ const a=t-E2; // four forms of ب
+     h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 40%,#3a0f09,#0b0303 70%)"></div>`;
+     const forms=[['ب','独立'],['بـ','词首'],['ـبـ','词中'],['ـب','词尾']], idx=Math.min(3,Math.floor(Math.max(0,a-.3)/0.75));
+     h+=slam('每个字母，最多4种写法','zh',150,76,a/.35);
+     h+=`<div dir="rtl" class="abs" style="left:0;right:0;top:420px;text-align:center;font-family:Naskh;font-size:420px;line-height:1.2;color:#f2c46a;text-shadow:0 0 60px rgba(242,196,106,.55);transform:scale(${1+.06*Math.sin(a*8)})">${forms[idx][0]}</div>`;
+     h+=`<div class="abs" style="left:90px;right:90px;top:1130px;display:flex;flex-direction:row-reverse;justify-content:space-between">${forms.map((f,i)=>`<div style="text-align:center;opacity:${i<=idx?1:.3};transform:scale(${i===idx?1.12:1})"><div dir="rtl" style="font-family:Naskh;font-size:96px;color:${i===idx?'#fff':'#c9b9a6'}">${f[0]}</div><div class="zh" style="font-size:34px;color:${i===idx?'#f2c46a':'#8a7a6a'}">${f[1]}</div></div>`).join('')}</div>`;
+     const kw=(a-3.2)/.35; h+=slam(`<span dir="rtl" style="font-family:Naskh">بَاب</span> = 门`,'zh',1450,90,kw,'color:#fff');
+     h+=slam('bāb · 门','py',1580,40,(a-3.4)/.35,'color:#f2c46a');
+     if(t>E3-.4) h+=ink((t-(E3-.4))/.4,'#f2c46a');
+   } else if(t<E4){ const a=t-E3; // app preview
+     h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+     h+=slam('一笔一画，跟着写','zh',110,80,a/.35); h+=badge('阿拉伯语课程 · 界面预览 · 即将上线',ease((a-.3)/.3));
+     h+=phone(traceMock(a-.4),ease(a/.5));
+   } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:640px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',1010,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',1160,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1320,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1460px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1640,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+  }
+  } else { // RTL ad
+   if(t<E1){ const a=t; // classical columns right to left
+     h+=`<div class="abs" style="inset:0;background:url(${SILK}) center/cover;transform:scale(${1.2-.04*a})"></div><div class="abs" style="inset:0;background:linear-gradient(rgba(10,3,3,.7),rgba(10,3,3,.45) 40%,rgba(10,3,3,.85))"></div>`;
+     h+=`<div class="abs" style="left:170px;top:300px;width:740px;height:820px;background:linear-gradient(#efe2c4,#e2cfa6);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scaleX(${ease(a/.6)})"></div>`;
+     QUOTE.forEach((col,i)=>{ const k=cl((a-.5-i*.55)/.5); const x=740-i*170; h+=`<div class="abs" style="left:${x}px;top:360px;width:120px;writing-mode:vertical-rl;font-family:Brush;font-size:140px;line-height:1;color:#1a0d08;clip-path:inset(0 0 ${100-100*k}% 0)">${col}</div>`; });
+     const ka=ease((a-.8)/.4); h+=`<svg class="abs" style="left:170px;top:1150px;opacity:${ka}" width="740" height="60"><path d="M720,30 L${720-680*ease((a-.8)/2)},30" stroke="#ff4a3a" stroke-width="10" stroke-linecap="round"/><path d="M${720-680*ease((a-.8)/2)+40},6 L${720-680*ease((a-.8)/2)},30 L${720-680*ease((a-.8)/2)+40},54" fill="none" stroke="#ff4a3a" stroke-width="10" stroke-linecap="round"/></svg>`;
+     h+=cap2('古人写字，从右往左','الصينية القديمة: من اليمين إلى اليسار',1300,a-1.4);
+     if(t>E1-.4) h+=ink((t-(E1-.4))/.4,'#120404');
+   } else if(t<E2){ const a=t-E1; // Arabic line flows right to left
+     h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#3a0f09,#0b0303 70%)"></div>`;
+     const k=ease(a/1.8);
+     h+=`<div dir="rtl" class="abs" style="left:40px;right:40px;top:560px;text-align:center;font-family:Ruqaa;font-weight:700;font-size:118px;line-height:1.5;color:#f2c46a;text-shadow:0 0 40px rgba(242,196,106,.5);clip-path:inset(0 0 0 ${100-100*k}%)">أَهْلًا بِالصَّدِيقِ<br>الْقَادِمِ مِنْ بَعِيدٍ</div>`;
+     h+=slam('“有朋自远方来”','zh',900,56,(a-1.6)/.35,'color:#e8d8c0');
+     h+=cap2('阿拉伯语，也是从右往左','العربية تُكتب من اليمين إلى اليسار',1180,a-2.0);
+     if(t>E2-.4) h+=ink((t-(E2-.4))/.4,'#120404');
+   } else if(t<E3){ const a=t-E2; // Silk Road word bridges
+     h+=`<div class="abs" style="inset:0;background:url(${SILK}) center/cover;filter:brightness(.55)"></div><div class="abs" style="inset:0;background:linear-gradient(rgba(10,3,3,.65),rgba(10,3,3,.3) 50%,rgba(10,3,3,.8))"></div>`;
+     h+=slam('丝绸之路，连接我们两千多年','zh',150,66,a/.35);
+     const P=[['丝绸','حَرِير','ḥarīr'],['朋友','صَدِيق','ṣadīq'],['茶','شَاي','shāy']];
+     P.forEach((p,i)=>{ const k=ease((a-.5-i*.6)/.45), y=470+i*300;
+       h+=`<div class="abs" style="left:70px;top:${y}px;width:340px;text-align:center;opacity:${k};transform:translateX(${(1-k)*-200}px)"><div class="zh" style="font-size:110px;color:#fff">${p[0]}</div></div>
+           <svg class="abs" style="left:400px;top:${y+40}px;opacity:${k}" width="280" height="80"><path d="M10,40 C90,${40-40*Math.sin(a*2+i)} 190,${40+40*Math.sin(a*2+i)} 270,40" stroke="#f2c46a" stroke-width="6" fill="none" stroke-dasharray="${270*k} 400"/></svg>
+           <div class="abs" style="left:680px;top:${y-10}px;width:340px;text-align:center;opacity:${k};transform:translateX(${(1-k)*200}px)"><div dir="rtl" style="font-family:Naskh;font-size:104px;color:#f2c46a;line-height:1.5">${p[1]}</div><div class="py" style="font-size:32px;color:#e8d8c0">${p[2]}</div></div>`; });
+     if(t>E3-.4) h+=ink((t-(E3-.4))/.4,'#f2c46a');
+   } else if(t<E4){ const a=t-E3;
+     h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+     h+=slam('现在，轮到你了','zh',110,80,a/.35); h+=badge('阿拉伯语课程 · 界面预览 · 即将上线',ease((a-.3)/.3));
+     h+=phone(wordMock(a-.4),ease(a/.5));
+   } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:640px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',1010,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',1160,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1320,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1460px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1640,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+  }
+  }
+  // persistent brand bug (app first)
+  if(t>=E1&&t<E4) h+=`<div class="brand" style="left:0;right:0;justify-content:center;top:1800px"><img src="${ICON}"><b>مسار هانزي</b><span>汉字之路</span></div>`;
+  { const sw=((t-1.0)%4.3)/1.2; if(sw>0&&sw<1) h+=`<div class="abs" style="left:${-900+2400*sw}px;top:-200px;width:500px;height:2400px;z-index:70;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,220,150,0),rgba(255,220,150,.28),rgba(255,220,150,0))"></div>`; }
+  $('#world').innerHTML=h;
+  $('#world').style.transform=`scale(${punch}) translate(${Math.sin(t*90)*14*shake}px,${Math.cos(t*77)*14*shake}px)`;
+  grain(t);
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+};
+</script></body></html>

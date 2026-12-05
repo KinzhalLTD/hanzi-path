@@ -217,6 +217,83 @@
    "voice": "NARRATOR",
    "rate": 1.05,
    "t": "汉字之路阿拉伯语课程，即将上线！"
+  },
+  {
+   "id": "p_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "你已经认识三千五百个常用汉字。"
+  },
+  {
+   "id": "p_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "而阿拉伯语，只有二十八个字母。"
+  },
+  {
+   "id": "p_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "每个字母，最多四种写法。"
+  },
+  {
+   "id": "p_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "一笔一画，跟着写。"
+  },
+  {
+   "id": "x_end_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "汉字之路阿拉伯语课程，即将上线！"
+  },
+  {
+   "id": "t_n1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "古人写字，从右往左。"
+  },
+  {
+   "id": "t_n2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "阿拉伯语，也是从右往左。"
+  },
+  {
+   "id": "t_n3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "丝绸之路，连接我们两千多年。"
+  },
+  {
+   "id": "t_n4_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.0,
+   "t": "现在，轮到你了。"
+  },
+  {
+   "id": "p_bab_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.9,
+   "t": "بَاب."
+  },
+  {
+   "id": "t_line_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 0.95,
+   "t": "أَهْلًا بِالصَّدِيقِ الْقَادِمِ مِنْ بَعِيدٍ."
   }
  ]
 }
