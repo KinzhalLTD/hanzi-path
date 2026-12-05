@@ -128,6 +128,22 @@ function quizRound(a,q){ // q: {kind:'zh'|'ar', prompt, item, tr, opts, ok, note
   if(rev){ h+=fireworks(a-3.0,250,420,'#ffcf6a')+fireworks(a-3.15,830,480,'#7be0a5');
     h+=slam(q.note,q.kind==='zh'?'':'zh',1400,40,(a-3.3)/.3,(q.kind==='zh'?'font-family:Plex;direction:rtl;':'')+'color:#fff'); }
   return h; }
+
+function miniPhone(x,y,k,ph,tr,ar,label){ if(k<=0) return ''; const s=.4+.6*back(k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:300px;height:560px;border-radius:44px;padding:9px;background:linear-gradient(145deg,#3a2a22,#120c0a);box-shadow:0 0 0 2px rgba(240,207,134,.7),0 0 50px rgba(242,196,106,.5),0 30px 60px rgba(0,0,0,.6);z-index:45;transform:scale(${s*.78}) rotate(${(1-k)*-8}deg);transform-origin:50% 0;opacity:${cl(k*3)}">
+   <div style="width:100%;height:100%;border-radius:36px;background:#140d0b;overflow:hidden;position:relative;font-family:Serif,Naskh">
+    <div style="padding:40px 18px 6px;font-size:16px;color:#a89f96">${label}</div>
+    <div style="margin:8px 14px;padding:18px 10px;border-radius:20px;background:#211816;border:2px solid #3a2c27;text-align:center">
+      <div style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#c0392b;font-size:20px">🔊</div>
+      <div ${ar?'dir="rtl"':''} style="font-family:${ar?'Naskh':'Serif'};font-weight:900;font-size:${ar?38:40}px;line-height:1.6;color:#fff">${ph}</div>
+      <div style="font-family:InterL;font-size:17px;color:#f2c46a">${tr}</div></div>
+    <div style="margin:10px 14px;height:44px;border-radius:14px;background:#1d5c3a;border:2px solid #5fd394;color:#7be0a5;font-size:20px;display:grid;place-items:center">✓</div>
+    <div style="margin:10px 14px;height:44px;border-radius:14px;background:#211816;border:2px solid #3a2c27"></div>
+    <div style="margin:10px 14px;height:44px;border-radius:14px;background:#211816;border:2px solid #3a2c27"></div>
+   </div></div>`; }
+function heart(x,y,a){ if(a<0||a>1.4) return ''; let h=''; for(let i=0;i<6;i++){ const yy=y-ease(a/1.4)*(160+i*30), xx=x+Math.sin(a*4+i)*40+(i-3)*22; h+=`<div class="abs" style="left:${xx}px;top:${yy}px;font-family:Serif;font-size:${40+i%3*12}px;color:#ff5a6a;opacity:${1-cl((a-.6)/.8)}">♥</div>`; } return h; }
+function titleCard(ar,zh,a){ return `<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#2a0b07,#070202 72%)"></div>`+slam(ar,'',760,84,a/.35,'font-family:Plex;direction:rtl;color:#fff')+slam(zh,'zh',900,60,(a-.25)/.35,'color:#f2c46a'); }
+function plane(a,len){ const p=ease(a/len); const x=120+840*p, y=1180-260*Math.sin(p*3.14); return `<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path d="M120,1180 Q540,660 960,1180" fill="none" stroke="rgba(242,196,106,.6)" stroke-width="6" stroke-dasharray="16 14"/></svg><div class="abs" style="left:${x-30}px;top:${y-30}px;font-size:60px;color:#fff;transform:rotate(${-30+60*p}deg)">✈</div><div class="abs" style="left:60px;top:1210px;font-family:Plex;font-size:40px;color:#fff">الرياض</div><div class="abs zh" style="left:890px;top:1210px;font-size:40px;color:#fff">北京</div>`; }
 function badge(txt,k){ return `<div class="abs zh" style="left:0;right:0;top:250px;text-align:center;z-index:45;opacity:${k}"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;background:rgba(0,0,0,.6);border:2px solid #f2c46a;color:#f2c46a">${txt}</span></div>`; }
 function screen(body){ return `<div style="width:100%;height:100%;border-radius:66px;background:#140d0b;overflow:hidden;color:#f3e9dc;position:relative;font-family:Serif,Naskh">${body}</div>`; }
 function topbar(title,p){ return `<div style="display:flex;align-items:center;gap:14px;padding:70px 34px 12px"><div style="width:40px;height:40px;border-radius:50%;border:2px solid #6b5a4e;color:#a89f96;display:grid;place-items:center;font-size:24px">✕</div><div style="flex:1;height:14px;border-radius:7px;background:#2e2522"><div style="width:${p}%;height:100%;border-radius:7px;background:#f2c46a"></div></div></div><div style="padding:4px 34px;font-size:24px;color:#a89f96">${title}</div>`; }
@@ -560,6 +576,94 @@ window.render=async function(t){
     h+=slam(T.endP,'',1140,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
     const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1280px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
     h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+   }
+
+  } else if(T.ad==='duo'){
+   const st=T.story;
+   if(st==='cities'){
+    if(t<3.8){ h+=`<div class="abs" style="left:0;top:0;width:1080px;height:960px;background:url(${RIY}) center/cover;filter:brightness(.7)"></div><div class="abs" style="left:0;top:960px;width:1080px;height:960px;background:url(${BEI}) center/cover;filter:brightness(.7)"></div><div class="abs" style="left:0;top:950px;width:1080px;height:20px;background:linear-gradient(90deg,#f2c46a,#fff,#f2c46a);box-shadow:0 0 40px #f2c46a"></div>`;
+      h+=`<div class="abs" style="left:0;right:0;top:330px;height:300px;background:linear-gradient(rgba(9,3,3,0),rgba(9,3,3,.75) 30%,rgba(9,3,3,.75) 70%,rgba(9,3,3,0))"></div><div class="abs" style="left:0;right:0;top:1130px;height:300px;background:linear-gradient(rgba(9,3,3,0),rgba(9,3,3,.75) 30%,rgba(9,3,3,.75) 70%,rgba(9,3,3,0))"></div>`;
+      h+=slam('ساعدتُها في الرياض…','',380,92,(t-.1)/.35,'font-family:Plex;direction:rtl;color:#fff')+slam('在利雅得，她帮了我……','zh',500,54,(t-.4)/.35,'color:#f2c46a');
+      h+=slam('…فساعدتني في بكين','',1180,92,(t-1.4)/.35,'font-family:Plex;direction:rtl;color:#fff')+slam('……在北京，我帮了她','zh',1300,54,(t-1.7)/.35,'color:#f2c46a');
+      if(t>3.45) h+=ink((t-3.45)/.35,'#120404');
+    } else if(t<9.4){ const a=t-3.8; h+=city(RIY,a);
+      h+=person('cf',-20,560,1060,false,a,a>.4&&a<1.8); h+=person('sf',600,540,1080,false,a,a>3.4&&a<4.8);
+      h+=bubble('请问，博物馆在哪儿？','qǐngwèn, bówùguǎn zài nǎr?',30,230,560,(a-.4)/.3,'l');
+      h+=miniPhone(720,110,ease((a-1.9)/.4)*(a<3.6?1:1-cl((a-3.6)/.3)),'在那边！','zài nàbiān','','汉字之路 · 问路');
+      h+=bubble('在那边！走五分钟。','zài nàbiān! zǒu wǔ fēnzhōng.',440,470,600,(a-3.6)/.3,'r','#7be0a5');
+      h+=heart(260,600,a-5.0);
+      h+=cap2('الرياض · 利雅得','',1330,a-.2).replace('font-size:78px','font-size:56px');
+      if(t>9.05) h+=ink((t-9.05)/.35,'#120404');
+    } else if(t<10.8){ const a=t-9.4; h+=titleCard('بعد ستة أشهر…','六个月后……',a)+plane(a,1.3);
+    } else if(t<16.4){ const a=t-10.8; h+=city(BEI,a);
+      h+=person('sf',-20,540,1080,false,a,a>.4&&a<1.6); h+=person('cf',600,560,1060,false,a,a>3.4&&a<4.8);
+      h+=bubble('请问，车站在哪儿？','qǐngwèn, chēzhàn zài nǎr?',30,230,560,(a-.4)/.3,'l');
+      h+=miniPhone(740,110,ease((a-1.7)/.4)*(a<3.5?1:1-cl((a-3.5)/.3)),'الْمَحَطَّةُ هُنَاكَ','al-maḥaṭṭatu hunāk',true,'阿拉伯语课程 · 预览');
+      h+=bubble('أَهْلًا يَا صَدِيقَتِي! الْمَحَطَّةُ هُنَاكَ.','',400,480,640,(a-3.6)/.3,'r','#7be0a5');
+      h+=heart(800,620,a-4.9)+heart(250,620,a-5.0);
+      h+=cap2('بكين · 北京','',1330,a-.2).replace('font-size:78px','font-size:56px');
+      if(t>16.05) h+=ink((t-16.05)/.35,'#f2c46a');
+    } else if(t<E4){ const a=t-16.4; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+      h+=slam('تطبيقٌ واحد… في الاتجاهين','',120,66,a/.35,'font-family:Plex;direction:rtl')+slam('一个应用，两个方向','zh',225,52,(a-.2)/.35,'color:#f2c46a');
+      const k1=ease(a/.5), k2=ease((a-.25)/.5);
+      h+=`<div class="ph" style="left:20px;top:400px;transform:scale(${.62*k1}) rotate(-6deg);transform-origin:50% 0"><img src="${W.frames[Math.min(W.frames.length-1,Math.floor(a*30)+80)]}"></div>`;
+      h+=`<div class="ph" style="left:500px;top:400px;transform:scale(${.62*k2}) rotate(6deg);transform-origin:50% 0">${quizMock(a-.6,{title:'阿拉伯语 · 问路',w:'الْمَحَطَّة',tr:'al-maḥaṭṭa',opts:['车站','机场','酒店','市场'],ok:0})}</div>`;
+      h+=`<div class="abs" style="left:20px;width:500px;top:1210px;text-align:center;font-family:Plex;font-weight:700;font-size:42px;color:#fff;opacity:${ease((a-.6)/.3)}" dir="rtl">الصينية للعرب</div><div class="abs zh" style="left:560px;width:500px;top:1214px;text-align:center;font-size:36px;color:#f2c46a;opacity:${ease((a-.8)/.3)}">阿拉伯语课程 · 即将上线</div>`;
+    } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:460px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',830,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',980,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1140,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1280px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+    }
+   } else { // partners
+    if(t<3.8){ h+=city(RIY,t); h+=`<div class="abs" style="inset:0;background:rgba(9,3,3,.45)"></div>`;
+      h+=person('biz',-30,620,1000,false,t,false); h+=person('sm',620,600,1020,false,t,false);
+      h+=`<div class="abs" style="left:0;right:0;top:220px;height:420px;background:linear-gradient(rgba(9,3,3,0),rgba(9,3,3,.8) 25%,rgba(9,3,3,.8) 75%,rgba(9,3,3,0))"></div>`;
+      h+=slam('صفقةٌ بين الرياض وبكين…','',300,80,(t-.1)/.35,'font-family:Plex;direction:rtl;color:#fff')+slam('利雅得与北京的一次合作……','zh',420,52,(t-.4)/.35,'color:#f2c46a');
+      h+=slam('بدأت بجملة واحدة','',510,58,(t-1.3)/.35,'font-family:Plex;direction:rtl;color:#f2c46a');
+      if(t>3.45) h+=ink((t-3.45)/.35,'#120404');
+    } else if(t<9.6){ const a=t-3.8; h+=city(RIY,a+2);
+      h+=person('biz',-30,560,1080,false,a,a>1.8&&a<3.2); h+=person('sm',600,540,1100,false,a,a>4.0&&a<5.4);
+      h+=miniPhone(40,110,ease((a-.3)/.4)*(a<1.8?1:1-cl((a-1.8)/.3)),'السَّلَامُ عَلَيْكُم','as-salāmu ‘alaykum',true,'阿拉伯语课程 · 预览');
+      h+=bubble('السَّلَامُ عَلَيْكُم! تَشَرَّفْنَا.','',30,230,560,(a-1.9)/.3,'l');
+      h+=miniPhone(740,110,ease((a-2.6)/.4)*(a<4.0?1:1-cl((a-4.0)/.3)),'欢迎来到利雅得！','huānyíng lái dào Lìyǎdé',false,'汉字之路 · 商务');
+      h+=bubble('你好！欢迎来到利雅得！','nǐ hǎo! huānyíng lái dào Lìyǎdé!',420,480,620,(a-4.1)/.3,'r','#7be0a5');
+      if(t>9.25) h+=ink((t-9.25)/.35,'#120404');
+    } else if(t<13.6){ const a=t-9.6; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 1000px at 50% 40%,#3a0f09,#090303 72%)"></div>`;
+      const card=(who,txt,tr,mean,k,y,ar)=>`<div class="abs" style="left:70px;right:70px;top:${y}px;padding:26px;border-radius:36px;background:linear-gradient(160deg,rgba(242,196,106,.16),rgba(242,196,106,.04));border:2px solid rgba(242,196,106,.55);text-align:center;opacity:${k};transform:translateY(${(1-k)*60}px)"><div class="zh" style="font-size:30px;color:#a89f96">${who}</div><div ${ar?'dir="rtl"':''} style="font-family:${ar?'Naskh':'Serif'};font-weight:900;font-size:${ar?88:90}px;line-height:1.6;color:#fff">${txt}</div><div style="font-family:InterL;font-size:32px;color:#f2c46a">${tr}</div><div style="font-family:Plex,Serif;font-size:38px;color:#e8d8c0;margin-top:6px">${mean}</div></div>`;
+      h+=card('السعودي يتكلّم الصينية · 沙特人说中文','我们合作吧！','wǒmen hézuò ba!','لنعمل معًا! · 我们合作吧',ease((a-.2)/.4),300,false);
+      h+=card('الصيني يتكلّم العربية · 中国人说阿拉伯语','اتَّفَقْنَا!','ittafaqnā!','اتفقنا! · 一言为定',ease((a-1.7)/.4),950,true);
+      if(t>13.25) h+=ink((t-13.25)/.35,'#f2c46a');
+    } else if(t<16.4){ const a=t-13.6; h+=city(RIY,a+4);
+      const m=ease(a/.8); h+=person('biz',-30+70*m,560,1080,false,a,false); h+=person('sm',600-70*m,540,1100,false,a,false);
+      h+=fireworks(a-.7,540,520,'#ffcf6a')+fireworks(a-.9,300,620,'#7be0a5');
+      h+=cap2('لغتُك تفتح الأبواب','语言，打开合作之门',1280,a-.9).replace(/font-family:Naskh,Plex;direction:rtl/,'font-family:Plex;direction:rtl');
+    } else if(t<E4){ const a=t-16.4; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+      h+=slam('تطبيقٌ واحد… في الاتجاهين','',120,66,a/.35,'font-family:Plex;direction:rtl')+slam('一个应用，两个方向','zh',225,52,(a-.2)/.35,'color:#f2c46a');
+      const k1=ease(a/.5), k2=ease((a-.25)/.5);
+      h+=`<div class="ph" style="left:20px;top:400px;transform:scale(${.62*k1}) rotate(-6deg);transform-origin:50% 0"><img src="${W.frames[Math.min(W.frames.length-1,Math.floor(a*30)+80)]}"></div>`;
+      h+=`<div class="ph" style="left:500px;top:400px;transform:scale(${.62*k2}) rotate(6deg);transform-origin:50% 0">${quizMock(a-.6,{title:'阿拉伯语 · 商务',w:'اتَّفَقْنَا',tr:'ittafaqnā',opts:['再见','一言为定','谢谢','对不起'],ok:1})}</div>`;
+      h+=`<div class="abs" style="left:20px;width:500px;top:1210px;text-align:center;font-family:Plex;font-weight:700;font-size:42px;color:#fff;opacity:${ease((a-.6)/.3)}" dir="rtl">الصينية للعرب</div><div class="abs zh" style="left:560px;width:500px;top:1214px;text-align:center;font-size:36px;color:#f2c46a;opacity:${ease((a-.8)/.3)}">阿拉伯语课程 · 即将上线</div>`;
+    } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:460px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',830,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',980,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1140,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1280px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+    }
    }
   }
   // brand bug removed: bottom 420px is covered by TikTok/Reels UI

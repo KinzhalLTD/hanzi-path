@@ -29,6 +29,8 @@ ADS={
            dict(kind='ar',prompt='这个词是什么意思？',item='جَمَل',opts=['马','羊','骆驼'],ok=2,tr='jamal',note='骆驼——沙漠之舟')],
    score1='你答对了几个？',scoreCls='zh',score2='把分数写在评论区！',score2Cls='zh',appT='在汉字之路学阿拉伯语',appCls='zh',
    mock=dict(title='阿拉伯语 · 第5单元 · 沙漠',w='جَمَل',tr='jamal',opts=['马','骆驼','羊','狗'],ok=1)),
+ 'cities':dict(ad='duo',story='cities',endH='مسار هانزي · 汉字之路',endHSize=86,endHStyle='font-family:Plex,Serif;',endP='الصينية للعرب · 阿拉伯语给中国人',pill='قريبًا · <bdi>即将上线</bdi>',frames='5_talk',tl=[3.8,9.4,10.8,19.4],hits=[0,3.8,9.4,10.8,16.4,19.4],total=24.0),
+ 'partners':dict(ad='duo',story='partners',endH='مسار هانزي · 汉字之路',endHSize=86,endHStyle='font-family:Plex,Serif;',endP='الصينية للعرب · 阿拉伯语给中国人',pill='قريبًا · <bdi>即将上线</bdi>',frames='5_talk',tl=[3.8,9.6,13.6,19.4],hits=[0,3.8,9.6,13.6,16.4,19.4],total=24.0),
  'rtl':dict(ad='rtl',phoneZoom=1.13,endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
