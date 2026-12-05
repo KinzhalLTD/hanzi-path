@@ -191,7 +191,7 @@ function wordMock(a){ const ok=a>1.4;
    ${ok?`<div style="position:absolute;left:0;right:0;bottom:0;padding:26px 30px 50px;background:#163d29;font-size:32px;color:#7be0a5">做得好！ أَحْسَنْتَ</div>`:''}`); }
 const QUOTE=['有朋自','远方来，','不亦','乐乎？'];
 window.render=async function(t){
-  let h=''; const beat=(t%BEAT)/BEAT, punch=1+.028*Math.pow(1-beat,4)*(t>E1&&t<E4?1:.5);
+  let h=''; const BT=T.bpm?60/T.bpm:BEAT, beat=(t%BT)/BT, punch=1+.028*Math.pow(1-beat,4)*(t>E1&&t<E4?1:.5);
   let shake=0; HITS.forEach(x=>{const d=t-x; if(d>=0&&d<.3) shake=Math.max(shake,.7*(1-d/.3));});
   const cap2=(zh,ar,top,a,col)=>(a>0?`<div class="abs" style="left:0;right:0;top:${top-50}px;height:250px;background:linear-gradient(rgba(9,3,3,0),rgba(9,3,3,.88) 30%,rgba(9,3,3,.88) 75%,rgba(9,3,3,0));opacity:${cl(a/.3)}"></div>`:'')+slam(zh,'zh',top,78,a/.35,'color:'+(col||'#fff'))+slam(ar,'',top+112,48,(a-.3)/.35,'color:#f2c46a;font-family:Naskh,Plex;direction:rtl');
   if(T.ad==='p28'){
@@ -703,6 +703,52 @@ window.render=async function(t){
      if(T.mock){ h+=`<div class="abs zh" style="left:0;right:0;top:255px;text-align:center"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;border:2px solid ${LT.gold};color:${LT.gold};opacity:${ease((a-.3)/.3)}">阿拉伯语课程 · 界面预览 · 即将上线</span></div>`; h+=phone(quizMock(a-.4,T.mock),ease(a/.5)); }
      else h+=realPhone(W.frames,a,0,ease(a/.5));
    } else { h+=lightEnd(t-E4); }
+
+  } else if(T.ad==='hype'){
+   const B=60/T.bpm, BAR=4*B, AR=T.aud==='ar';
+   const q1=(txt,top,size,k,extra)=>slam(txt,AR?'':'zh',top,size,k,(AR?'font-family:Plex;direction:rtl;':'')+extra);
+   const q2=(txt,top,size,k,extra)=>slam(txt,AR?'zh':'',top,size,k,(AR?'':'font-family:Plex;direction:rtl;')+extra);
+   if(t<BAR){ h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#2a0b07,#050101 75%)"></div>`;
+     const g=Math.sin(t*40)>.6?14:0; h+=q1(T.h1,760,150,t/.35,`text-shadow:${g}px 0 0 rgba(255,40,60,.9),${-g}px 0 0 rgba(40,220,255,.9)`);
+     h+=q2(T.h1b,960,56,(t-.4)/.35,'color:#a89f96');
+   } else if(t<2*BAR){ const a=t-BAR; h+=`<div class="abs" style="inset:0;background:#c8102e"></div>`;
+     const k=ease(a/.18); h+=`<div class="abs" style="left:0;right:0;top:300px;text-align:center;font-family:InterL;font-weight:800;font-size:${700-200*k}px;line-height:1;color:rgba(255,255,255,${.25*k})">✕</div>`;
+     h+=q1(T.no,700,260,a/.2,'color:#fff;text-shadow:0 14px 0 #7a0a18'); h+=q2(T.no2,1060,64,(a-.3)/.3,'color:#ffe0a0');
+   } else if(t<4*BAR){ const a=t-2*BAR, i=Math.min(T.flash.length-1,Math.floor(a/B)), f=T.flash[i], b=a-i*B;
+     const bgs=['#0b0303','#c8102e','#f2c46a','#0b0303','#1d5c3a','#c8102e','#0b0303','#f2c46a'], dark=bgs[i]==='#f2c46a';
+     h+=`<div class="abs" style="inset:0;background:${bgs[i]}"></div>`;
+     const k=ease(b/.12); h+=`<div ${AR?'':'dir="rtl"'} class="abs" style="left:0;right:0;top:600px;text-align:center;font-family:${AR?'Serif':'Naskh'};font-weight:900;font-size:${AR?260:200}px;line-height:1.4;color:${dark?'#1a0d08':'#fff'};transform:scale(${1.35-.35*k}) rotate(${(i%2?-3:3)*(1-k)}deg)">${f[0]}</div>`;
+     h+=`<div ${AR?'dir="rtl"':''} class="abs" style="left:0;right:0;top:1060px;text-align:center;font-family:${AR?'Plex':'Serif'};font-weight:700;font-size:70px;color:${dark?'#5a1a0a':'#f2c46a'};opacity:${k}">${f[1]}</div>`;
+     h+=`<div class="abs" style="left:0;right:0;top:230px;text-align:center;font-family:InterL;font-weight:800;font-size:40px;color:${dark?'#1a0d08':'#fff'};opacity:.8">${i+1} / ${T.flash.length}</div>`;
+     if(f[2]) h+=`<div class="abs py" style="left:0;right:0;top:960px;text-align:center;font-size:56px;color:${dark?'#5a1a0a':'#ffe0a0'};opacity:${k}">${f[2]}</div>`;
+   } else if(t<5*BAR){ const a=t-4*BAR; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+     if(a<.2) h+=`<div class="abs" style="inset:0;background:rgba(255,240,200,${1-a/.2})"></div>`;
+     h+=q1(T.step,300,110,a/.3,'color:#fff'); h+=q2(T.step2,450,56,(a-.2)/.3,'color:#f2c46a');
+     const p=ease((a-.3)/1.2), xp=Math.round(50*p);
+     h+=`<div class="abs" style="left:140px;right:140px;top:760px;height:60px;border-radius:30px;background:rgba(255,255,255,.12);overflow:hidden"><div style="width:${100*p}%;height:100%;border-radius:30px;background:linear-gradient(90deg,#f2c46a,#ffcf6a,#7be0a5);box-shadow:0 0 30px rgba(242,196,106,.8)"></div></div>`;
+     h+=`<div class="abs" style="left:0;right:0;top:860px;text-align:center;font-family:InterL;font-weight:800;font-size:150px;color:#f2c46a;text-shadow:0 0 40px rgba(242,196,106,.7)">+${xp} XP</div>`;
+     h+=fireworks(a-1.4,300,700,'#ffcf6a')+fireworks(a-1.5,780,760,'#7be0a5');
+   } else if(t<6*BAR){ const a=t-5*BAR; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+     h+=q1(T.appT,120,72,a/.25,'');
+     if(T.mock){ h+=badge('阿拉伯语课程 · 界面预览 · 即将上线',ease((a-.2)/.3)); h+=phone(quizMock(a*1.6,T.mock),ease(a/.3),50); }
+     else h+=phone(`<img src="${W.frames[Math.min(W.frames.length-1,Math.floor(a*60)+20)]}">`,ease(a/.3),50);
+   } else if(t<E4){ const a=t-6*BAR; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 1000px at 50% 45%,#c8102e,#3a0606 70%)"></div>`;
+     for(let i=0;i<50;i++){ const ang=i*2.4, d=ease(a/.8)*(500+((i*97)%400)); h+=`<div class="abs" style="left:${540+Math.cos(ang)*d}px;top:${820+Math.sin(ang)*d+a*a*160}px;width:24px;height:13px;background:${['#f2c46a','#fff','#7be0a5','#ffcf6a'][i%4]};transform:rotate(${i*40+a*500}deg)"></div>`; }
+     h+=slam('يلا!','',560,230,a/.2,'font-family:Plex;direction:rtl;color:#fff;text-shadow:0 14px 0 #7a0a18');
+     h+=slam('加油！','zh',900,200,(a-.25)/.2,'color:#ffe0a0;text-shadow:0 14px 0 #7a0a18');
+   } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:460px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',830,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',980,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1140,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1280px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+   }
   }
   // brand bug removed: bottom 420px is covered by TikTok/Reels UI
   { const sw=((t-1.0)%4.3)/1.2; if(sw>0&&sw<1) h+=`<div class="abs" style="left:${-900+2400*sw}px;top:-200px;width:500px;height:2400px;z-index:70;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,220,150,0),rgba(255,220,150,.28),rgba(255,220,150,0))"></div>`; }

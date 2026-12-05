@@ -5,7 +5,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; W="$HERE/work"
 mkdir -p "$W"; cp -r "$HERE/src/." "$W/"
 grep -rlI "__ROOT__\|__REPO__" "$W" | xargs -r sed -i "s#__ROOT__#$W#g; s#__REPO__#$REPO#g"
-[ -f "$W/sf/gz.wav" ] || ffmpeg -v error -y -i "$W/sf/gz.flac" "$W/sf/gz.wav"
+for m in gz hype; do [ -f "$W/sf/$m.wav" ] || ffmpeg -v error -y -i "$W/sf/$m.flac" "$W/sf/$m.wav"; done
 if [ ! -d "$W/shots/node_modules/@fontsource/noto-naskh-arabic" ]; then
   mkdir -p "$W/shots" && (cd "$W/shots" && npm init -y >/dev/null && npm i -s @fontsource/aref-ruqaa @fontsource/ibm-plex-sans-arabic @fontsource/inter @fontsource/ma-shan-zheng @fontsource/noto-serif-sc @fontsource/noto-naskh-arabic >/dev/null)
 fi
