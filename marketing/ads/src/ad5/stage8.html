@@ -52,7 +52,7 @@ function split(ar,zh,py,mean,a,accent){ // diagonal split: Arabic (right) vs Chi
   return h; }
 function counter(n,a){ return `<div class="abs" style="left:0;right:0;top:130px;text-align:center;font-family:InterL;font-weight:800;font-size:64px;color:#fff;direction:ltr;z-index:60"><span style="padding:10px 34px;border-radius:999px;background:rgba(0,0,0,.55);border:3px solid #f2c46a">${'●'.repeat(n)}${'○'.repeat(3-n)} &nbsp;${n}/3</span></div>`; }
 
-const T=W.t, [E1,E2,E3,E4]=T.tl, HITS=[0,E1,E2,E3,E4];
+const T=W.t, [E1,E2,E3,E4]=T.tl, HITS=T.hits||[0,E1,E2,E3,E4];
 const CHARS='的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该领传近留红治决周保达办运武半候七必城父强步完革深区即求品士转量空甚众技轻程告江语英基派满式李息写呢识极令黄德收脸钱党倒未持取设始版双历越史商千片容研像找友孩站广改议形委早房音火际则首单据导影失拿网香似斯专石若兵弟谁校读志飞观争究包组造落视济喜离虽坏兴尔切怕显值';
 const AR28='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
 function rain(t,freeze,implode){ let h=''; const cols=18;
@@ -108,6 +108,26 @@ function eqRow(a,parts,res,ar,zh,y,sz){ let h=''; const n=parts.length, items=[.
   items.forEach((it,i)=>{ const k=ease((a-i*.28)/.3), isOp=it==='+'||it==='=', last=i===W-1;
     h+=`<div class="abs" style="left:${x0+i*gap}px;top:${y+(isOp?30:0)}px;width:${gap}px;text-align:center;font-family:${isOp?'InterL':'Serif'};font-weight:900;font-size:${isOp?70:(last?sz*1.25:sz)}px;color:${last?'#f2c46a':(isOp?'#a89f96':'#fff')};opacity:${k};transform:scale(${.5+.5*back(k)});text-shadow:${last?'0 0 40px rgba(242,196,106,.7)':'none'}">${it}</div>`; });
   const kc=ease((a-W*.28)/.35); h+=`<div class="abs" style="left:0;right:0;top:${y+sz*1.45}px;text-align:center;opacity:${kc}"><span dir="rtl" style="font-family:Plex;font-weight:700;font-size:48px;color:#fff">${ar}</span><span class="zh" style="font-size:34px;color:#a89f96;margin-right:18px"> · ${zh}</span></div>`; return h; }
+
+function sadu(y,h,o){ let p=''; for(let i=0;i<28;i++){ const x=i*40; p+=`<path d="M${x},${h} L${x+20},0 L${x+40},${h}Z" fill="${i%2?'#b3261e':'#f3e9dc'}"/><path d="M${x+12},${h} L${x+20},${h*.45} L${x+28},${h}Z" fill="#1a0d08"/>`; }
+  return `<svg class="abs" style="left:0;top:${y};opacity:${o}" width="1080" height="${h}" viewBox="0 0 1120 ${h}" preserveAspectRatio="none">${p}</svg>`; }
+function lantern(x,y,s,t,ph){ const sw=4*Math.sin(t*1.6+ph); return `<div class="abs" style="left:${x}px;top:${y}px;width:${s}px;transform-origin:50% -${s*.5}px;transform:rotate(${sw}deg)"><div style="width:2px;height:${s*.5}px;background:#c9a24a;margin:0 auto"></div><div style="width:${s}px;height:${s*1.2}px;border-radius:45%;background:radial-gradient(circle at 50% 45%,#ffcf6a,#e0412e 55%,#8a1610);box-shadow:0 0 ${s*.6}px rgba(255,120,60,.55)"></div><div style="width:${s*.3}px;height:${s*.35}px;margin:0 auto;background:linear-gradient(#f2c46a,#b3261e)"></div></div>`; }
+function fireworks(a,cx,cy,col){ if(a<0||a>1.2) return ''; let h=''; for(let i=0;i<24;i++){ const ang=i/24*6.283, d=ease(a/.7)*260; h+=`<div class="abs" style="left:${cx+Math.cos(ang)*d}px;top:${cy+Math.sin(ang)*d+a*a*80}px;width:10px;height:10px;border-radius:50%;background:${i%3?col:'#fff'};box-shadow:0 0 14px ${col};opacity:${1-cl((a-.5)/.7)}"></div>`; } return h; }
+function ring(cx,cy,r,p,n){ const C=2*Math.PI*r; return `<svg class="abs" style="left:${cx-r-14}px;top:${cy-r-14}px" width="${2*r+28}" height="${2*r+28}"><circle cx="${r+14}" cy="${r+14}" r="${r}" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.18)" stroke-width="12"/><circle cx="${r+14}" cy="${r+14}" r="${r}" fill="none" stroke="#f2c46a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*p}" transform="rotate(-90 ${r+14} ${r+14})"/><text x="${r+14}" y="${r+14+r*.38}" text-anchor="middle" font-family="InterL" font-weight="800" font-size="${r*1.05}" fill="#fff">${n}</text></svg>`; }
+function quizRound(a,q){ // q: {kind:'zh'|'ar', prompt, item, tr, opts, ok, note}
+  let h=`<div class="abs" style="inset:0;background:radial-gradient(900px 1000px at 50% 40%,#4a130b,#0b0303 72%)"></div>`+sadu('0px',70,.9);
+  h+=lantern(60,60,70,a,0)+lantern(950,60,70,a,1.3);
+  h+=slam(q.prompt,q.kind==='zh'?'':'zh',150,60,a/.3,q.kind==='zh'?'font-family:Plex;direction:rtl;color:#f2c46a':'color:#f2c46a');
+  const ki=ease(a/.35), rev=a>=3.0, kr=ease((a-3.0)/.35);
+  if(q.kind==='zh') h+=(rev&&(W.strokes||{})[q.item])?strokeChar(q.item,290,300,500,cl((a-3.0)/1.0),'#f2c46a','rgba(255,255,255,.9)'):`<div class="abs" style="left:0;right:0;top:300px;text-align:center;font-family:Serif;font-weight:900;font-size:400px;line-height:1.25;color:#fff;opacity:${ki};transform:scale(${.6+.4*back(ki)})">${q.item}</div>`;
+  else h+=`<div dir="rtl" class="abs" style="left:0;right:0;top:330px;text-align:center;font-family:Naskh;font-weight:700;font-size:250px;line-height:1.5;color:${rev?'#f2c46a':'#fff'};opacity:${ki};transform:scale(${.6+.4*back(ki)})">${q.item}</div>`;
+  if(rev) h+=`<div class="abs py" style="left:0;right:0;top:820px;text-align:center;font-size:56px;color:#f2c46a;opacity:${kr}">${q.tr}</div>`;
+  q.opts.forEach((o,i)=>{ const k=ease((a-.35-i*.12)/.3), good=rev&&i===q.ok, bad=rev&&i!==q.ok, y=930+i*150;
+    h+=`<div class="abs" style="left:130px;right:130px;top:${y}px;height:120px;border-radius:60px;display:flex;align-items:center;gap:24px;padding:0 36px;background:${good?'#1d6b40':'rgba(255,255,255,.08)'};border:3px solid ${good?'#7be0a5':'rgba(242,196,106,.5)'};opacity:${k*(bad?.35:1)};transform:translateX(${(1-k)*(i%2?120:-120)}px) scale(${good?1+.05*Math.sin(Math.min(1,(a-3)/.3)*3.14):1})"><span style="width:64px;height:64px;border-radius:50%;background:${good?'#7be0a5':'#f2c46a'};color:#1a0d08;display:grid;place-items:center;font-family:InterL;font-weight:800;font-size:36px">${'ABC'[i]}</span><span ${q.kind==='zh'?'dir="rtl"':''} style="font-family:${q.kind==='zh'?'Plex':'Serif'};font-weight:700;font-size:54px;color:#fff;flex:1;text-align:${q.kind==='zh'?'right':'left'}">${o}${good?' ✓':''}</span></div>`; });
+  if(!rev&&a>.8){ const c=(a-.8)/2.2, n=3-Math.floor(Math.min(2.99,c*3)); h+=ring(540,1440,70,cl(c),n); }
+  if(rev){ h+=fireworks(a-3.0,250,420,'#ffcf6a')+fireworks(a-3.15,830,480,'#7be0a5');
+    h+=slam(q.note,q.kind==='zh'?'':'zh',1400,40,(a-3.3)/.3,(q.kind==='zh'?'font-family:Plex;direction:rtl;':'')+'color:#fff'); }
+  return h; }
 function badge(txt,k){ return `<div class="abs zh" style="left:0;right:0;top:250px;text-align:center;z-index:45;opacity:${k}"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;background:rgba(0,0,0,.6);border:2px solid #f2c46a;color:#f2c46a">${txt}</span></div>`; }
 function screen(body){ return `<div style="width:100%;height:100%;border-radius:66px;background:#140d0b;overflow:hidden;color:#f3e9dc;position:relative;font-family:Serif,Naskh">${body}</div>`; }
 function topbar(title,p){ return `<div style="display:flex;align-items:center;gap:14px;padding:70px 34px 12px"><div style="width:40px;height:40px;border-radius:50%;border:2px solid #6b5a4e;color:#a89f96;display:grid;place-items:center;font-size:24px">✕</div><div style="flex:1;height:14px;border-radius:7px;background:#2e2522"><div style="width:${p}%;height:100%;border-radius:7px;background:#f2c46a"></div></div></div><div style="padding:4px 34px;font-size:24px;color:#a89f96">${title}</div>`; }
@@ -492,6 +512,42 @@ window.render=async function(t){
    } else if(t<E4){ const a=t-E3; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
      h+=slam('用光来回答问候','zh',110,80,a/.35); h+=badge('阿拉伯语课程 · 界面预览 · 即将上线',ease((a-.3)/.3));
      h+=phone(quizMock(a-.4,{title:'阿拉伯语 · 第1单元 · 问候',w:'صَبَاحُ النُّور',size:72,tr:'ṣabāḥu n-nūr',opts:['晚上好','回答早安：光明的早晨','谢谢','再见'],ok:1}),ease(a/.5));
+   } else {
+    const a=t-E4;
+    const sw=eio(a/.8);
+    h+=`<div class="abs" style="inset:0;background:url(${RIY}) center/cover;clip-path:polygon(0 0,${100-50*sw}% 0,${100-50*sw}% 100%,0 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:url(${BEI}) center/cover;clip-path:polygon(${100-50*sw}% 0,100% 0,100% 100%,${100-50*sw}% 100%);transform:scale(${1.08-.05*a/5.6})"></div>
+        <div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 40%,rgba(0,0,0,.75))"></div>
+        <div class="abs" style="left:${540-5}px;top:0;width:10px;height:1920px;background:linear-gradient(#f2c46a,#fff,#f2c46a);box-shadow:0 0 60px #f2c46a;opacity:${sw}"></div>`;
+    const ki=ease((a-.6)/.5); h+=`<img class="abs" src="${ICON}" style="left:390px;top:460px;width:300px;border-radius:68px;box-shadow:0 0 0 4px #f2c46a,0 0 120px rgba(242,196,106,.8);transform:scale(${(.3+.7*back(ki))*(1+.04*Math.sin(Math.max(0,a-1.2)*6))});opacity:${cl(ki*2)}">`;
+    h+=slam(T.endH,'',830,T.endHSize||120,(a-.9)/.35,T.endHStyle||''); h+=slam('汉字之路','',980,110,(a-1.1)/.35,'font-family:Brush;color:#f2c46a');
+    h+=slam(T.endP,'',1140,46,(a-1.3)/.35,'font-size:46px;color:#fff;font-family:Plex,Serif');
+    const kp=ease((a-1.6)/.4); h+=`<div class="abs" style="left:0;right:0;top:1280px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:26px 56px;border-radius:999px;background:linear-gradient(180deg,#f2c46a,#c8932f);color:#2a0f08;font-family:Plex;font-weight:700;font-size:50px;box-shadow:0 0 60px rgba(242,196,106,.6)">${T.pill}</span></div>`;
+    h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
+   }
+
+  } else if(T.ad==='quiz'){
+   const Q=T.rounds, R0=T.r0, RL=T.rl, nR=Q.length, Escore=R0+nR*RL;
+   if(t<R0){ h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 1000px at 50% 40%,#5a160c,#0b0303 72%)"></div>`+sadu('0px',80,1)+sadu('1840px',80,1);
+     [[60,120,0],[200,60,.7],[820,60,1.4],[960,120,2.1]].forEach(l=>h+=lantern(l[0],l[1],80,t,l[2]));
+     h+=fireworks(t-.2,240,520,'#ffcf6a')+fireworks(t-.6,840,600,'#ff6a4a')+fireworks(t-1.1,540,420,'#7be0a5');
+     h+=slam(T.fest1,T.festCls1||'',560,T.festSize1||96,(t-.1)/.35,'color:#f2c46a;'+(T.festSty1||''));
+     h+=slam(T.fest2,T.festCls2||'',720,T.festSize2||64,(t-.4)/.35,'color:#fff;'+(T.festSty2||''));
+     h+=slam(T.rule,T.ruleCls||'',1000,T.ruleSize||64,(t-1.0)/.35,'color:#fff;'+(T.ruleSty||''));
+     h+=slam(T.rule2,T.rule2Cls||'',1120,T.rule2Size||46,(t-1.4)/.35,'color:#f2c46a;'+(T.rule2Sty||''));
+     if(t>R0-.35) h+=ink((t-(R0-.35))/.35,'#120404');
+   } else if(t<Escore){ const r=Math.floor((t-R0)/RL), a=t-R0-r*RL;
+     h+=quizRound(a,Q[r]);
+     h+=`<div class="abs" style="left:0;right:0;top:250px;text-align:center"><span style="display:inline-block;padding:6px 22px;border-radius:999px;background:rgba(0,0,0,.5);border:2px solid #f2c46a;color:#f2c46a;font-family:InterL;font-weight:800;font-size:30px">${r+1} / ${nR}</span></div>`;
+   } else if(t<E4-2.6){ const a=t-Escore; h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 1000px at 50% 40%,#5a160c,#0b0303 72%)"></div>`+sadu('0px',70,.9);
+     h+=fireworks(a,300,500,'#ffcf6a')+fireworks(a-.3,780,560,'#7be0a5');
+     h+=slam(T.score1,T.scoreCls||'',600,T.scoreSize||86,a/.35,'color:#f2c46a;'+(T.scoreSty||''));
+     h+=slam(T.score2,T.score2Cls||'',780,58,(a-.3)/.35,'color:#fff;'+(T.score2Sty||''));
+     h+=`<div class="abs" style="left:0;right:0;top:960px;text-align:center;font-size:120px;opacity:${ease((a-.5)/.3)}"><span style="display:inline-block;width:110px;height:110px;margin:0 12px;border-radius:50%;background:#1d6b40;color:#7be0a5;font-family:InterL;font-weight:800;font-size:70px;line-height:110px">✓</span><span style="display:inline-block;width:110px;height:110px;margin:0 12px;border-radius:50%;background:#1d6b40;color:#7be0a5;font-family:InterL;font-weight:800;font-size:70px;line-height:110px">✓</span><span style="display:inline-block;width:110px;height:110px;margin:0 12px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-family:InterL;font-weight:800;font-size:70px;line-height:110px">?</span></div>`;
+   } else if(t<E4){ const a=t-(E4-2.6); h+=`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#7a1a10,#1a0504 65%)"></div>`;
+     h+=slam(T.appT,T.appCls||'',110,T.appSize||70,a/.35,T.appSty||'');
+     if(T.mock) { h+=badge('阿拉伯语课程 · 界面预览 · 即将上线',ease((a-.3)/.3)); h+=phone(quizMock(a-.4,T.mock),ease(a/.5)); }
+     else h+=realPhone(W.frames,a,0,ease(a/.5));
    } else {
     const a=t-E4;
     const sw=eio(a/.8);

@@ -686,6 +686,76 @@
    "voice": "NARRATOR",
    "rate": 1.05,
    "t": "咖啡的老家，在阿拉伯。"
+  },
+  {
+   "id": "qz_intro_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "汉字之路文化节，挑战开始！"
+  },
+  {
+   "id": "qz_a1_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "答案是：太阳！"
+  },
+  {
+   "id": "qz_a2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "答案是：大海！"
+  },
+  {
+   "id": "qz_a3_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "答案是：骆驼！"
+  },
+  {
+   "id": "qz_score_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "你答对了几个？写在评论区！"
+  },
+  {
+   "id": "qa_intro_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "مهرجانُ مسارِ هانزي… التحدّي بدأ!"
+  },
+  {
+   "id": "qa_a1_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "الجواب: نار!"
+  },
+  {
+   "id": "qa_a2_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "الجواب: جَبَل!"
+  },
+  {
+   "id": "qa_a3_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "الجواب: باب!"
+  },
+  {
+   "id": "qa_score_ar",
+   "lang": "ar-XA",
+   "voice": "Charon",
+   "rate": 1.0,
+   "t": "كم إجابةً صحيحة؟ اكتب نتيجتك في التعليقات!"
   }
  ]
 }

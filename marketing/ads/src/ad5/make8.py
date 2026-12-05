@@ -16,10 +16,23 @@ ADS={
  'tones':dict(ad='tones',endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>',frames='3_lesson',tl=[4.3,10.6,13.6,16.8],total=22.0),
  'eq':dict(ad='eq',endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>',frames='2_word',tl=[4.3,8.6,12.9,16.0],total=21.0),
  'light':dict(ad='light',phoneZoom=1.13,endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=21.0),
+ 'quiz_ar':dict(ad='quiz',endH='مسار هانزي',endP='تعلّم الصينية بالعربية · 用阿拉伯语学中文',pill='قريبًا على <bdi>App Store</bdi> · <bdi>即将上线</bdi>',frames='2_word',r0=3.0,rl=4.4,tl=[3.0,7.4,11.8,20.8],hits=[0,3.0,7.4,11.8,16.2,18.2,20.8],total=24.0,
+   fest1='مهرجان مسار هانزي',festSty1='font-family:Plex;direction:rtl;',fest2='汉字之路文化节',festCls2='zh',rule='تحدٍّ: خمّن معنى الحرف الصيني!',ruleSty='font-family:Plex;direction:rtl;',ruleSize=58,rule2='٣ أسئلة · ٣ ثوانٍ لكل سؤال',rule2Sty='font-family:Plex;direction:rtl;',
+   rounds=[dict(kind='zh',prompt='ماذا يعني هذا الحرف؟',item='火',opts=['ماء','نار','شجرة'],ok=1,tr='huǒ',note='يشبه ألسنة اللهب'),
+           dict(kind='zh',prompt='ماذا يعني هذا الحرف؟',item='山',opts=['نهر','بيت','جبل'],ok=2,tr='shān',note='ثلاث قمم… جبل!'),
+           dict(kind='zh',prompt='ماذا يعني هذا الحرف؟',item='门',opts=['باب','كتاب','سيارة'],ok=0,tr='mén',note='يشبه بابًا مفتوحًا')],
+   score1='كم إجابة صحيحة؟',scoreSty='font-family:Plex;direction:rtl;',score2='اكتب نتيجتك في التعليقات',score2Sty='font-family:Plex;direction:rtl;',appT='تعلّم المزيد في مسار هانزي',appSty='font-family:Plex;direction:rtl;',appSize=60),
+ 'quiz_zh':dict(ad='quiz',endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',r0=3.0,rl=4.4,tl=[3.0,7.4,11.8,20.8],hits=[0,3.0,7.4,11.8,16.2,18.2,20.8],total=24.0,phoneZoom=1.13,
+   fest1='汉字之路文化节',festCls1='zh',fest2='مهرجان مسار هانزي',festSty2='font-family:Plex;direction:rtl;',rule='挑战：猜猜这个阿拉伯语单词！',ruleCls='zh',ruleSize=58,rule2='3道题 · 每题3秒',rule2Cls='zh',
+   rounds=[dict(kind='ar',prompt='这个词是什么意思？',item='شَمْس',opts=['月亮','太阳','星星'],ok=1,tr='shams',note='太阳 = شَمْس'),
+           dict(kind='ar',prompt='这个词是什么意思？',item='بَحْر',opts=['大海','沙漠','高山'],ok=0,tr='baḥr',note='大海 = بَحْر'),
+           dict(kind='ar',prompt='这个词是什么意思？',item='جَمَل',opts=['马','羊','骆驼'],ok=2,tr='jamal',note='骆驼——沙漠之舟')],
+   score1='你答对了几个？',scoreCls='zh',score2='把分数写在评论区！',score2Cls='zh',appT='在汉字之路学阿拉伯语',appCls='zh',
+   mock=dict(title='阿拉伯语 · 第5单元 · 沙漠',w='جَمَل',tr='jamal',opts=['马','骆驼','羊','狗'],ok=1)),
  'rtl':dict(ad='rtl',phoneZoom=1.13,endH='阿拉伯语课程',endHSize=104,endHStyle='font-family:Serif;',endP='العربية للناطقين بالصينية · 用中文学阿拉伯语',pill='<bdi>即将上线</bdi> · <bdi>قريبًا</bdi>',frames='5_talk',tl=[4.3,8.6,12.9,16.0],total=20.6),
 }
 A=ADS[AD]; T=dict(END,**A); FR=sorted(glob.glob(f"{V}/{A['frames']}/*.jpg"))
-html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月木林森日明人休'}),ensure_ascii=False))
+html=open(f'{S}/ad5/stage8.html').read().replace('DATA',json.dumps(dict(t=T,frames=FR,strokes={c:json.load(open(REPO_STROKES))[c] for c in '永月木林森日明人休火山门'}),ensure_ascii=False))
 open(f'{S}/ad5/stage8_run_{AD}.html','w').write(html)
 from playwright.async_api import async_playwright
 TOTAL=A['total']; E=A['tl']; SEG=[('a',0,E[0]),('b',E[0],E[1]),('d',E[1],E[2]),('e',E[2],E[3]),('f',E[3],TOTAL)]
