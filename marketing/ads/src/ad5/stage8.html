@@ -144,6 +144,29 @@ function miniPhone(x,y,k,ph,tr,ar,label){ if(k<=0) return ''; const s=.4+.6*back
 function heart(x,y,a){ if(a<0||a>1.4) return ''; let h=''; for(let i=0;i<6;i++){ const yy=y-ease(a/1.4)*(160+i*30), xx=x+Math.sin(a*4+i)*40+(i-3)*22; h+=`<div class="abs" style="left:${xx}px;top:${yy}px;font-family:Serif;font-size:${40+i%3*12}px;color:#ff5a6a;opacity:${1-cl((a-.6)/.8)}">♥</div>`; } return h; }
 function titleCard(ar,zh,a){ return `<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 45%,#2a0b07,#070202 72%)"></div>`+slam(ar,'',760,84,a/.35,'font-family:Plex;direction:rtl;color:#fff')+slam(zh,'zh',900,60,(a-.25)/.35,'color:#f2c46a'); }
 function plane(a,len){ const p=ease(a/len); const x=120+840*p, y=1180-260*Math.sin(p*3.14); return `<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path d="M120,1180 Q540,660 960,1180" fill="none" stroke="rgba(242,196,106,.6)" stroke-width="6" stroke-dasharray="16 14"/></svg><div class="abs" style="left:${x-30}px;top:${y-30}px;font-size:60px;color:#fff;transform:rotate(${-30+60*p}deg)">✈</div><div class="abs" style="left:60px;top:1210px;font-family:Plex;font-size:40px;color:#fff">الرياض</div><div class="abs zh" style="left:890px;top:1210px;font-size:40px;color:#fff">北京</div>`; }
+
+const LT={bg:'#FBF7F0',bg2:'#F1E6D3',ink:'#1A1410',mut:'#7A6A5A',red:'#C8102E',gold:'#B8892E',card:'#FFFFFF'};
+function lightBg(a){ return `<div class="abs" style="inset:0;background:radial-gradient(1100px 1400px at 50% 35%,${LT.bg},${LT.bg2})"></div><svg class="abs" style="left:0;top:0;opacity:.25" width="1080" height="1920"><filter id="lpn"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .35  0 0 0 .35 0"/></filter><rect width="1080" height="1920" filter="url(#lpn)"/></svg><div class="abs" style="left:-200px;top:${-300+40*Math.sin(a)}px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.10),rgba(200,16,46,0) 70%)"></div><div class="abs" style="right:-220px;bottom:${-260+40*Math.cos(a)}px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(184,137,46,.16),rgba(184,137,46,0) 70%)"></div>`; }
+function lslam(txt,cls,top,size,k,extra=''){ return slam(txt,cls,top,size,k,'color:'+LT.ink+';text-shadow:none;'+extra).replace(/text-shadow:[^;"]*rgba\(255,40,60[^;"]*;/,''); }
+function lightEnd(a){ let h=lightBg(a); const ki=ease((a-.2)/.5);
+  h+=`<img class="abs" src="${ICON}" style="left:400px;top:420px;width:280px;border-radius:64px;box-shadow:0 24px 60px rgba(120,70,20,.25);transform:scale(${.4+.6*back(ki)});opacity:${cl(ki*2)}">`;
+  h+=lslam(T.endH,'',780,T.endHSize||100,(a-.5)/.35,T.endHStyle||'');
+  h+=slam('汉字之路','',930,96,(a-.7)/.35,'font-family:Brush;color:'+LT.red+';text-shadow:none');
+  h+=lslam(T.endP,'',1080,42,(a-.9)/.35,'font-family:Plex,Serif;color:'+LT.mut);
+  const kp=ease((a-1.2)/.4); h+=`<div class="abs" style="left:0;right:0;top:1200px;text-align:center;opacity:${kp};transform:scale(${.7+.3*back(kp)})"><span dir="rtl" style="display:inline-block;padding:24px 54px;border-radius:999px;background:${LT.red};color:#fff;font-family:Plex,Serif;font-weight:700;font-size:46px;box-shadow:0 16px 40px rgba(200,16,46,.3)">${T.pill}</span></div>`;
+  h+=lslam('kinzhal.space/hanzi-path','',1350,34,(a-1.5)/.35,'font-family:InterL;color:'+LT.mut+';direction:ltr');
+  return h; }
+function wordCard(a,w,i,n,aud){ const k=ease(a/.4), k2=ease((a-.35)/.35), k3=ease((a-.6)/.35);
+  let h=lightBg(a);
+  h+=`<div class="abs" style="left:0;right:0;top:220px;text-align:center"><span style="display:inline-block;padding:8px 26px;border-radius:999px;background:${LT.red};color:#fff;font-family:InterL;font-weight:800;font-size:34px">${i+1} / ${n}</span></div>`;
+  h+=`<div class="abs" style="left:90px;right:90px;top:340px;height:900px;border-radius:56px;background:${LT.card};box-shadow:0 30px 80px rgba(120,70,20,.18);opacity:${k};transform:translateY(${(1-k)*80}px) scale(${.94+.06*k})"></div>`;
+  if(aud==='ar') h+=`<div class="abs" style="left:90px;right:90px;top:430px;text-align:center;font-family:Serif;font-weight:900;font-size:${w.zh.length>2?190:230}px;line-height:1.3;color:${LT.ink};opacity:${k2};transform:scale(${.7+.3*back(k2)})">${w.zh}</div>`;
+  else h+=`<div dir="rtl" class="abs" style="left:90px;right:90px;top:450px;text-align:center;font-family:Naskh;font-weight:700;font-size:${w.ar.length>8?130:170}px;line-height:1.5;color:${LT.ink};opacity:${k2};transform:scale(${.7+.3*back(k2)})">${w.ar}</div>`;
+  h+=`<div class="abs" style="left:340px;width:400px;top:800px;height:8px;border-radius:4px;background:${LT.red};transform:scaleX(${k3});transform-origin:${aud==='ar'?'0':'100%'} 50%"></div>`;
+  h+=`<div class="abs py" style="left:0;right:0;top:850px;text-align:center;font-size:58px;color:${LT.gold};opacity:${k3}">${aud==='ar'?w.py:w.tr}</div>`;
+  h+=(aud==='ar'?`<div dir="rtl" class="abs" style="left:0;right:0;top:960px;text-align:center;font-family:Plex;font-weight:700;font-size:84px;color:${LT.ink};opacity:${k3}">${w.ar}</div>`:`<div class="abs zh" style="left:0;right:0;top:960px;text-align:center;font-size:84px;color:${LT.ink};opacity:${k3}">${w.zh}</div>`);
+  h+=`<div class="abs" style="left:0;right:0;top:1100px;text-align:center;font-family:${aud==='ar'?'Plex':'Serif'};font-size:36px;color:${LT.mut};opacity:${ease((a-.9)/.35)}" ${aud==='ar'?'dir="rtl"':''}>${aud==='ar'?w.useAr:w.useZh}</div>`;
+  return h; }
 function badge(txt,k){ return `<div class="abs zh" style="left:0;right:0;top:250px;text-align:center;z-index:45;opacity:${k}"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;background:rgba(0,0,0,.6);border:2px solid #f2c46a;color:#f2c46a">${txt}</span></div>`; }
 function screen(body){ return `<div style="width:100%;height:100%;border-radius:66px;background:#140d0b;overflow:hidden;color:#f3e9dc;position:relative;font-family:Serif,Naskh">${body}</div>`; }
 function topbar(title,p){ return `<div style="display:flex;align-items:center;gap:14px;padding:70px 34px 12px"><div style="width:40px;height:40px;border-radius:50%;border:2px solid #6b5a4e;color:#a89f96;display:grid;place-items:center;font-size:24px">✕</div><div style="flex:1;height:14px;border-radius:7px;background:#2e2522"><div style="width:${p}%;height:100%;border-radius:7px;background:#f2c46a"></div></div></div><div style="padding:4px 34px;font-size:24px;color:#a89f96">${title}</div>`; }
@@ -665,6 +688,21 @@ window.render=async function(t){
     h+=slam('kinzhal.space/hanzi-path','',1420,38,(a-1.9)/.35,'font-family:InterL;font-size:38px;color:#e8d8c0;direction:ltr');
     }
    }
+
+  } else if(T.ad==='words'){
+   const Wd=T.words, n=Wd.length, H0=3.6, WL=2.6, Eapp=H0+n*WL;
+   if(t<H0){ h+=lightBg(t);
+     for(let i=0;i<5;i++){ const k=ease((t-.1-i*.12)/.4); const z=T.aud==='ar'?Wd[i].zh:Wd[i].ar; h+=`<div class="abs" ${T.aud==='ar'?'':'dir="rtl"'} style="left:${[60,700,120,640,380][i]}px;top:${[180,260,1260,1340,1500][i]}px;font-family:${T.aud==='ar'?'Serif':'Naskh'};font-weight:900;font-size:${[90,80,86,78,70][i]}px;color:rgba(26,20,16,${.10*k})">${z}</div>`; }
+     h+=`<div class="abs" style="left:0;right:0;top:560px;text-align:center;font-family:InterL;font-weight:800;font-size:${280+10*Math.sin(t*5)}px;color:${LT.red};opacity:${ease(t/.4)};transform:scale(${.6+.4*back(ease(t/.4))})">5</div>`;
+     h+=T.aud==='ar'?lslam('كلمات صينية… تكفيك أول يوم','',930,72,(t-.5)/.35,'font-family:Plex;direction:rtl')+lslam('第一天就用得上的5个词','zh',1050,46,(t-.9)/.35,'color:'+LT.gold)
+                    :lslam('去沙特，先学这5个词','zh',930,78,(t-.5)/.35)+lslam('خمس كلمات عربية لأول يوم','',1050,46,(t-.9)/.35,'font-family:Plex;direction:rtl;color:'+LT.gold);
+     if(t>H0-.35) h+=ink((t-(H0-.35))/.35,LT.bg);
+   } else if(t<Eapp){ const i=Math.floor((t-H0)/WL), a=t-H0-i*WL; h+=wordCard(a,Wd[i],i,n,T.aud);
+   } else if(t<E4){ const a=t-Eapp; h+=lightBg(a);
+     h+=lslam(T.appT,T.appCls||'',150,T.appSize||64,a/.35,T.appSty||'');
+     if(T.mock){ h+=`<div class="abs zh" style="left:0;right:0;top:255px;text-align:center"><span style="display:inline-block;font-size:30px;padding:8px 22px;border-radius:999px;border:2px solid ${LT.gold};color:${LT.gold};opacity:${ease((a-.3)/.3)}">阿拉伯语课程 · 界面预览 · 即将上线</span></div>`; h+=phone(quizMock(a-.4,T.mock),ease(a/.5)); }
+     else h+=realPhone(W.frames,a,0,ease(a/.5));
+   } else { h+=lightEnd(t-E4); }
   }
   // brand bug removed: bottom 420px is covered by TikTok/Reels UI
   { const sw=((t-1.0)%4.3)/1.2; if(sw>0&&sw<1) h+=`<div class="abs" style="left:${-900+2400*sw}px;top:-200px;width:500px;height:2400px;z-index:70;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,220,150,0),rgba(255,220,150,.28),rgba(255,220,150,0))"></div>`; }
@@ -681,7 +719,7 @@ window.render=async function(t){
     const blur=(dIn<.16?6*(1-dIn/.16):0)+(dOut<.12?5*(1-dOut/.12):0);
     $('#world').style.transform=`scale(${punch*push*pin*whip}) translate(${Math.sin(t*90)*14*shake}px,${Math.cos(t*77)*14*shake}px)`;
     $('#world').style.filter=blur>0.2?`blur(${blur.toFixed(1)}px)`:'none'; }
-  grain(t);
+  if(T.light){ $('#vig').style.opacity=.12; } grain(t);
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
 };

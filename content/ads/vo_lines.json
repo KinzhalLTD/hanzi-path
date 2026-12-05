@@ -756,6 +756,83 @@
    "voice": "Charon",
    "rate": 1.0,
    "t": "كم إجابةً صحيحة؟ اكتب نتيجتك في التعليقات!"
+  },
+  {
+   "id": "w_1_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "你好！"
+  },
+  {
+   "id": "w_2_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "谢谢！"
+  },
+  {
+   "id": "w_3_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "多少钱？"
+  },
+  {
+   "id": "w_4_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "好吃！"
+  },
+  {
+   "id": "w_5_s",
+   "lang": "cmn-CN",
+   "voice": "Leda",
+   "rate": 0.85,
+   "t": "再见！"
+  },
+  {
+   "id": "w_1_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.85,
+   "t": "مَرْحَبًا!"
+  },
+  {
+   "id": "w_2_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.85,
+   "t": "شُكْرًا!"
+  },
+  {
+   "id": "w_3_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.85,
+   "t": "بِكَمْ؟"
+  },
+  {
+   "id": "w_4_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.85,
+   "t": "لَذِيذ!"
+  },
+  {
+   "id": "w_5_ar",
+   "lang": "ar-XA",
+   "voice": "Kore",
+   "rate": 0.85,
+   "t": "مَعَ السَّلَامَة!"
+  },
+  {
+   "id": "wz_hook_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "去沙特，先学这五个词！"
   }
  ]
 }
