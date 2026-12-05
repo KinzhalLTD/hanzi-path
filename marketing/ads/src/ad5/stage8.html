@@ -62,7 +62,7 @@ function rain(t,freeze,implode){ let h=''; const cols=18;
     h+=`<div class="abs zh" style="left:${x}px;top:${y}px;font-size:46px;color:rgba(242,196,106,${o});transform:scale(${sc});text-shadow:0 0 ${o>0.5?14:0}px rgba(242,196,106,.6)">${CHARS[id]}</div>`; } }
   return h; }
 function counter3500(k){ const n=Math.round(3500*eio(k)); return `<div class="abs" style="left:0;right:0;top:560px;text-align:center;font-family:InterL;font-weight:800;font-size:${230}px;color:#fff;letter-spacing:-.02em;text-shadow:0 0 60px rgba(242,196,106,.7),0 10px 0 #5e100c;opacity:${cl(k*4)}">${n}</div>`; }
-function phone(inner,k,rot=30){ return `<div class="ph" style="left:260px;top:330px;transform:perspective(1800px) rotateY(${(1-k)*rot}deg) translateY(${(1-k)*900}px) scale(${.82+.08*k})">${inner}</div>`; }
+function phone(inner,k,rot=30){ return `<div class="ph" style="left:260px;top:330px;transform:perspective(1800px) rotateY(${(1-k)*rot}deg) translateY(${(1-k)*900}px) scale(${(.82+.08*k)*(T.phoneZoom||1)})">${inner}</div>`; }
 function person(key,x,y,hgt,flip,a,talk){ // Canva character, 2.5D: breathing, sway, talk bounce, rim light, contact shadow
   const br=1+.012*Math.sin(a*2.6), sway=.7*Math.sin(a*1.7+x), sq=talk?1+0.02*Math.abs(Math.sin(a*13)):1, bob=talk?-6*Math.abs(Math.sin(a*6.5)):0;
   const w=hgt*.42;

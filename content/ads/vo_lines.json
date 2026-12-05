@@ -672,6 +672,20 @@
    "voice": "Kore",
    "rate": 0.9,
    "t": "مَسَاءُ النُّور."
+  },
+  {
+   "id": "x_end2_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "汉字之路，即将上线！"
+  },
+  {
+   "id": "d_n3s_zh",
+   "lang": "cmn-CN",
+   "voice": "NARRATOR",
+   "rate": 1.05,
+   "t": "咖啡的老家，在阿拉伯。"
   }
  ]
 }
