@@ -18,7 +18,7 @@ import { doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'fire
 import { logEvent, setUser as setAnalyticsUser } from './analytics';
 import { saveWidget } from './widget';
 import { auth, db, analytics, GOOGLE_IOS_CLIENT_ID, GOOGLE_WEB_CLIENT_ID, ORG_URL } from './firebase';
-import { initPurchases, buy, restore, linkUser } from './purchases';
+import { initPurchases, buy, restore, linkUser, refreshPrices } from './purchases';
 import { initAds, showInterstitial, showRewarded, showPrivacyOptions } from './ads';
 
 GoogleSignin.configure({ iosClientId: GOOGLE_IOS_CLIENT_ID, webClientId: GOOGLE_WEB_CLIENT_ID });
@@ -164,6 +164,7 @@ export default function HanziBridge({ uri, onReady }) {
     // ---------- in-app purchases ----------
     purchase: async ({ sku }) => buy(sku),
     restore: async () => restore(),
+    'prices:refresh': async () => refreshPrices(),   // paywall can ask again (e.g. after the network comes back)
     openUrl: async ({ url }) => { if (/^https:\/\//.test(url) || url === 'weixin://') { try { await Linking.openURL(url); } catch (e) {} } },   // weixin://: open WeChat to paste an invite
     // ---------- ads (free users) ----------
     interstitial: async () => showInterstitial(),
