@@ -5,7 +5,7 @@ import Purchases, { LOG_LEVEL, PRODUCT_CATEGORY, INTRO_ELIGIBILITY_STATUS } from
 import { AppState } from 'react-native';
 
 // RevenueCat → Project → API keys → "App Store" public SDK key (starts with appl_). Safe to ship in the app.
-export const RC_IOS_KEY = 'appl_PASTE_PUBLIC_SDK_KEY';
+export const RC_IOS_KEY = 'appl_kQKaJfuHunhggZzFZKaaHmyHGiF';
 export const ENTITLEMENT = 'pro';
 
 // Web sku → App Store Connect product ID (must match exactly).
