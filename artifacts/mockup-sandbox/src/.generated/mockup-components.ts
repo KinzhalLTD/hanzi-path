@@ -3,8 +3,8 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/arabic-reference/Current.tsx": () => import("../components/mockups/arabic-reference/Current.tsx"),
   "./components/mockups/arabic-reference/Updated.tsx": () => import("../components/mockups/arabic-reference/Updated.tsx"),
-  "./components/mockups/chinese-layout/Current.tsx": () => import("../components/mockups/chinese-layout/Current.tsx"),
-  "./components/mockups/chinese-layout/Updated.tsx": () => import("../components/mockups/chinese-layout/Updated.tsx"),
   "./components/mockups/profile-menu/Compact.tsx": () => import("../components/mockups/profile-menu/Compact.tsx"),
-  "./components/mockups/profile-menu/Current.tsx": () => import("../components/mockups/profile-menu/Current.tsx")
+  "./components/mockups/profile-menu/Current.tsx": () => import("../components/mockups/profile-menu/Current.tsx"),
+  "./components/mockups/chinese-layout/Current.tsx": () => import("../components/mockups/chinese-layout/Current.tsx"),
+  "./components/mockups/chinese-layout/Updated.tsx": () => import("../components/mockups/chinese-layout/Updated.tsx")
 };
