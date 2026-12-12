@@ -72,9 +72,86 @@ const {prepare}=require('./prepare-hanzi.cjs');
       check(spoken.at(-1).lang==='zh-CN','Chinese first tap also waits for installed voices');
       stopVoice();
       check(!document.querySelector('.hp-example-note')?.textContent,'Chinese deferred playback status clears');
-      return {spoken:spoken.length};
+
+      // iOS WKWebView Web Audio recovery: 'interrupted' state, AppState foreground retries,
+      // clock re-anchoring, user-gesture recovery after MUS.unlocked, and paused-music preservation.
+      const prevAC = AC;
+      let resumeAttempts = 0, suspendCalls = 0, failFirstResume = true;
+      const ctxEvents = new EventTarget();
+      const fakeCtx = {
+        state: 'running',
+        currentTime: 10,
+        addEventListener: (...a) => ctxEvents.addEventListener(...a),
+        removeEventListener: (...a) => ctxEvents.removeEventListener(...a),
+        suspend() {
+          suspendCalls++;
+          this.state = 'suspended';
+          ctxEvents.dispatchEvent(new Event('statechange'));
+          return Promise.resolve();
+        },
+        resume() {
+          resumeAttempts++;
+          if (failFirstResume) {
+            failFirstResume = false;
+            return Promise.reject(new Error('AVAudioSession still activating'));
+          }
+          this.state = 'running';
+          ctxEvents.dispatchEvent(new Event('statechange'));
+          return Promise.resolve();
+        },
+      };
+      AC = fakeCtx;
+      MUS.unlocked = true;
+      MUS.ready = true;
+      MUS.cur = TRACKS.home;
+      MUS.key = 'home';
+      MUS.node = { gain: { value: 1, setValueAtTime(){}, linearRampToValueAtTime(){}, cancelScheduledValues(){} }, disconnect(){} };
+      MUS.ev = [{ t: 0, i: 'koto', p: 60, v: 0.5, d: 0.5, l: 'lead' }];
+      MUS.ei = 0;
+      MUS.base = 0;
+      MUS.spb = 0.5;
+      MUS.t0 = 10;
+      S.music = true;
+      S.mv = 0.6;
+      window.__hpAudioRecovery.resume(true);
+
+      // 1) App backgrounds -> suspends cleanly, then iOS marks AudioContext 'interrupted' and clock advances.
+      window.__fromNative({ type: 'hp:app-state', state: 'background' });
+      check(suspendCalls === 1 && fakeCtx.state === 'suspended', 'Backgrounding suspends running AudioContext');
+      fakeCtx.state = 'interrupted';
+      fakeCtx.currentTime = 45;
+
+      // 2) App returns to foreground -> first resume fails, retry at 150ms succeeds and re-anchors scheduler clock.
+      window.__fromNative({ type: 'hp:app-state', state: 'active' });
+      await new Promise(resolve => setTimeout(resolve, 260));
+      check(resumeAttempts >= 2 && fakeCtx.state === 'running', 'Foreground retry recovers interrupted AudioContext');
+      const nextScheduled = MUS.t0 + (MUS.base + (MUS.ev[MUS.ei]?.t || 0)) * MUS.spb;
+      check(nextScheduled >= 45 && nextScheduled <= 47, `Music scheduler re-anchors next note after background gap (got ${nextScheduled})`);
+
+      // 3) User tap while already unlocked recovers an 'interrupted' AudioContext immediately.
+      fakeCtx.state = 'interrupted';
+      const beforeTap = resumeAttempts;
+      document.dispatchEvent(new Event('pointerdown'));
+      await tick();
+      check(resumeAttempts > beforeTap && fakeCtx.state === 'running', 'User gesture recovers interrupted AudioContext even when MUS.unlocked is true');
+
+      // 4) User-paused music (volume 0) stays paused across background/foreground.
+      S.music = false;
+      S.mv = 0;
+      MUS.node = null;
+      MUS.cur = null;
+      window.__fromNative({ type: 'hp:app-state', state: 'background' });
+      fakeCtx.state = 'interrupted';
+      window.__fromNative({ type: 'hp:app-state', state: 'active' });
+      await new Promise(resolve => setTimeout(resolve, 200));
+      check(fakeCtx.state === 'running', 'AudioContext still recovers for SFX when music is muted');
+      check(MUS.node === null && musVol() === 0, 'Muted music does not auto-resume on foreground');
+
+      if (MUS.timer) { clearInterval(MUS.timer); MUS.timer = null; }
+      AC = prevAC;
+      return {spoken:spoken.length, resumeAttempts};
     });
-    assert(result.spoken>=5);assert.deepEqual(errors,[]);
-    console.log('PASS audio lifecycle: hidden-answer listening, delayed Arabic/Chinese voices, cancellation races, detached UI, retry warnings, stopped statuses and navigation.');
+    assert(result.spoken>=5);assert(result.resumeAttempts>=3);assert.deepEqual(errors,[]);
+    console.log('PASS audio lifecycle: hidden-answer listening, delayed Arabic/Chinese voices, cancellation races, detached UI, retry warnings, stopped statuses, navigation, and iOS interrupted Web Audio recovery.');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

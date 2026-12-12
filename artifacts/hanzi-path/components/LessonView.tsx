@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type RefAttributes } from 'react';
-import { Alert, Linking, Platform, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, AppState, Linking, Platform, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Asset } from 'expo-asset';
 import { File, Paths } from 'expo-file-system';
@@ -83,6 +83,16 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
   useEffect(() => {
     if (ready) web.current?.injectJavaScript(`document.documentElement.style.setProperty('--hp-font-scale', '${textScale}'); true;`);
   }, [textScale, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const subscription = AppState.addEventListener('change', state => {
+      try {
+        web.current?.injectJavaScript(`window.__fromNative&&window.__fromNative(${JSON.stringify({ type: 'hp:app-state', state })});true;`);
+      } catch { /* The page may be reloading; audio will unlock on next load. */ }
+    });
+    return () => subscription.remove();
+  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -280,6 +290,8 @@ export default function LessonView({ lang, onLanguage, onTheme }: LessonViewProp
       allowUniversalAccessFromFileURLs={false}
       javaScriptCanOpenWindowsAutomatically={false}
       setSupportMultipleWindows={false}
+      allowsInlineMediaPlayback
+      mediaPlaybackRequiresUserAction={false}
       dataDetectorTypes="none"
       contentInsetAdjustmentBehavior="never"
       onMessage={receive}
