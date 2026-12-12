@@ -2,6 +2,7 @@
 // Pro is granted ONLY by the RevenueCat entitlement "pro", which RevenueCat verifies with Apple
 // (purchases, renewals, cancellations, refunds, family sharing). Nothing on the device can fake it.
 import Purchases, { LOG_LEVEL, PRODUCT_CATEGORY, INTRO_ELIGIBILITY_STATUS } from 'react-native-purchases';
+import { AppState } from 'react-native';
 
 // RevenueCat → Project → API keys → "App Store" public SDK key (starts with appl_). Safe to ship in the app.
 export const RC_IOS_KEY = 'appl_PASTE_PUBLIC_SDK_KEY';
@@ -23,18 +24,54 @@ const PRICE_KEY = { pro_monthly: 'monthly', pro_yearly: 'yearly', pro_lifetime: 
 
 const products = {};     // App Store product id → StoreProduct
 let configured = false;
+let pricesCb = null;     // onPrices from initPurchases, reused by refreshPrices()
+let loading = null;      // in-flight price load (no duplicate StoreKit calls)
+export let lastPriceError = null;   // why prices are missing (shown in logs / sent to the page)
+
+const keyOk = () => /^appl_[A-Za-z0-9]{10,}$/.test(RC_IOS_KEY);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const isPro = (info) => !!info?.entitlements?.active?.[ENTITLEMENT];
 
 /** Call once at app start. onPro(active) fires now and whenever the entitlement changes. */
 export async function initPurchases({ onPro, onPrices }) {
   if (configured) return;
+  pricesCb = onPrices;
+  // A placeholder key makes RevenueCat fail silently and the paywall shows "price unavailable". Never configure with it.
+  if (!keyOk()) {
+    lastPriceError = 'rc_key_missing';
+    console.warn('[purchases] RC_IOS_KEY is not set – prices and purchases are disabled');
+    onPrices({ prices: {}, trial: false, error: lastPriceError });
+    return;
+  }
   if (__DEV__) Purchases.setLogLevel(LOG_LEVEL.DEBUG);
   Purchases.configure({ apiKey: RC_IOS_KEY });
   configured = true;
   Purchases.addCustomerInfoUpdateListener((info) => onPro(isPro(info)));
   try { onPro(isPro(await Purchases.getCustomerInfo())); } catch {}
-  try { onPrices(await loadPrices()); } catch {}
+  await refreshPrices();
+  // Weak network at launch is common: reload prices each time the app returns to the foreground until they arrive.
+  AppState.addEventListener('change', (st) => { if (st === 'active' && !Object.keys(products).length) refreshPrices(); });
+}
+
+/** Loads prices with retries (1s, 3s, 8s) and pushes them to the page. Safe to call any time. */
+export async function refreshPrices() {
+  if (!configured) return { ok: false, error: lastPriceError || 'not_configured' };
+  if (loading) return loading;
+  loading = (async () => {
+    for (const wait of [0, 1000, 3000, 8000]) {
+      if (wait) await sleep(wait);
+      try {
+        const r = await loadPrices();
+        if (Object.keys(r.prices).length) { lastPriceError = null; pricesCb && pricesCb(r); return { ok: true }; }
+        lastPriceError = 'no_products';   // StoreKit answered but returned none of our product IDs
+      } catch (e) { lastPriceError = String(e?.code || e?.message || e); }
+    }
+    console.warn('[purchases] prices unavailable:', lastPriceError);
+    pricesCb && pricesCb({ prices: {}, trial: false, error: lastPriceError });
+    return { ok: false, error: lastPriceError };
+  })();
+  try { return await loading; } finally { loading = null; }
 }
 
 async function loadPrices() {
@@ -61,8 +98,9 @@ export async function buy(sku) {
   const id = SKU[sku];
   if (!id) return { ok: false, error: 'unknown_sku' };
   let product = products[id];
-  if (!product) { try { await loadPrices(); product = products[id]; } catch {} }
-  if (!product) return { ok: false, error: 'product_unavailable' };
+  if (!configured) return { ok: false, error: lastPriceError || 'not_configured' };
+  if (!product) { await refreshPrices(); product = products[id]; }
+  if (!product) return { ok: false, error: 'product_unavailable', reason: lastPriceError };
   try {
     const { customerInfo } = await Purchases.purchaseStoreProduct(product);
     return { ok: true, active: isPro(customerInfo), sku };
@@ -73,6 +111,7 @@ export async function buy(sku) {
 }
 
 export async function restore() {
+  if (!configured) return { ok: false, error: lastPriceError || 'not_configured' };
   try { const info = await Purchases.restorePurchases(); return { ok: true, active: isPro(info) }; }
   catch (e) { return { ok: false, error: String(e.message || e) }; }
 }
