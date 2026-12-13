@@ -30,8 +30,8 @@ This group is the **Chinese course** only. The Arabic course for Chinese speaker
 
 | Reference name | Product ID | Duration | Price (Saudi Arabia) |
 |---|---|---|---|
-| Pro Monthly | `space.kinzhal.hanzipath.pro.monthly` | 1 month | USD 9.99 base (owner's target ≈ SAR 37.45; Apple shows its nearest Saudi price point, VAT included) |
-| Pro Yearly | `space.kinzhal.hanzipath.pro.yearly` | 1 year | regular price SAR 421.20 (≈ USD 112.49 base) |
+| Pro Monthly | `space.kinzhal.hanzipath.pro.monthly.v2` | 1 month | USD 9.99 base (owner's target ≈ SAR 37.45; Apple shows its nearest Saudi price point, VAT included) |
+| Pro Yearly | `space.kinzhal.hanzipath.pro.yearly.v2` | 1 year | regular price SAR 421.20 (≈ USD 112.49 base) |
 | Pro Yearly Offer | `space.kinzhal.hanzipath.pro.yearly.sale` | 1 year | standing offer SAR 337 (≈ USD 89.99 base), same subscription group; this is what the yearly button buys, shown as ~~421.20~~ 337 |
 
 On **Pro Yearly → Subscription Prices → Introductory Offers → +**: all countries · type **Free** · duration **1 week**.
