@@ -22,8 +22,8 @@ const arabicPackages: Partial<Record<ProPlan, PurchasesPackage>> = {};
 // Approved Saudi totals, used only as checkout safeguards. Display prices always
 // come from the current Apple offering, not these configuration values.
 const terms = {
-  monthly: { product: MONTHLY_PRODUCT, period: 'P1M', halalas: 3749 },
-  yearly: { product: YEARLY_PRODUCT, period: 'P1Y', halalas: 33900 },
+  monthly: { product: MONTHLY_PRODUCT, period: 'P1M', halalas: 3799 },
+  yearly: { product: YEARLY_PRODUCT, period: 'P1Y', halalas: 37999 },
 } as const;
 let customerKnown = false;
 let linkedOwner: string | null | undefined;

@@ -16,7 +16,7 @@ const {prepare}=require('./prepare-hanzi.cjs');
         go('home');hpOpenProInfo(document.activeElement);
         return JSON.stringify(hpNativeStatus.billing);
       },lang);
-      for(const [key,price] of [['monthly','SAR 37.49'],['yearly','SAR 339.00']]){
+      for(const [key,price] of [['monthly','SAR 37.99'],['yearly','SAR 379.99']]){
         const card=page.locator(`[data-pro-plan="${key}"]`);
         assert.equal(await card.locator('.hp-pro-amount').textContent(),price);
         assert.equal(await card.locator('.hp-pro-amount').getAttribute('data-price-state'),'preview');

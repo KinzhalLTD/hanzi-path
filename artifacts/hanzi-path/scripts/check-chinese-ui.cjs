@@ -71,18 +71,18 @@ const { prepare } = require('./prepare-hanzi.cjs');
     await page.screenshot({ path: path.join(out, 'chinese-profile.png'), fullPage: true });
     await page.evaluate(() => {
       hpReceiveIntegrations({ ...hpNativeStatus, billing: { status: 'ready', active: false, plans: {
-        monthly: { status: 'ready', amount: 37.49, currency: 'SAR', price: 'SAR 37.49' },
-        yearly: { status: 'ready', amount: 339, currency: 'SAR', price: 'SAR 339.00' },
+        monthly: { status: 'ready', amount: 37.99, currency: 'SAR', price: 'SAR 37.99' },
+        yearly: { status: 'ready', amount: 379.99, currency: 'SAR', price: 'SAR 379.99' },
       }}});
       hpOpenProInfo(document.activeElement);
     });
     await page.locator('[data-pro-plan="yearly"]').click();
     assert((await page.locator('#hp-renewal-note').textContent()).includes('全年费用一次性收取'));
-    assert.equal(await page.locator('#hp-yearly-saving').textContent(), '比按月订阅节省 24%');
+    assert.equal(await page.locator('#hp-yearly-saving').textContent(), '比按月订阅节省 16%');
     await page.screenshot({ path: path.join(out, 'chinese-pro-fixture.png') });
     await page.locator('#hp-pro-close').click();
     await page.evaluate(() => hpShowLegal('terms'));
-    assert((await page.locator('.hanzi-legal').textContent()).includes('339.00'));
+    assert((await page.locator('.hanzi-legal').textContent()).includes('379.99'));
     assert((await page.locator('.hanzi-legal').textContent()).includes('337.05'), 'Arabic terms stay separate');
     assert.equal(await page.locator('.hp-lc-reader-title').textContent(), '使用条款');
     assert.deepEqual(errors, []);

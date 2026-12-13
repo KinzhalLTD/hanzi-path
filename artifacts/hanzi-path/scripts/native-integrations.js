@@ -68,8 +68,8 @@ function hpReceiveIntegrations(value){
 }
 let hpSelectedProPlan='monthly';
 // Publisher-approved display references, never catalogue data or checkout input.
-const hpBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.49',yearly:'SAR 339.00'});
-const hpArabicBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.49',yearly:'SAR 339.00'});
+const hpBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.99',yearly:'SAR 379.99'});
+const hpArabicBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.99',yearly:'SAR 379.99'});
 function hpStorePlan(key){
   const b=hpNativeStatus.billing;
   // Older signed clients can still use monthly; never invent yearly availability.

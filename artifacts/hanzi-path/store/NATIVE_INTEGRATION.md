@@ -29,7 +29,7 @@ archive's demo auth, purchase or sync handlers.
 - RevenueCat Test Store/unknown-store entitlements cannot grant App Store access,
   even for an otherwise shared customer identity. Real Apple sandbox receipts
   remain supported for signed-device testing; they are not Test Store demos.
-- Approved new Chinese totals are SAR 37.49 monthly or SAR 339.00 yearly. Arabic remains
+- Approved new Chinese totals are SAR 37.99 monthly or SAR 379.99 yearly. Arabic remains
   separately staged at SAR 37.45 / SAR 337.05. Other storefronts use
   Apple's localized price; no hardcoded checkout price or browser success.
 - The existing public iOS SDK key is configured and has Apple's `appl_` format;

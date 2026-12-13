@@ -12,9 +12,9 @@ const {prepare}=require('./prepare-hanzi.cjs');
       page.on('pageerror',error=>errors.push(error.message));
       await page.addInitScript(()=>{
         window.__fixture={messages:[],save:'ok',granted:false,purchase:'cancel',active:false};
-        window.__billingFixture=()=>({status:'ready',active:window.__fixture.active,price:'SAR 37.49',plans:{
-          monthly:{status:'ready',price:'SAR 37.49',amount:37.49,currency:'SAR'},
-          yearly:{status:'ready',price:'SAR 339.00',amount:339,currency:'SAR'},
+        window.__billingFixture=()=>({status:'ready',active:window.__fixture.active,price:'SAR 37.99',plans:{
+          monthly:{status:'ready',price:'SAR 37.99',amount:37.99,currency:'SAR'},
+          yearly:{status:'ready',price:'SAR 379.99',amount:379.99,currency:'SAR'},
         }});
         const snapshot=()=>({signedIn:true,epoch:1,cloudReady:true,billing:window.__billingFixture(),team:null});
         window.ReactNativeWebView={postMessage:raw=>{
@@ -84,8 +84,8 @@ const {prepare}=require('./prepare-hanzi.cjs');
       await page.locator('#hp-pro').click();
       await page.evaluate(()=>{__fixture.purchase='cancel';});
       await page.locator('[data-pro-plan="yearly"]').click();
-      assert((await page.locator('#hp-buy-monthly').textContent()).includes('339.00'));
-      assert((await page.locator('#hp-yearly-saving').textContent()).includes('24'));
+      assert((await page.locator('#hp-buy-monthly').textContent()).includes('379.99'));
+      assert((await page.locator('#hp-yearly-saving').textContent()).includes('16'));
       assert((await page.locator('#hp-renewal-note').textContent()).includes(lang==='ar'?'دفعة واحدة':'at once'));
       for(const width of [320,390,768]){
         await page.setViewportSize({width,height:844});
@@ -105,7 +105,7 @@ const {prepare}=require('./prepare-hanzi.cjs');
       await page.locator('#hp-buy-monthly').click();
       await page.waitForFunction(()=>S.pro===true);
       assert(await page.locator('#hp-buy-monthly').isDisabled(),'Active subscribers cannot buy again');
-      assert.equal(await page.locator('[data-pro-plan="yearly"] .hp-pro-amount').textContent(),'SAR 339.00');
+      assert.equal(await page.locator('[data-pro-plan="yearly"] .hp-pro-amount').textContent(),'SAR 379.99');
       assert(await page.locator('#hp-renewal-note').isVisible());
       await page.evaluate(()=>{window.__fixture.active=false;window.__fromNative({type:'hp:integrations',signedIn:true,epoch:1,cloudReady:true,billing:window.__billingFixture(),team:null});});
       await page.locator('#hp-pro-close').click();
@@ -149,7 +149,7 @@ const {prepare}=require('./prepare-hanzi.cjs');
       assert.equal(await page.locator('#hp-widget-status').textContent(),'');
       await page.locator('#hp-native-close').click();
       await page.evaluate(()=>{
-        window.__fromNative({type:'hp:integrations',signedIn:true,epoch:1,cloudReady:true,billing:{status:'ready',active:true,price:'SAR 37.49'},team:null});
+        window.__fromNative({type:'hp:integrations',signedIn:true,epoch:1,cloudReady:true,billing:{status:'ready',active:true,price:'SAR 37.99'},team:null});
         window.__fixture.before=S.coins;addCoins(10);spend(5);
       });
       assert.equal(await page.evaluate(()=>S.coins-window.__fixture.before),5,'Pro neither multiplies coins nor bypasses spending');
@@ -158,7 +158,7 @@ const {prepare}=require('./prepare-hanzi.cjs');
       const out=path.resolve(__dirname,'../../../generated-artifacts/native-ui');fs.mkdirSync(out,{recursive:true});
       await page.screenshot({path:path.join(out,`profile-${lang}.png`),fullPage:true});
       assert.deepEqual(errors,[]);
-      console.log(`PASS: ${lang} monthly/yearly selection, explicit SKU, 24% saving/full annual charge, cancellation/restore/activation, responsive plans, reminders/cloud/team regressions.`);
+      console.log(`PASS: ${lang} monthly/yearly selection, explicit SKU, 16% saving/full annual charge, cancellation/restore/activation, responsive plans, reminders/cloud/team regressions.`);
       await context.close();
     }
   }finally{await browser.close();}
