@@ -69,8 +69,7 @@ function hpReceiveIntegrations(value){
 let hpSelectedProPlan='monthly';
 // Publisher-approved display references, never catalogue data or checkout input.
 const hpBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.49',yearly:'SAR 339.00'});
-// Arabic terms are separately approved; a Chinese price change must not reprice it.
-const hpArabicBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.45',yearly:'SAR 337.05'});
+const hpArabicBrowserPreviewPrices=Object.freeze({monthly:'SAR 37.49',yearly:'SAR 339.00'});
 function hpStorePlan(key){
   const b=hpNativeStatus.billing;
   // Older signed clients can still use monthly; never invent yearly availability.
