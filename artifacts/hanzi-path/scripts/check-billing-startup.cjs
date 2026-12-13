@@ -15,7 +15,7 @@ const code = ts.transpileModule(fs.readFileSync(path.join(root, 'native/purchase
 }).outputText;
 
 function load({ os = 'ios', environment = 'standalone', key = 'appl_fixturepublicsdkkey',
-  importFails = false, loggingFails = false, loggingReady, nativeReady = true, nativeCheckFails = false,
+  extraKey, importFails = false, loggingFails = false, loggingReady, nativeReady = true, nativeCheckFails = false,
   listenerFails = false } = {}) {
   const calls = { imports: 0, configure: 0, listeners: 0, customer: 0, nativeCheck: 0 };
   const sdk = {
@@ -51,7 +51,10 @@ function load({ os = 'ios', environment = 'standalone', key = 'appl_fixturepubli
       if (name === 'react-native') return { Platform: { OS: os } };
       if (name === '../components/diagnostics') return { breadcrumb() {} };
       if (name === 'expo-constants') return {
-        __esModule: true, default: { executionEnvironment: environment },
+        __esModule: true, default: {
+          executionEnvironment: environment,
+          expoConfig: extraKey !== undefined ? { extra: { revenueCatIosApiKey: extraKey } } : undefined,
+        },
         ExecutionEnvironment: { StoreClient: 'go' },
       };
       assert.equal(name, 'react-native-purchases');
@@ -108,6 +111,10 @@ async function main() {
       assert.equal(gated.calls.imports, 0, 'Unsupported/invalid configuration must not load native billing');
       assert.equal(gated.api.billingSnapshot().active, false);
     }
+    const fromExtra = load({ key: '', extraKey: 'appl_fixturefromappjson' });
+    await fromExtra.api.startPurchases();
+    assert.equal(fromExtra.calls.configure, 1, 'Public RevenueCat key in app.json extra must configure billing when env var is absent');
+
     const ready = load();
     await Promise.all([ready.api.startPurchases(), ready.api.startPurchases()]);
     assert.equal(ready.calls.imports, 1);

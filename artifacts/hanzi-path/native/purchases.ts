@@ -104,7 +104,9 @@ export function subscribeBilling(listener: (value: OwnedBilling) => void) {
 export function billingSnapshot() { return state; }
 export function startPurchases() {
   start ??= (async () => {
-    const key = process.env.EXPO_PUBLIC_REVENUECAT_IOS_API_KEY?.trim() ?? '';
+    const configKey = typeof Constants.expoConfig?.extra?.revenueCatIosApiKey === 'string'
+      ? Constants.expoConfig.extra.revenueCatIosApiKey : '';
+    const key = (process.env.EXPO_PUBLIC_REVENUECAT_IOS_API_KEY?.trim() || configKey.trim());
     if (Platform.OS !== 'ios' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient) {
       publish({ status: 'unavailable', active: false, reason: 'signed-ios-required',
         arabic: { status: 'unavailable', active: false, checkoutEnabled: false, reason: 'signed-ios-required' } }); return;

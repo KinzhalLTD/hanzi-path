@@ -21,6 +21,8 @@ function hpIntegrationError(code){
     'cloud-disabled':['Cloud and team services are not enabled in this build. Their Firebase rules and function must be deployed and verified first. Your progress stays local.','خدمات السحابة والفرق غير مفعّلة في هذه النسخة. يجب نشر قواعد Firebase ووظيفتها والتحقق منهما أولًا. يبقى تقدمك محليًا.'],
     'team-app':['This code is for a different application.','هذا الرمز خاص بتطبيق آخر.'],
     'signed-ios-required':['This feature needs the signed iOS app. The browser and Expo Go cannot complete it.','تتطلب هذه الميزة تطبيق iOS الموقّع. لا يمكن إكمالها في المتصفح أو Expo Go.'],
+    'purchase-configuration':['Store billing is not configured in this build. Rebuild after adding the public iOS RevenueCat key.','إعداد فوترة المتجر غير مكتمل في هذه النسخة. أعد البناء بعد إضافة مفتاح RevenueCat العام لنظام iOS.'],
+    'store-unavailable':['Apple’s store could not be reached right now. Check your connection and tap Refresh store.','تعذّر الوصول إلى متجر Apple حاليًا. تحقّق من الاتصال ثم اضغط تحديث المتجر.'],
     'product-unavailable':['This plan is not available from Apple. Retry after its store setup is complete.','هذه الخطة غير متاحة لدى Apple. حاول مجددًا بعد إكمال إعدادها في المتجر.'],
     'price-configuration':['The Saudi store price does not match the approved plan. Purchasing was stopped.','سعر المتجر السعودي لا يطابق الخطة المعتمدة، لذلك أُوقف الشراء.'],
     'trial-configuration':['Apple returned an introductory offer that is not part of this plan. Checkout is unavailable until its configuration is corrected.','أعادت Apple عرضًا تمهيديًا ليس جزءًا من هذه الخطة. يتوقف الدفع حتى تصحيح إعداده.'],

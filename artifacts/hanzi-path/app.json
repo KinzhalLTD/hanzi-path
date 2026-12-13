@@ -118,6 +118,9 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "revenueCatIosApiKey": "appl_kQKaJfuHunhggZzFZKaaHmyHGiF"
     }
   }
 }
