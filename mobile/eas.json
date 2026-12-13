@@ -29,7 +29,7 @@
   "submit": {
     "production": {
       "ios": {
-        "bundleIdentifier": "space.kinzhal.hanzipath"
+        "bundleIdentifier": "app.replit.hanzipath"
       }
     }
   }
