@@ -9,7 +9,7 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0d0908",
     "ios": {
-      "bundleIdentifier": "space.kinzhal.hanzipath",
+      "bundleIdentifier": "app.replit.hanzipath",
       "usesAppleSignIn": true,
       "supportsTablet": true,
       "infoPlist": {
