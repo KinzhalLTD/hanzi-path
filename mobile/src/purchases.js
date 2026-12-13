@@ -10,8 +10,8 @@ export const ENTITLEMENT = 'pro';
 
 // Web sku → App Store Connect product ID (must match exactly).
 export const SKU = {
-  pro_monthly: 'space.kinzhal.hanzipath.pro.monthly',
-  pro_yearly: 'space.kinzhal.hanzipath.pro.yearly',
+  pro_monthly: 'space.kinzhal.hanzipath.pro.monthly.v2',
+  pro_yearly: 'space.kinzhal.hanzipath.pro.yearly.v2',
   pro_lifetime: 'space.kinzhal.hanzipath.pro.lifetime',
   // seasonal sale: a second yearly product in the same subscription group at a lower price (shown only during a sale)
   pro_yearly_sale: 'space.kinzhal.hanzipath.pro.yearly.sale',

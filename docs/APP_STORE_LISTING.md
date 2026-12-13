@@ -236,8 +236,8 @@ Group **Hanzi Path Pro** (one group; the user can hold only one of these at a ti
 
 | Product ID | Name (EN) | Description (EN) | Name (AR) | Description (AR) |
 |---|---|---|---|---|
-| `space.kinzhal.hanzipath.pro.monthly` | Pro Monthly | All HSK 1–6, writing and grammar, no ads | برو شهري | كل HSK والكتابة والقواعد بلا إعلانات |
-| `space.kinzhal.hanzipath.pro.yearly` | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
+| `space.kinzhal.hanzipath.pro.monthly.v2` | Pro Monthly | All HSK 1–6, writing and grammar, no ads | برو شهري | كل HSK والكتابة والقواعد بلا إعلانات |
+| `space.kinzhal.hanzipath.pro.yearly.v2` | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
 | `space.kinzhal.hanzipath.pro.yearly.sale` | Pro Yearly | Best value: everything unlocked, no ads | برو سنوي | الأفضل قيمة: كل شيء مفتوح بلا إعلانات |
 
 - Add the same name and description in **Chinese (Simplified)** if you publish the zh listing (names may stay in English: "Hanzi Path PRO").
