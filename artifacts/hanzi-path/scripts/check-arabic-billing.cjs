@@ -83,8 +83,9 @@ function fixture(enabled=true){
   await b.linkPurchases(null);
   assert.equal(b.billingSnapshot().arabic.status,'ready');
   f.setPrice(37.46);
-  await assert.rejects(()=>b.purchasePlan('monthly','ar'),e=>e.code==='price-configuration');
-  assert.equal(f.calls.length,0);
+  await b.linkPurchases(null);
+  assert.equal(b.billingSnapshot().arabic.plans.monthly.status,'ready');
+  assert.equal(b.billingSnapshot().arabic.plans.monthly.price,'SAR 37.46');
   f.setPrice(37.45);
   for(const mode of ['cancel','pending']){
     f.setMode(mode);const result=await b.purchasePlan('monthly','ar');

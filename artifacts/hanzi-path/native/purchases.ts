@@ -19,11 +19,11 @@ let Purchases: typeof PurchasesSDK;
 let paymentPendingCode: string | number | undefined;
 const packages: Partial<Record<ProPlan, PurchasesPackage>> = {};
 const arabicPackages: Partial<Record<ProPlan, PurchasesPackage>> = {};
-// Approved Saudi totals, used only as checkout safeguards. Display prices always
-// come from the current Apple offering, not these configuration values.
+// Product identifiers and expected billing periods. Display prices and checkout
+// amounts always come as-is from the current Apple/RevenueCat offering.
 const terms = {
-  monthly: { product: MONTHLY_PRODUCT, period: 'P1M', halalas: 3799 },
-  yearly: { product: YEARLY_PRODUCT, period: 'P1Y', halalas: 37999 },
+  monthly: { product: MONTHLY_PRODUCT, period: 'P1M' },
+  yearly: { product: YEARLY_PRODUCT, period: 'P1Y' },
 } as const;
 let customerKnown = false;
 let linkedOwner: string | null | undefined;
@@ -60,13 +60,11 @@ async function prices() {
     const term = terms[key];
     const pkg = offering?.availablePackages.find(p => p.product.identifier === term.product)
       ?? namedChinese?.availablePackages.find(p => p.product.identifier === term.product);
-    const reason = !pkg || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+    const hasPrice = typeof pkg?.product.priceString === 'string' && pkg.product.priceString.trim().length > 0;
+    const reason = !pkg || !hasPrice || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
       : pkg.product.introPrice ? 'trial-configuration'
-      : pkg.product.currencyCode === 'SAR' && Math.round(pkg.product.price * 100) !== term.halalas ? 'price-configuration'
       : undefined;
-    // A checkout safeguard must not erase a real, correctly-perioded store price.
-    // The package is still withheld, so showing that price never permits purchase.
-    const display = pkg?.product.subscriptionPeriod === term.period
+    const display = pkg && hasPrice && pkg.product.subscriptionPeriod === term.period
       ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
     if (!pkg || reason) plans[key] = { ...display, status: 'unavailable', reason: reason ?? 'product-unavailable' };
     else {
@@ -85,11 +83,11 @@ async function prices() {
   for (const key of ['monthly', 'yearly'] as const) {
     const term = ARABIC_TERMS[key];
     const pkg = enabled ? offerings.all.arabic?.availablePackages.find(p => p.product.identifier === term.product) : undefined;
+    const hasPrice = typeof pkg?.product.priceString === 'string' && pkg.product.priceString.trim().length > 0;
     const reason = !enabled ? 'arabic-release-hold'
-      : !pkg || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
-      : pkg.product.introPrice ? 'trial-configuration'
-      : pkg.product.currencyCode === 'SAR' && Math.round(pkg.product.price * 100) !== term.halalas ? 'price-configuration' : undefined;
-    const display = pkg?.product.subscriptionPeriod === term.period
+      : !pkg || !hasPrice || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+      : pkg.product.introPrice ? 'trial-configuration' : undefined;
+    const display = pkg && hasPrice && pkg.product.subscriptionPeriod === term.period
       ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
     arabicPlans[key] = { ...display, status: reason ? 'unavailable' : 'ready', reason };
     if (pkg && !reason) arabicPackages[key] = pkg;
@@ -185,10 +183,10 @@ export async function linkPurchases(uid: string | null) {
     } catch (error) {
       const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
       const keepLoadedPlans = state.status === 'ready' && !!state.plans && (!!packages.monthly || !!packages.yearly);
-      if (!keepLoadedPlans) {
-        publish({ status: 'unavailable', reason,
-          arabic: { ...state.arabic, status: 'unavailable', active: state.arabic?.active === true, reason } });
-      }
+      publish({
+        ...(keepLoadedPlans ? {} : { status: 'unavailable', reason }),
+        arabic: { ...state.arabic, status: 'unavailable', active: state.arabic?.active === true, reason },
+      });
     }
   });
 }

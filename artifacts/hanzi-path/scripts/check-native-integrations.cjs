@@ -74,7 +74,7 @@ async function main(){
   await reminders.clearReminders();assert.equal(schedules.length,0);assert(!cancelled.includes('another-feature'));
   console.log('PASS: reminders default off, explicit permission, validated scheduling and owned-only cancellation.');
 
-  let active=false,bought=0,productPrice=37.99,period='P1M',listener,customerFails=false,offeringFails=false,sdkUid='guest-fixture';
+  let active=false,bought=0,productPrice=37.99,productPriceString=null,period='P1M',listener,customerFails=false,offeringFails=false,sdkUid='guest-fixture';
   let yearlyPrice=379.99,yearlyPeriod='P1Y',yearlyAvailable=true,yearlyIntro=null,purchaseMode='ok',lastBought;
   let entitlementStore='APP_STORE';
   const customer=()=>({entitlements:{active:active?{pro:{isActive:true,store:entitlementStore}}:{}}});
@@ -83,7 +83,7 @@ async function main(){
     getCustomerInfo:async()=>{if(customerFails)throw Error('fixture offline');return customer();},getAppUserID:async()=>sdkUid,isAnonymous:async()=>true,logIn:async uid=>{sdkUid=uid;},logOut:async()=>{},
     getOfferings:async()=>{if(offeringFails)throw Error('fixture catalogue offline');return{current:{availablePackages:[
       ...(yearlyAvailable?[{product:{identifier:policy.YEARLY_PRODUCT,subscriptionPeriod:yearlyPeriod,currencyCode:'SAR',price:yearlyPrice,priceString:`SAR ${yearlyPrice}`,introPrice:yearlyIntro}}]:[]),
-      {identifier:'monthly',product:{identifier:policy.MONTHLY_PRODUCT,subscriptionPeriod:period,currencyCode:'SAR',price:productPrice,priceString:`SAR ${productPrice.toFixed(2)}`}},
+      {identifier:'monthly',product:{identifier:policy.MONTHLY_PRODUCT,subscriptionPeriod:period,currencyCode:'SAR',price:productPrice,priceString:productPriceString??`SAR ${productPrice.toFixed(2)}`}},
     ]}};},
     purchasePackage:async pkg=>{
       assert([policy.MONTHLY_PRODUCT,policy.YEARLY_PRODUCT].includes(pkg.product.identifier));
@@ -104,16 +104,19 @@ async function main(){
   assert.equal((await billing.monthlyPurchase()).active,true);assert.equal(bought,1);
   assert.equal((await billing.monthlyPurchase()).alreadyActive,true);assert.equal(bought,1);
   active=false;listener(customer());
-  productPrice=37.46;await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='price-configuration');assert.equal(bought,1);
-  assert.equal(billing.billingSnapshot().plans.monthly.amount,37.46,'A blocked purchase must retain the real store amount for display');
+  productPrice=37.46;assert.equal((await billing.monthlyPurchase()).active,true,'Any non-empty Apple priceString allows checkout');assert.equal(bought,2);
+  assert.equal(billing.billingSnapshot().plans.monthly.price,'SAR 37.46','Show the returned Apple priceString as-is');
+  active=false;listener(customer());
+  productPriceString='   ';await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='product-unavailable');
+  productPriceString=null;
   productPrice=37.99;period='P1Y';await assert.rejects(()=>billing.monthlyPurchase(),e=>e.code==='product-unavailable');
   period='P1M';
   assert.equal((await billing.purchasePlan('yearly')).active,true);
   assert.equal(lastBought,policy.YEARLY_PRODUCT);
   active=false;listener(customer());
-  yearlyPrice=337.06;await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='price-configuration');
-  assert.equal(billing.billingSnapshot().plans.yearly.price,'SAR 337.06','Show the returned Apple price without enabling checkout');
-  assert.equal(billing.billingSnapshot().plans.monthly.status,'ready','A yearly configuration failure must not hide monthly');
+  yearlyPrice=337.06;assert.equal((await billing.purchasePlan('yearly')).active,true,'Any non-empty Apple yearly priceString allows checkout');
+  assert.equal(billing.billingSnapshot().plans.yearly.price,'SAR 337.06','Show the returned Apple yearly priceString as-is');
+  active=false;listener(customer());
   yearlyPrice=379.99;yearlyPeriod='P1M';await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
   yearlyPeriod='P1Y';yearlyIntro={price:0};await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='trial-configuration');
   yearlyIntro=null;yearlyAvailable=false;await assert.rejects(()=>billing.purchasePlan('yearly'),e=>e.code==='product-unavailable');
