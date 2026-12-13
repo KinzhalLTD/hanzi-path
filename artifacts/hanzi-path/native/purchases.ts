@@ -51,13 +51,15 @@ function applyCustomer(info: CustomerInfo) {
 }
 async function prices() {
   if (!customerKnown) throw new IntegrationIssue('store-unavailable');
-  delete packages.monthly; delete packages.yearly;
   const offerings = await Purchases.getOfferings();
+  delete packages.monthly; delete packages.yearly;
   const offering = offerings.current;
+  const namedChinese = offerings.all?.hanzi_path_chinese_v2;
   const plans = {} as Record<ProPlan, StorePlan>;
   for (const key of ['monthly', 'yearly'] as const) {
     const term = terms[key];
-    const pkg = offering?.availablePackages.find(p => p.product.identifier === term.product);
+    const pkg = offering?.availablePackages.find(p => p.product.identifier === term.product)
+      ?? namedChinese?.availablePackages.find(p => p.product.identifier === term.product);
     const reason = !pkg || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
       : pkg.product.introPrice ? 'trial-configuration'
       : pkg.product.currencyCode === 'SAR' && Math.round(pkg.product.price * 100) !== term.halalas ? 'price-configuration'
@@ -149,7 +151,10 @@ export function startPurchases() {
 }
 export async function linkPurchases(uid: string | null) {
   await startPurchases();
-  if (!configured) return;
+  if (!configured) {
+    publish({ owner: uid });
+    return;
+  }
   return serial(async () => {
     if (linkedOwner !== uid || !identityReady) {
       identityReady = false;
@@ -174,11 +179,16 @@ export async function linkPurchases(uid: string | null) {
     }
     // getCustomerInfo uses RevenueCat's supported native cache. Never persist a
     // home-grown active flag or turn a catalogue/network failure into revocation.
-    try { applyCustomer(await Purchases.getCustomerInfo()); await prices(); }
-    catch (error) {
+    try {
+      applyCustomer(await Purchases.getCustomerInfo());
+      await prices();
+    } catch (error) {
       const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
-      publish({ status: 'unavailable', reason,
-        arabic: { ...state.arabic, status: 'unavailable', active: state.arabic?.active === true, reason } });
+      const keepLoadedPlans = state.status === 'ready' && !!state.plans && (!!packages.monthly || !!packages.yearly);
+      if (!keepLoadedPlans) {
+        publish({ status: 'unavailable', reason,
+          arabic: { ...state.arabic, status: 'unavailable', active: state.arabic?.active === true, reason } });
+      }
     }
   });
 }

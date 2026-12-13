@@ -139,6 +139,8 @@ async function main(){
   assert.equal(billing.billingSnapshot().active,true,'Transient network failure must not erase verified access');
   customerFails=false;offeringFails=true;await billing.linkPurchases('next-owner');
   assert.equal(billing.billingSnapshot().active,true,'A catalogue failure must not revoke SDK-reported active access');
+  assert.equal(billing.billingSnapshot().status,'ready','Transient offering failure must not erase already-loaded prices');
+  assert.equal(billing.billingSnapshot().plans.monthly.price,'SAR 37.49','Previously loaded monthly price remains visible');
   active=false;await billing.linkPurchases('next-owner');
   assert.equal(billing.billingSnapshot().active,false,'SDK-confirmed expiry must revoke access even when the catalogue is offline');
   active=true;sdkUid='cached-owner';rc.logIn=async()=>{throw Error('offline login must not run for the already-linked owner');};
