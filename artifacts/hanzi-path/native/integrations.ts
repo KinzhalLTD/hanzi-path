@@ -21,7 +21,7 @@ export function createIntegrations(push: (snapshot: Snapshot) => void) {
   const snapshot = (): Snapshot => {
     const billing = billingSnapshot(), uid = auth?.currentUser?.uid ?? null;
     return { signedIn: !!uid, epoch, cloudReady,
-      billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason, arabic: billing.arabic }
+      billing: accountResolved && billing.owner === uid ? { status: billing.status, active: billing.active, price: billing.price, plans: billing.plans, reason: billing.reason, diagnostic: billing.diagnostic, arabic: billing.arabic }
         : { status: 'loading', active: false, arabic: { status: 'loading', active: false, checkoutEnabled: false } }, team };
   };
   // Called from SDK listeners (auth, StoreKit, app state). An exception there is

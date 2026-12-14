@@ -129,6 +129,9 @@ function hpUpdateProDetails(){
   if(RN&&!hpPlanPrice(selected))$('#hp-pro-availability',panel).textContent+=' '+hpText(
     'Prices appear after Apple’s store connects. Open the signed iOS app and refresh the store. Checkout stays disabled until a verified price is available.',
     'تظهر الأسعار بعد الاتصال بمتجر Apple. افتح تطبيق iOS الموقّع ثم حدّث المتجر. يبقى الدفع معطّلًا حتى يتوفر سعر مؤكّد.');
+  if(RN&&billing.status!=='ready'&&typeof billing.diagnostic==='string'&&billing.diagnostic.trim()){
+    $('#hp-pro-availability',panel).textContent+=' ('+billing.diagnostic.trim()+')';
+  }
 }
 const hpNativePreviousReceiver=window.__fromNative;
 window.__fromNative=message=>{
