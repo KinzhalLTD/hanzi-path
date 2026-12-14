@@ -61,10 +61,11 @@ async function prices() {
     const pkg = offering?.availablePackages.find(p => p.product.identifier === term.product)
       ?? namedChinese?.availablePackages.find(p => p.product.identifier === term.product);
     const hasPrice = typeof pkg?.product.priceString === 'string' && pkg.product.priceString.trim().length > 0;
-    const reason = !pkg || !hasPrice || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+    const periodMismatch = !!pkg?.product.subscriptionPeriod && pkg.product.subscriptionPeriod !== term.period;
+    const reason = !pkg || !hasPrice || periodMismatch ? 'product-unavailable'
       : pkg.product.introPrice ? 'trial-configuration'
       : undefined;
-    const display = pkg && hasPrice && pkg.product.subscriptionPeriod === term.period
+    const display = pkg && hasPrice && !periodMismatch
       ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
     if (!pkg || reason) plans[key] = { ...display, status: 'unavailable', reason: reason ?? 'product-unavailable' };
     else {
@@ -82,12 +83,13 @@ async function prices() {
   // default/current offering or a package that happens to have a similar price.
   for (const key of ['monthly', 'yearly'] as const) {
     const term = ARABIC_TERMS[key];
-    const pkg = enabled ? offerings.all.arabic?.availablePackages.find(p => p.product.identifier === term.product) : undefined;
+    const pkg = enabled ? offerings.all?.arabic?.availablePackages.find(p => p.product.identifier === term.product) : undefined;
     const hasPrice = typeof pkg?.product.priceString === 'string' && pkg.product.priceString.trim().length > 0;
+    const periodMismatch = !!pkg?.product.subscriptionPeriod && pkg.product.subscriptionPeriod !== term.period;
     const reason = !enabled ? 'arabic-release-hold'
-      : !pkg || !hasPrice || pkg.product.subscriptionPeriod !== term.period ? 'product-unavailable'
+      : !pkg || !hasPrice || periodMismatch ? 'product-unavailable'
       : pkg.product.introPrice ? 'trial-configuration' : undefined;
-    const display = pkg && hasPrice && pkg.product.subscriptionPeriod === term.period
+    const display = pkg && hasPrice && !periodMismatch
       ? { price: pkg.product.priceString, amount: pkg.product.price, currency: pkg.product.currencyCode } : {};
     arabicPlans[key] = { ...display, status: reason ? 'unavailable' : 'ready', reason };
     if (pkg && !reason) arabicPackages[key] = pkg;
@@ -139,6 +141,7 @@ export function startPurchases() {
       // session. Wait for Firebase (or an explicit guest) before reading access.
     } catch (error) {
       configured = false;
+      start = undefined;
       breadcrumb(`purchases unavailable: ${error instanceof Error ? error.message : 'unknown'}`);
       const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
       publish({ status: 'unavailable', active: false, reason,
@@ -181,6 +184,7 @@ export async function linkPurchases(uid: string | null) {
       applyCustomer(await Purchases.getCustomerInfo());
       await prices();
     } catch (error) {
+      breadcrumb(`store refresh failed: ${error instanceof Error ? error.message : 'unknown'}`);
       const reason = error instanceof IntegrationIssue ? error.code : 'store-unavailable';
       const keepLoadedPlans = state.status === 'ready' && !!state.plans && (!!packages.monthly || !!packages.yearly);
       publish({
