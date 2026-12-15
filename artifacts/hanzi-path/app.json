@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hanzi Path",
     "slug": "hanzi-path",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "hanzi-path",
