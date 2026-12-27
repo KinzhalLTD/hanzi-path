@@ -3,7 +3,13 @@
 function hpArOptions(answer,pool){return shuffle([answer,...shuffle([...new Set(pool.filter(x=>x!==answer))]).slice(0,3)]);}
 function hpArArabicOnly(text){return /[\u0600-\u06ff]/.test(text)&&!/[\u3400-\u9fff]/.test(text);}
 function hpArQuestions(words,pool){
-  const data=hpArData(),all=pool||hpArAvailableWords();
+  const data=hpArData(),everything=pool||hpArAvailableWords(),levels={};
+  // Wrong choices come from the word's own level, so an advanced word is not set against beginner words.
+  const near=word=>{
+    if(pool||!word.level)return everything;
+    if(!levels[word.level]){const same=everything.filter(w=>w.level===word.level);levels[word.level]=same.length>=12?same:everything;}
+    return levels[word.level];
+  };
   // Letter forms and single vowel marks are beginner drills; from B1 the same slots practise meaning and listening.
   const kindsFor=word=>['A1','A2'].includes(word.level||'A1')&&!word.sector?['arMean','arWord','arListen','arMark','arForm','arBuild']
     :['arMean','arWord','arListen','arBuild','arMean','arListen'];
@@ -13,7 +19,7 @@ function hpArQuestions(words,pool){
     let k=kinds[i%kinds.length];
     // Sentence building stays on short sentences; a long one becomes a meaning question.
     if(k==='arBuild'&&!(word.example&&word.example.split(/\s+/).length>=2&&word.example.split(/\s+/).length<=7))k='arMean';
-    const q={k,w,audioText:word.ar};
+    const q={k,w,audioText:word.ar},all=near(word);
     if(k==='arMean'){q.arabic=word.ar;q.answer=word.zh;q.opts=hpArOptions(q.answer,all.map(w=>w.zh));}
     if(k==='arWord'||k==='arListen'){
       q.translation=k==='arWord'?word.zh:'';

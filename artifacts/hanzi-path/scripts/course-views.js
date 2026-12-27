@@ -28,7 +28,7 @@
   function notice(extra) {
     return '<div class="hp-course-notice" role="note"><span class="hp-course-notice-mark" aria-hidden="true"></span><div>' +
       '<p class="hp-course-notice-title">' + T('مراجعة لغوية مطلوبة قبل النشر', 'Language review required before release', '发布前需要母语审校') + '</p>' +
-      '<p class="hp-course-notice-body">' + T('تتضمن الدروس الأساسية الحروف و30 وحدة و20 نقطة قواعد. يلزم اعتماد مراجعَين للعربية والصينية قبل النشر. ', 'Core lessons include the alphabet, 30 units and 20 grammar points. Arabic and Chinese reviewers must approve the content before release. ', '核心课程包含字母、30 个单元和 20 个语法要点；发布前仍需阿拉伯语与中文母语审校。') + (extra || '') + '</p></div></div>';
+      '<p class="hp-course-notice-body">' + T('يتضمن المقرر الحروف ووحدات المستويات من A1 إلى C1 مع القواعد والحوارات ومفردات المهن. يلزم اعتماد مراجعَين للعربية والصينية قبل النشر. ', 'The course includes the alphabet and units from A1 to C1 with grammar, dialogues and professional vocabulary. Arabic and Chinese reviewers must approve the content before release. ', '课程包含字母、A1 至 C1 各级单元、语法、对话和行业词汇；发布前仍需阿拉伯语与中文母语审校。') + (extra || '') + '</p></div></div>';
   }
   function stats(p) {
     var items = [
@@ -122,8 +122,8 @@
     help: function () {
       return head(T('المساعدة', 'Help', '帮助')) + banner() +
         '<div class="card hp-course-card"><h2>' + T('ما المتوفر الآن', 'Available now', '现已提供') + '</h2><ul class="hp-course-bullets">' +
-        '<li>' + T('28 حرفًا مع تتبّع و300 كلمة مشكولة وتمارين بستة أنواع.', '28 traceable letters, 300 vowelled words and six exercise types.', '28 个可描写字母、300 个带元音词汇和六类练习。') + '</li>' +
-        '<li>' + T('الحروف وأول خمس وحدات مجانية. تُعرض حالة الوصول الموثّق وخطة العربية المستقلة في الاشتراكات، مع الحفاظ على وصول المشتركين الحاليين.', 'Alphabet and first five units are free. Subscriptions shows verified access and the separate Arabic plan while preserving existing subscriber access.', '字母和前五单元免费。订阅页面显示已验证的访问权限和独立阿拉伯语方案，并保留现有订阅用户的访问权限。') + '</li>' +
+        '<li>' + T('28 حرفًا مع تتبّع، وأكثر من 5000 كلمة مشكولة من A1 إلى C1، وقواعد كل مستوى، وحوارات يومية ومهنية، ومفردات 27 مجالًا مهنيًا.', '28 traceable letters, more than 5,000 vowelled words from A1 to C1, grammar for every level, everyday and workplace dialogues, and vocabulary for 27 professional fields.', '28 个可描写字母、A1 至 C1 共 5000 多个带元音词汇、各级语法、日常与职场对话，以及 27 个行业的专业词汇。') + '</li>' +
+        '<li>' + T('الحروف وأول خمس وحدات مجانية، وكذلك أول حوار في كل مستوى وأول موضوع في كل مجال مهني. تُعرض حالة الوصول الموثّق وخطة العربية المستقلة في الاشتراكات، مع الحفاظ على وصول المشتركين الحاليين.', 'Alphabet and first five units are free, as are the first dialogue of each level and the first topic of each professional field. Subscriptions shows verified access and the separate Arabic plan while preserving existing subscriber access.', '字母和前五单元免费，每个级别的第一段对话和每个行业的第一个主题也免费。订阅页面显示已验证的访问权限和独立阿拉伯语方案，并保留现有订阅用户的访问权限。') + '</li>' +
         '<li>' + T('يتطلب الصوت صوتًا عربيًا مثبتًا على الجهاز. لا تُسجَّل أصوات أو صور للكتابة.', 'Audio needs an installed Arabic device voice. No voice or handwriting images are recorded.', '发音需要设备已安装阿拉伯语语音；不录音，也不保存手写图像。') + '</li>' +
         '<li>' + T('واجهة بثلاث لغات وخط عربي مشكول.', 'Three-language interface and vowelled Arabic type.', '三语界面与带元音符号的阿拉伯文字体。') + '</li>' +
         '<li>' + T('دراستك للصينية لم تتغير.', 'Your Chinese study is unchanged.', '你的中文学习不受影响。') + '</li></ul></div>' +

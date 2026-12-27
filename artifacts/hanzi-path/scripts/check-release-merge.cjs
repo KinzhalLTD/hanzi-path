@@ -15,10 +15,11 @@ const datasets=html=>Object.fromEntries([...html.matchAll(/<script([^>]*)>([\s\S
   .map(([,attrs,data])=>[/id="([^"]+)"/.exec(attrs)[1],data]));
 const original=datasets(source), bundled=datasets(fs.readFileSync(prepare(),'utf8'));
 assert.equal(hash(source),manifest.importedSourceSha256);
-assert.deepEqual(Object.keys(bundled).filter(key=>!['d-ar','d-ar-reference','d-ar-expansion'].includes(key)),Object.keys(original));
-assert.deepEqual(Object.keys(bundled).filter(key=>!(key in original)),['d-ar','d-ar-reference','d-ar-expansion']);
+assert.deepEqual(Object.keys(bundled).filter(key=>!['d-ar','d-ar-reference','d-ar-plus','d-ar-expansion'].includes(key)),Object.keys(original));
+assert.deepEqual(Object.keys(bundled).filter(key=>!(key in original)).sort(),['d-ar','d-ar-expansion','d-ar-plus','d-ar-reference']);
 assert.deepEqual(JSON.parse(bundled['d-ar']),require('../content/ar.generated.json'));
 assert.deepEqual(JSON.parse(bundled['d-ar-reference']),require('../content/ar-reference.json'));
+assert.deepEqual(JSON.parse(bundled['d-ar-plus']),require('../content/ar.plus.generated.json'));
 assert.deepEqual(JSON.parse(bundled['d-ar-expansion']),require('./load-arabic-expansion.cjs')());
 for(const key of Object.keys(original)) assert.equal(hash(bundled[key]),hash(original[key]),`Course dataset changed: ${key}`);
 const words=JSON.parse(original['d-w']),byId=Object.fromEntries(words.map(word=>[word.id,word]));

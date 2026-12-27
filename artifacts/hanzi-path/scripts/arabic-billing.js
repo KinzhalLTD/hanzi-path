@@ -61,7 +61,7 @@ function hpOpenArabicPro(){
   const data=hpArData(),freeUnits=data.units.filter(u=>hpArUnitAllowed(u,false));
   hpNativeSheet(T('Pro العربية','Arabic Pro','阿拉伯语 Pro'),window.hpArabicProView({
     preview:!RN,units:data.units.length,words:data.words.length,grammar:data.grammar.length,
-    freeUnits:freeUnits.length,freeWords:data.words.filter(w=>freeUnits.some(u=>u.id===w.unit)).length
+    freeUnits:freeUnits.length,freeWords:data.words.filter(w=>freeUnits.some(u=>u.id===w.unit)).length,...(typeof hpArPlusPlan==='function'?hpArPlusPlan():{})
   }),panel=>{
       panel.classList.add('hp-ar-billing-sheet');
       panel.dataset.accountEpoch=String(hpNativeStatus.epoch);

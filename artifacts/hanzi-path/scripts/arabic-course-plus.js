@@ -8,6 +8,8 @@ function hpArPlus(){
     const d=JSON.parse($('#d-ar-plus').textContent);
     d.termIndex=new Map(d.terms.map(t=>[t.id,t]));
     d.sectorIndex=new Map(d.sectors.map(f=>[f.k,f]));
+    // A term is free when the first topic of a field teaches it.
+    for(const f of d.sectors)for(const id of f.topics[0].w){const t=d.termIndex.get(id);if(t)t.free=true;}
     hpArPlusCatalogue=d;
   }
   return hpArPlusCatalogue;
@@ -31,6 +33,12 @@ function hpArPlusTalkFree(item){
   return d.dialogues.find(x=>item.sector?x.sector===item.sector:x.level===item.level)===item;
 }
 function hpArPlusLocked(item){return !hpArPlusTalkFree(item)&&!hpArContentAccess();}
+// What the plan table shows: totals and what can be tried without Pro.
+function hpArPlusPlan(){
+  const d=hpArPlus(),talks=[...d.dialogues,...d.scenes];
+  return {talks:talks.length,freeTalks:talks.filter(hpArPlusTalkFree).length,
+    topics:d.sectors.reduce((n,f)=>n+f.topics.length,0),freeTopics:d.sectors.length};
+}
 function hpArPlusState(key,locked){const r=hpArPlusDone(key);return locked?'locked':hpArIsDone(r)?'done':'';}
 
 (function(){

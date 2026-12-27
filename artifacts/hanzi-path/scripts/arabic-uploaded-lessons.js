@@ -30,11 +30,11 @@ function hpArReferenceLink(route,id,title,meta,key){
 }
 SCREENS.arreference=m=>{
   const d=hpArExtraData(),intro=tx(
-    'يحتوي الملف على ثلاثة دروس نموذجية من A1 وA2 وB1، وليست مقررًا كاملًا لهذه المستويات. تبقى وحدات A1 الأساسية الثلاثون كما هي. الشرح التعليمي بالصينية، والصوت من الجهاز؛ لا توجد تسجيلات استوديو في الملف.',
-    'The upload supplies three sample lessons across A1, A2 and B1, not complete courses at these levels. Your 30 core A1 units are unchanged. Teaching notes are in Chinese. Audio uses the device voice; the upload contains no studio recordings.',
-    '上传文件提供 A1、A2、B1 各一节示例课，并非完整的三级课程。现有 30 个 A1 核心单元保持不变。讲解为中文，朗读使用设备语音；文件未提供录音音轨。');
+    'هذه ثلاثة دروس إضافية من الملف المرفوع (A1 وA2 وB1). المقرر الكامل من A1 إلى C1 موجود في صفحة «تعلّم»، ووحدات A1 الثلاثون الأولى كما هي. الشرح التعليمي بالصينية، والصوت من الجهاز؛ لا توجد تسجيلات استوديو في الملف.',
+    'These are three extra lessons from the upload (A1, A2 and B1). The full A1–C1 course is on the Learn page, and your first 30 A1 units are unchanged. Teaching notes are in Chinese. Audio uses the device voice; the upload contains no studio recordings.',
+    '这里是上传文件中的三节补充课（A1、A2、B1 各一节）。完整的 A1–C1 课程在“学习”页，原有的前 30 个 A1 单元保持不变。讲解为中文，朗读使用设备语音；文件未提供录音音轨。');
   hpArXLessonPage(m,hpArReferenceTitle(),`<p class="hp-ar-sub">${esc(intro)}</p><h2>${tx('المفردات والتطبيق','Vocabulary and practice','词汇与练习')}</h2>`+
-    (d.enrichment?`<p class="hp-ar-sub">${esc(tx('أُضيفت '+d.enrichment.units+' تدريبات موضوعية و'+d.enrichment.readings+' قراءة ثقافية وقصة حكمة. هذه إضافات وليست من الملف الأصلي، ولا تعني اكتمال A2 أو B1.',d.enrichment.units+' added themed practice lessons and '+d.enrichment.readings+' culture/wisdom readings. These are new supplements, not items from the upload or complete A2/B1 courses.','新增 '+d.enrichment.units+' 节主题练习及 '+d.enrichment.readings+' 篇文化与智慧阅读。这些是新编补充材料，不是原文件内容，也不表示 A2、B1 课程已完成。'))}</p>`:'')+
+    (d.enrichment?`<p class="hp-ar-sub">${esc(tx('أُضيفت '+d.enrichment.units+' تدريبات موضوعية و'+d.enrichment.readings+' قراءة ثقافية وقصة حكمة. هذه إضافات وليست من الملف الأصلي.',d.enrichment.units+' added themed practice lessons and '+d.enrichment.readings+' culture/wisdom readings. These are new supplements, not items from the upload.','新增 '+d.enrichment.units+' 节主题练习及 '+d.enrichment.readings+' 篇文化与智慧阅读。这些是新编补充材料，不是原文件内容。'))}</p>`:'')+
     Object.entries(d.referenceUnits).map(([id,u])=>hpArReferenceLink('arrefunit',id,hpArReferenceUnitTitle(u),`${u.lv} · ${u.words.length} `+tx('كلمات','words','个词'),'uploaded:unit:'+id)).join('')+
     `<h2>${tx('دروس القواعد المرفقة','Supplied grammar lessons','文件中的语法课')}</h2>`+
     d.referenceGrammar.map((g,i)=>hpArReferenceLink('arrefgrammar',i,hpArReferenceText(g.t),g.lv,'uploaded:grammar:'+i)).join('')+

@@ -138,7 +138,7 @@
     h += workDoors();
     h += levelTabs(m.levels, m.level, T('مستويات المقرر', 'Course levels', '课程级别'));
     h += '<div class="hp-ar-lvl"><b>' + E(m.level || 'A1') + '</b><span>' + E(T('الوحدات', 'Units', '单元')) + ' <span class="hp-ar-num">' + E(num(p.unitsDone) + ' / ' + num(m.unitsTotal || units.length)) + '</span></span></div><ol class="hp-ar-path">';
-    if (m.level !== 'A1') letters = [];
+    if (m.level && m.level !== 'A1') letters = [];
     if (letters.length) {
       var lp = pct(p.lettersDone, letters.length);
       h += '<li>' + unitCard('arletters', '', 'ا ب ت', T('الحروف', 'Letters', '字母'), T(num(p.lettersDone) + ' / ' + letters.length + ' حروف', num(p.lettersDone) + ' / ' + letters.length + ' letters', '已学 ' + num(p.lettersDone) + ' / ' + letters.length + ' 个字母'), lp, '', lp + '%') + '</li>';
@@ -237,7 +237,7 @@
         return tags.length ? '<p class="hp-ar-wtags">' + tags.map(function (t) { return '<span dir="ltr" lang="zh-Hans">' + E(t) + '</span>'; }).join('') + '</p>' : '';
       })() + audio(w.ar) +
       '<button type="button" class="hp-ar-link" data-ar-action="transliteration" aria-pressed="' + (m.translitVisible ? 'true' : 'false') + '">' + E(m.translitVisible ? T('إخفاء النطق اللاتيني', 'Hide transliteration', '隐藏拉丁转写') : T('إظهار النطق اللاتيني', 'Show transliteration', '显示拉丁转写')) + '</button></section>';
-    var meta = [[T('الجمع', 'Plural', '复数'), w.plural, 1], [T('الجذر', 'Root', '词根'), w.root, 1]].filter(function (x) { return x[1] && (x[1] !== '—' || (w.plural === '—') !== (w.root === '—')); });
+    var meta = [[T('الجمع', 'Plural', '复数'), w.plural, 1], [T('الجذر', 'Root', '词根'), w.root, 1]].filter(function (x) { return x[1] && x[1] !== '—'; });
     if (meta.length) h += '<dl class="hp-ar-meta">' + meta.map(function (x) { return '<div><dt>' + E(x[0]) + '</dt><dd' + (x[2] ? ' class="hp-ar-learning" dir="rtl" lang="ar"' : ' dir="ltr" lang="zh-Hans"') + '>' + E(x[1]) + '</dd></div>'; }).join('') + '</dl>';
     if (w.example) h += '<section class="hp-ar-ex" aria-label="' + E(T('في جملة', 'In a sentence', '例句')) + '">' + say(w.example, T('استمع إلى الجملة', 'Play sentence', '播放例句')) + '<div class="hp-ar-ex-body">' + ar(w.example, 'hp-ar-ex-word') + (w.exampleZh ? zh(w.exampleZh, 'hp-ar-gloss') : '') + '</div></section>';
     h += '<div class="hp-ar-dock"><button type="button" id="hp-ar-word-next" class="hp-ar-btn hp-ar-primary">' + E(i + 1 >= total ? T('إلى التمرين', 'To practice', '开始练习') : T('التالي', 'Next', '下一个')) + '</button></div>';

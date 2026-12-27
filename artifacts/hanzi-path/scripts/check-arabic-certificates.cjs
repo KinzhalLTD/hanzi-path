@@ -23,7 +23,9 @@ for(const u of data.units)p.units[u.id]={done:true,accuracy:.9};
 for(const id of Object.keys(cards).slice(0,10))p.quests['extra:culture:'+id]={done:true};
 p.quests['extra:culture:invented']={done:true};
 const before=JSON.stringify(p),all=models(p,data,cards);
-assert.equal(all.filter(c=>c.eligible).length,5);
+assert.equal(all.length,10);assert.equal(all.filter(c=>c.eligible).length,10);
+for(const level of ['a1','a2','b1','b2','c1'])assert(all.find(c=>c.id==='ar-cert-level-'+level).total>=70);
+assert.equal(all.find(c=>c.id==='ar-cert-core-units').total,30,'the first release certificate keeps its 30 units');
 assert.equal(all.find(c=>c.id==='ar-cert-culture-ten').current,10);
 assert.equal(JSON.stringify(p),before,'eligibility is pure and never grants rewards');
 const legacy={xp:700,coins:55,srs:{'42':{b:3,d:100}},course:'ar',courseProgress:{ar:p}};
@@ -33,4 +35,4 @@ assert.equal(name('  لَيْلَى \u202eأحمد\u0000  '),'لَيْلَى أ�
 assert.equal(Array.from(name('ع'.repeat(100))).length,60);
 assert.match(reference(all[0],'learner'),/^AR-[A-Z0-9]{7}$/);
 assert.equal(reference(all[0],'learner'),reference(all[0],'learner'));
-console.log('PASS Arabic certificates: real outcomes only, five milestones, recognition/claim/import guards, isolated storage, names and local references.');
+console.log('PASS Arabic certificates: real outcomes only, five milestones and five level certificates, recognition/claim/import guards, isolated storage, names and local references.');

@@ -26,9 +26,14 @@ function hpArXChapters() {
     c.k==='calendar'?hpArExtraData().occasions.length:hpArXChapterCards(c).length}));
 }
 function hpArXWords() {
-  const core=hpArData().words.map(w=>({...w,level:'A1',kind:'course',
+  const core=hpArData().words.map(w=>({...w,level:w.level||'A1',kind:'course',
     locked:!hpArAllowed(hpArUnit(w.unit))}));
   const seen=new Set(core.map(w=>hpArXPlain(w.ar)));
+  // Field terms keep their own entry: the meaning and the example belong to the profession.
+  if(typeof hpArPlus==='function'){
+    const paid=hpArContentAccess(),plus=hpArPlus();
+    for(const t of plus.terms)core.push({...t,level:'work',kind:'sector',locked:!t.free&&!paid});
+  }
   for (const [cardId,c] of Object.entries(hpArExtraData().cards)) c.words.forEach(([ar,zh,en],i)=>{
     const key=hpArXPlain(ar);
     if (!seen.has(key)) { core.push({id:'culture-'+cardId+'-'+i,ar,zh,en:en||'',translit:'',pos:'',level:'culture',kind:'culture',locked:false}); seen.add(key); }
@@ -61,9 +66,8 @@ function hpArDictOrder(words,query,sort){
   return indexed.map(x=>({...x,r:rank(x.w)})).sort((a,b)=>a.r-b.r||by(a.w,b.w)||a.i-b.i).map(x=>x.w);
 }
 SCREENS.ardictionary=m=>{
-  const all=hpArXWords(), counts={all:all.length,A1:all.filter(w=>w.level==='A1').length,
-    A2:all.filter(w=>w.level==='A2').length,B1:all.filter(w=>w.level==='B1').length,
-    culture:all.filter(w=>w.kind==='culture').length};
+  const all=hpArXWords(), counts={all:all.length,culture:all.filter(w=>w.kind==='culture').length};
+  for(const level of ['A1','A2','B1','B2','C1','work'])counts[level]=all.filter(w=>w.level===level).length;
   let filter='all',page=0;
   const model=()=>{
     const query=$('#hp-ar-dict-query',m)?.value||'';
@@ -168,6 +172,7 @@ function hpArXBind(m) {
   $$('[data-arx-route]',m).forEach(b=>b.onclick=()=>{
     const id=b.dataset.arxId,name=b.dataset.arxRoute;
     if(name==='arword'&&id?.startsWith('uploaded-')){const split=id.lastIndexOf('-');return go('arrefword',{id:id.slice(9,split)+':'+id.slice(split+1)});}
+    if(name==='arword'&&id?.startsWith('ar-s-'))return go('arterm',{id,from:'ardictionary'});
     if(name==='arword'&&id?.startsWith('culture-'))return go('arcard',{id:id.slice(8,id.lastIndexOf('-')),from:'ardictionary'});
     if(name==='argame'&&hpArXGames().find(g=>g.key===id)?.locked)return hpCoursePro(b);
     go(name,{id,from:b.dataset.arxFrom,...(name==='argame'?{immersive:true}:{})});

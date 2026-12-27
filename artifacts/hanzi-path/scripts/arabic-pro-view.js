@@ -9,9 +9,11 @@
     var m = model || {}, T = function (a, e, z) { return esc(tx(a, e, z)); };
     var units = n(m.units, 30), words = n(m.words, 300), fu = n(m.freeUnits, 5), fw = n(m.freeWords, 50), gr = n(m.grammar, 20);
     var rows = [
-      [T('وحدات A1', 'A1 units', 'A1 单元'), String(fu), String(units)],
+      [T('وحدات A1–C1', 'A1–C1 units', 'A1–C1 单元'), String(fu), String(units)],
       [T('كلمات أساسية', 'Core words', '核心词汇'), String(fw), String(words)],
       [T('دروس القواعد', 'Grammar lessons', '语法课'), '—', String(gr)],
+      ...(n(m.talks, 0) ? [[T('الحوارات اليومية والمهنية', 'Everyday and workplace dialogues', '日常与职场对话'), String(n(m.freeTalks, 0)), String(n(m.talks, 0))],
+        [T('مواضيع مفردات المهن', 'Professional vocabulary topics', '行业词汇主题'), String(n(m.freeTopics, 0)), String(n(m.topics, 0))]] : []),
       [T('الألعاب', 'Games', '游戏'), '2', '6']
     ];
     var plan = function (key) {
@@ -24,7 +26,7 @@
     };
     return '<div class="hp-ar-paywall">' +
       '<section class="hp-arp-hero"><span class="hp-arp-glyph" lang="ar" dir="rtl" aria-hidden="true">ض</span>' +
-        '<div><p class="hp-arp-kicker">' + T('مقرر A1 الأساسي', 'The core A1 course', 'A1 核心课程') + '</p>' +
+        '<div><p class="hp-arp-kicker">' + (units > 30 ? T('المقرر الكامل A1–C1', 'The full A1–C1 course', 'A1–C1 完整课程') : T('مقرر A1 الأساسي', 'The core A1 course', 'A1 核心课程')) + '</p>' +
         '<p class="hp-arp-lead">' + T(units + ' وحدة و' + words + ' كلمة و' + gr + ' درس قواعد وست ألعاب.', units + ' units, ' + words + ' words, ' + gr + ' grammar lessons and all six games.', units + ' 个单元、' + words + ' 个词、' + gr + ' 节语法课和全部六个游戏。') + '</p></div></section>' +
       '<dl class="hp-ar-meta hp-arp-status">' +
         '<div><dt>' + T('Pro العربية', 'Arabic Pro', '阿拉伯语 Pro') + '</dt><dd id="hp-ar-status"></dd></div>' +

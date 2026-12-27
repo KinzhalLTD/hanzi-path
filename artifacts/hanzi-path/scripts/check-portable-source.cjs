@@ -11,7 +11,10 @@ try {
   const root = path.resolve(__dirname, '..');
   const app = path.join(sandbox, 'artifacts/hanzi-path');
   fs.mkdirSync(path.join(app, 'public'), { recursive: true });
-  for (const name of ['scripts', 'source']) {
+  // Everything the preparation reads lives inside the app folder: scripts, the course source,
+  // the Arabic content, bundled fonts/photos and the app configuration.
+  for (const name of ['scripts', 'source', 'content', 'assets', 'localization', 'store', 'app.json', 'package.json']) {
+    if (!fs.existsSync(path.join(root, name))) continue;
     fs.cpSync(path.join(root, name), path.join(app, name), { recursive: true });
   }
   assert(!fs.existsSync(path.join(sandbox, 'attached_assets')));

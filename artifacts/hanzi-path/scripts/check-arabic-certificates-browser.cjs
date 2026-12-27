@@ -15,7 +15,7 @@ const out=path.resolve(__dirname,'../../../generated-artifacts/arabic-certificat
       S=hpNormalizeCourseState({course:'ar',lang:'ar',sound:false,xp:777,coins:99});
       go('arcertificates');
     });
-    assert.equal(await page.locator('.hp-ar-cert-card').count(),5);
+    assert.equal(await page.locator('.hp-ar-cert-card').count(),10);
     assert.equal(await page.locator('.hp-ar-cert-card.is-earned').count(),0);
     await page.locator('[data-ar-cert-sample]').click();
     await page.locator('#hp-ar-cert-image').evaluate(img=>new Promise((resolve,reject)=>{

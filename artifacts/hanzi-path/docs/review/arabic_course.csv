@@ -68736,25 +68736,25 @@ grammar,ar-g04,wrong,الْكِتَابٌ جَدِيدٌ.,,,,PENDING
 grammar,ar-g04,right,الْكِتَابُ جَدِيدٌ.,,,,PENDING
 grammar,ar-g04,level,A1,,,,PENDING
 grammar,ar-g04,paras_1,阿拉伯语只有**一个**定冠词：**الـ**（al-），相当于“这个、那个”，不分阴阳性和单复数：كِتَاب（一本书）→ **الْكِتَاب**（这本书）。,,,,PENDING
-grammar,ar-g04,paras_2,在**太阳字母**（ت ث د ذ ر ز س ش ص ض ط ظ ل ن）前，l 不发音，而是把后面的字母读双：الشَّمْس = **aš-šams**（太阳）。,,,,PENDING
+grammar,ar-g04,paras_2,在**太阳字母**（ت ث د ذ ر ز س ش ص ض ط ظ ل ن）前，l 不发音，而是把后面的字母读双：الشَّمْس = **ash-shams**（太阳）。,,,,PENDING
 grammar,ar-g04,paras_3,在**月亮字母**前，l 要读出来：الْقَمَر = **al-qamar**（月亮）。,,,,PENDING
 grammar,ar-g04,table_1_1,不带冠词,,,,PENDING
 grammar,ar-g04,table_1_2,带冠词,,,,PENDING
 grammar,ar-g04,table_1_3,读音,,,,PENDING
 grammar,ar-g04,table_2_1,بَيْت,,,,PENDING
 grammar,ar-g04,table_2_2,الْبَيْت,,,,PENDING
-grammar,ar-g04,table_2_3,al-bait,,,,PENDING
+grammar,ar-g04,table_2_3,al-bayt,,,,PENDING
 grammar,ar-g04,table_3_1,شَمْس,,,,PENDING
 grammar,ar-g04,table_3_2,الشَّمْس,,,,PENDING
-grammar,ar-g04,table_3_3,aš-šams,,,,PENDING
+grammar,ar-g04,table_3_3,ash-shams,,,,PENDING
 grammar,ar-g04,table_4_1,سَيَّارَة,,,,PENDING
 grammar,ar-g04,table_4_2,السَّيَّارَة,,,,PENDING
 grammar,ar-g04,table_4_3,as-sayyāra,,,,PENDING
 grammar,ar-g04,tips_1,泛指的名词常以 -un 结尾（鼻音符）：كِتَابٌ = kitābun，“一本书”。,,,,PENDING
 grammar,ar-g04,quiz_1_q,“太阳”读作 ___。,,,,PENDING
-grammar,ar-g04,quiz_1_a,aš-šams,,,,PENDING
-grammar,ar-g04,quiz_1_w_1,al-šams,,,,PENDING
-grammar,ar-g04,quiz_1_w_2,aš-šamsun,,,,PENDING
+grammar,ar-g04,quiz_1_a,ash-shams,,,,PENDING
+grammar,ar-g04,quiz_1_w_1,al-shams,,,,PENDING
+grammar,ar-g04,quiz_1_w_2,ash-shamsun,,,,PENDING
 grammar,ar-g04,quiz_2_q,这本书 = ___,,,,PENDING
 grammar,ar-g04,quiz_2_a,الْكِتَاب,,,,PENDING
 grammar,ar-g04,quiz_2_w_1,كِتَابٌ,,,,PENDING
@@ -69144,7 +69144,7 @@ grammar,ar-g16,explanationZh,ليس可否定名词句，形式随主语变化。
 grammar,ar-g16,wrong,لَيْسَتِ الْغُرْفَةُ كَبِيرَةٌ.,,,,PENDING
 grammar,ar-g16,right,لَيْسَتِ الْغُرْفَةُ كَبِيرَةً.,,,,PENDING
 grammar,ar-g16,level,A1,,,,PENDING
-grammar,ar-g16,paras_1,没有动词的句子用 **لَيْسَ**（laisa）否定，意思是“不是、不在”：هُوَ **لَيْسَ** هُنَا = 他不在这里。لَيْسَ 随人称变化（لَسْتُ = 我不是）。,,,,PENDING
+grammar,ar-g16,paras_1,没有动词的句子用 **لَيْسَ**（laysa）否定，意思是“不是、不在”：هُوَ **لَيْسَ** هُنَا = 他不在这里。لَيْسَ 随人称变化（لَسْتُ = 我不是）。,,,,PENDING
 grammar,ar-g16,paras_2,现在时动词用 **لَا** 否定，相当于汉语的“不”：**لَا** أَشْرَبُ الْقَهْوَة = 我不喝咖啡。,,,,PENDING
 grammar,ar-g16,table_1_1,人称,,,,PENDING
 grammar,ar-g16,table_1_2,لَيْسَ,,,,PENDING
@@ -69694,7 +69694,7 @@ grammar,ar-g-a1-hamza,table_5_3,主席；领导,,,,PENDING
 grammar,ar-g-a1-hamza,table_6_1,ء,,,,PENDING
 grammar,ar-g-a1-hamza,table_6_2,مَاء,,,,PENDING
 grammar,ar-g-a1-hamza,table_6_3,水,,,,PENDING
-grammar,ar-g-a1-hamza,tips_1,定冠词 الـ 的 ا 上没有海姆宰，连读时不发音：فِي الْبَيْتِ 读 fi l-bait。,,,,PENDING
+grammar,ar-g-a1-hamza,tips_1,定冠词 الـ 的 ا 上没有海姆宰，连读时不发音：فِي الْبَيْتِ 读 fi l-bayt。,,,,PENDING
 grammar,ar-g-a1-hamza,mistakes_1_1,اِسْلَام,,,,PENDING
 grammar,ar-g-a1-hamza,mistakes_1_2,إِسْلَام,,,,PENDING
 grammar,ar-g-a1-hamza,quiz_1_q,“问题”的正确写法是：___,,,,PENDING
@@ -72726,7 +72726,7 @@ grammar,ar-g-b1-zahlen-gross,table_6_1,2000,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,table_6_2,أَلْفَان,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,table_7_1,3000,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,table_7_2,ثَلَاثَةُ آلَاف,,,,PENDING
-grammar,ar-g-b1-zahlen-gross,tips_1,مِئَة 有时写作 مائة，但都读作“mi’a”。,,,,PENDING
+grammar,ar-g-b1-zahlen-gross,tips_1,مِئَة 有时写作 مائة，但都读作“miʾa”。,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,quiz_1_q,الْهَاتِفُ بِأَلْفَيْ ___.,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,quiz_1_a,رِيَالٍ,,,,PENDING
 grammar,ar-g-b1-zahlen-gross,quiz_1_w_1,رِيَالَات,,,,PENDING
@@ -72846,9 +72846,9 @@ grammar,ar-g-b1-wasl,pattern,اِسْمٌ → وَاسْمُهُ · الْ → �
 grammar,ar-g-b1-wasl,examples_1_ar,مَا اسْمُكَ؟,,,,PENDING
 grammar,ar-g-b1-wasl,examples_1_zh,你叫什么名字？（mā smuk）,,,,PENDING
 grammar,ar-g-b1-wasl,examples_2_ar,وَاسْتَخْدَمْنَا نِظَامًا جَدِيدًا.,,,,PENDING
-grammar,ar-g-b1-wasl,examples_2_zh,我们还用了一个新系统。（wa-staḫdamnā）,,,,PENDING
+grammar,ar-g-b1-wasl,examples_2_zh,我们还用了一个新系统。（wa-stakhdamnā）,,,,PENDING
 grammar,ar-g-b1-wasl,examples_3_ar,هٰذَا ابْنُ الْمُدِيرِ.,,,,PENDING
-grammar,ar-g-b1-wasl,examples_3_zh,这是经理的儿子。（hāḏa bnu）,,,,PENDING
+grammar,ar-g-b1-wasl,examples_3_zh,这是经理的儿子。（hādha bnu）,,,,PENDING
 grammar,ar-g-b1-wasl,paras_1,有些词开头的 ا 只在**句首**发音，在句中与前一个词**连读时不发音**，叫“连读艾利夫”（هَمْزَةُ الْوَصْلِ）。,,,,PENDING
 grammar,ar-g-b1-wasl,paras_2,它出现在：定冠词 الْ、命令式（اُكْتُبْ، اِجْلِسْ）、第七至第十式动词及其动名词（اِسْتِخْدَام）、以及 اِسْم، اِبْن، اِثْنَانِ، اِمْرَأَة 等少数名词。,,,,PENDING
 grammar,ar-g-b1-wasl,tips_1,和海姆宰（أ إ）不同，连读艾利夫上面不写海姆宰符号；在本应用中它写作普通的 ا。,,,,PENDING
@@ -74341,7 +74341,7 @@ grammar,ar-g-b1-la-jins,examples_3_ar,لَا إِلٰهَ إِلَّا اللّ�
 grammar,ar-g-b1-la-jins,examples_3_zh,万物非主，唯有真主。,,,,PENDING
 grammar,ar-g-b1-la-jins,paras_1,**لَا** + 不带鼻音符的**宾格**名词，表示“完全没有……”：لَا شَكَّ（毫无疑问）、لَا بَأْسَ（没关系）、لَا مُشْكِلَةَ（没问题）。,,,,PENDING
 grammar,ar-g-b1-la-jins,paras_2,这种 لَا 叫“否定类属的 لَا”，语气很强，许多固定说法都用它。,,,,PENDING
-grammar,ar-g-b1-la-jins,tips_1,注意：لَا مُشْكِلَةَ（没问题）里 مُشْكِلَة 没有鼻音符，读 muškilata。,,,,PENDING
+grammar,ar-g-b1-la-jins,tips_1,注意：لَا مُشْكِلَةَ（没问题）里 مُشْكِلَة 没有鼻音符，读 mushkilata。,,,,PENDING
 grammar,ar-g-b1-la-jins,mistakes_1_1,لَا شَكٌّ,,,,PENDING
 grammar,ar-g-b1-la-jins,mistakes_1_2,لَا شَكَّ,,,,PENDING
 grammar,ar-g-b1-la-jins,quiz_1_q,“没关系” = لَا ___,,,,PENDING
@@ -74697,7 +74697,7 @@ grammar,ar-g-b2-kasus,examples_2_zh,我向工程师们打了招呼。,,,,PENDING
 grammar,ar-g-b2-kasus,examples_3_ar,هٰذَا بَيْتُ الْمُدِيرِ.,,,,PENDING
 grammar,ar-g-b2-kasus,examples_3_zh,这是经理的家。,,,,PENDING
 grammar,ar-g-b2-kasus,paras_1,汉语靠语序表达语法关系，阿拉伯语则有三个格。**主格**（رَفْع，‑u）：主语和名词句的述语。**宾格**（نَصْب，‑a）：宾语、إِنَّ 之后、كَانَ 的述语、状态语、区分语。**属格**（جَرّ，‑i）：介词之后、偏正结构的后项。,,,,PENDING
-grammar,ar-g-b2-kasus,paras_2,泛指名词带**鼻音符**（ـٌ ـً ـٍ）：‑un / ‑an / ‑in。阳性规则复数和双数改变词尾：‑ūna → ‑īna，‑āni → ‑aini。,,,,PENDING
+grammar,ar-g-b2-kasus,paras_2,泛指名词带**鼻音符**（ـٌ ـً ـٍ）：‑un / ‑an / ‑in。阳性规则复数和双数改变词尾：‑ūna → ‑īna，‑āni → ‑ayni。,,,,PENDING
 grammar,ar-g-b2-kasus,table_1_1,形式,,,,PENDING
 grammar,ar-g-b2-kasus,table_1_2,主格,,,,PENDING
 grammar,ar-g-b2-kasus,table_1_3,宾格,,,,PENDING
@@ -75196,7 +75196,7 @@ grammar,ar-g-b2-maqsur,examples_3_ar,الْمَبْنَى الْجَدِيدُ �
 grammar,ar-g-b2-maqsur,examples_3_zh,新楼已经完工。,,,,PENDING
 grammar,ar-g-b2-maqsur,paras_1,以长音 ā 结尾、写作 **ى** 的名词，格变化不显示在词尾：مُسْتَشْفًى（医院）、مَعْنًى（意思）、مَبْنًى（建筑）。泛指时带鼻音符 ـًى，三个格都一样。,,,,PENDING
 grammar,ar-g-b2-maqsur,paras_2,复数常用 ـَات：مُسْتَشْفَيَات；مَبْنًى 的复数是 مَبَانٍ（尾弱名词）。,,,,PENDING
-grammar,ar-g-b2-maqsur,tips_1,“医院”是最常用的这类词，读 mustašfan（泛指）/ al-mustašfā（定指）。,,,,PENDING
+grammar,ar-g-b2-maqsur,tips_1,“医院”是最常用的这类词，读 mustashfan（泛指）/ al-mustashfā（定指）。,,,,PENDING
 grammar,ar-g-b2-maqsur,mistakes_1_1,فِي مُسْتَشْفَى كَبِيرٍ,,,,PENDING
 grammar,ar-g-b2-maqsur,mistakes_1_2,فِي مُسْتَشْفًى كَبِيرٍ,,,,PENDING
 grammar,ar-g-b2-maqsur,quiz_1_q,“什么意思？” = مَا ___؟,,,,PENDING
@@ -78584,7 +78584,7 @@ grammar,ar-g-c1-najdi-nahw,examples_2_ar,مَاذَا تُرِيدُ؟ – أُ�
 grammar,ar-g-c1-najdi-nahw,examples_2_zh,——你要什么？——我要咖啡。（标准语）,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,examples_3_ar,لَيْشْ تَأَخَّرْتْ؟,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,examples_3_zh,你为什么迟到？（方言）,,,,PENDING
-grammar,ar-g-c1-najdi-nahw,paras_1,沙特方言（以利雅得纳季德方言为例）的几个特点：①将来用 **بَـ / رَاحْ**：بَرُوحْ（我会去）；②否定常用 **مَا**：مَا أَدْرِي（我不知道）；③“你的”对男是 **ـكْ**，对女在部分地区读成 **ـچ**（tš）。,,,,PENDING
+grammar,ar-g-c1-najdi-nahw,paras_1,沙特方言（以利雅得纳季德方言为例）的几个特点：①将来用 **بَـ / رَاحْ**：بَرُوحْ（我会去）；②否定常用 **مَا**：مَا أَدْرِي（我不知道）；③“你的”对男是 **ـكْ**，对女在部分地区读成 **ـچ**（tsh）。,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,paras_2,疑问词：وِشْ（什么）、وِينْ（哪里）、لَيْشْ（为什么）、مَتَى（什么时候）、كَمْ（多少）。,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,table_1_1,标准语,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,table_1_2,利雅得方言,,,,PENDING
@@ -78612,7 +78612,7 @@ grammar,ar-g-c1-najdi-nahw,quiz_2_q,方言中 قَهْوَة 常读作：___,,,,
 grammar,ar-g-c1-najdi-nahw,quiz_2_a,gahwa,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,quiz_2_w_1,qahwa,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,quiz_2_w_2,ahwa,,,,PENDING
-grammar,ar-g-c1-najdi-nahw,explanationZh,沙特方言（以利雅得纳季德方言为例）的几个特点：①将来用 بَـ / رَاحْ：بَرُوحْ（我会去）；②否定常用 مَا：مَا أَدْرِي（我不知道）；③“你的”对男是 ـكْ，对女在部分地区读成 ـچ（tš）。,,,,PENDING
+grammar,ar-g-c1-najdi-nahw,explanationZh,沙特方言（以利雅得纳季德方言为例）的几个特点：①将来用 بَـ / رَاحْ：بَرُوحْ（我会去）；②否定常用 مَا：مَا أَدْرِي（我不知道）；③“你的”对男是 ـكْ，对女在部分地区读成 ـچ（tsh）。,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,wrong,在正式邮件里写 مَا أَدْرِي,,,,PENDING
 grammar,ar-g-c1-najdi-nahw,right,在正式邮件里写 لَا أَعْرِفُ,,,,PENDING
 grammar,ar-g-c1-tarib,key,ar-g-c1-tarib,,,,PENDING
@@ -80380,8 +80380,8 @@ dialogues,ar-t-w-eng,lines_3_zh,没错，我们会修改。什么时候浇筑地
 dialogues,ar-t-w-eng,lines_4_who,me,,,,PENDING
 dialogues,ar-t-w-eng,lines_4_ar,يَوْمَ الْأَرْبِعَاءِ إِنْ شَاءَ اللّٰهُ، إِذَا كَانَ الْجَوُّ مُنَاسِبًا.,,,,PENDING
 dialogues,ar-t-w-eng,lines_4_zh,星期三，如果真主意欲，天气合适的话。,,,,PENDING
-dialogues,ar-t-w-eng,lines_4_wrong_1,يَوْمَ الْأَرْبِعَاءِ إِنْ شَاءَ اللهُ، إِذَا كَانَتِ الْجَوُّ مُنَاسِبًا.,,,,PENDING
-dialogues,ar-t-w-eng,lines_4_wrong_2,يَوْمَ الْأَرْبِعَاءِ إِنْ شَاءَ اللهُ، إِذَا كَانَ الْجَوُّ مُنَاسِبٌ.,,,,PENDING
+dialogues,ar-t-w-eng,lines_4_wrong_1,يَوْمَ الْأَرْبِعَاءِ إِنْ شَاءَ اللّٰهُ، إِذَا كَانَتِ الْجَوُّ مُنَاسِبًا.,,,,PENDING
+dialogues,ar-t-w-eng,lines_4_wrong_2,يَوْمَ الْأَرْبِعَاءِ إِنْ شَاءَ اللّٰهُ، إِذَا كَانَ الْجَوُّ مُنَاسِبٌ.,,,,PENDING
 dialogues,ar-t-w-eng,lines_5_who,partner,,,,PENDING
 dialogues,ar-t-w-eng,lines_5_ar,وَالسِّقَالَةُ فِي الْجِهَةِ الشَّمَالِيَّةِ؟,,,,PENDING
 dialogues,ar-t-w-eng,lines_5_zh,北侧的脚手架呢？,,,,PENDING

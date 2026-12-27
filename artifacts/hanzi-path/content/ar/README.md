@@ -7,15 +7,36 @@ spellings and roots are intentionally not vowelled.
 
 ## Source and generation
 
+The second release (December 2026) extends the course from A1 to C1. The first release —
+300 A1 words in 30 ten-word units and 20 grammar points — is unchanged and keeps its IDs.
+
 - `letters.tsv`: 28 stable letter records, four contextual forms and examples.
 - `phonics.tsv`: ten short-vowel, sukun, shadda, tanwin, long-vowel, sun/moon,
   taa-marbuta and hamza topics.
-- `units.tsv` / `words_a1.tsv`: 30 units of ten words (300 total).
-- `grammar_a1.tsv`: 20 points, each with three bilingual examples and wrong/right.
-- `../ar_ids.json`: stable ID registry. Never renumber or reuse an existing ID.
-  Corrections keep their original ID. New IDs must be appended, reviewed and
-  accompanied by an explicit curriculum/validator expansion.
-- `../ar.generated.json`: generated offline payload; do not edit it by hand.
+- `units.tsv`: every unit in course order (`id`, running `index`, Chinese and Arabic title).
+  The level is part of the ID (`ar-b1-u012`). Units 1–30 have ten words; later units have 5–14.
+- `words_a1.tsv` … `words_c1.tsv`: one file per level, same twelve columns as before.
+- `grammar_a1.tsv`: the 20 original points (fixed columns, never reordered).
+- `grammar/a1.txt` … `grammar/c1.txt`: all other grammar, one point per block:
+  `#key|Chinese title|pattern`, then `e:` explanation paragraphs (`**bold**`), `|a;b;c`
+  table rows (first row = header), `>Arabic|Chinese` examples, `!` tips, `x:wrong|right`
+  typical mistakes and `?question with ___|answer|wrong|wrong` gap questions.
+  A block that starts with `+ar-gNN|…` adds this richer material to an original point.
+- `talk/dialogues.tsv`: everyday dialogues per level and one short dialogue per professional
+  field. `B:` partner, `A:` my line, `M:` my line as a choice (`answer|Chinese|wrong;wrong`).
+- `talk/workplace.tsv`: workplace scenes. Each turn is `P` (partner), `A` (best reply),
+  `B` (acceptable but weaker, with a note) and `X` (unsuitable, with a note); every line is
+  `Arabic|transliteration|Chinese[|note]`.
+- `sectors.tsv`: professional vocabulary: `@field`, `#topic`, then term rows
+  (`id|Arabic|pos|gender|plural|transliteration|Chinese|example|example Chinese`). A line
+  `=<word id>` refers to a word the course already teaches, so it stays one dictionary entry
+  with one review record.
+- `../ar_ids.json`: stable ID registry. Never renumber, rename or reuse an existing ID.
+  Corrections keep their original ID. New IDs are appended: the build refuses unknown IDs
+  until they are reviewed and added with `--add-ids`.
+- `../ar.generated.json` (letters, phonics, units, words, grammar) and
+  `../ar.plus.generated.json` (dialogues, scenes, professional vocabulary; parsed only when
+  one of those screens opens): generated offline payloads; do not edit them by hand.
 - `../ar.generated.sources.json`: input hashes checked by the Node packaging
   pipeline. A stale payload blocks packaging; Python is not required on-device
   or by the Node bundler.
@@ -23,17 +44,28 @@ spellings and roots are intentionally not vowelled.
 From the workspace:
 
 ```sh
-python3 -I artifacts/hanzi-path/scripts/ar_build.py
+python3 -I artifacts/hanzi-path/scripts/ar_build.py            # add --add-ids after reviewing new IDs
 python3 -I artifacts/hanzi-path/scripts/ar_harakat_check.py
 python3 -I artifacts/hanzi-path/scripts/ar_review_export.py
 python3 -I artifacts/hanzi-path/scripts/check-arabic-content.py
+node artifacts/hanzi-path/scripts/check-arabic.cjs
+node artifacts/hanzi-path/scripts/check-arabic-course-plus.cjs
 npm run check:store
 ```
 
-`--init-ids` is a one-time bootstrap only and refuses to overwrite the registry.
-`—` explicitly means a root or plural is not applicable, such as a particle,
-mass noun, borrowed word or non-triliteral derivation. It is not missing content.
-The Arabic and Chinese reviewers must assess these linguistic decisions.
+`scripts/ar_import_course.py` is the one-time import that produced the second-release files
+from the Language Paths course (`content/zh-ar`). It refuses to run again; these files are
+now the source of truth.
+
+Spelling conventions the validator knows:
+
+- Headwords of the first release carry full case endings (`صَبَاحٌ`). From the second release
+  on, headwords and many sentence-final words are in the pausal (citation) form (`مَدْرَسَة`),
+  as dictionaries print them; the last letter of a word may therefore be unmarked.
+- The connecting alif (`اسْم`, `اسْتِقْبَال`, `بِالْبَيْت`) and the assimilated lam of the article
+  (`الشَّمْس`, `لِلطَّالِب`) are unmarked, as in fully vowelled print.
+- `—` in the root or plural column means not applicable **or not recorded**. Second-release
+  words have no root yet; the app hides the empty cell. Roots need a native reviewer.
 
 ## Required human review
 

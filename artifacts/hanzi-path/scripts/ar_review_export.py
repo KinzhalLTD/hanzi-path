@@ -47,10 +47,13 @@ def export(root=ROOT):
         writer = csv.writer(stream)
         writer.writerow(columns)
         sections = {**data["core"], **data["plus"]}
-        sections.pop("ids", None)
         for section, entries in sections.items():
+            if not isinstance(entries, list):
+                continue  # the ID lists and the count summary are not teaching text
             for entry in entries:
                 identity = entry.get("id", entry.get("key", entry.get("k")))
+                if not isinstance(entry, dict):
+                    continue
                 for key, value in leaves(entry):
                     writer.writerow([section, identity, key, value, "", "", "", "PENDING"])
         stream.flush()

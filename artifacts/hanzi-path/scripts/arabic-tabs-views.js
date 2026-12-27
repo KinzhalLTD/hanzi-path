@@ -64,7 +64,8 @@
   var FILTERS = function (c) {
     c = c || {};
     return [['all', T('الكل', 'All', '全部'), c.all], ['A1', 'A1', c.A1],
-      ...(c.A2?[['A2','A2',c.A2]]:[]),...(c.B1?[['B1','B1',c.B1]]:[]),
+      ...['A2','B1','B2','C1'].filter(function (k) { return c[k]; }).map(function (k) { return [k, k, c[k]]; }),
+      ...(c.work?[['work', T('المهن', 'Work', '职业'), c.work]]:[]),
       ['culture', T('الثقافة', 'Culture', '文化'), c.culture]];
   };
   V.dictionaryResults = function (m) {
@@ -74,7 +75,7 @@
     var range=(page*24+1)+'–'+(page*24+W.length);
     var pager=pages>1?'<nav class="hp-arc-dict-pager" aria-label="'+E(T('صفحات القاموس','Dictionary pages','词典分页'))+'"><button type="button" class="hp-arx-link" '+(page===0?'disabled':'data-ar-dict-page="'+(page-1)+'"')+'>'+E(T('السابق','Previous','上一页'))+'</button><span dir="ltr">'+(page+1)+' / '+pages+'</span><button type="button" class="hp-arx-link" '+(page>=pages-1?'disabled':'data-ar-dict-page="'+(page+1)+'"')+'>'+E(T('التالي','Next','下一页'))+'</button></nav>':'';
     return '<p class="hp-arx-count" role="status">' + E(T(range+' من '+total+' نتيجة',range+' of '+total+' results','第 '+range+' 条，共 '+total+' 条')) + '</p><ul class="hp-arx-list hp-arc-dict">' + W.map(function (w) {
-      var meta = [w.translit, w.pos, w.kind === 'culture' ? T('الثقافة', 'Culture', '文化') : w.level].filter(Boolean).join(' · ');
+      var meta = [w.translit, w.pos, w.kind === 'culture' ? T('الثقافة', 'Culture', '文化') : w.kind === 'sector' ? T('المهن', 'Work', '职业') : w.level].filter(Boolean).join(' · ');
       if (w.locked) return '<li><div class="hp-arx-ex is-locked"><span class="hp-arx-say is-off" aria-hidden="true">' + ic('lock') + '</span><div class="hp-arx-ex-b"><div class="hp-arx-ex-top">' + zh(w.zh, 'hp-arx-b') + ar(w.ar, 'hp-arx-ar-lg') + '</div><span class="hp-arx-d">' + E(meta) + ' · Pro</span></div><button type="button" class="hp-arx-mini" data-arx-action="pro">' + E(T('افتح', 'Unlock', '解锁')) + '</button></div></li>';
       return '<li><div class="hp-arx-ex">' + say(w.ar) + '<button type="button" class="hp-arx-ex-b hp-arx-ex-link"' + nav('arword', w.id, ' data-arx-from="ardictionary"') + '><span class="hp-arx-ex-top">' + zh(w.zh, 'hp-arx-b') + ar(w.ar, 'hp-arx-ar-lg') + '</span><span class="hp-arx-d" dir="auto">' + E(meta) + '</span></button></div></li>';
     }).join('') + '</ul>'+pager;
