@@ -79,3 +79,5 @@
 :root[data-course="ar"] .hp-arp-field:active { transform:scale(.98); }
 @media (min-width:700px) { :root[data-course="ar"] .hp-arp-fields { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:340px) { :root[data-course="ar"] .hp-ar-level-tab span { font-size:.62rem; } }
+:root[data-course="ar"] :is(.hp-arp-bubble-body,.hp-arp-verdict,.hp-arp-best) .hp-ar-gloss { text-align:start; }
+:root[data-course="ar"] :is(.hp-arp-bubble-body,.hp-arp-verdict) .hp-ar-translit { text-align:start; }
