@@ -159,6 +159,7 @@ if(!window.ReactNativeWebView) try{
   adapters.push(...['arabic-follow-along.js','arabic-extras-model.js','arabic-expansion-model.js','arabic-culture-library-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-culture-library-runtime.js','arabic-culture-library-views.js','arabic-pro-view.js']
     .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
   adapters.push(fs.readFileSync(path.join(__dirname,'arabic-course-plus.js'),'utf8'));
+  adapters.push(fs.readFileSync(path.join(__dirname,'arabic-music.js'),'utf8'));
   adapters.push(...['arabic-certificates-model.js','arabic-certificates-canvas.js','arabic-certificates.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
   const appConfig = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
   adapters.push(`const hpLegalMeta=Object.freeze(${JSON.stringify(meta)});const hpAppRelease=Object.freeze(${JSON.stringify({ version: appConfig.version, build: appConfig.ios?.buildNumber || '' })});`);

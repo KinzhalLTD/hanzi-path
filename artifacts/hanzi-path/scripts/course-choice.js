@@ -52,6 +52,7 @@ function hpBindCourseView(m){
       if(await hpChooseCourse({theme:S.theme==='light'?'dark':'light'},b))render();
       return;
     }
+    if(action==='music')return hpCourseMusicSheet();
     if(action==='sound'){
       if(await hpChooseCourse({sound:!S.sound},b))render();
       return;
@@ -125,9 +126,12 @@ render=function(){
   let hpP=null;try{hpP=typeof hpArProgress==='function'?hpArProgress():null;}catch(e){hpP=null;}
   let hpPro=false;try{hpPro=typeof hpArContentAccess==='function'&&hpArContentAccess();}catch(e){hpPro=false;}
   header.innerHTML=`<span class="hp-course-seal" aria-hidden="true">ع</span>`+
-    (hpP?`<span class="hp-course-chip" title="${tx('أيام التعلّم','Learning days','学习天数')}">${hpHi('review')}<span class="hp-ar-sr">${tx('أيام التعلّم','Learning days','学习天数')}</span><b dir="ltr">${Number(hpP.streak)||0}</b></span><span class="hp-course-chip">${hpHi('star')}<b dir="ltr">${Number(hpP.xp)||0}</b> XP</span>`:'<span class="hp-course-brand">HANZI PATH</span>')+
+    (hpP?`<span class="hp-course-chip" title="${tx('أيام التعلّم','Learning days','学习天数')}">${hpHi('review')}<span class="hp-ar-sr">${tx('أيام التعلّم','Learning days','学习天数')}</span><b dir="ltr">${Number(hpP.streak)||0}</b></span><span class="hp-course-chip">${hpHi('star')}<b dir="ltr">${Number(hpP.xp)||0}</b><span class="hp-course-unit"> XP</span></span>`:'<span class="hp-course-brand">HANZI PATH</span>')+
+    (typeof hpCourseMusicChip==='function'?hpCourseMusicChip():'')+
     (hpPro?'<span class="hp-course-pro">PRO</span>':'')+`<span class="hp-course-title">${hpCourseTitle()}</span>`;
+  $$('[data-hp-music]',header).forEach(b=>b.onclick=()=>{SFX.tap();hpCourseMusicSheet();});
   if(route.name!=='arlesson')m.appendChild(header);
+  hpCourseFitTop(header);
   const body=document.createElement('div');m.appendChild(body);
   (SCREENS[route.name]||SCREENS.arhome)(body,route.arg);
   if(route.name==='arlesson'||(route.name==='argame'&&route.arg&&route.arg.immersive))return;
@@ -142,6 +146,16 @@ render=function(){
   app.appendChild(nav);
   $$('[data-course-route]',nav).forEach(b=>b.onclick=()=>{NAV.stack=[];go(b.dataset.courseRoute);});
 };
+// The top bar fits itself (as fitTop does in the Chinese course): when the course name would be cut,
+// first drop the "XP" word, then the course name. Numbers, the music chip and PRO always stay whole.
+function hpCourseFitTop(header){
+  const title=header&&header.querySelector('.hp-course-title');
+  if(!title||!header.isConnected)return;
+  header.classList.remove('t1','t2');
+  const cut=()=>title.scrollWidth>title.clientWidth+1;
+  if(cut())header.classList.add('t1');
+  if(cut())header.classList.add('t2');
+}
 function hpArTabFor(r){
   const n=r&&r.name||'arhome';
   if(['ardictionary'].includes(n))return 'ardictionary';

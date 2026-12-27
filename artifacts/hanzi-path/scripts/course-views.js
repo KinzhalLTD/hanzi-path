@@ -114,6 +114,7 @@
         list([
           ['theme', T('المظهر', 'Appearance', '外观'), S.theme === 'light' ? T('فاتح', 'Light', '浅色') : T('داكن', 'Dark', '深色'), 'theme'],
           ['sound', T('الصوت', 'Sound', '声音'), S.sound === false || S.sound === 'off' ? T('متوقف', 'Off', '关闭') : T('يعمل', 'On', '开启'), 'speaker'],
+          ['music', T('الموسيقى والأجواء', 'Music and ambience', '音乐与环境音'), typeof musVol === 'function' && musVol() > 0 ? T('تعمل', 'On', '开启') : T('متوقفة', 'Off', '关闭'), 'music'],
           ['privacy', T('الخصوصية', 'Privacy', '隐私'), '', 'shield'],
           ['terms', T('شروط الاستخدام', 'Terms of use', '使用条款'), '', 'scale'],
           ['legal', T('القانونية والدعم', 'Legal & support', '法律与支持'), '', 'document']

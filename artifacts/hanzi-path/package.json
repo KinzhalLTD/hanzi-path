@@ -14,7 +14,7 @@
     "check:audio-browser": "node scripts/check-audio-lifecycle.cjs",
     "check:arabic-certificates": "node scripts/check-arabic-certificates.cjs && node scripts/check-arabic-certificates-browser.cjs",
     "check:arabic-compact": "node scripts/check-arabic-compact-browser.cjs",
-    "check:arabic-course": "node scripts/check-arabic.cjs && node scripts/check-arabic-course-plus.cjs",
+    "check:arabic-course": "node scripts/check-arabic.cjs && node scripts/check-arabic-course-plus.cjs && node scripts/check-arabic-music.cjs",
     "check:legal-center": "node scripts/check-legal-center-browser.cjs",
     "check:store-live": "node scripts/check-store-live.cjs",
     "check:portable-source": "node scripts/check-portable-source.cjs",
