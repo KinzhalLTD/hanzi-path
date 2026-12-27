@@ -1,11 +1,19 @@
 // Adapter into runQuiz, not a second quiz/SRS engine. The shared engine owns
 // question advancement, incorrect-answer retries and first-attempt scoring.
 function hpArOptions(answer,pool){return shuffle([answer,...shuffle([...new Set(pool.filter(x=>x!==answer))]).slice(0,3)]);}
-function hpArQuestions(words){
-  const data=hpArData(),all=hpArAvailableWords(),kinds=['arMean','arWord','arListen','arMark','arForm','arBuild'];
+function hpArArabicOnly(text){return /[\u0600-\u06ff]/.test(text)&&!/[\u3400-\u9fff]/.test(text);}
+function hpArQuestions(words,pool){
+  const data=hpArData(),all=pool||hpArAvailableWords();
+  // Letter forms and single vowel marks are beginner drills; from B1 the same slots practise meaning and listening.
+  const kindsFor=word=>['A1','A2'].includes(word.level||'A1')&&!word.sector?['arMean','arWord','arListen','arMark','arForm','arBuild']
+    :['arMean','arWord','arListen','arBuild','arMean','arListen'];
   const formLetters=data.letters.filter(l=>new Set([l.isolated,l.initial,l.medial,l.final]).size===4);
   return words.map((word,i)=>{
-    const w={...word,h:word.ar,p:word.translit},k=kinds[i%kinds.length],q={k,w,audioText:word.ar};
+    const w={...word,h:word.ar,p:word.translit},kinds=kindsFor(word);
+    let k=kinds[i%kinds.length];
+    // Sentence building stays on short sentences; a long one becomes a meaning question.
+    if(k==='arBuild'&&!(word.example&&word.example.split(/\s+/).length>=2&&word.example.split(/\s+/).length<=7))k='arMean';
+    const q={k,w,audioText:word.ar};
     if(k==='arMean'){q.arabic=word.ar;q.answer=word.zh;q.opts=hpArOptions(q.answer,all.map(w=>w.zh));}
     if(k==='arWord'||k==='arListen'){
       q.translation=k==='arWord'?word.zh:'';
@@ -45,17 +53,22 @@ function hpArPracticeQuestions(mode,id){
   }
   const record=mode==='grammar'?data.grammar.find(p=>p.key===id):data.phonics.find(p=>p.id===id);
   if(!record)return null;
-  const pool=mode==='grammar'?data.grammar:data.phonics,all=pool.flatMap(p=>p.examples.map(e=>e.zh));
-  return record.examples.map(example=>({k:'arMean',w:{id,ar:example.ar,h:example.ar,zh:example.zh},
+  const pool=mode==='grammar'?data.grammar.filter(p=>p.level===record.level):data.phonics,all=pool.flatMap(p=>p.examples.map(e=>e.zh));
+  const questions=record.examples.concat(record.more||[]).slice(0,5).map(example=>({k:'arMean',w:{id,ar:example.ar,h:example.ar,zh:example.zh},
     arabic:example.ar,audioText:example.ar,answer:example.zh,correctAnswer:example.zh,opts:hpArOptions(example.zh,all)}));
+  // The point's own gap questions: the answer and its written wrong choices, never generated ones.
+  for(const item of record.quiz||[])questions.push({k:'arFill',w:{id,ar:item.q,h:item.q,zh:item.q.replace('___',item.a)},
+    prompt:item.q,richPrompt:true,audioText:'',answer:item.a,correctAnswer:item.a,opts:shuffle([item.a,...item.w])});
+  return questions;
 }
 function hpArQuestionRenderer(q,{m,head,bindX,verdict}){
   const title={
     arMean:tx('اختر المعنى','Choose the meaning','选择意思'),arWord:tx('اختر العربية','Choose the Arabic','选择阿拉伯语'),
     arListen:tx('استمع واختر','Listen and choose','听音选择'),arMark:tx('أكمل الحركة','Choose the missing vowel','补上缺失的短元音'),
-    arForm:tx('اختر شكل الحرف','Choose the letter form','选择字形'),arBuild:tx('كوّن الجملة','Build the sentence','按从右到左的顺序组句')
+    arForm:tx('اختر شكل الحرف','Choose the letter form','选择字形'),arBuild:tx('كوّن الجملة','Build the sentence','按从右到左的顺序组句'),
+    arFill:tx('أكمل الفراغ','Fill the gap','选择正确答案')
   }[q.k];
-  m.innerHTML=hpArView('question',{...q,title,headerHTML:head(),options:q.opts?.map(text=>({text,arabic:q.arabicOptions}))});
+  m.innerHTML=hpArView('question',{...q,title,headerHTML:head(),options:q.opts?.map(text=>({text,arabic:q.arabicOptions||(q.k==='arFill'&&hpArArabicOnly(text))}))});
   let selected=null,graded=false;
   const check=$('#ck',m);
   const options=$$('[data-ar-choice]',m);
@@ -83,18 +96,21 @@ function hpArQuestionRenderer(q,{m,head,bindX,verdict}){
   hpArAudioBind(m);bindX();
   if(q.listening)void hpArSpeak(q.audioText,.8,m);
 }
-for(const kind of ['arMean','arWord','arListen','arMark','arForm','arBuild'])LEARN_Q[kind]=hpArQuestionRenderer;
+for(const kind of ['arMean','arWord','arListen','arMark','arForm','arBuild','arFill'])LEARN_Q[kind]=hpArQuestionRenderer;
 SCREENS.arlesson=(m,arg={})=>{
   const mode=arg.mode||'unit',id=arg.id,data=hpArData();
   const unit=mode==='unit'?hpArUnit(id):null;
   if(mode==='unit'&&(!unit||!hpArAllowed(unit)))return unit?SCREENS.arunit(m,{id}):hpArMissing(m);
   if(mode==='grammar'&&!hpArContentAccess())return SCREENS.arpoint(m,{id});
-  if(!['unit','review','letter','grammar','sound'].includes(mode))return hpArMissing(m);
-  const words=mode==='unit'?data.words.filter(w=>w.unit===id):mode==='review'?hpArDue().slice(0,10):null;
-  const questions=words?hpArQuestions(words):hpArPracticeQuestions(mode,id);
+  if(!['unit','review','letter','grammar','sound','sector'].includes(mode))return hpArMissing(m);
+  const topic=mode==='sector'?hpArPlusTopic(id):null;
+  if(mode==='sector'&&!topic)return hpArMissing(m);
+  if(mode==='sector'&&!topic.free&&!hpArContentAccess())return SCREENS.arsectopic(m,{id});
+  const words=mode==='unit'?hpArUnitWords(id):mode==='review'?hpArDue().slice(0,10):mode==='sector'?topic.words:null;
+  const questions=words?hpArQuestions(words,mode==='sector'?topic.pool:undefined):hpArPracticeQuestions(mode,id);
   if(!questions?.length)return mode==='review'?SCREENS.arreview(m):hpArMissing(m);
   const epoch=hpArEpoch,attempts=[];
-  const back=()=>go(mode==='unit'?'arunit':mode==='letter'?'arletter':mode==='grammar'?'arpoint':mode==='sound'?'arsound':'arreview',{id});
+  const back=()=>go(mode==='unit'?'arunit':mode==='letter'?'arletter':mode==='grammar'?'arpoint':mode==='sound'?'arsound':mode==='sector'?'arsectopic':'arreview',{id});
   const domain={
     head({i,total}){return `<header class="hp-ar-quiz-head"><button type="button" class="hp-ar-btn" id="qx" aria-label="${esc(tx('إنهاء الدرس','Leave lesson','退出课程'))}">×</button><span class="hp-ar-num">${i+1} / ${total}</span><progress max="${total}" value="${i}"></progress></header>`;},
     bindExit(main,quit){$('#qx',main).onclick=()=>{
@@ -112,9 +128,10 @@ SCREENS.arlesson=(m,arg={})=>{
       if(epoch!==hpArEpoch)return;
       if(mode==='unit'&&!hpArAllowed(unit))return SCREENS.arunit(m,{id});
        if(mode==='grammar'&&!hpArContentAccess())return SCREENS.arpoint(m,{id});
+      if(mode==='sector'&&!topic.free&&!hpArContentAccess())return SCREENS.arsectopic(m,{id});
       const draft=hpArDraft(),p=draft.courseProgress.ar,score=hpArScore(stats.firstCorrect,stats.original);
       const collection=mode==='unit'?p.units:mode==='letter'?p.letters:mode==='grammar'?p.grammar:p.quests;
-      const key=mode==='review'?'ar-review-'+today():id,previous=collection[key]||{};
+      const key=mode==='review'?'ar-review-'+today():mode==='sector'?'sector:'+id:id,previous=collection[key]||{};
       const priorReward=mode==='letter'?{done:previous.recognized===true,stars:previous.recognitionStars||0,accuracy:previous.recognitionAccuracy||0}:previous;
       const reward=mode==='review'?hpArReviewOutcome(previous,stats.original,score):hpArOutcome(priorReward,score);
       // A recognition exercise has its own reward and does not set letter.done.
@@ -167,12 +184,12 @@ SCREENS.arlesson=(m,arg={})=>{
     }
   };
   const start=()=>runQuiz(m,{intro:[],questions,back,hpDomain:domain});
-  if(mode==='unit'&&!arg.practiceOnly){
+  if((mode==='unit'||mode==='sector')&&!arg.practiceOnly){
     let index=0;
     const introduce=()=>hpArShowWord(m,words[index],index,words.length,()=>{
       if(epoch!==hpArEpoch)return;
       if(++index<words.length)introduce();else start();
-    },id);
+    },id,mode==='sector'?'arsectopic':undefined);
     introduce();
   }else start();
 };

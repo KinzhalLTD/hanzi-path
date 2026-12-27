@@ -1,0 +1,81 @@
+/* Arabic course, second release: levels, rich grammar, dialogues, workplace scenes, professional vocabulary.
+   Colours come from the course tokens only, so light and dark follow the app theme. */
+:root[data-course="ar"] .hp-ar-levels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:10px 0 4px; }
+:root[data-course="ar"] .hp-ar-level-tab { display:flex; flex-direction:column; align-items:center; gap:1px; min-height:48px; padding:6px 2px; border-radius:14px; border:1.5px solid var(--hp-ar-line); background:var(--hp-tile); color:var(--text); font:inherit; cursor:pointer; }
+:root[data-course="ar"] .hp-ar-level-tab b { font-size:.95rem; }
+:root[data-course="ar"] .hp-ar-level-tab span { font-size:.7rem; color:var(--hp-muted); }
+:root[data-course="ar"] .hp-ar-level-tab.on { border-color:var(--hp-accent); background:var(--hp-ar-gold-soft); box-shadow:0 0 0 1px var(--hp-accent); }
+:root[data-course="ar"] .hp-ar-level-tab.on span { color:var(--text); }
+:root[data-course="ar"] .hp-ar-more { width:100%; margin-top:8px; }
+:root[data-course="ar"] .hp-ar-unit-ar { margin:-4px 0 8px; color:var(--hp-accent); font-size:1.15em; line-height:1.7; }
+:root[data-course="ar"] .hp-ar-inline { font-family:"Noto Naskh Arabic",serif; font-size:1.22em; line-height:1.6; color:var(--hp-accent); }
+:root[data-course="ar"] .hp-ar-h2 { margin:16px 0 8px; font-size:1rem; }
+
+/* workplace entry on the course home */
+:root[data-course="ar"] .hp-ar-work { margin:12px 0 6px; }
+:root[data-course="ar"] .hp-ar-work-t { margin:0 0 8px; font-size:1rem; }
+:root[data-course="ar"] .hp-ar-work-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+:root[data-course="ar"] .hp-ar-work-door { display:flex; flex-direction:column; gap:3px; min-height:64px; padding:10px 12px; border-radius:var(--hp-radius-card); border:1px solid var(--hp-ar-line); background:var(--hp-tile); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
+:root[data-course="ar"] .hp-ar-work-door b { font-size:.95rem; }
+:root[data-course="ar"] .hp-ar-work-door span { font-size:.76rem; color:var(--hp-muted); line-height:1.35; }
+:root[data-course="ar"] .hp-ar-work-door:active { transform:scale(.98); }
+
+/* grammar: mixed pattern, long explanation, table, tips */
+:root[data-course="ar"] .hp-ar-pat-mixed { display:block; font-size:1rem; line-height:1.9; overflow-wrap:anywhere; }
+:root[data-course="ar"] .hp-ar-more-explain { display:grid; gap:8px; margin:10px 0; }
+:root[data-course="ar"] .hp-ar-more-explain .hp-ar-h2 { margin:6px 0 0; }
+:root[data-course="ar"] .hp-ar-gtable-wrap { overflow-x:auto; margin:10px 0; border-radius:14px; border:1px solid var(--hp-ar-line); }
+:root[data-course="ar"] .hp-ar-gtable { width:100%; border-collapse:collapse; font-size:.9rem; }
+:root[data-course="ar"] .hp-ar-gtable :is(th,td) { padding:7px 9px; text-align:start; vertical-align:top; border-bottom:1px solid var(--hp-ar-line); overflow-wrap:anywhere; }
+:root[data-course="ar"] .hp-ar-gtable tr:last-child td { border-bottom:0; }
+:root[data-course="ar"] .hp-ar-gtable th { font-size:.78rem; color:var(--hp-muted); background:var(--hp-ar-gold-soft); }
+:root[data-course="ar"] .hp-ar-tip { margin:10px 0; padding:10px 12px; border-radius:14px; border:1px dashed var(--hp-accent); background:var(--hp-ar-gold-soft); line-height:1.7; font-size:.92rem; }
+:root[data-course="ar"] .hp-ar-tip-k { display:inline-block; margin-inline-end:8px; font-size:.74rem; font-weight:800; color:var(--hp-accent); }
+:root[data-course="ar"] .hp-ar-mistake .hp-ar-compare + .hp-ar-compare { margin-top:8px; }
+:root[data-course="ar"] .hp-ar-q-prompt .hp-ar-inline { font-size:1.3em; }
+
+/* dialogues and workplace scenes */
+:root[data-course="ar"] .hp-arp-emoji { font-size:1.35rem; line-height:1; }
+:root[data-course="ar"] .hp-arp-links { display:grid; gap:8px; margin:14px 0 4px; }
+:root[data-course="ar"] .hp-arp-chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+:root[data-course="ar"] .hp-arp-chip { min-height:40px; padding:6px 11px; border-radius:999px; border:1.5px solid var(--hp-ar-line); background:var(--hp-tile); color:var(--text); font:inherit; font-size:.86rem; cursor:pointer; }
+:root[data-course="ar"] .hp-arp-chip.on { border-color:var(--hp-accent); background:var(--hp-ar-gold-soft); }
+:root[data-course="ar"] .hp-arp-chip .hp-ar-num { color:var(--hp-muted); font-size:.74rem; }
+:root[data-course="ar"] .hp-arp-field-ar { margin:0 0 10px; color:var(--hp-accent); font-size:1.2em; line-height:1.7; }
+:root[data-course="ar"] .hp-arp-chat { display:grid; gap:8px; margin:10px 0; }
+:root[data-course="ar"] .hp-arp-bubble { display:flex; align-items:flex-start; gap:8px; max-width:92%; padding:9px 11px; border-radius:16px; border:1px solid var(--hp-ar-line); background:var(--hp-tile); }
+:root[data-course="ar"] .hp-arp-bubble.is-partner { justify-self:start; border-start-start-radius:4px; }
+:root[data-course="ar"] .hp-arp-bubble.is-me { justify-self:end; border-start-end-radius:4px; background:var(--hp-ar-gold-soft); border-color:var(--hp-accent); }
+:root[data-course="ar"] .hp-arp-bubble-body { display:flex; flex-direction:column; gap:2px; min-width:0; }
+:root[data-course="ar"] .hp-arp-bubble-ar { font-size:1.25em; line-height:1.8; overflow-wrap:anywhere; }
+:root[data-course="ar"] .hp-arp-turn { display:grid; gap:8px; margin:10px 0; }
+:root[data-course="ar"] .hp-arp-turn-k { margin:0; font-size:.78rem; font-weight:800; color:var(--hp-accent); }
+:root[data-course="ar"] .hp-arp-turn-zh { font-weight:700; line-height:1.5; }
+:root[data-course="ar"] .hp-arp-turn .hp-ar-options { display:grid; gap:8px; }
+:root[data-course="ar"] .hp-arp-step { margin:0; color:var(--hp-muted); font-size:.8rem; }
+:root[data-course="ar"] .hp-arp-brief dl { display:grid; gap:8px; margin:0; }
+:root[data-course="ar"] .hp-arp-brief dt { font-size:.74rem; font-weight:800; color:var(--hp-accent); }
+:root[data-course="ar"] .hp-arp-brief dd { margin:0; line-height:1.6; }
+:root[data-course="ar"] .hp-arp-partner-ar { font-size:1.15em; color:var(--hp-accent); }
+:root[data-course="ar"] .hp-arp-verdict { display:flex; flex-direction:column; gap:4px; margin:10px 0; padding:12px; border-radius:16px; border:1.5px solid var(--hp-ar-line); background:var(--hp-tile); }
+:root[data-course="ar"] .hp-arp-verdict-k { margin:0; font-weight:800; }
+:root[data-course="ar"] .hp-arp-verdict.is-best { border-color:var(--hp-jade); background:var(--hp-jade-bg); }
+:root[data-course="ar"] .hp-arp-verdict.is-best .hp-arp-verdict-k { color:var(--hp-jade); }
+:root[data-course="ar"] .hp-arp-verdict.is-ok { border-color:var(--hp-accent); background:var(--hp-ar-gold-soft); }
+:root[data-course="ar"] .hp-arp-verdict.is-ok .hp-arp-verdict-k { color:var(--hp-accent); }
+:root[data-course="ar"] .hp-arp-verdict.is-bad { border-color:var(--hp-ar-bad); background:var(--hp-ar-bad-bg); }
+:root[data-course="ar"] .hp-arp-verdict.is-bad .hp-arp-verdict-k { color:var(--hp-ar-bad); }
+:root[data-course="ar"] .hp-arp-note { margin:4px 0 0; line-height:1.65; font-size:.92rem; }
+:root[data-course="ar"] .hp-arp-best { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 8px; margin-top:8px; padding-top:8px; border-top:1px solid var(--hp-ar-line); }
+:root[data-course="ar"] .hp-arp-best .hp-ar-tag { grid-column:1 / -1; color:var(--hp-jade); }
+:root[data-course="ar"] .hp-arp-best .hp-ar-gloss { grid-column:2; }
+
+/* professional vocabulary */
+:root[data-course="ar"] .hp-arp-fields { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0; padding:0; }
+:root[data-course="ar"] .hp-arp-field { display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; min-height:104px; padding:10px 12px; border-radius:var(--hp-radius-card); border:1px solid var(--hp-ar-line); background:var(--hp-tile); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
+:root[data-course="ar"] .hp-arp-field-t { font-weight:800; line-height:1.35; }
+:root[data-course="ar"] .hp-arp-field-a { align-self:stretch; color:var(--hp-accent); font-size:1.02em; line-height:1.6; overflow-wrap:anywhere; }
+:root[data-course="ar"] .hp-arp-field > .hp-ar-num { margin-top:auto; font-size:.74rem; color:var(--hp-muted); }
+:root[data-course="ar"] .hp-arp-field:active { transform:scale(.98); }
+@media (min-width:700px) { :root[data-course="ar"] .hp-arp-fields { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:340px) { :root[data-course="ar"] .hp-ar-level-tab span { font-size:.62rem; } }

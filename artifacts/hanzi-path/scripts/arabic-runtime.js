@@ -1,13 +1,36 @@
 // Modern Standard Arabic for Chinese speakers. Data remains lazy JSON, never
 // executable vocabulary literals. This course does not read Chinese progress.
-var hpArCatalogue;
-function hpArData(){return hpArCatalogue||(hpArCatalogue=JSON.parse($('#d-ar').textContent));}
+var hpArCatalogue,hpArUnitIndex,hpArWordIndex;
+const HP_AR_LEVELS=['A1','A2','B1','B2','C1'];
+function hpArData(){
+  if(!hpArCatalogue){
+    // One pass builds the lookups: the course has thousands of words, so no screen scans the list per unit.
+    hpArCatalogue=JSON.parse($('#d-ar').textContent);
+    hpArUnitIndex=new Map(hpArCatalogue.units.map(u=>[u.id,u]));
+    hpArWordIndex=new Map();
+    for(const u of hpArCatalogue.units)u.count=0;
+    for(const w of hpArCatalogue.words){
+      hpArWordIndex.set(w.id,w);
+      const u=hpArUnitIndex.get(w.unit);
+      if(u&&!u.count++)u.glyph=String(w.ar).split(/\s+/)[0];
+    }
+  }
+  return hpArCatalogue;
+}
+function hpArUnitWords(id){return hpArData().words.filter(w=>w.unit===id);}
 function hpArProgress(){return S.courseProgress.ar;}
 function hpArAllowed(unit){return hpArUnitAllowed(unit,hpArContentAccess());}
-function hpArUnit(id){return hpArData().units.find(u=>u.id===id);}
-function hpArWord(id){return hpArData().words.find(w=>w.id===id);}
+function hpArUnit(id){hpArData();return hpArUnitIndex.get(id);}
+function hpArWord(id){hpArData();return hpArWordIndex.get(id);}
 function hpArAvailableWords(){return hpArData().words.filter(w=>hpArAllowed(hpArUnit(w.unit)));}
-function hpArDue(){return hpArDueWords({words:hpArAvailableWords()},hpArProgress());}
+function hpArDue(){
+  const progress=hpArProgress(),words=hpArAvailableWords();
+  // Field terms join the review once the learner has practised them (their pack loads on demand).
+  if(typeof hpArPlusTerms==='function'&&Object.keys(progress.srs).some(id=>id.startsWith('ar-s-')))words.push(...hpArPlusTerms());
+  return hpArDueWords({words},progress);
+}
+function hpArLevelOf(unitId){return hpArUnit(unitId)?.level||'A1';}
+var hpArHomeLevel=null,hpArHomeShown={},hpArGrammarLevel=null;
 function hpArNext(){return hpArData().units.find(u=>hpArAllowed(u)&&!hpArIsDone(hpArProgress().units[u.id]))?.id;}
 function hpArDraft(){return hpNormalizeCourseState(JSON.parse(JSON.stringify(S)));}
 function hpArMissing(m){
@@ -86,11 +109,21 @@ function hpArBind(m,context={}){
   });
 }
 SCREENS.arhome=m=>{
-  const p=hpArProgress();
-  m.innerHTML=hpArView('home',{progress:{...p,...hpArLevel(p.xp),due:hpArDue().length,
-    lettersDone:Object.values(p.letters).filter(hpArIsDone).length,unitsDone:Object.values(p.units).filter(hpArIsDone).length},
-    units:hpArData().units.map(u=>({...u,done:hpArIsDone(p.units[u.id]),stars:p.units[u.id]?.stars||0,locked:!hpArAllowed(u)})),nextUnit:hpArNext()});
+  const p=hpArProgress(),all=hpArData().units,nextUnit=hpArNext();
+  const current=hpArLevelOf(nextUnit||all[all.length-1].id);
+  if(!HP_AR_LEVELS.includes(hpArHomeLevel))hpArHomeLevel=current;
+  const level=hpArHomeLevel,inLevel=all.filter(u=>u.level===level);
+  const at=Math.max(0,inLevel.findIndex(u=>u.id===nextUnit));
+  const shown=Math.min(inLevel.length,Math.max(hpArHomeShown[level]||0,at+8,12));
+  const levels=HP_AR_LEVELS.map(k=>{const us=all.filter(u=>u.level===k);return {k,total:us.length,done:us.filter(u=>hpArIsDone(p.units[u.id])).length};});
+  m.innerHTML=hpArView('home',{progress:{...p,...hpArLevel(p.xp),due:hpArDue().length,courseLevel:current,
+    lettersDone:Object.values(p.letters).filter(hpArIsDone).length,unitsDone:inLevel.filter(u=>hpArIsDone(p.units[u.id])).length},
+    level,levels,unitsTotal:inLevel.length,more:inLevel.length-shown,
+    units:inLevel.slice(0,shown).map(u=>({...u,done:hpArIsDone(p.units[u.id]),stars:p.units[u.id]?.stars||0,locked:!hpArAllowed(u)})),nextUnit});
   hpArBind(m);
+  $$('[data-ar-level]',m).forEach(b=>b.onclick=()=>{hpArHomeLevel=b.dataset.arLevel;const y=scrollY;SCREENS.arhome(m);scrollTo(0,y);});
+  const more=$('[data-ar-more-units]',m);
+  if(more)more.onclick=()=>{hpArHomeShown[level]=shown+30;const y=scrollY;SCREENS.arhome(m);scrollTo(0,y);};
 };
 SCREENS.arletters=m=>{
   m.innerHTML=hpArView('letters',{letters:hpArData().letters.map(l=>({...l,done:hpArIsDone(hpArProgress().letters[l.id])})),
@@ -116,14 +149,14 @@ SCREENS.arletter=async(m,arg)=>{
 };
 SCREENS.arunit=(m,arg)=>{
   const unit=hpArUnit(arg?.id||hpArNext()||'ar-a1-u01');if(!unit)return hpArMissing(m);
-  m.innerHTML=hpArView('unit',{unit,words:hpArAllowed(unit)?hpArData().words.filter(w=>w.unit===unit.id):[],locked:!hpArAllowed(unit)});
+  m.innerHTML=hpArView('unit',{unit,words:hpArAllowed(unit)?hpArUnitWords(unit.id):[],locked:!hpArAllowed(unit)});
   hpArBind(m,{unitId:unit.id});
 };
 function hpArShowWord(m,word,index,total,advance,unitId,from){
   let visible=false;
   function draw(){
     m.innerHTML=hpArView('word',{word:{...word,index,total},translitVisible:visible});
-    m.insertAdjacentHTML('afterbegin',`<button type="button" class="hp-ar-back" data-ar-route="${from==='ardictionary'?'ardictionary':'arunit'}" data-ar-id="${esc(unitId)}">${tx('رجوع','Back','返回')}</button>`);
+    m.insertAdjacentHTML('afterbegin',`<button type="button" class="hp-ar-back" data-ar-route="${from==='ardictionary'?'ardictionary':from==='arsectopic'?'arsectopic':'arunit'}" data-ar-id="${esc(unitId)}">${tx('رجوع','Back','返回')}</button>`);
     hpArBind(m,{unitId});
     $('[data-ar-action="transliteration"]',m).onclick=()=>{visible=!visible;draw();};
     $('#hp-ar-word-next',m).onclick=()=>{stopVoice();advance();};
@@ -133,7 +166,7 @@ function hpArShowWord(m,word,index,total,advance,unitId,from){
 SCREENS.arword=(m,arg)=>{
   const word=hpArWord(arg?.id);if(!word)return hpArMissing(m);
   const unit=hpArUnit(word.unit);if(!hpArAllowed(unit))return SCREENS.arunit(m,{id:unit.id});
-  const words=hpArData().words.filter(w=>w.unit===unit.id),index=words.findIndex(w=>w.id===word.id);
+  const words=hpArUnitWords(unit.id),index=words.findIndex(w=>w.id===word.id);
   hpArShowWord(m,word,index,words.length,()=>index+1<words.length?go('arword',{id:words[index+1].id,from:arg?.from}):arg?.from==='ardictionary'?go('ardictionary'):go('arlesson',{id:unit.id,mode:'unit',practiceOnly:true}),unit.id,arg?.from);
 };
 SCREENS.arphonics=m=>{m.innerHTML=hpArView('phonics',{topics:hpArData().phonics.map(p=>({...p,done:hpArIsDone(hpArProgress().quests[p.id])}))});hpArBind(m);};
@@ -142,7 +175,13 @@ SCREENS.arsound=(m,arg)=>{
   m.innerHTML=hpArView('sound',{topic});hpArBind(m);
 };
 SCREENS.argrammar=m=>{
-  m.innerHTML=hpArView('grammar',{points:hpArData().grammar.map(p=>({...p,done:hpArIsDone(hpArProgress().grammar[p.key]),locked:!hpArContentAccess()}))});hpArBind(m);
+  const all=hpArData().grammar,done=p=>hpArIsDone(hpArProgress().grammar[p.key]);
+  if(!HP_AR_LEVELS.includes(hpArGrammarLevel))hpArGrammarLevel=(all.find(p=>!done(p))||all[0]).level;
+  const level=hpArGrammarLevel;
+  m.innerHTML=hpArView('grammar',{level,levels:HP_AR_LEVELS.map(k=>{const ps=all.filter(p=>p.level===k);return {k,total:ps.length,done:ps.filter(done).length};}),
+    points:all.filter(p=>p.level===level).map(p=>({key:p.key,titleZh:p.titleZh,explanationZh:p.explanationZh,done:done(p),locked:!hpArContentAccess()}))});
+  hpArBind(m);
+  $$('[data-ar-level]',m).forEach(b=>b.onclick=()=>{hpArGrammarLevel=b.dataset.arLevel;SCREENS.argrammar(m);});
 };
 SCREENS.arpoint=(m,arg)=>{
   const point=hpArData().grammar.find(p=>p.key===arg?.id);if(!point)return hpArMissing(m);

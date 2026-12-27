@@ -66,6 +66,7 @@ ${fs.readFileSync(path.join(__dirname, 'arabic-expanded.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-certificates.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'chinese-polish.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'arabic-compact.css'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, 'arabic-course-plus.css'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, 'legal-center.css'), 'utf8')}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'assets/fonts/NotoNaskhArabic.ttf')).toString('base64')}) format("truetype")}
 .hp-course-shell .hp-ar-learning{font-family:"Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.9;direction:rtl;overflow:visible}
@@ -157,6 +158,7 @@ if(!window.ReactNativeWebView) try{
   adapters.unshift(`window.hpArPhotoAssets=Object.freeze(${JSON.stringify(arPhotos)});`);
   adapters.push(...['arabic-follow-along.js','arabic-extras-model.js','arabic-expansion-model.js','arabic-culture-library-model.js','arabic-tabs-views.js','arabic-tabs-runtime.js','arabic-games-runtime.js','arabic-reference-lessons.js','arabic-uploaded-lessons.js','arabic-expanded-views.js','arabic-culture-library-runtime.js','arabic-culture-library-views.js','arabic-pro-view.js']
     .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
+  adapters.push(fs.readFileSync(path.join(__dirname,'arabic-course-plus.js'),'utf8'));
   adapters.push(...['arabic-certificates-model.js','arabic-certificates-canvas.js','arabic-certificates.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')));
   const appConfig = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
   adapters.push(`const hpLegalMeta=Object.freeze(${JSON.stringify(meta)});const hpAppRelease=Object.freeze(${JSON.stringify({ version: appConfig.version, build: appConfig.ios?.buildNumber || '' })});`);

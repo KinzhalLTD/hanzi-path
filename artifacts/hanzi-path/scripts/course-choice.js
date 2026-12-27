@@ -112,7 +112,8 @@ render=function(){
   if(!['arhome','arme','arreview','arhelp','arcertificates','arnotifications','araccount','courseSettings','hplegal','hpdevice',
     'arletters','arletter','arunit','arword','arlesson','argrammar','arpoint','arphonics','arsound',
     'ardictionary','arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar','argames','argame','ardialogues','arspeaking','arplacement',
-    'arreference','arrefunit','arrefword','arrefgrammar','arrefcheckpoint'].includes(route.name))
+    'arreference','arrefunit','arrefword','arrefgrammar','arrefcheckpoint',
+    'artalk','artalkplay','arscenes','arscene','arsectors','arsector','arsectopic','arterm'].includes(route.name))
     route={name:'arhome'};
   applyLang();applyTheme();
   const app=$('#app');app.replaceChildren();
@@ -144,7 +145,7 @@ render=function(){
 function hpArTabFor(r){
   const n=r&&r.name||'arhome';
   if(['ardictionary'].includes(n))return 'ardictionary';
-  if(['arword','arcard'].includes(n)&&r.arg&&r.arg.from==='ardictionary')return 'ardictionary';
+  if(['arword','arcard','arterm'].includes(n)&&r.arg&&r.arg.from==='ardictionary')return 'ardictionary';
   if(['arculture','archapter','arcard','arproverbs','arkitchen','arrecipe','arcalendar'].includes(n))return 'arculture';
   if(['argames','argame'].includes(n))return 'argames';
   if(['arme','courseSettings','araccount','arcertificates','arnotifications','arhelp','hplegal','hpdevice'].includes(n))return 'arme';

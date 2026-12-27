@@ -12,6 +12,18 @@ spec = importlib.util.spec_from_file_location("ar_build", ROOT / "scripts/ar_bui
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
+def leaves(value, path=""):
+    """Every text of a record with a readable field path: examples_1_ar, turns_2_choices_1_note …"""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from leaves(item, f"{path}_{key}" if path else key)
+    elif isinstance(value, list):
+        for number, item in enumerate(value, 1):
+            yield from leaves(item, f"{path}_{number}")
+    elif not isinstance(value, bool):
+        yield path, value
+
+
 def export(root=ROOT):
     data, errors = module.build(root)
     if errors:
@@ -34,16 +46,13 @@ def export(root=ROOT):
         temporary = Path(stream.name)
         writer = csv.writer(stream)
         writer.writerow(columns)
-        for section, entries in data.items():
+        sections = {**data["core"], **data["plus"]}
+        sections.pop("ids", None)
+        for section, entries in sections.items():
             for entry in entries:
-                identity = entry.get("id", entry.get("key"))
-                for key, value in entry.items():
-                    if key == "examples":
-                        for i, example in enumerate(value, 1):
-                            writer.writerow([section, identity, f"example_{i}_ar", example["ar"], "", "", "", "PENDING"])
-                            writer.writerow([section, identity, f"example_{i}_zh", example["zh"], "", "", "", "PENDING"])
-                    else:
-                        writer.writerow([section, identity, key, value, "", "", "", "PENDING"])
+                identity = entry.get("id", entry.get("key", entry.get("k")))
+                for key, value in leaves(entry):
+                    writer.writerow([section, identity, key, value, "", "", "", "PENDING"])
         stream.flush()
         os.fsync(stream.fileno())
     temporary.replace(path)

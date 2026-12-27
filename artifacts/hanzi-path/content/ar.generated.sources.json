@@ -1,10 +1,22 @@
 {
   "content/ar/letters.tsv": "c56fea425984da5bd390698139421751bb8a82fdb40122c49ee41de46eb9e9c8",
-  "content/ar/words_a1.tsv": "3b65636c8d96548caaee6bb563c52d961f29ee4955551ee3fda7381a0541c99c",
+  "content/ar/words_a1.tsv": "8f375fd3eba747c8175e46827b5f0446c166f1ddb690f3be2449f11898ecb23d",
+  "content/ar/words_a2.tsv": "7a0115a69bbbb82460adc51f74b1744a050526b02bd0a614efa8eb408f78e44e",
+  "content/ar/words_b1.tsv": "1cf6b97b500489f6dc961487484a48269317d50b02eb40856826e3529a52e794",
+  "content/ar/words_b2.tsv": "5bb46a491cb1fcd1894c1c49509dea7e13917db3dcb548dabcf7ced1aa1a593f",
+  "content/ar/words_c1.tsv": "eca72edbacaf813381bae7b83ef26de54f885a5488a595797648b221343efcf0",
   "content/ar/grammar_a1.tsv": "b901ff905b8b92b1a29c5fe39fdf3447acfe016dc4ac1dac9fe16c9b33cd0b7d",
   "content/ar/phonics.tsv": "7d66c579cfbd0a0e4ffe63543246e844decb08e5e4b476e7c826c2c3fd21a8bc",
-  "content/ar/units.tsv": "bf76971306be0a8a8671a411e38163568f50025ea8ece30b053e35f5be1a53e3",
-  "content/ar_ids.json": "ad52cc1da65f991f4e33285b07ff283e38ecaac81b8261b0ed5751abb674ac06",
+  "content/ar/units.tsv": "da952a54a1271f06cef14be19033374782e6f2f84da456bb039ca6ab723369f9",
+  "content/ar/grammar/a1.txt": "db375d14f93186f7206f9af81d98c566016962125c55d0c6cbcb7c800adc97c4",
+  "content/ar/grammar/a2.txt": "290173e09f0c6ef4c52676c0dee3cea08c5c38f3cc64fa8caa9ba62dc8de8994",
+  "content/ar/grammar/b1.txt": "027093e40973f2766886b1321befffaed28e51c3ee18457310d57bbf4c62199f",
+  "content/ar/grammar/b2.txt": "81e5ce68cbc83889d0a6addf35c8deb6b692cb6f423bae7fc31c86589cd03d63",
+  "content/ar/grammar/c1.txt": "e91f371ba3071b26cedfe50710c1b04804cb4dc20d9f9e02b29d76410019c59a",
+  "content/ar/talk/dialogues.tsv": "2135ce5cd3220afb1561650c8a13efb3d8c75f697e746bb2eb3bcaa2e007a1bd",
+  "content/ar/talk/workplace.tsv": "17e834e4bddc80aad17b0fa701a879cea529ea3b2e0127cf0c088af332c99238",
+  "content/ar/sectors.tsv": "64559e65b920a6413233942bd0e48c8f1747905ba2eb3c617182d6722f1fc9d7",
+  "content/ar_ids.json": "b6a593b026fdfe95c115ddde0ff7ae59024b80771971d0adb0aa09a842afc497",
   "content/ar/validation/TSCharacters.txt": "9ff46a7d30e5765375eb13d33f2b03a34d298913caf2b120380679f33ae1642d",
-  "scripts/ar_build.py": "5897d5a39a9c899ff276a9cb4aeab1a360be7f7663fb38b4186bbe546c85794a"
+  "scripts/ar_build.py": "445dd5f9f81c53839c7efbaf7e7e12a7c19465055ea48ac3442c9da5add8c7bf"
 }
